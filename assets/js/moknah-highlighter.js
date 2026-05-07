@@ -315,16 +315,28 @@
 		_synchronizeAudio: function (audio) {
 			this.audio = audio;
 			const words = document.querySelectorAll('.moknah-word');
+			let lastActiveWord = null;
 
 			let raf;
 			this.timeUpdateHandler = () => {
 				cancelAnimationFrame(raf);
 				raf = requestAnimationFrame(() => {
+					const followEnabled = window.MoknahTTSFollowEnabled !== false;
 					const t = audio.currentTime;
+					let activeWord = null;
 					words.forEach(w => {
 						const s = +w.dataset.start, e = +w.dataset.end;
-						w.classList.toggle('highlight', t >= s && t <= e);
+						const isActive = followEnabled && t >= s && t <= e;
+						w.classList.toggle('highlight', isActive);
+						if (isActive) {
+							activeWord = w;
+						}
 					});
+
+					if (followEnabled && activeWord && activeWord !== lastActiveWord) {
+						activeWord.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+						lastActiveWord = activeWord;
+					}
 				});
 			};
 

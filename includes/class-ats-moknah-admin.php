@@ -66,7 +66,7 @@ class Admin
 
             // Text fields
             register_setting('ats_moknah_settings', 'ats_moknah_api_key', [
-                'sanitize_callback' => 'sanitize_text_field'
+                'sanitize_callback' => [self::class, 'sanitizeApiKeySetting']
             ]);
             register_setting('ats_moknah_settings', 'ats_moknah_callback_url', [
                 'sanitize_callback' => 'esc_url_raw'
@@ -106,6 +106,19 @@ class Admin
             delete_transient('ats_moknah_voices');
             $done = true;
         }
+    }
+
+    public static function sanitizeApiKeySetting($input)
+    {
+        $current_key = (string)get_option('ats_moknah_api_key', '');
+        $new_key = trim((string)$input);
+
+        // Empty submit means "keep current key" to avoid accidental credential loss.
+        if ($new_key === '') {
+            return $current_key;
+        }
+
+        return sanitize_text_field($new_key);
     }
 
     public static function displayAdminNotices()
@@ -230,6 +243,12 @@ class Admin
 
     public static function enqueueAdminAssets($hook)
     {
+        if (strpos((string)$hook, 'ats-moknah-player-design') !== false) {
+            // Needed for the background image picker on player design page.
+            wp_enqueue_media();
+            return;
+        }
+
         if ($hook === 'toplevel_page_ats-moknah-article-to-speech') {
             wp_enqueue_style('ats-moknah-admin', ATS_MOKNAH_URL . 'assets/css/admin.css', [], '1.0');
             wp_enqueue_script('ats-moknah-settings', ATS_MOKNAH_URL . 'assets/js/settings.js', ['jquery'], '1.0', true);
@@ -277,6 +296,1238 @@ JS;
                 'errors' => self::$errors
             ]);
         }
+    }
+
+    public static function renderPlayerPreviewPageLegacy()
+    {
+        $template_path = ATS_MOKNAH_PATH . 'templates/mk-mp-player-template.html';
+        $template = file_exists($template_path) ? (string) file_get_contents($template_path) : '';
+
+        if ($template !== '') {
+            $template = str_replace('{{audio_url}}', '', $template);
+            $template = str_replace('{{listen_to_article}}', esc_html__('Listen to the article', 'ats-moknah-article-to-speech'), $template);
+            $template = wp_kses($template, self::allowedPlayerHtml());
+        }
+
+        $preview_url = add_query_arg([
+            'ats_moknah_theme_preview' => '1',
+            '_wpnonce' => wp_create_nonce('ats_moknah_theme_preview')
+        ], home_url('/'));
+        $published_preset_name = sanitize_text_field((string)get_option('ats_moknah_published_player_preset_name', ''));
+        $published_preset_payload = get_option('ats_moknah_published_player_preset', []);
+        if (!is_array($published_preset_payload)) {
+            $published_preset_payload = [];
+        }
+        ?>
+        <div class="wrap">
+            <h1><?php esc_html_e('Player Design', 'ats-moknah-article-to-speech'); ?></h1>
+            <p class="description"><?php esc_html_e('Customize player text, colors, states, and icons with a live preview.', 'ats-moknah-article-to-speech'); ?></p>
+            <div id="ats-design-toast" class="ats-design-toast" role="status" aria-live="polite"></div>
+            <div id="ats-overwrite-modal" class="ats-overwrite-modal" hidden>
+                <div class="ats-overwrite-dialog" role="dialog" aria-modal="true" aria-labelledby="ats-overwrite-title">
+                    <h3 id="ats-overwrite-title"><?php esc_html_e('Overwrite preset?', 'ats-moknah-article-to-speech'); ?></h3>
+                    <p id="ats-overwrite-message"></p>
+                    <div class="ats-overwrite-actions">
+                        <button type="button" class="button" id="ats-overwrite-cancel"><?php esc_html_e('Cancel', 'ats-moknah-article-to-speech'); ?></button>
+                        <button type="button" class="button button-primary" id="ats-overwrite-confirm"><?php esc_html_e('Overwrite', 'ats-moknah-article-to-speech'); ?></button>
+                    </div>
+                </div>
+            </div>
+            <div id="ats-delete-modal" class="ats-overwrite-modal" hidden>
+                <div class="ats-overwrite-dialog" role="dialog" aria-modal="true" aria-labelledby="ats-delete-title">
+                    <h3 id="ats-delete-title"><?php esc_html_e('Delete preset?', 'ats-moknah-article-to-speech'); ?></h3>
+                    <p id="ats-delete-message"></p>
+                    <div class="ats-overwrite-actions">
+                        <button type="button" class="button" id="ats-delete-cancel"><?php esc_html_e('Cancel', 'ats-moknah-article-to-speech'); ?></button>
+                        <button type="button" class="button button-primary" id="ats-delete-confirm"><?php esc_html_e('Delete', 'ats-moknah-article-to-speech'); ?></button>
+                    </div>
+                </div>
+            </div>
+
+            <style>
+                .ats-player-preview-layout { display: grid; grid-template-columns: minmax(520px, 1fr) minmax(420px, 1fr); gap: 24px; align-items: start; margin-top: 16px; }
+                .ats-player-preview-layout.is-preview-fullscreen { grid-template-columns: 1fr; }
+                .ats-player-preview-layout.is-preview-fullscreen #ats-design-controls-panel { display: none; }
+                .ats-player-preview-layout.is-preview-fullscreen .ats-player-preview-iframe { min-height: calc(100vh - 210px); }
+                .ats-player-preview-layout:not(.is-preview-fullscreen) #ats-live-preview-panel {
+                    position: sticky;
+                    top: 52px;
+                    align-self: start;
+                }
+                .ats-panel { background: #fff; border: 1px solid #dcdcde; border-radius: 10px; padding: 16px; }
+                .ats-panel h2 { margin-top: 0; margin-bottom: 10px; }
+                .ats-section { border-top: 1px solid #f0f0f1; padding-top: 14px; margin-top: 14px; }
+                .ats-section:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+                .ats-section h3 { margin: 0 0 10px; font-size: 14px; }
+                .ats-field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+                .ats-field-grid label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 12px; color: #1d2327; }
+                .ats-field-grid input[type="text"],
+                .ats-field-grid select { min-height: 34px; }
+                .ats-presets-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; }
+                .ats-presets-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
+                .ats-presets-actions #ats-preset-list { min-width: 220px; }
+                .ats-published-badge {
+                    display: inline-flex;
+                    align-items: center;
+                    padding: 2px 8px;
+                    border-radius: 999px;
+                    font-size: 11px;
+                    line-height: 1.6;
+                    font-weight: 600;
+                    background: #dff3e2;
+                    color: #006a20;
+                    border: 1px solid #98d4a3;
+                }
+                .ats-published-badge[hidden] { display: none !important; }
+                .ats-player-preview-viewport { margin: 0 auto; transition: width .2s ease; }
+                .ats-player-preview-viewport.is-desktop { width: 100%; max-width: 1180px; }
+                .ats-player-preview-viewport.is-mobile { width: 390px; max-width: 100%; }
+                .ats-player-preview-iframe { width: 100%; min-height: 65vh; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; }
+                .ats-preview-device-group { display: flex; gap: 6px; align-items: center; }
+                .ats-preview-device-btn {
+                    min-width: 74px;
+                    height: 36px;
+                    padding: 0 12px;
+                    border-radius: 10px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-color: #c3c4c7;
+                    background: #fff;
+                }
+                .ats-preview-device-btn:hover { border-color: #2271b1; color: #2271b1; }
+                .ats-preview-device-btn.is-active { background: #2271b1; border-color: #2271b1; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+                .ats-preview-width-row { margin-top: 0; display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+                .ats-preview-width-row label { font-weight: 600; font-size: 12px; color: #1d2327; }
+                .ats-preview-width-row input[type="range"] { width: 170px; }
+                .ats-preview-width-row input[type="number"] { width: 92px; }
+                .ats-live-preview-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+                .ats-live-preview-header h2 { margin: 0; }
+                .ats-live-preview-toolbar {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    flex-wrap: wrap;
+                    width: 100%;
+                    box-sizing: border-box;
+                    background: #f6f7f7;
+                    border: 1px solid #dcdcde;
+                    border-radius: 10px;
+                    padding: 8px;
+                }
+                .ats-undock-btn { padding: 6px 12px; border-radius: 8px; min-height: 36px; }
+                .ats-muted-note { color: #646970; font-size: 12px; margin: 6px 0 0; }
+                .ats-design-toast {
+                    position: fixed;
+                    right: 24px;
+                    bottom: 24px;
+                    z-index: 99999;
+                    min-width: 220px;
+                    max-width: 420px;
+                    padding: 10px 12px;
+                    border-radius: 8px;
+                    color: #fff;
+                    background: #2271b1;
+                    box-shadow: 0 8px 24px rgba(0,0,0,.2);
+                    opacity: 0;
+                    pointer-events: none;
+                    transform: translateY(8px);
+                    transition: opacity .2s ease, transform .2s ease;
+                    font-size: 13px;
+                }
+                .ats-design-toast.is-show { opacity: 1; transform: translateY(0); }
+                .ats-design-toast.is-success { background: #008a20; }
+                .ats-design-toast.is-error { background: #d63638; }
+                .ats-overwrite-modal {
+                    position: fixed;
+                    inset: 0;
+                    z-index: 100000;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 16px;
+                    background: rgba(0, 0, 0, 0.45);
+                }
+                .ats-overwrite-modal[hidden] { display: none !important; }
+                .ats-overwrite-dialog {
+                    width: 100%;
+                    max-width: 420px;
+                    background: #fff;
+                    border: 1px solid #dcdcde;
+                    border-radius: 12px;
+                    padding: 18px;
+                    box-shadow: 0 16px 36px rgba(0,0,0,.24);
+                }
+                .ats-overwrite-dialog h3 { margin: 0 0 8px; font-size: 18px; }
+                .ats-overwrite-dialog p { margin: 0; color: #3c434a; }
+                .ats-overwrite-actions { margin-top: 16px; display: flex; justify-content: flex-end; gap: 8px; }
+                .ats-bg-image-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+                .ats-bg-image-tools input[type="text"] { flex: 1; min-width: 240px; }
+                .ats-bg-image-preview { margin-top: 8px; max-width: 180px; border-radius: 8px; border: 1px solid #dcdcde; }
+                .ats-bg-image-group { grid-column: 1 / -1; }
+                .ats-bg-image-group[hidden] { display: none !important; }
+                .ats-accordion { border: 1px solid #dcdcde; border-radius: 10px; background: #fff; margin-top: 12px; overflow: hidden; }
+                .ats-accordion:first-of-type { margin-top: 0; }
+                .ats-accordion > summary {
+                    list-style: none;
+                    cursor: pointer;
+                    padding: 12px 14px;
+                    font-weight: 600;
+                    color: #1d2327;
+                    background: #f6f7f7;
+                    border-bottom: 1px solid transparent;
+                    user-select: none;
+                }
+                .ats-accordion[open] > summary { border-bottom-color: #e2e4e7; }
+                .ats-accordion > summary::-webkit-details-marker { display: none; }
+                .ats-accordion-content { padding: 12px 14px; }
+                .ats-subgroup { margin-top: 14px; }
+                .ats-subgroup:first-child { margin-top: 0; }
+                .ats-subgroup h4 { margin: 0 0 8px; font-size: 13px; color: #1d2327; }
+                .ats-help { margin: 0 0 8px; color: #646970; font-size: 12px; }
+            </style>
+
+            <div class="ats-player-preview-layout" id="ats-player-preview-layout">
+                <div class="ats-panel" id="ats-design-controls-panel">
+                    <h2><?php esc_html_e('Design Controls', 'ats-moknah-article-to-speech'); ?></h2>
+
+                    <details class="ats-accordion" open>
+                        <summary><?php esc_html_e('Presets', 'ats-moknah-article-to-speech'); ?></summary>
+                        <div class="ats-accordion-content">
+                        <p class="ats-help"><?php esc_html_e('Save, publish, import, and export complete design presets.', 'ats-moknah-article-to-speech'); ?></p>
+                        <div class="ats-presets-row">
+                            <input type="text" id="ats-preset-name" placeholder="<?php esc_attr_e('Preset name', 'ats-moknah-article-to-speech'); ?>">
+                            <button type="button" class="button" id="ats-preset-save"><?php esc_html_e('Save', 'ats-moknah-article-to-speech'); ?></button>
+                        </div>
+                        <div class="ats-presets-actions">
+                            <select id="ats-preset-list"><option value=""><?php esc_html_e('Select preset', 'ats-moknah-article-to-speech'); ?></option></select>
+                            <span id="ats-published-badge" class="ats-published-badge" hidden><?php esc_html_e('Published', 'ats-moknah-article-to-speech'); ?></span>
+                            <button type="button" class="button button-primary" id="ats-preset-publish"><?php esc_html_e('Publish', 'ats-moknah-article-to-speech'); ?></button>
+                            <button type="button" class="button" id="ats-preset-delete"><?php esc_html_e('Delete', 'ats-moknah-article-to-speech'); ?></button>
+                            <button type="button" class="button" id="ats-preset-export"><?php esc_html_e('Export', 'ats-moknah-article-to-speech'); ?></button>
+                            <label class="button" for="ats-preset-import"><?php esc_html_e('Import', 'ats-moknah-article-to-speech'); ?></label>
+                            <input type="file" id="ats-preset-import" accept="application/json" style="display:none;">
+                        </div>
+                        <p class="ats-muted-note"><?php esc_html_e('5 built-in presets are always available.', 'ats-moknah-article-to-speech'); ?></p>
+                        </div>
+                    </details>
+
+                    <details class="ats-accordion">
+                        <summary><?php esc_html_e('General', 'ats-moknah-article-to-speech'); ?></summary>
+                        <div class="ats-accordion-content">
+                            <div class="ats-subgroup">
+                                <h4><?php esc_html_e('Defaults', 'ats-moknah-article-to-speech'); ?></h4>
+                                <div class="ats-field-grid">
+                                    <label><?php esc_html_e('Audio Message', 'ats-moknah-article-to-speech'); ?><input type="text" id="ats-design-message" value="Listen to the article"></label>
+                                    <label><?php esc_html_e('Default Speed', 'ats-moknah-article-to-speech'); ?><select id="ats-default-speed"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="1.75">1.75x</option><option value="2">2x</option></select></label>
+                                    <label><?php esc_html_e('Default Pin', 'ats-moknah-article-to-speech'); ?><select id="ats-default-pin"><option value="unpinned"><?php esc_html_e('Unpinned', 'ats-moknah-article-to-speech'); ?></option><option value="pinned"><?php esc_html_e('Pinned', 'ats-moknah-article-to-speech'); ?></option></select></label>
+                                    <label><?php esc_html_e('Default Follow', 'ats-moknah-article-to-speech'); ?><select id="ats-default-follow"><option value="1"><?php esc_html_e('Enabled', 'ats-moknah-article-to-speech'); ?></option><option value="0"><?php esc_html_e('Disabled', 'ats-moknah-article-to-speech'); ?></option></select></label>
+                                    <label><?php esc_html_e('Default Theme', 'ats-moknah-article-to-speech'); ?><select id="ats-default-theme"><option value="dark"><?php esc_html_e('Dark', 'ats-moknah-article-to-speech'); ?></option><option value="light"><?php esc_html_e('Light', 'ats-moknah-article-to-speech'); ?></option></select></label>
+                                </div>
+                            </div>
+                            <div class="ats-subgroup">
+                                <h4><?php esc_html_e('Visible Controls', 'ats-moknah-article-to-speech'); ?></h4>
+                                <div class="ats-field-grid">
+                                    <label><?php esc_html_e('Show Pin Control', 'ats-moknah-article-to-speech'); ?><select id="ats-show-pin"><option value="1"><?php esc_html_e('Show', 'ats-moknah-article-to-speech'); ?></option><option value="0"><?php esc_html_e('Hide', 'ats-moknah-article-to-speech'); ?></option></select></label>
+                                    <label><?php esc_html_e('Show Follow Control', 'ats-moknah-article-to-speech'); ?><select id="ats-show-follow"><option value="1"><?php esc_html_e('Show', 'ats-moknah-article-to-speech'); ?></option><option value="0"><?php esc_html_e('Hide', 'ats-moknah-article-to-speech'); ?></option></select></label>
+                                    <label><?php esc_html_e('Show Theme Control', 'ats-moknah-article-to-speech'); ?><select id="ats-show-theme"><option value="1"><?php esc_html_e('Show', 'ats-moknah-article-to-speech'); ?></option><option value="0"><?php esc_html_e('Hide', 'ats-moknah-article-to-speech'); ?></option></select></label>
+                                    <label><?php esc_html_e('Show Speed Control', 'ats-moknah-article-to-speech'); ?><select id="ats-show-speed"><option value="1"><?php esc_html_e('Show', 'ats-moknah-article-to-speech'); ?></option><option value="0"><?php esc_html_e('Hide', 'ats-moknah-article-to-speech'); ?></option></select></label>
+                                    <label><?php esc_html_e('Visualizer', 'ats-moknah-article-to-speech'); ?><select id="ats-visualizer-enabled"><option value="1"><?php esc_html_e('Enabled', 'ats-moknah-article-to-speech'); ?></option><option value="0"><?php esc_html_e('Disabled', 'ats-moknah-article-to-speech'); ?></option></select></label>
+                                </div>
+                            </div>
+                            <div class="ats-subgroup">
+                                <h4><?php esc_html_e('Background Behavior', 'ats-moknah-article-to-speech'); ?></h4>
+                                <div class="ats-field-grid">
+                                    <label><?php esc_html_e('Background Image', 'ats-moknah-article-to-speech'); ?><select id="ats-bg-image-enabled"><option value="1"><?php esc_html_e('Enabled', 'ats-moknah-article-to-speech'); ?></option><option value="0"><?php esc_html_e('Disabled', 'ats-moknah-article-to-speech'); ?></option></select></label>
+                                    <label><?php esc_html_e('Image Mode', 'ats-moknah-article-to-speech'); ?><select id="ats-bg-image-use-same"><option value="1"><?php esc_html_e('Use one image for dark and light', 'ats-moknah-article-to-speech'); ?></option><option value="0"><?php esc_html_e('Use separate images', 'ats-moknah-article-to-speech'); ?></option></select></label>
+                                    <label><?php esc_html_e('Background Image Minimum Screen Width (px)', 'ats-moknah-article-to-speech'); ?><input type="number" id="ats-bg-image-min-width" min="0" max="2000" step="1" value="712"></label>
+                                    <div class="ats-bg-image-group">
+                                        <label><?php esc_html_e('Dark Mode Image', 'ats-moknah-article-to-speech'); ?></label>
+                                        <div class="ats-bg-image-tools">
+                                            <input type="text" id="ats-bg-image-dark-url" placeholder="<?php esc_attr_e('No default image set', 'ats-moknah-article-to-speech'); ?>" readonly>
+                                            <button type="button" class="button" id="ats-bg-image-dark-pick"><?php esc_html_e('Pick from Media Library', 'ats-moknah-article-to-speech'); ?></button>
+                                            <button type="button" class="button" id="ats-bg-image-dark-clear"><?php esc_html_e('Clear', 'ats-moknah-article-to-speech'); ?></button>
+                                        </div>
+                                        <img id="ats-bg-image-dark-preview" class="ats-bg-image-preview" alt="" hidden>
+                                    </div>
+                                    <div class="ats-bg-image-group" id="ats-bg-image-light-group">
+                                        <label><?php esc_html_e('Light Mode Image', 'ats-moknah-article-to-speech'); ?></label>
+                                        <div class="ats-bg-image-tools">
+                                            <input type="text" id="ats-bg-image-light-url" placeholder="<?php esc_attr_e('No default image set', 'ats-moknah-article-to-speech'); ?>" readonly>
+                                            <button type="button" class="button" id="ats-bg-image-light-pick"><?php esc_html_e('Pick from Media Library', 'ats-moknah-article-to-speech'); ?></button>
+                                            <button type="button" class="button" id="ats-bg-image-light-clear"><?php esc_html_e('Clear', 'ats-moknah-article-to-speech'); ?></button>
+                                        </div>
+                                        <img id="ats-bg-image-light-preview" class="ats-bg-image-preview" alt="" hidden>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="ats-accordion">
+                        <summary><?php esc_html_e('Dark Palette', 'ats-moknah-article-to-speech'); ?></summary>
+                        <div class="ats-accordion-content">
+                        <div class="ats-field-grid">
+                            <label><?php esc_html_e('Background', 'ats-moknah-article-to-speech'); ?><input type="color" id="ats-design-bg-dark" value="#000000"></label>
+                            <label><?php esc_html_e('Accent', 'ats-moknah-article-to-speech'); ?><input type="color" id="ats-design-accent-dark" value="#ea8606"></label>
+                            <label><?php esc_html_e('Text', 'ats-moknah-article-to-speech'); ?><input type="color" id="ats-design-text-dark" value="#ffffff"></label>
+                        </div>
+                        </div>
+                    </details>
+
+                    <details class="ats-accordion">
+                        <summary><?php esc_html_e('Light Palette', 'ats-moknah-article-to-speech'); ?></summary>
+                        <div class="ats-accordion-content">
+                        <div class="ats-field-grid">
+                            <label><?php esc_html_e('Background', 'ats-moknah-article-to-speech'); ?><input type="color" id="ats-design-bg-light" value="#ffffff"></label>
+                            <label><?php esc_html_e('Accent', 'ats-moknah-article-to-speech'); ?><input type="color" id="ats-design-accent-light" value="#ea8606"></label>
+                            <label><?php esc_html_e('Text', 'ats-moknah-article-to-speech'); ?><input type="color" id="ats-design-text-light" value="#000000"></label>
+                        </div>
+                        </div>
+                    </details>
+
+                    <details class="ats-accordion">
+                        <summary><?php esc_html_e('Icons', 'ats-moknah-article-to-speech'); ?></summary>
+                        <div class="ats-accordion-content">
+                        <div class="ats-field-grid">
+                            <label><?php esc_html_e('Play Icon', 'ats-moknah-article-to-speech'); ?><input type="text" id="ats-icon-play" value="fas fa-play"></label>
+                            <label><?php esc_html_e('Pause Icon', 'ats-moknah-article-to-speech'); ?><input type="text" id="ats-icon-pause" value="fas fa-pause"></label>
+                            <label><?php esc_html_e('Volume Icon', 'ats-moknah-article-to-speech'); ?><input type="text" id="ats-icon-volume" value="fas fa-volume-up"></label>
+                            <label><?php esc_html_e('Pin Icon', 'ats-moknah-article-to-speech'); ?><input type="text" id="ats-icon-pin" value="fas fa-thumbtack"></label>
+                            <label><?php esc_html_e('Follow Icon', 'ats-moknah-article-to-speech'); ?><input type="text" id="ats-icon-follow" value="fas fa-highlighter"></label>
+                            <label><?php esc_html_e('Theme Icon', 'ats-moknah-article-to-speech'); ?><input type="text" id="ats-icon-theme" value="fas fa-moon"></label>
+                        </div>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="ats-panel" id="ats-live-preview-panel">
+                    <div class="ats-live-preview-header">
+                        <h2><?php esc_html_e('Live Preview', 'ats-moknah-article-to-speech'); ?></h2>
+                        <div class="ats-live-preview-toolbar">
+                            <div class="ats-preview-device-group" aria-label="<?php esc_attr_e('Preview Device', 'ats-moknah-article-to-speech'); ?>">
+                                <button type="button" class="button button-secondary ats-preview-device-btn is-active" data-device="desktop"><?php esc_html_e('Desktop', 'ats-moknah-article-to-speech'); ?></button>
+                                <button type="button" class="button button-secondary ats-preview-device-btn" data-device="mobile"><?php esc_html_e('Mobile', 'ats-moknah-article-to-speech'); ?></button>
+                            </div>
+                            <div class="ats-preview-width-row">
+                                <label for="ats-preview-width"><?php esc_html_e('Width', 'ats-moknah-article-to-speech'); ?></label>
+                                <input type="range" id="ats-preview-width" min="280" max="1400" step="1" value="1180">
+                                <input type="number" id="ats-preview-width-number" min="280" max="1400" step="1" value="1180">
+                            </div>
+                            <button type="button" class="button ats-undock-btn" id="ats-preview-undock"><?php esc_html_e('Fullscreen', 'ats-moknah-article-to-speech'); ?></button>
+                        </div>
+                    </div>
+                    <div id="ats-player-preview-viewport" class="ats-player-preview-viewport is-desktop">
+                    <?php if ($template !== ''): ?>
+                        <iframe id="ats-player-preview-iframe" class="ats-player-preview-iframe" title="<?php esc_attr_e('Audio Player Preview Frame', 'ats-moknah-article-to-speech'); ?>" src="<?php echo esc_url($preview_url); ?>"></iframe>
+                    <?php else: ?>
+                        <div class="notice notice-error"><p><?php esc_html_e('Player template not found.', 'ats-moknah-article-to-speech'); ?></p></div>
+                    <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                (function () {
+                    var viewport = document.getElementById('ats-player-preview-viewport');
+                    var previewLayout = document.getElementById('ats-player-preview-layout');
+                    var livePreviewPanel = document.getElementById('ats-live-preview-panel');
+                    var undockButton = document.getElementById('ats-preview-undock');
+                    var previewWidthRange = document.getElementById('ats-preview-width');
+                    var previewWidthNumber = document.getElementById('ats-preview-width-number');
+                    var iframe = document.getElementById('ats-player-preview-iframe');
+                    var toast = document.getElementById('ats-design-toast');
+                    var overwriteModal = document.getElementById('ats-overwrite-modal');
+                    var overwriteMessage = document.getElementById('ats-overwrite-message');
+                    var overwriteCancel = document.getElementById('ats-overwrite-cancel');
+                    var overwriteConfirm = document.getElementById('ats-overwrite-confirm');
+                    var deleteModal = document.getElementById('ats-delete-modal');
+                    var deleteMessage = document.getElementById('ats-delete-message');
+                    var deleteCancel = document.getElementById('ats-delete-cancel');
+                    var deleteConfirm = document.getElementById('ats-delete-confirm');
+                    var bgImageUseSameSelect = document.getElementById('ats-bg-image-use-same');
+                    var bgImageDarkUrlInput = document.getElementById('ats-bg-image-dark-url');
+                    var bgImageDarkPickButton = document.getElementById('ats-bg-image-dark-pick');
+                    var bgImageDarkClearButton = document.getElementById('ats-bg-image-dark-clear');
+                    var bgImageDarkPreview = document.getElementById('ats-bg-image-dark-preview');
+                    var bgImageLightGroup = document.getElementById('ats-bg-image-light-group');
+                    var bgImageLightUrlInput = document.getElementById('ats-bg-image-light-url');
+                    var bgImageLightPickButton = document.getElementById('ats-bg-image-light-pick');
+                    var bgImageLightClearButton = document.getElementById('ats-bg-image-light-clear');
+                    var bgImageLightPreview = document.getElementById('ats-bg-image-light-preview');
+                    var buttons = document.querySelectorAll('.ats-preview-device-btn');
+                    var publishAjaxUrl = <?php echo wp_json_encode(admin_url('admin-ajax.php')); ?>;
+                    var publishNonce = <?php echo wp_json_encode(wp_create_nonce('atsmoknah_player_design')); ?>;
+                    var publishedPresetName = <?php echo wp_json_encode($published_preset_name); ?>;
+                    var publishedPresetPayload = <?php echo wp_json_encode($published_preset_payload); ?>;
+                    var publishedBadgeText = <?php echo wp_json_encode(__('Published', 'ats-moknah-article-to-speech')); ?>;
+                    var currentPublishedPresetName = (publishedPresetName || '').trim();
+                    var currentPublishedPresetPayload = (publishedPresetPayload && typeof publishedPresetPayload === 'object') ? publishedPresetPayload : {};
+                    var publishedBadge = document.getElementById('ats-published-badge');
+                    var defaultBackgroundImageUrl = '';
+                    if (!viewport || !buttons.length) return;
+                    var isPreviewFullscreen = false;
+
+                    var toastTimer = null;
+                    function showToast(message, type) {
+                        if (!toast) return;
+                        toast.classList.remove('is-success', 'is-error', 'is-show');
+                        toast.textContent = message;
+                        toast.classList.add(type === 'error' ? 'is-error' : 'is-success');
+                        toast.classList.add('is-show');
+                        if (toastTimer) {
+                            clearTimeout(toastTimer);
+                        }
+                        toastTimer = setTimeout(function () {
+                            toast.classList.remove('is-show');
+                        }, 2400);
+                    }
+
+                    var pendingOverwriteName = '';
+
+                    function hideOverwriteModal() {
+                        if (!overwriteModal) return;
+                        overwriteModal.setAttribute('hidden', 'hidden');
+                        pendingOverwriteName = '';
+                    }
+
+                    function showOverwriteModal(name) {
+                        if (!overwriteModal || !overwriteMessage) {
+                            return;
+                        }
+                        pendingOverwriteName = name;
+                        overwriteMessage.textContent = 'A preset named "' + name + '" already exists. Do you want to overwrite it?';
+                        overwriteModal.removeAttribute('hidden');
+                    }
+
+                    var pendingDeleteName = '';
+
+                    function hideDeleteModal() {
+                        if (!deleteModal) return;
+                        deleteModal.setAttribute('hidden', 'hidden');
+                        pendingDeleteName = '';
+                    }
+
+                    function showDeleteModal(name) {
+                        if (!deleteModal || !deleteMessage) {
+                            return;
+                        }
+                        pendingDeleteName = name;
+                        deleteMessage.textContent = 'Delete preset "' + name + '"? This action cannot be undone.';
+                        deleteModal.removeAttribute('hidden');
+                    }
+
+                    var pendingDeleteName = '';
+
+                    function hideDeleteModal() {
+                        if (!deleteModal) return;
+                        deleteModal.setAttribute('hidden', 'hidden');
+                        pendingDeleteName = '';
+                    }
+
+                    function showDeleteModal(name) {
+                        if (!deleteModal || !deleteMessage) {
+                            return;
+                        }
+                        pendingDeleteName = name;
+                        deleteMessage.textContent = 'Delete preset "' + name + '"? This action cannot be undone.';
+                        deleteModal.removeAttribute('hidden');
+                    }
+
+                    function updateBackgroundImagePreview(inputEl, previewEl) {
+                        if (!previewEl || !inputEl) {
+                            return;
+                        }
+                        var url = (inputEl.value || '').trim();
+                        if (!url) {
+                            previewEl.setAttribute('hidden', 'hidden');
+                            previewEl.removeAttribute('src');
+                            return;
+                        }
+                        previewEl.src = url;
+                        previewEl.removeAttribute('hidden');
+                    }
+
+                    function updateBackgroundImageModeState() {
+                        if (!bgImageUseSameSelect || !bgImageLightGroup) {
+                            return;
+                        }
+                        var useSame = bgImageUseSameSelect.value !== '0';
+                        if (useSame) {
+                            bgImageLightGroup.setAttribute('hidden', 'hidden');
+                        } else {
+                            bgImageLightGroup.removeAttribute('hidden');
+                        }
+                    }
+
+                    function setDevice(device) {
+                        viewport.classList.remove('is-desktop', 'is-mobile');
+                        viewport.classList.add('is-' + device);
+                        buttons.forEach(function (btn) {
+                            btn.classList.toggle('is-active', btn.getAttribute('data-device') === device);
+                        });
+                        if (device === 'desktop') {
+                            setPreviewWidth(1180);
+                        } else {
+                            setPreviewWidth(390);
+                        }
+                    }
+
+                    function clampWidth(value) {
+                        var width = parseInt(value, 10);
+                        if (!Number.isFinite(width)) {
+                            return 1180;
+                        }
+                        if (width < 280) return 280;
+                        if (width > 1400) return 1400;
+                        return width;
+                    }
+
+                    function setPreviewWidth(value) {
+                        var width = clampWidth(value);
+                        viewport.style.width = width + 'px';
+                        viewport.style.maxWidth = '100%';
+                        if (previewWidthRange) previewWidthRange.value = String(width);
+                        if (previewWidthNumber) previewWidthNumber.value = String(width);
+                    }
+
+                    function updateUndockButton(isFullscreen) {
+                        if (!undockButton) {
+                            return;
+                        }
+                        undockButton.textContent = isFullscreen
+                            ? '<?php echo esc_js(__('Exit Fullscreen', 'ats-moknah-article-to-speech')); ?>'
+                            : '<?php echo esc_js(__('Fullscreen', 'ats-moknah-article-to-speech')); ?>';
+                    }
+
+                    function updatePreviewFullscreenLayout() {
+                        if (previewLayout) {
+                            previewLayout.classList.toggle('is-preview-fullscreen', isPreviewFullscreen);
+                        }
+                        updateUndockButton(isPreviewFullscreen);
+                    }
+
+                    function setPreviewFullscreen(enabled) {
+                        isPreviewFullscreen = !!enabled;
+                        updatePreviewFullscreenLayout();
+                    }
+
+                    function applyDesign() {
+                        if (!iframe || !iframe.contentDocument) return;
+                        var doc = iframe.contentDocument;
+                        var win = iframe.contentWindow;
+                        var root = doc.getElementById('mk-mp-d1');
+                        if (!root) return;
+
+                        var message = document.getElementById('ats-design-message').value || 'Listen to the article';
+                        var darkBg = document.getElementById('ats-design-bg-dark').value || '#000000';
+                        var darkAccent = document.getElementById('ats-design-accent-dark').value || '#ea8606';
+                        var darkText = document.getElementById('ats-design-text-dark').value || '#ffffff';
+                        var lightBg = document.getElementById('ats-design-bg-light').value || '#ffffff';
+                        var lightAccent = document.getElementById('ats-design-accent-light').value || '#ea8606';
+                        var lightText = document.getElementById('ats-design-text-light').value || '#000000';
+                        var playIcon = document.getElementById('ats-icon-play').value || 'fas fa-play';
+                        var pauseIcon = document.getElementById('ats-icon-pause').value || 'fas fa-pause';
+                        var volumeIcon = document.getElementById('ats-icon-volume').value || 'fas fa-volume-up';
+                        var pinIcon = document.getElementById('ats-icon-pin').value || 'fas fa-thumbtack';
+                        var followIcon = document.getElementById('ats-icon-follow').value || 'fas fa-highlighter';
+                        var themeIcon = document.getElementById('ats-icon-theme').value || 'fas fa-moon';
+                        var defaultPin = document.getElementById('ats-default-pin').value || 'unpinned';
+                        var defaultFollow = document.getElementById('ats-default-follow').value || '1';
+                        var defaultTheme = document.getElementById('ats-default-theme').value || 'dark';
+                        var defaultSpeed = document.getElementById('ats-default-speed').value || '1';
+                        var showPin = document.getElementById('ats-show-pin').value || '1';
+                        var showFollow = document.getElementById('ats-show-follow').value || '1';
+                        var showTheme = document.getElementById('ats-show-theme').value || '1';
+                        var showSpeed = document.getElementById('ats-show-speed').value || '1';
+                        var visualizerEnabled = document.getElementById('ats-visualizer-enabled').value || '1';
+                        var bgImageEnabled = document.getElementById('ats-bg-image-enabled').value || '0';
+                        var bgImageUseSame = bgImageUseSameSelect ? (bgImageUseSameSelect.value || '1') : '1';
+                        var bgImageMinWidthInput = document.getElementById('ats-bg-image-min-width');
+                        var bgImageMinWidth = bgImageMinWidthInput ? parseInt(bgImageMinWidthInput.value || '712', 10) : 712;
+                        if (!Number.isFinite(bgImageMinWidth) || bgImageMinWidth < 0) {
+                            bgImageMinWidth = 712;
+                        }
+                        var bgImageDarkRaw = bgImageDarkUrlInput ? (bgImageDarkUrlInput.value || '') : '';
+                        var bgImageLightRaw = bgImageLightUrlInput ? (bgImageLightUrlInput.value || '') : '';
+                        var bgImageDark = bgImageDarkRaw.trim() || defaultBackgroundImageUrl;
+                        var bgImageLight = bgImageUseSame === '1'
+                            ? bgImageDark
+                            : (bgImageLightRaw.trim() || bgImageDark);
+
+                        try {
+                            win.localStorage.setItem('mk_mp_d1_pin_state', defaultPin);
+                            win.localStorage.setItem('mk_mp_d1_follow_highlighter', defaultFollow);
+                            win.localStorage.setItem('mk_mp_d1_theme', defaultTheme);
+                        } catch (e) {}
+
+                        root.style.setProperty('--mk-mp-d1-bg-dark', darkBg);
+                        root.style.setProperty('--mk-mp-d1-accent-dark', darkAccent);
+                        root.style.setProperty('--mk-mp-d1-text-primary-dark', darkText);
+                        root.style.setProperty('--mk-mp-d1-bg-light', lightBg);
+                        root.style.setProperty('--mk-mp-d1-accent-light', lightAccent);
+                        root.style.setProperty('--mk-mp-d1-text-primary-light', lightText);
+
+                        var title = doc.querySelector('.mk-mp-d1-title');
+                        if (title) title.textContent = message;
+
+                        root.classList.toggle('mk-mp-pinned', defaultPin === 'pinned');
+                        root.classList.toggle('mk-mp-unpinned', defaultPin !== 'pinned');
+                        root.classList.toggle('mk-mp-theme-light', defaultTheme === 'light');
+                        root.classList.toggle('mk-mp-theme-dark', defaultTheme !== 'light');
+                        root.classList.toggle('mk-mp-hide-pin', showPin !== '1');
+                        root.classList.toggle('mk-mp-hide-follow', showFollow !== '1');
+                        root.classList.toggle('mk-mp-hide-theme', showTheme !== '1');
+                        root.classList.toggle('mk-mp-hide-speed', showSpeed !== '1');
+                        root.classList.toggle('mk-mp-no-visualizer', visualizerEnabled !== '1');
+                        root.classList.toggle('mk-mp-no-bg-image', bgImageEnabled !== '1');
+                        root.dataset.bgImageMinWidth = String(bgImageMinWidth);
+                        root.classList.toggle('mk-mp-bg-below-breakpoint', win.innerWidth < bgImageMinWidth);
+                        root.style.setProperty('--mk-mp-d1-bg-image-dark', 'url("' + bgImageDark.replace(/"/g, '\\"') + '")');
+                        root.style.setProperty('--mk-mp-d1-bg-image-light', 'url("' + bgImageLight.replace(/"/g, '\\"') + '")');
+                        root.style.setProperty('--mk-mp-d1-bg-image', 'url("' + bgImageDark.replace(/"/g, '\\"') + '")');
+
+                        var followBtn = doc.getElementById('mk-mp-d1-follow-btn');
+                        if (followBtn) {
+                            followBtn.classList.toggle('is-active', defaultFollow === '1');
+                        }
+
+                        var playEl = doc.querySelector('#mk-mp-d1-play-pause i');
+                        if (playEl) playEl.className = playIcon;
+                        var volEl = doc.querySelector('#mk-mp-d1-volume-icon');
+                        if (volEl) volEl.className = 'mk-mp-d1-volume-icon ' + volumeIcon;
+                        var pinEl = doc.querySelector('#mk-mp-d1-pin-toggle i');
+                        if (pinEl) pinEl.className = pinIcon;
+                        var followEl = doc.querySelector('#mk-mp-d1-follow-btn i');
+                        if (followEl) followEl.className = followIcon;
+                        var themeEl = doc.querySelector('#mk-mp-d1-theme-toggle i');
+                        if (themeEl) themeEl.className = themeIcon;
+
+                        var speedBtn = doc.getElementById('mk-mp-d1-speed-btn');
+                        var audioEl = doc.getElementById('mk-mp-d1-audio');
+                        if (speedBtn) speedBtn.textContent = defaultSpeed + '×';
+                        if (audioEl) audioEl.playbackRate = parseFloat(defaultSpeed);
+
+                        win.mkMpD1IconOverrides = win.mkMpD1IconOverrides || {};
+                        win.mkMpD1IconOverrides.play = playIcon;
+                        win.mkMpD1IconOverrides.pause = pauseIcon;
+                        win.mkMpD1IconOverrides.volumeUp = volumeIcon;
+                        win.mkMpD1IconOverrides.volumeDown = volumeIcon;
+                        win.mkMpD1IconOverrides.volumeOff = volumeIcon;
+                        win.mkMpD1IconOverrides.volumeMute = volumeIcon;
+                        win.mkMpD1IconOverrides.themeDark = themeIcon;
+                        win.mkMpD1IconOverrides.themeLight = themeIcon;
+                        win.mkMpD1IconOverrides.followOn = followIcon;
+                        win.mkMpD1IconOverrides.followOff = followIcon;
+                    }
+
+                    function bindIframePreviewInteractions() {
+                        if (!iframe || !iframe.contentDocument) {
+                            return;
+                        }
+                        var doc = iframe.contentDocument;
+                        var themeToggle = doc.getElementById('mk-mp-d1-theme-toggle');
+                        if (!themeToggle || themeToggle.dataset.atsBound === '1') {
+                            return;
+                        }
+                        themeToggle.dataset.atsBound = '1';
+                        themeToggle.addEventListener('click', function () {
+                            // Let iframe runtime toggle classes first, then mirror the state to admin control.
+                            setTimeout(function () {
+                                var root = doc.getElementById('mk-mp-d1');
+                                var themeSelect = document.getElementById('ats-default-theme');
+                                if (!root || !themeSelect) {
+                                    return;
+                                }
+                                themeSelect.value = root.classList.contains('mk-mp-theme-light') ? 'light' : 'dark';
+                            }, 0);
+                        });
+                    }
+
+                    var DEFAULT_PRESET_NAME = '__mk_aurora_mint';
+                    var DEFAULT_PRESET = {
+                        message: 'Listen to the article',
+                        darkBg: '#000000',
+                        darkAccent: '#ea8606',
+                        darkText: '#ffffff',
+                        lightBg: '#ffffff',
+                        lightAccent: '#ea8606',
+                        lightText: '#000000',
+                        defaultPin: 'unpinned',
+                        defaultFollow: '1',
+                        defaultTheme: 'dark',
+                        defaultSpeed: '1',
+                        showPin: '1',
+                        showFollow: '1',
+                        showTheme: '1',
+                        showSpeed: '1',
+                        visualizerEnabled: '1',
+                        bgImageEnabled: '0',
+                        bgImageUseSame: '1',
+                        bgImageDarkUrl: '',
+                        bgImageLightUrl: '',
+                        bgImageMinWidth: '712',
+                        bgImageUrl: '',
+                        iconPlay: 'fas fa-play',
+                        iconPause: 'fas fa-pause',
+                        iconVolume: 'fas fa-volume-up',
+                        iconPin: 'fas fa-thumbtack',
+                        iconFollow: 'fas fa-highlighter',
+                        iconTheme: 'fas fa-moon'
+                    };
+
+                    var BUILTIN_PRESETS = {};
+                    BUILTIN_PRESETS[DEFAULT_PRESET_NAME] = Object.assign({}, DEFAULT_PRESET, {
+                        darkBg: '#14342f',
+                        darkAccent: '#4dd4a8',
+                        darkText: '#f3fffb',
+                        lightBg: '#effcf6',
+                        lightAccent: '#1f9e77',
+                        lightText: '#14342f'
+                    });
+                    BUILTIN_PRESETS.__mk_royal_amethyst = Object.assign({}, DEFAULT_PRESET, {
+                        darkBg: '#2e2559',
+                        darkAccent: '#b18cff',
+                        darkText: '#f6f2ff',
+                        lightBg: '#f5f1ff',
+                        lightAccent: '#6f4ee8',
+                        lightText: '#2e2559'
+                    });
+                    BUILTIN_PRESETS.__mk_ocean_teal = Object.assign({}, DEFAULT_PRESET, {
+                        darkBg: '#0f2a43',
+                        darkAccent: '#2cc4c9',
+                        darkText: '#ebf7ff',
+                        lightBg: '#eef8fb',
+                        lightAccent: '#0f8f97',
+                        lightText: '#0f2a43'
+                    });
+                    BUILTIN_PRESETS.__mk_sunset_ember = Object.assign({}, DEFAULT_PRESET, {
+                        darkBg: '#3a1f2f',
+                        darkAccent: '#ff8a5b',
+                        darkText: '#fff5f1',
+                        lightBg: '#fff1e9',
+                        lightAccent: '#e55f2f',
+                        lightText: '#3a1f2f'
+                    });
+                    BUILTIN_PRESETS.__mk_charcoal_lime = Object.assign({}, DEFAULT_PRESET, {
+                        darkBg: '#1f2933',
+                        darkAccent: '#d5e24a',
+                        darkText: '#f4f7fa',
+                        lightBg: '#fafcec',
+                        lightAccent: '#8da000',
+                        lightText: '#1f2933'
+                    });
+
+                    var BUILTIN_PRESET_LABELS = {};
+                    BUILTIN_PRESET_LABELS[DEFAULT_PRESET_NAME] = 'Aurora Mint';
+                    BUILTIN_PRESET_LABELS.__mk_royal_amethyst = 'Royal Amethyst';
+                    BUILTIN_PRESET_LABELS.__mk_ocean_teal = 'Ocean Teal';
+                    BUILTIN_PRESET_LABELS.__mk_sunset_ember = 'Sunset Ember';
+                    BUILTIN_PRESET_LABELS.__mk_charcoal_lime = 'Charcoal Lime';
+
+                    function isBuiltInPresetName(name) {
+                        return !!(name && Object.prototype.hasOwnProperty.call(BUILTIN_PRESETS, name));
+                    }
+
+                    function getBuiltInPresetLabel(name) {
+                        return (BUILTIN_PRESET_LABELS[name] || name) + ' (Built-in)';
+                    }
+
+                    function collectCurrentPreset() {
+                        return {
+                            message: document.getElementById('ats-design-message').value,
+                            darkBg: document.getElementById('ats-design-bg-dark').value,
+                            darkAccent: document.getElementById('ats-design-accent-dark').value,
+                            darkText: document.getElementById('ats-design-text-dark').value,
+                            lightBg: document.getElementById('ats-design-bg-light').value,
+                            lightAccent: document.getElementById('ats-design-accent-light').value,
+                            lightText: document.getElementById('ats-design-text-light').value,
+                            defaultPin: document.getElementById('ats-default-pin').value,
+                            defaultFollow: document.getElementById('ats-default-follow').value,
+                            defaultTheme: document.getElementById('ats-default-theme').value,
+                            defaultSpeed: document.getElementById('ats-default-speed').value,
+                            showPin: document.getElementById('ats-show-pin').value,
+                            showFollow: document.getElementById('ats-show-follow').value,
+                            showTheme: document.getElementById('ats-show-theme').value,
+                            showSpeed: document.getElementById('ats-show-speed').value,
+                            visualizerEnabled: document.getElementById('ats-visualizer-enabled').value,
+                            bgImageEnabled: document.getElementById('ats-bg-image-enabled').value,
+                            bgImageUseSame: bgImageUseSameSelect ? bgImageUseSameSelect.value : '1',
+                            bgImageDarkUrl: bgImageDarkUrlInput ? bgImageDarkUrlInput.value : '',
+                            bgImageLightUrl: bgImageLightUrlInput ? bgImageLightUrlInput.value : '',
+                            bgImageMinWidth: document.getElementById('ats-bg-image-min-width').value || '712',
+                            bgImageUrl: bgImageDarkUrlInput ? bgImageDarkUrlInput.value : '',
+                            iconPlay: document.getElementById('ats-icon-play').value,
+                            iconPause: document.getElementById('ats-icon-pause').value,
+                            iconVolume: document.getElementById('ats-icon-volume').value,
+                            iconPin: document.getElementById('ats-icon-pin').value,
+                            iconFollow: document.getElementById('ats-icon-follow').value,
+                            iconTheme: document.getElementById('ats-icon-theme').value
+                        };
+                    }
+
+                    function applyPreset(preset) {
+                        if (!preset) return;
+                        document.getElementById('ats-design-message').value = preset.message || 'Listen to the article';
+                        document.getElementById('ats-design-bg-dark').value = preset.darkBg || '#000000';
+                        document.getElementById('ats-design-accent-dark').value = preset.darkAccent || '#ea8606';
+                        document.getElementById('ats-design-text-dark').value = preset.darkText || '#ffffff';
+                        document.getElementById('ats-design-bg-light').value = preset.lightBg || '#ffffff';
+                        document.getElementById('ats-design-accent-light').value = preset.lightAccent || '#ea8606';
+                        document.getElementById('ats-design-text-light').value = preset.lightText || '#000000';
+                        document.getElementById('ats-default-pin').value = preset.defaultPin || 'unpinned';
+                        document.getElementById('ats-default-follow').value = preset.defaultFollow || '1';
+                        document.getElementById('ats-default-theme').value = preset.defaultTheme || 'dark';
+                        document.getElementById('ats-default-speed').value = preset.defaultSpeed || '1';
+                        document.getElementById('ats-show-pin').value = (preset.showPin === '0') ? '0' : '1';
+                        document.getElementById('ats-show-follow').value = (preset.showFollow === '0') ? '0' : '1';
+                        document.getElementById('ats-show-theme').value = (preset.showTheme === '0') ? '0' : '1';
+                        document.getElementById('ats-show-speed').value = (preset.showSpeed === '0') ? '0' : '1';
+                        document.getElementById('ats-visualizer-enabled').value = (preset.visualizerEnabled === '0') ? '0' : '1';
+                        document.getElementById('ats-bg-image-enabled').value = (preset.bgImageEnabled === '0') ? '0' : '1';
+                        if (bgImageUseSameSelect) {
+                            bgImageUseSameSelect.value = (preset.bgImageUseSame === '0') ? '0' : '1';
+                        }
+                        var presetDarkImage = preset.bgImageDarkUrl || preset.bgImageUrl || '';
+                        var presetLightImage = preset.bgImageLightUrl || presetDarkImage;
+                        document.getElementById('ats-bg-image-min-width').value = preset.bgImageMinWidth || '712';
+                        if (bgImageDarkUrlInput) {
+                            bgImageDarkUrlInput.value = presetDarkImage;
+                        }
+                        if (bgImageLightUrlInput) {
+                            bgImageLightUrlInput.value = presetLightImage;
+                        }
+                        updateBackgroundImageModeState();
+                        updateBackgroundImagePreview(bgImageDarkUrlInput, bgImageDarkPreview);
+                        updateBackgroundImagePreview(bgImageLightUrlInput, bgImageLightPreview);
+                        document.getElementById('ats-icon-play').value = preset.iconPlay || 'fas fa-play';
+                        document.getElementById('ats-icon-pause').value = preset.iconPause || 'fas fa-pause';
+                        document.getElementById('ats-icon-volume').value = preset.iconVolume || 'fas fa-volume-up';
+                        document.getElementById('ats-icon-pin').value = preset.iconPin || 'fas fa-thumbtack';
+                        document.getElementById('ats-icon-follow').value = preset.iconFollow || 'fas fa-highlighter';
+                        document.getElementById('ats-icon-theme').value = preset.iconTheme || 'fas fa-moon';
+                        applyDesign();
+                    }
+
+                    function getPresets() {
+                        var presets = {};
+                        Object.keys(BUILTIN_PRESETS).forEach(function (name) {
+                            presets[name] = BUILTIN_PRESETS[name];
+                        });
+
+                        try {
+                            var custom = JSON.parse(localStorage.getItem('ats_moknah_player_design_presets') || '{}');
+                            Object.keys(custom).forEach(function (name) {
+                                if (!isBuiltInPresetName(name)) {
+                                    presets[name] = custom[name];
+                                }
+                            });
+                            if (currentPublishedPresetName && currentPublishedPresetName !== DEFAULT_PRESET_NAME && Object.keys(currentPublishedPresetPayload).length) {
+                                presets[currentPublishedPresetName] = currentPublishedPresetPayload;
+                            }
+                            return presets;
+                        } catch (e) {
+                            if (currentPublishedPresetName && currentPublishedPresetName !== DEFAULT_PRESET_NAME && Object.keys(currentPublishedPresetPayload).length) {
+                                presets[currentPublishedPresetName] = currentPublishedPresetPayload;
+                            }
+                            return presets;
+                        }
+                    }
+
+                    function setPresets(data) {
+                        var storable = {};
+                        Object.keys(data || {}).forEach(function (name) {
+                            if (!isBuiltInPresetName(name)) {
+                                storable[name] = data[name];
+                            }
+                        });
+                        localStorage.setItem('ats_moknah_player_design_presets', JSON.stringify(storable));
+                    }
+
+                    function savePresetByName(name, isOverwrite) {
+                        hideOverwriteModal();
+                        var presets = getPresets();
+                        presets[name] = collectCurrentPreset();
+                        setPresets(presets);
+                        refreshPresetList();
+                        document.getElementById('ats-preset-list').value = name;
+                        updatePresetButtonsState();
+                        showToast(isOverwrite ? 'Preset overwritten.' : 'Preset saved.', 'success');
+                    }
+
+                    function refreshPresetList() {
+                        var list = document.getElementById('ats-preset-list');
+                        var current = list.value;
+                        var presets = getPresets();
+                        list.innerHTML = '<option value="">Select preset</option>';
+                        Object.keys(BUILTIN_PRESETS).forEach(function (name) {
+                            var option = document.createElement('option');
+                            option.value = name;
+                            option.textContent = getBuiltInPresetLabel(name);
+                            list.appendChild(option);
+                        });
+
+                        Object.keys(presets).filter(function (name) {
+                            return !isBuiltInPresetName(name);
+                        }).sort().forEach(function (name) {
+                            var option = document.createElement('option');
+                            option.value = name;
+                            option.textContent = name;
+                            list.appendChild(option);
+                        });
+                        if (current && presets[current]) {
+                            list.value = current;
+                        }
+                        updatePresetButtonsState();
+                    }
+
+                    function updatePresetButtonsState() {
+                        var selectedName = document.getElementById('ats-preset-list').value;
+                        var hasSelection = !!selectedName;
+                        var isPublishedSelection = !!selectedName && !!currentPublishedPresetName && selectedName === currentPublishedPresetName;
+                        var isBuiltInSelection = isBuiltInPresetName(selectedName);
+                        document.getElementById('ats-preset-publish').disabled = !hasSelection;
+                        document.getElementById('ats-preset-delete').disabled = !hasSelection || isPublishedSelection || isBuiltInSelection;
+                        document.getElementById('ats-preset-export').disabled = !hasSelection;
+                        if (publishedBadge) {
+                            if (isPublishedSelection) {
+                                publishedBadge.textContent = publishedBadgeText;
+                                publishedBadge.removeAttribute('hidden');
+                            } else {
+                                publishedBadge.setAttribute('hidden', 'hidden');
+                            }
+                        }
+                    }
+
+                    function loadPresetByName(name, options) {
+                        options = options || {};
+                        if (!name) {
+                            return;
+                        }
+                        var presets = getPresets();
+                        if (!presets[name]) {
+                            showToast('Preset not found.', 'error');
+                            return;
+                        }
+                        applyPreset(presets[name]);
+                        document.getElementById('ats-preset-list').value = name;
+                        if (!isBuiltInPresetName(name)) {
+                            document.getElementById('ats-preset-name').value = name;
+                        }
+                        updatePresetButtonsState();
+                        if (!options.silent) {
+                            showToast('Preset loaded.', 'success');
+                        }
+                    }
+
+                    buttons.forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            setDevice(btn.getAttribute('data-device'));
+                        });
+                    });
+
+                    if (previewWidthRange) {
+                        previewWidthRange.addEventListener('input', function () {
+                            setPreviewWidth(previewWidthRange.value);
+                        });
+                    }
+                    if (previewWidthNumber) {
+                        previewWidthNumber.addEventListener('input', function () {
+                            setPreviewWidth(previewWidthNumber.value);
+                        });
+                        previewWidthNumber.addEventListener('change', function () {
+                            setPreviewWidth(previewWidthNumber.value);
+                        });
+                    }
+                    if (undockButton) {
+                        undockButton.addEventListener('click', function () {
+                            setPreviewFullscreen(!isPreviewFullscreen);
+                        });
+                    }
+
+                    if (iframe) {
+                        iframe.addEventListener('load', function () {
+                            applyDesign();
+                            bindIframePreviewInteractions();
+                        });
+                    }
+                    function pickImageIntoInput(targetInput, targetPreview) {
+                        if (!targetInput) {
+                            return;
+                        }
+                        var mediaFrame = null;
+                        return function () {
+                            if (!window.wp || !wp.media) {
+                                showToast('Media library is not available.', 'error');
+                                return;
+                            }
+                            if (!mediaFrame) {
+                                mediaFrame = wp.media({
+                                    title: 'Select background image',
+                                    button: { text: 'Use this image' },
+                                    library: { type: 'image' },
+                                    multiple: false
+                                });
+                                mediaFrame.on('select', function () {
+                                    var attachment = mediaFrame.state().get('selection').first().toJSON();
+                                    if (!attachment || !attachment.url || !targetInput) {
+                                        return;
+                                    }
+                                    targetInput.value = attachment.url;
+                                    updateBackgroundImagePreview(targetInput, targetPreview);
+                                    applyDesign();
+                                });
+                            }
+                            mediaFrame.open();
+                        };
+                    }
+
+                    if (bgImageDarkPickButton) {
+                        bgImageDarkPickButton.addEventListener('click', pickImageIntoInput(bgImageDarkUrlInput, bgImageDarkPreview));
+                    }
+                    if (bgImageLightPickButton) {
+                        bgImageLightPickButton.addEventListener('click', pickImageIntoInput(bgImageLightUrlInput, bgImageLightPreview));
+                    }
+                    if (bgImageDarkClearButton) {
+                        bgImageDarkClearButton.addEventListener('click', function () {
+                            if (bgImageDarkUrlInput) {
+                                bgImageDarkUrlInput.value = '';
+                            }
+                            updateBackgroundImagePreview(bgImageDarkUrlInput, bgImageDarkPreview);
+                            applyDesign();
+                        });
+                    }
+                    if (bgImageLightClearButton) {
+                        bgImageLightClearButton.addEventListener('click', function () {
+                            if (bgImageLightUrlInput) {
+                                bgImageLightUrlInput.value = '';
+                            }
+                            updateBackgroundImagePreview(bgImageLightUrlInput, bgImageLightPreview);
+                            applyDesign();
+                        });
+                    }
+                    if (bgImageUseSameSelect) {
+                        bgImageUseSameSelect.addEventListener('change', function () {
+                            updateBackgroundImageModeState();
+                            applyDesign();
+                        });
+                    }
+                    document.querySelectorAll('#ats-design-message,#ats-design-bg-dark,#ats-design-accent-dark,#ats-design-text-dark,#ats-design-bg-light,#ats-design-accent-light,#ats-design-text-light,#ats-default-pin,#ats-default-follow,#ats-default-theme,#ats-default-speed,#ats-show-pin,#ats-show-follow,#ats-show-theme,#ats-show-speed,#ats-visualizer-enabled,#ats-bg-image-enabled,#ats-bg-image-use-same,#ats-bg-image-min-width,#ats-bg-image-dark-url,#ats-bg-image-light-url,#ats-icon-play,#ats-icon-pause,#ats-icon-volume,#ats-icon-pin,#ats-icon-follow,#ats-icon-theme').forEach(function (el) {
+                        el.addEventListener('input', applyDesign);
+                        el.addEventListener('change', applyDesign);
+                    });
+
+                    document.getElementById('ats-preset-save').addEventListener('click', function () {
+                        var name = document.getElementById('ats-preset-name').value.trim();
+                        if (!name) {
+                            showToast('Please enter a preset name.', 'error');
+                            return;
+                        }
+                        if (isBuiltInPresetName(name)) {
+                            showToast('Built-in preset names are reserved.', 'error');
+                            return;
+                        }
+                        var presets = getPresets();
+                        if (presets[name]) {
+                            showOverwriteModal(name);
+                            return;
+                        }
+                        savePresetByName(name, false);
+                    });
+
+                    if (overwriteCancel) {
+                        overwriteCancel.addEventListener('click', hideOverwriteModal);
+                    }
+                    if (overwriteConfirm) {
+                        overwriteConfirm.addEventListener('click', function () {
+                            if (!pendingOverwriteName) {
+                                hideOverwriteModal();
+                                return;
+                            }
+                            savePresetByName(pendingOverwriteName, true);
+                            hideOverwriteModal();
+                        });
+                    }
+                    if (overwriteModal) {
+                        overwriteModal.addEventListener('click', function (event) {
+                            if (event.target === overwriteModal) {
+                                hideOverwriteModal();
+                            }
+                        });
+                    }
+                    if (deleteCancel) {
+                        deleteCancel.addEventListener('click', hideDeleteModal);
+                    }
+                    if (deleteConfirm) {
+                        deleteConfirm.addEventListener('click', function () {
+                            if (!pendingDeleteName) {
+                                hideDeleteModal();
+                                return;
+                            }
+                            var presets = getPresets();
+                            delete presets[pendingDeleteName];
+                            setPresets(presets);
+                            hideDeleteModal();
+                            refreshPresetList();
+                            document.getElementById('ats-preset-list').value = DEFAULT_PRESET_NAME;
+                            loadPresetByName(DEFAULT_PRESET_NAME, { silent: true });
+                            showToast('Preset deleted.', 'success');
+                        });
+                    }
+                    if (deleteModal) {
+                        deleteModal.addEventListener('click', function (event) {
+                            if (event.target === deleteModal) {
+                                hideDeleteModal();
+                            }
+                        });
+                    }
+                    document.addEventListener('keydown', function (event) {
+                        if (event.key === 'Escape') {
+                            hideOverwriteModal();
+                            hideDeleteModal();
+                        }
+                    });
+
+                    document.getElementById('ats-preset-name').addEventListener('input', hideOverwriteModal);
+
+                    document.getElementById('ats-preset-publish').addEventListener('click', function () {
+                        var name = document.getElementById('ats-preset-list').value;
+                        if (!name) {
+                            showToast('Please select a preset first.', 'error');
+                            return;
+                        }
+                        var presets = getPresets();
+                        if (!presets[name]) {
+                            showToast('Preset not found.', 'error');
+                            return;
+                        }
+
+                        var formData = new FormData();
+                        formData.append('action', 'atsmoknah_publish_player_preset');
+                        formData.append('nonce', publishNonce);
+                        formData.append('name', name);
+                        formData.append('preset', JSON.stringify(presets[name]));
+
+                        fetch(publishAjaxUrl, {
+                            method: 'POST',
+                            credentials: 'same-origin',
+                            body: formData
+                        })
+                            .then(function (response) { return response.json(); })
+                            .then(function (result) {
+                                if (!result || !result.success) {
+                                    var message = result && result.data && result.data.message ? result.data.message : 'Failed to publish preset.';
+                                    throw new Error(message);
+                                }
+                                currentPublishedPresetName = name;
+                                currentPublishedPresetPayload = presets[name] || {};
+                                refreshPresetList();
+                                document.getElementById('ats-preset-list').value = name;
+                                updatePresetButtonsState();
+                                showToast(result.data && result.data.message ? result.data.message : 'Preset published successfully.', 'success');
+                            })
+                            .catch(function (error) {
+                                showToast(error && error.message ? error.message : 'Failed to publish preset.', 'error');
+                            });
+                    });
+
+                    document.getElementById('ats-preset-list').addEventListener('change', function () {
+                        loadPresetByName(this.value);
+                    });
+
+                    document.getElementById('ats-preset-delete').addEventListener('click', function () {
+                        var name = document.getElementById('ats-preset-list').value;
+                        if (!name) {
+                            showToast('Please select a preset first.', 'error');
+                            return;
+                        }
+                        if (isBuiltInPresetName(name)) {
+                            showToast('Built-in presets cannot be deleted.', 'error');
+                            return;
+                        }
+                        if (currentPublishedPresetName && name === currentPublishedPresetName) {
+                            showToast('Published preset cannot be deleted. Publish another preset first.', 'error');
+                            return;
+                        }
+                        showDeleteModal(name);
+                    });
+
+                    document.getElementById('ats-preset-export').addEventListener('click', function () {
+                        var name = document.getElementById('ats-preset-list').value || document.getElementById('ats-preset-name').value.trim();
+                        var presets = getPresets();
+                        var payload = name && presets[name] ? { name: name, preset: presets[name] } : { name: 'current', preset: collectCurrentPreset() };
+                        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                        var url = URL.createObjectURL(blob);
+                        var a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'ats-player-design-' + payload.name.replace(/\s+/g, '-').toLowerCase() + '.json';
+                        a.click();
+                        URL.revokeObjectURL(url);
+                        showToast('Preset exported.', 'success');
+                    });
+
+                    document.getElementById('ats-preset-import').addEventListener('change', function (event) {
+                        var file = event.target.files && event.target.files[0];
+                        if (!file) return;
+                        var reader = new FileReader();
+                        reader.onload = function () {
+                            try {
+                                var parsed = JSON.parse(String(reader.result || '{}'));
+                                if (!parsed || !parsed.preset) {
+                                    throw new Error('invalid');
+                                }
+                                var name = parsed.name || ('imported-' + Date.now());
+                                if (isBuiltInPresetName(name)) {
+                                    name = name + '-imported-' + Date.now();
+                                }
+                                var presets = getPresets();
+                                presets[name] = parsed.preset;
+                                setPresets(presets);
+                                refreshPresetList();
+                                document.getElementById('ats-preset-list').value = name;
+                                loadPresetByName(name);
+                                showToast('Preset imported.', 'success');
+                            } catch (error) {
+                                showToast('Invalid preset file.', 'error');
+                            }
+                        };
+                        reader.readAsText(file);
+                        event.target.value = '';
+                    });
+
+                    refreshPresetList();
+                    var publishedInitName = currentPublishedPresetName;
+                    if (publishedInitName && publishedInitName !== DEFAULT_PRESET_NAME && Object.keys(currentPublishedPresetPayload).length) {
+                        loadPresetByName(publishedInitName, { silent: true });
+                    } else if (Object.keys(currentPublishedPresetPayload).length) {
+                        applyPreset(currentPublishedPresetPayload);
+                    } else {
+                        applyPreset(DEFAULT_PRESET);
+                    }
+                    setPreviewWidth(1180);
+                    setPreviewFullscreen(false);
+                    updateBackgroundImageModeState();
+                    updateBackgroundImagePreview(bgImageDarkUrlInput, bgImageDarkPreview);
+                    updateBackgroundImagePreview(bgImageLightUrlInput, bgImageLightPreview);
+                    updatePresetButtonsState();
+                })();
+            </script>
+        </div>
+        <?php
+    }
+
+
+    private static function allowedPlayerHtml(): array
+    {
+        return [
+            'div' => ['class' => true, 'id' => true, 'style' => true],
+            'button' => ['class' => true, 'id' => true, 'type' => true],
+            'i' => ['class' => true, 'id' => true],
+            'input' => ['type' => true, 'class' => true, 'id' => true, 'value' => true, 'step' => true, 'min' => true, 'max' => true],
+            'span' => ['id' => true, 'class' => true],
+            'audio' => ['id' => true, 'src' => true, 'controls' => true],
+            'a' => ['href' => true, 'target' => true, 'rel' => true],
+        ];
     }
 
     public static function registerMetaBoxes()
@@ -484,6 +1735,11 @@ JS;
     {
         $voices = self::getVoices();
         $hasVoices = !empty($voices);
+        $current_api_key = (string)get_option('ats_moknah_api_key', '');
+        $masked_api_key = '';
+        if ($current_api_key !== '') {
+            $masked_api_key = '********' . substr($current_api_key, -4);
+        }
         if ($hasVoices && is_array($voices)) {
             uasort($voices, function ($a, $b) {
                 return strcmp($a['label'], $b['label']);
@@ -543,9 +1799,21 @@ JS;
                             <div class="ats-settings-field">
                                 <input type="password"
                                        name="ats_moknah_api_key"
-                                       value="<?php echo esc_attr(get_option('ats_moknah_api_key')); ?>"
+                                       value=""
+                                       autocomplete="new-password"
                                        class="ats-input ats-input-large"
-                                       placeholder="<?php esc_attr_e('Enter your API key', 'ats-moknah-article-to-speech'); ?>" required>
+                                       placeholder="<?php esc_attr_e('Enter a new API key to replace current key', 'ats-moknah-article-to-speech'); ?>">
+                                <?php if ($masked_api_key !== ''): ?>
+                                    <p class="description">
+                                        <?php
+                                        printf(
+                                            /* translators: %s: masked API key suffix */
+                                            esc_html__('Current key: %s', 'ats-moknah-article-to-speech'),
+                                            esc_html($masked_api_key)
+                                        );
+                                        ?>
+                                    </p>
+                                <?php endif; ?>
                             </div>
                         </div>
                         <div class="ats-settings-row">
@@ -931,3 +2199,11 @@ function voice_list()
         return ['error' => 'Unexpected error loading voices: ' . $e->getMessage()];
     }
 }
+
+
+
+
+
+
+
+

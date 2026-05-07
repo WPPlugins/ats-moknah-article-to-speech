@@ -96,25 +96,27 @@ Once generated, an audio player with text highlighting will automatically appear
 
 ```text
 ats-moknah/
-├── assets/                                 # CSS, JS, Fonts, Images
-│   ├── css/                                # Admin and frontend styling
-│   └── js/                                 # Player logic and analytics tracking
+├── assets/                                 # CSS, JS, fonts, images, bundled vendor assets
+│   ├── css/                                # Admin, analytics, and player styling
+│   ├── js/                                 # Admin, player, and analytics scripts
+│   └── vendor/                             # Bundled third-party libraries (e.g., fontawesome for icons)
 ├── includes/
-│   ├── analytics/                          # Advanced Analytics Module
+│   ├── analytics/                          # Analytics bootstrap, DB, REST, admin UI
 │   │   ├── class-ats-moknah-analytics-admin.php
+│   │   ├── class-ats-moknah-analytics.php
 │   │   ├── class-ats-moknah-analytics-db.php
-│   │   ├── class-ats-moknah-analytics-frontend.php
 │   │   └── class-ats-moknah-analytics-rest.php
 │   ├── class-ats-moknah-admin.php          # Core Admin interface
-│   ├── class-ats-moknah-client.php         # API client
 │   ├── class-ats-moknah-callback.php       # Callback handler
+│   ├── class-ats-moknah-client.php         # API client
 │   └── class-ats-moknah-frontend.php       # Frontend display logic
+│   └── class-ats-moknah-player-design-admin.php
 ├── languages/                              # i18n translation files
-├── views/                                  # Dashboards Views
 ├── templates/                              # Frontend templates
-├── vendor/                                 # Composer dependencies
+├── views/                                  # Admin view templates
 ├── ats-moknah.php                          # Main plugin bootstrap file
 ├── composer.json                           # Composer configuration
+├── composer.lock
 ├── LICENSE                                 # License file
 ├── readme.txt                              # WordPress plugin readme
 └── README.md                               # Plugin documentation
@@ -188,6 +190,15 @@ GNU General Public License for more details.
 ---
 ## Changelog
 
+### Version 1.2.0
+- Added Player Design settings page with live preview and responsive viewport testing.
+- Added built-in synced color presets and improved preset management.
+- Added site-wide preset publish workflow for frontend player design.
+- Hardened API key settings UX (masked value display and safe empty-save behavior).
+- Added activation-time PHP version enforcement (requires PHP 8.2+).
+- Added concise Privacy & Data Usage documentation for install-time transparency.
+- Added explicit third-party geolocation disclosure for `ipapi.co` usage.
+
 ### Version 1.1.0
 - Added comprehensive Audio Analytics Dashboard.
 - Added daily engagement tracking (Impressions, Plays, Completions, Listen Time).
@@ -207,20 +218,14 @@ GNU General Public License for more details.
 - Frontend audio player integration
 
 ---
-## Data & Privacy
+## Privacy & Data Usage
 
-This plugin sends post content to the Moknah TTS API to generate audio.  
-No post content is stored by ATS Moknah beyond what is required for audio generation.
-
-The Analytics module stores playback events and aggregated totals (impressions, plays, completions, and listen time) in your WordPress database.
-
-For abuse prevention and deduplication, the plugin stores a salted one-way visitor hash, a salted one-way IP hash, an anonymized IP value (for example, the last IPv4 octet masked), and a truncated user-agent string. Visitor hashing uses a first-party anonymous cookie (`ats_vid`) when available.
-
-When country headers/GeoIP are unavailable, the plugin may query `ipapi.co` with the visitor IP to resolve a 2-letter country code and cache it locally.
-
-For accurate client IP attribution, analytics assumes Cloudflare is used as the reverse proxy when the `CF-Connecting-IP` header is present.
-
-Please review Moknah’s [privacy policy](https://moknah.io/en/privacy/) before using the service.
+- The plugin sends post title/content to the Moknah TTS API when you generate audio.
+- The plugin stores generated audio metadata and analytics events in your WordPress database.
+- Analytics may store anonymized identifiers (for example: salted visitor hash, salted IP hash, masked IP, truncated user-agent) to support deduplication and reporting.
+- When country headers are unavailable, the plugin may call `ipapi.co` to resolve a 2-letter country code.
+- WordPress provides a fuller site-owner privacy template in **Settings → Privacy → Privacy Policy Guide**; use that guide for your final policy text.
 
 ---
 **Made with ❤️ by [Moknah.io](https://moknah.io/)**
+

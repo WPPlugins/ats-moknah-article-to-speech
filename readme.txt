@@ -4,7 +4,7 @@ Tags: text-to-speech, tts, accessibility, audio, ai-voice
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 8.2
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,19 +60,17 @@ To use ATS Moknah, you need an API key from Moknah.io.
 
 Include your website URL and intended usage in your request.
 
-= Privacy & Data =
+= Privacy & Data Usage =
 
-This plugin sends post content to the Moknah TTS API to generate audio. No post content is stored by ATS Moknah beyond what is required for audio generation.
+ATS Moknah sends post title/content to the Moknah TTS API only when audio generation is requested.
 
-The Analytics module stores playback events and aggregated totals (impressions, plays, completions, and listen time) in your WordPress database.
+ATS Moknah stores generated audio metadata and analytics events in your WordPress database.
 
-For abuse prevention and deduplication, the plugin stores a salted one-way visitor hash, a salted one-way IP hash, an anonymized IP value (for example, the last IPv4 octet masked), and a truncated user-agent string. Visitor hashing uses a first-party anonymous cookie (`ats_vid`) when available. This data is used only for analytics/reporting in your site.
+Analytics may use anonymized identifiers (for example: salted visitor hash, salted IP hash, masked IP, truncated user-agent) to support deduplication and reporting.
 
-When country headers/GeoIP are unavailable, the plugin may query `ipapi.co` with the visitor IP to resolve a 2-letter country code and cache it locally.
+When country headers are unavailable, the plugin may call `ipapi.co` to resolve a 2-letter country code.
 
-For accurate client IP attribution, analytics assumes Cloudflare is used as the reverse proxy when the `CF-Connecting-IP` header is present.
-
-Please review [Moknah's privacy policy](https://moknah.io/en/privacy/) before using the service.
+For your site’s full policy text, WordPress provides a detailed template in **Settings → Privacy → Privacy Policy Guide**.
 
 = Support =
 
@@ -179,6 +177,15 @@ Audio generation time depends on article length and API load. You'll receive an 
 
 == Changelog ==
 
+= 1.2.0 =
+* Added Player Design settings page with live preview and responsive viewport testing.
+* Added built-in synced color presets and improved preset management flows.
+* Added preset publish workflow for applying player design site-wide.
+* Improved API key settings security (masked display, empty-field keep behavior).
+* Added activation-time PHP version enforcement (requires PHP 8.2+).
+* Added concise Privacy & Data Usage documentation for install-time transparency.
+* Added explicit third-party geolocation disclosure for `ipapi.co` usage.
+
 = 1.1 =
 * Added comprehensive Audio Analytics Dashboard.
 * Added daily engagement tracking (Impressions, Plays, Completions, Listen Time).
@@ -200,6 +207,9 @@ Audio generation time depends on article length and API load. You'll receive an 
 * Frontend audio player integration
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Introduces Player Design controls, activation-time PHP safety checks, and updated Privacy & Data Usage transparency.
 
 = 1.1 =
 Major update introducing the Audio Analytics Dashboard, CSV reporting, and a refactored optimized architecture.

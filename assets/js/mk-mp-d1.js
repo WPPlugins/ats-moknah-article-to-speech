@@ -10,13 +10,53 @@ document.addEventListener("DOMContentLoaded", function () {
 	const mkMpD1VolumeIcon = document.getElementById('mk-mp-d1-volume-icon');
 	const mkMpD1Visualizer = document.getElementById('mk-mp-d1-visualizer');
 	const mkMpD1PinToggle = document.getElementById('mk-mp-d1-pin-toggle');
+	const mkMpD1FloatingStopButton = document.getElementById('mk-mp-d1-floating-stop');
 	const mkMpD1FollowBtn = document.getElementById('mk-mp-d1-follow-btn');
 	const mkMpD1ThemeToggle = document.getElementById('mk-mp-d1-theme-toggle');
+	const mkMpD1CarModeToggle = document.getElementById('mk-mp-d1-car-mode-toggle');
+	const mkMpD1CarModeRoot = document.getElementById('mk-mp-d1-car-mode');
+	const mkMpD1CarPlayPause = document.getElementById('mk-mp-d1-car-play-pause');
+	const mkMpD1CarPrev = document.getElementById('mk-mp-d1-car-prev');
+	const mkMpD1CarNext = document.getElementById('mk-mp-d1-car-next');
+	const mkMpD1CarSpeed = document.getElementById('mk-mp-d1-car-speed');
+	const mkMpD1CarAutoplay = document.getElementById('mk-mp-d1-car-autoplay');
+	const mkMpD1CarOff = document.getElementById('mk-mp-d1-car-off');
+	const mkMpD1CarTitleText = document.getElementById('mk-mp-d1-car-title-text');
+	const mkMpD1CarProgressFill = document.getElementById('mk-mp-d1-car-progress-fill');
+	const mkMpD1CarTimeCurrent = document.getElementById('mk-mp-d1-car-time-current');
+	const mkMpD1CarTimeDuration = document.getElementById('mk-mp-d1-car-time-duration');
 	const mkMpD1IconOverrides = window.mkMpD1IconOverrides = window.mkMpD1IconOverrides || {};
-			 const atsMoknahPublishedPreset = window.atsMoknahPublishedPreset || {};
+	const atsMoknahPublishedPreset = window.atsMoknahPublishedPreset || {};
 	const iconClass = (key, fallback) => mkMpD1IconOverrides[key] || fallback;
+	let mkMpD1OutOfViewport = false;
+	let mkMpD1CarModeAutoplay = false;
+	let mkMpD1CarModeActive = false;
 
 	if (!mkMpD1 || !mkMpD1Audio) return;
+	let mkMpD1PrevPostUrl = (mkMpD1.dataset.prevPostUrl || '').trim();
+	let mkMpD1NextPostUrl = (mkMpD1.dataset.nextPostUrl || '').trim();
+	const mkMpD1PlayLabel = (mkMpD1.dataset.playLabel || 'Play audio').trim();
+	const mkMpD1PauseLabel = (mkMpD1.dataset.pauseLabel || 'Pause audio').trim();
+	let mkMpD1CarModeTitle = (mkMpD1.dataset.articleTitle || 'Post Title').trim();
+	console.log(mkMpD1.dataset.articleTitle);
+	let mkMpD1CurrentAudioPostUrl = window.location.href;
+	let mkMpD1NavigationInFlight = false;
+	const mkMpD1ResolveFlag = (value, fallback) => {
+		if (value === '1' || value === 1 || value === true || value === 'true') {
+			return true;
+		}
+		if (value === '0' || value === 0 || value === false || value === 'false') {
+			return false;
+		}
+		return fallback;
+	};
+	const mkMpD1CarModeConfig = {
+		autoFullscreen: mkMpD1ResolveFlag(mkMpD1.dataset.carModeAutoFullscreen ?? atsMoknahPublishedPreset.carModeAutoFullscreen, true),
+		rememberAutoplay: mkMpD1ResolveFlag(mkMpD1.dataset.carModeRememberAutoplay ?? atsMoknahPublishedPreset.carModeRememberAutoplay, true),
+		autoplayDefault: mkMpD1ResolveFlag(mkMpD1.dataset.carModeAutoplayDefault ?? atsMoknahPublishedPreset.carModeAutoplayDefault, false),
+		exitOnEscape: mkMpD1ResolveFlag(mkMpD1.dataset.carModeExitOnEscape ?? atsMoknahPublishedPreset.carModeExitOnEscape, true),
+		exitOnFullscreenExit: mkMpD1ResolveFlag(mkMpD1.dataset.carModeExitOnFullscreenExit ?? atsMoknahPublishedPreset.carModeExitOnFullscreenExit, true)
+	};
 
 			 const mkMpD1ApplyBackgroundBreakpoint = () => {
 			 	const fromDataset = parseInt(mkMpD1.dataset.bgImageMinWidth || '', 10);
@@ -31,6 +71,23 @@ document.addEventListener("DOMContentLoaded", function () {
 			 mkMpD1ApplyBackgroundBreakpoint();
 			 window.addEventListener('resize', mkMpD1ApplyBackgroundBreakpoint);
 
+	const updateFloatingStopButtonState = () => {
+		if (!mkMpD1FloatingStopButton) {
+			return;
+		}
+		const shouldShow = mkMpD1.classList.contains('mk-mp-pinned') && !mkMpD1.classList.contains('mk-mp-hide-floating-stop') && mkMpD1OutOfViewport;
+		mkMpD1FloatingStopButton.classList.toggle('is-visible', shouldShow);
+	};
+
+	const mkMpD1UpdateOutOfViewportState = () => {
+		const rect = mkMpD1.getBoundingClientRect();
+		const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+		const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
+		const isIntersecting = rect.bottom > 0 && rect.right > 0 && rect.top < viewportHeight && rect.left < viewportWidth;
+		mkMpD1OutOfViewport = !isIntersecting;
+		updateFloatingStopButtonState();
+	};
+
 	const updatePinState = (isPinned) => {
 		mkMpD1.classList.toggle('mk-mp-pinned', isPinned);
 		mkMpD1.classList.toggle('mk-mp-unpinned', !isPinned);
@@ -38,6 +95,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			mkMpD1PinToggle.classList.toggle('is-active', isPinned);
 		}
 		localStorage.setItem('mk_mp_d1_pin_state', isPinned ? 'pinned' : 'unpinned');
+		updateFloatingStopButtonState();
 	};
 
 	const savedPinState = localStorage.getItem('mk_mp_d1_pin_state');
@@ -104,21 +162,148 @@ document.addEventListener("DOMContentLoaded", function () {
 		return `${minutes}:${seconds}`;
 	};
 
+	const mkMpD1TogglePlayback = () => {
+		if (mkMpD1Audio.paused) {
+			mkMpD1Audio.play();
+		} else {
+			mkMpD1Audio.pause();
+		}
+	};
+
+	const mkMpD1NormalizeUrl = (url) => {
+		try {
+			const parsed = new URL(url, window.location.href);
+			const cleanPath = parsed.pathname.replace(/\/+$/, '') || '/';
+			return `${parsed.origin}${cleanPath}${parsed.search}`;
+		} catch (e) {
+			return String(url || '');
+		}
+	};
+
+	const mkMpD1IsViewingCurrentAudioPost = () => {
+		return mkMpD1NormalizeUrl(window.location.href) === mkMpD1NormalizeUrl(mkMpD1CurrentAudioPostUrl);
+	};
+
+	const mkMpD1LoadPostInPlace = async (url, options = {}) => {
+		if (!url || mkMpD1NavigationInFlight) {
+			return;
+		}
+		const shouldAutoplay = options.autoplay !== false;
+		mkMpD1NavigationInFlight = true;
+		if (mkMpD1CarPrev) {
+			mkMpD1CarPrev.disabled = true;
+			mkMpD1CarPrev.classList.add('is-disabled');
+		}
+		if (mkMpD1CarNext) {
+			mkMpD1CarNext.disabled = true;
+			mkMpD1CarNext.classList.add('is-disabled');
+		}
+
+		try {
+			const response = await fetch(url, { credentials: 'same-origin' });
+			if (!response.ok) {
+				throw new Error('request_failed');
+			}
+			const html = await response.text();
+			const parser = new DOMParser();
+			const pageDoc = parser.parseFromString(html, 'text/html');
+			const targetRoot = pageDoc.getElementById('mk-mp-d1');
+			const targetAudio = pageDoc.getElementById('mk-mp-d1-audio');
+			const targetAudioUrl = targetAudio ? (targetAudio.getAttribute('src') || '').trim() : '';
+			if (!targetRoot || !targetAudioUrl) {
+				throw new Error('missing_player');
+			}
+
+			mkMpD1Audio.pause();
+			mkMpD1Audio.src = targetAudioUrl;
+			mkMpD1Audio.load();
+
+			mkMpD1PrevPostUrl = (targetRoot.getAttribute('data-prev-post-url') || '').trim();
+			mkMpD1NextPostUrl = (targetRoot.getAttribute('data-next-post-url') || '').trim();
+			mkMpD1CarModeTitle = (targetRoot.getAttribute('data-article-title') || '').trim();
+			console.log('TITLE',targetRoot.getAttribute('data-article-title'));
+			// mkMpD1.dataset.articleTitle = mkMpD1CarModeTitle;
+			mkMpD1.dataset.prevPostUrl = mkMpD1PrevPostUrl;
+			mkMpD1.dataset.nextPostUrl = mkMpD1NextPostUrl;
+			mkMpD1CurrentAudioPostUrl = response.url || url;
+
+
+			const currentTitle = document.querySelector('.mk-mp-d1-title');
+			const targetTitle = pageDoc.querySelector('.mk-mp-d1-title');
+			if (currentTitle && targetTitle) {
+				currentTitle.textContent = targetTitle.textContent || currentTitle.textContent;
+			}
+			if (mkMpD1CarTitleText && targetTitle) {
+				mkMpD1CarTitleText.textContent = (mkMpD1CarModeTitle || mkMpD1CarTitleText.textContent).trim();
+			}
+
+			mkMpD1CurrentTimeDisplay.textContent = '0:00';
+			mkMpD1DurationDisplay.textContent = '0:00';
+			if (mkMpD1ProgressBar) {
+				mkMpD1ProgressBar.value = 0;
+				mkMpD1ProgressBar.style.setProperty('--mk-mp-d1-progress-percentage', '0%');
+			}
+			if (mkMpD1CarProgressFill) { mkMpD1CarProgressFill.style.width = '0%'; }
+			if (mkMpD1CarTimeCurrent) { mkMpD1CarTimeCurrent.textContent = '0:00'; }
+			if (mkMpD1CarTimeDuration) { mkMpD1CarTimeDuration.textContent = '0:00'; }
+			mkMpD1UpdateNavigationButtons();
+
+			if (shouldAutoplay) {
+				mkMpD1Audio.play().catch(() => {});
+			}
+		} catch (e) {
+			window.location.href = url;
+		} finally {
+			mkMpD1NavigationInFlight = false;
+			mkMpD1UpdateNavigationButtons();
+		}
+	};
+
+	const mkMpD1GoToPost = (url, options = {}) => {
+		if (!url) {
+			return;
+		}
+		window.location.href = url;
+	};
+
+	const mkMpD1UpdateNavigationButtons = () => {
+		const setState = (el, isEnabled) => {
+			if (!el) {
+				return;
+			}
+			el.disabled = !isEnabled;
+			el.classList.toggle('is-disabled', !isEnabled);
+			el.setAttribute('aria-disabled', isEnabled ? 'false' : 'true');
+		};
+		setState(mkMpD1CarPrev, mkMpD1PrevPostUrl !== '');
+		setState(mkMpD1CarNext, mkMpD1NextPostUrl !== '');
+	};
+
 // Update Progress Bar and Time Displays
 	mkMpD1Audio.addEventListener('timeupdate', () => {
 		if (mkMpD1Audio.duration) {
 			const percentage = (mkMpD1Audio.currentTime / mkMpD1Audio.duration) * 100;
 			mkMpD1ProgressBar.value = percentage;
 			mkMpD1ProgressBar.style.setProperty('--mk-mp-d1-progress-percentage', `${percentage}%`);
+			if (mkMpD1CarProgressFill) {
+				mkMpD1CarProgressFill.style.width = `${percentage}%`;
+			}
 		}
-		mkMpD1CurrentTimeDisplay.textContent = mkMpD1FormatTime(mkMpD1Audio.currentTime);
+		const formattedTime = mkMpD1FormatTime(mkMpD1Audio.currentTime);
+		mkMpD1CurrentTimeDisplay.textContent = formattedTime;
+		if (mkMpD1CarTimeCurrent) {
+			mkMpD1CarTimeCurrent.textContent = formattedTime;
+		}
 		mkMpD1UpdateVisualizer();
 	});
 
 	const mkMpD1UpdateDuration = () => {
-		// Ensure duration is a valid number before updating
 		if (mkMpD1Audio.duration && !isNaN(mkMpD1Audio.duration)) {
-			mkMpD1DurationDisplay.textContent = mkMpD1FormatTime(mkMpD1Audio.duration);
+			const formatted = mkMpD1FormatTime(mkMpD1Audio.duration);
+			mkMpD1DurationDisplay.textContent = formatted;
+			if (mkMpD1CarTimeDuration) {
+				mkMpD1CarTimeDuration.textContent = formatted;
+			}
 		}
 	};
 
@@ -133,37 +318,88 @@ document.addEventListener("DOMContentLoaded", function () {
 	mkMpD1Audio.addEventListener('canplay', mkMpD1UpdateDuration); // Extra fallback
 
 	const mkMpD1UpdatePlayPauseButton = () => {
-		mkMpD1PlayPauseButton.innerHTML = mkMpD1Audio.paused
+		const icon = mkMpD1Audio.paused
 			? `<i class="${iconClass('play', 'fas fa-play')}"></i>`
 			: `<i class="${iconClass('pause', 'fas fa-pause')}"></i>`;
+		mkMpD1PlayPauseButton.innerHTML = icon;
+		mkMpD1PlayPauseButton.setAttribute('aria-label', mkMpD1Audio.paused ? mkMpD1PlayLabel : mkMpD1PauseLabel);
+		if (mkMpD1CarPlayPause) {
+			mkMpD1CarPlayPause.innerHTML = icon;
+			mkMpD1CarPlayPause.setAttribute('aria-label', mkMpD1Audio.paused ? mkMpD1PlayLabel : mkMpD1PauseLabel);
+		}
+		if (mkMpD1FloatingStopButton) {
+			mkMpD1FloatingStopButton.innerHTML = icon;
+			mkMpD1FloatingStopButton.classList.toggle('is-playing', !mkMpD1Audio.paused);
+			mkMpD1FloatingStopButton.setAttribute('aria-label', mkMpD1Audio.paused ? mkMpD1PlayLabel : mkMpD1PauseLabel);
+		}
 	};
 
 	mkMpD1Audio.addEventListener('play', mkMpD1UpdatePlayPauseButton);
 	mkMpD1Audio.addEventListener('pause', mkMpD1UpdatePlayPauseButton);
-
-	mkMpD1PlayPauseButton.addEventListener('click', () => {
-		if (mkMpD1Audio.paused) {
-			mkMpD1Audio.play();
-		} else {
-			mkMpD1Audio.pause();
+	mkMpD1Audio.addEventListener('ended', () => {
+		if (mkMpD1CarModeAutoplay && mkMpD1NextPostUrl) {
+			mkMpD1LoadPostInPlace(mkMpD1NextPostUrl, { autoplay: true });
 		}
 	});
+	mkMpD1UpdatePlayPauseButton();
+	updateFloatingStopButtonState();
+	mkMpD1UpdateOutOfViewportState();
+	if (typeof IntersectionObserver !== 'undefined') {
+		const mkMpD1ViewportObserver = new IntersectionObserver((entries) => {
+			const entry = entries && entries[0] ? entries[0] : null;
+			mkMpD1OutOfViewport = !(entry && entry.isIntersecting);
+			updateFloatingStopButtonState();
+		}, { threshold: 0.01 });
+		mkMpD1ViewportObserver.observe(mkMpD1);
+	} else {
+		window.addEventListener('scroll', mkMpD1UpdateOutOfViewportState, { passive: true });
+		window.addEventListener('resize', mkMpD1UpdateOutOfViewportState);
+	}
+	if (typeof MutationObserver !== 'undefined') {
+		const mkMpD1ClassObserver = new MutationObserver(() => {
+			mkMpD1UpdateOutOfViewportState();
+			updateFloatingStopButtonState();
+		});
+		mkMpD1ClassObserver.observe(mkMpD1, { attributes: true, attributeFilter: ['class'] });
+	}
 
-	mkMpD1ProgressBar.addEventListener('input', (e) => {
-		const percentage = e.target.value;
-		mkMpD1ProgressBar.style.setProperty('--mk-mp-d1-progress-percentage', `${percentage}%`);
-		mkMpD1Audio.currentTime = (percentage / 100) * mkMpD1Audio.duration;
+	mkMpD1PlayPauseButton.addEventListener('click', () => {
+		mkMpD1TogglePlayback();
 	});
+	if (mkMpD1CarPlayPause) {
+		mkMpD1CarPlayPause.addEventListener('click', () => {
+			mkMpD1TogglePlayback();
+		});
+	}
 
-	mkMpD1VolumeControl.addEventListener('input', (e) => {
-		const volumeValue = e.target.value;
-		const percentage = volumeValue * 100;
-		mkMpD1VolumeControl.style.setProperty('--mk-mp-d1-volume-percentage', `${percentage}%`);
-		mkMpD1Audio.volume = volumeValue;
-		mkMpD1UpdateVolumeIcon(volumeValue);
-	});
+	if (mkMpD1FloatingStopButton) {
+		mkMpD1FloatingStopButton.addEventListener('click', () => {
+			mkMpD1TogglePlayback();
+		});
+	}
+
+	if (mkMpD1ProgressBar) {
+		mkMpD1ProgressBar.addEventListener('input', (e) => {
+			const percentage = e.target.value;
+			mkMpD1ProgressBar.style.setProperty('--mk-mp-d1-progress-percentage', `${percentage}%`);
+			mkMpD1Audio.currentTime = (percentage / 100) * mkMpD1Audio.duration;
+		});
+	}
+
+	if (mkMpD1VolumeControl) {
+		mkMpD1VolumeControl.addEventListener('input', (e) => {
+			const volumeValue = e.target.value;
+			const percentage = volumeValue * 100;
+			mkMpD1VolumeControl.style.setProperty('--mk-mp-d1-volume-percentage', `${percentage}%`);
+			mkMpD1Audio.volume = volumeValue;
+			mkMpD1UpdateVolumeIcon(volumeValue);
+		});
+	}
 
 	const mkMpD1UpdateVolumeIcon = (volume) => {
+		if (!mkMpD1VolumeIcon) {
+			return;
+		}
 		if (volume > 0 && mkMpD1Audio.muted) {
 			mkMpD1Audio.muted = !mkMpD1Audio.muted;
 		}
@@ -192,26 +428,181 @@ document.addEventListener("DOMContentLoaded", function () {
 		}
 	}, 100);
 // Toggle mute on volume icon click
-	mkMpD1VolumeIcon.addEventListener('click', () => {
-		mkMpD1Audio.muted = !mkMpD1Audio.muted;
-		if (mkMpD1Audio.muted) {
-			mkMpD1VolumeIcon.className = `mk-mp-d1-volume-icon ${iconClass('volumeMute', 'fas fa-volume-mute')}`;
-		} else {
-			mkMpD1UpdateVolumeIcon(mkMpD1VolumeControl.value);
-		}
-	});
+	if (mkMpD1VolumeIcon) {
+		mkMpD1VolumeIcon.addEventListener('click', () => {
+			mkMpD1Audio.muted = !mkMpD1Audio.muted;
+			if (mkMpD1Audio.muted) {
+				mkMpD1VolumeIcon.className = `mk-mp-d1-volume-icon ${iconClass('volumeMute', 'fas fa-volume-mute')}`;
+			} else if (mkMpD1VolumeControl) {
+				mkMpD1UpdateVolumeIcon(mkMpD1VolumeControl.value);
+			}
+		});
+	}
 
 	const mkMpD1speeds = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
-	let mkMpD1currentSpeedIndex = 2; // 1×
+	let mkMpD1currentSpeedIndex = 2; // 1x
+
+	const mkMpD1UpdateSpeedButtons = () => {
+		const text = mkMpD1speeds[mkMpD1currentSpeedIndex] + '×';
+		if (mkMpD1speedBtn) {
+			mkMpD1speedBtn.textContent = text;
+		}
+		if (mkMpD1CarSpeed) {
+			mkMpD1CarSpeed.textContent = text;
+		}
+	};
+
+	const mkMpD1CycleSpeed = () => {
+		mkMpD1currentSpeedIndex = (mkMpD1currentSpeedIndex + 1) % mkMpD1speeds.length;
+		mkMpD1Audio.playbackRate = mkMpD1speeds[mkMpD1currentSpeedIndex];
+		mkMpD1UpdateSpeedButtons();
+	};
+
+	const mkMpD1SyncSpeedIndexFromAudio = () => {
+		const matchIndex = mkMpD1speeds.indexOf(Number(mkMpD1Audio.playbackRate));
+		mkMpD1currentSpeedIndex = matchIndex >= 0 ? matchIndex : 2;
+		mkMpD1UpdateSpeedButtons();
+	};
 
 	const mkMpD1speedBtn = document.getElementById("mk-mp-d1-speed-btn");
 	if (mkMpD1speedBtn) {
+		mkMpD1speedBtn.addEventListener("click", mkMpD1CycleSpeed);
+	}
+	if (mkMpD1CarSpeed) {
+		mkMpD1CarSpeed.addEventListener('click', mkMpD1CycleSpeed);
+	}
 
-		mkMpD1speedBtn.addEventListener("click", function () {
-			mkMpD1currentSpeedIndex = (mkMpD1currentSpeedIndex + 1) % mkMpD1speeds.length;
-			const mkMpD1newSpeed = mkMpD1speeds[mkMpD1currentSpeedIndex];
-			mkMpD1Audio.playbackRate = mkMpD1newSpeed;
-			mkMpD1speedBtn.textContent = mkMpD1newSpeed + "×";
+	const mkMpD1SetAutoplayState = (enabled) => {
+		mkMpD1CarModeAutoplay = enabled;
+		if (mkMpD1CarAutoplay) {
+			const onLabel = mkMpD1CarAutoplay.dataset.onLabel || 'Autoplay On';
+			const offLabel = mkMpD1CarAutoplay.dataset.offLabel || 'Autoplay Off';
+			const sliderIcon = mkMpD1CarAutoplay.querySelector('.mk-mp-d1-car-autoplay-thumb i');
+			if (sliderIcon) {
+				sliderIcon.className = enabled ? 'fas fa-play-circle' : 'fas fa-pause-circle';
+			}
+			mkMpD1CarAutoplay.setAttribute('aria-label', enabled ? onLabel : offLabel);
+			mkMpD1CarAutoplay.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+			mkMpD1CarAutoplay.classList.toggle('is-active', enabled);
+		}
+		if (mkMpD1CarModeConfig.rememberAutoplay) {
+			try {
+				localStorage.setItem('mk_mp_d1_car_autoplay', enabled ? '1' : '0');
+			} catch (e) {
+				// Ignore private mode or storage errors.
+			}
+		} else {
+			try {
+				localStorage.removeItem('mk_mp_d1_car_autoplay');
+			} catch (e) {
+				// Ignore private mode or storage errors.
+			}
+		}
+	};
+
+	const mkMpD1TryFullscreen = () => {
+		const root = mkMpD1;
+		if (!root || !root.requestFullscreen) {
+			return;
+		}
+		root.requestFullscreen().catch(() => {
+			// Some devices block fullscreen unless user gesture constraints are met.
 		});
+	};
+
+	const mkMpD1ExitFullscreen = () => {
+		if (document.fullscreenElement && document.exitFullscreen) {
+			document.exitFullscreen().catch(() => {});
+		}
+	};
+
+	const mkMpD1SetCarMode = (active) => {
+		mkMpD1CarModeActive = active;
+		mkMpD1.classList.toggle('mk-mp-car-mode-active', active);
+		document.body.classList.toggle('mk-mp-d1-car-mode-lock', active);
+		if (mkMpD1CarModeRoot) {
+			mkMpD1CarModeRoot.setAttribute('aria-hidden', active ? 'false' : 'true');
+		}
+		if (mkMpD1CarModeToggle) {
+			mkMpD1CarModeToggle.classList.toggle('is-active', active);
+		}
+		if (active) {
+			// const mainTitle = document.querySelector('.mk-mp-d1-title');
+			// if (mkMpD1CarTitleText && mainTitle) {
+			// 	mkMpD1CarTitleText.textContent = mainTitle.textContent.trim();
+			// }
+			if (mkMpD1CarProgressFill && mkMpD1Audio.duration) {
+				mkMpD1CarProgressFill.style.width = `${(mkMpD1Audio.currentTime / mkMpD1Audio.duration) * 100}%`;
+			}
+			if (mkMpD1CarTimeCurrent) {
+				mkMpD1CarTimeCurrent.textContent = mkMpD1FormatTime(mkMpD1Audio.currentTime);
+			}
+			if (mkMpD1CarTimeDuration && mkMpD1Audio.duration && !isNaN(mkMpD1Audio.duration)) {
+				mkMpD1CarTimeDuration.textContent = mkMpD1FormatTime(mkMpD1Audio.duration);
+			}
+			if (mkMpD1CarModeConfig.autoFullscreen) {
+				mkMpD1TryFullscreen();
+			}
+			if (mkMpD1CarPlayPause) {
+				mkMpD1CarPlayPause.focus();
+			}
+		} else {
+			if (mkMpD1CarModeConfig.autoFullscreen) {
+				mkMpD1ExitFullscreen();
+			}
+			if (mkMpD1CurrentAudioPostUrl && !mkMpD1IsViewingCurrentAudioPost()) {
+				mkMpD1GoToPost(mkMpD1CurrentAudioPostUrl);
+			}
+		}
+	};
+
+	if (mkMpD1CarModeToggle) {
+		mkMpD1CarModeToggle.addEventListener('click', () => {
+			mkMpD1SetCarMode(!mkMpD1CarModeActive);
+		});
+	}
+	if (mkMpD1CarOff) {
+		mkMpD1CarOff.addEventListener('click', () => {
+			mkMpD1SetCarMode(false);
+		});
+	}
+	if (mkMpD1CarPrev) {
+		mkMpD1CarPrev.addEventListener('click', () => mkMpD1LoadPostInPlace(mkMpD1PrevPostUrl, { autoplay: true }));
+	}
+	if (mkMpD1CarNext) {
+		mkMpD1CarNext.addEventListener('click', () => mkMpD1LoadPostInPlace(mkMpD1NextPostUrl, { autoplay: true }));
+	}
+	if (mkMpD1CarAutoplay) {
+		mkMpD1CarAutoplay.addEventListener('click', () => mkMpD1SetAutoplayState(!mkMpD1CarModeAutoplay));
+	}
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && mkMpD1CarModeActive && mkMpD1CarModeConfig.exitOnEscape) {
+			mkMpD1SetCarMode(false);
+		}
+	});
+
+	document.addEventListener('fullscreenchange', () => {
+		if (!document.fullscreenElement && mkMpD1CarModeActive && mkMpD1CarModeConfig.exitOnFullscreenExit) {
+			mkMpD1SetCarMode(false);
+		}
+	});
+
+	mkMpD1UpdateNavigationButtons();
+	mkMpD1SyncSpeedIndexFromAudio();
+	let mkMpD1InitialAutoplay = mkMpD1CarModeConfig.autoplayDefault;
+	if (mkMpD1CarModeConfig.rememberAutoplay) {
+		try {
+			const savedAutoplay = localStorage.getItem('mk_mp_d1_car_autoplay');
+			if (savedAutoplay === '0' || savedAutoplay === '1') {
+				mkMpD1InitialAutoplay = savedAutoplay === '1';
+			}
+		} catch (e) {
+			// Ignore private mode or storage errors.
+		}
+	}
+	mkMpD1SetAutoplayState(mkMpD1InitialAutoplay);
+	if (mkMpD1VolumeControl) {
+		mkMpD1VolumeControl.style.setProperty('--mk-mp-d1-volume-percentage', `${mkMpD1VolumeControl.value * 100}%`);
 	}
 });

@@ -4,7 +4,7 @@ Tags: text-to-speech, tts, accessibility, audio, ai-voice
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 8.2
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -177,6 +177,11 @@ Audio generation time depends on article length and API load. You'll receive an 
 
 == Changelog ==
 
+= 1.3.0 =
+* Added Car Mode for an optimized listening experience while driving.
+* Improved player UI/UX for better accessibility and usability.
+* Enhanced frontend and admin player design controls.
+
 = 1.2.0 =
 * Added Player Design settings page with live preview and responsive viewport testing.
 * Added built-in synced color presets and improved preset management flows.
@@ -207,6 +212,9 @@ Audio generation time depends on article length and API load. You'll receive an 
 * Frontend audio player integration
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Introduces Car Mode for an optimized audio listening experience while driving, with enhanced player UI/UX improvements.
 
 = 1.2.0 =
 Introduces Player Design controls, activation-time PHP safety checks, and updated Privacy & Data Usage transparency.

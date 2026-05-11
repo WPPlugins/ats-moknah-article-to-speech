@@ -6,8 +6,8 @@ if (!defined('ABSPATH')) exit;
 
 class PlayerDesignAdmin
 {
-    private const PREVIEW_TEST_AUDIO_URL = 'https://api-storage.moknah.io/testing/120/69ef982e-bffb-4460-b489-308106032258.mp3';
-    private const PREVIEW_TEST_SRT_URL = 'https://api-storage.moknah.io/testing/120/f89b224f-cee0-458a-9f7f-7ef63288eefc.srt';
+    private const PREVIEW_TEST_AUDIO_URL = 'https://api-storage.moknah.io/testing/120/85fa0c66-6b09-4498-ac9d-6c79834c4d12.mp3';
+    private const PREVIEW_TEST_SRT_URL = 'https://api-storage.moknah.io/testing/120/1e2336f0-c8bc-4304-a716-0f9b408f8b40.srt';
     private const PLAYER_MESSAGE_STRING_KEY = 'ats_player_audio_message';
 
     private static function registerPlayerMessageString(string $message): void
@@ -59,6 +59,19 @@ class PlayerDesignAdmin
         $bg_image_dark = esc_url_raw((string)($preset['bgImageDarkUrl'] ?? $legacy_bg_image));
         $bg_image_light = esc_url_raw((string)($preset['bgImageLightUrl'] ?? ($bg_image_use_same === '1' ? $bg_image_dark : $legacy_bg_image)));
         $bg_image_min_width = max(0, min(2000, intval($preset['bgImageMinWidth'] ?? 712)));
+        $floating_stop_location = (string)($preset['floatingStopLocation'] ?? 'bottom-left');
+        if (!in_array($floating_stop_location, ['bottom-left', 'bottom-right', 'top-left', 'top-right'], true)) {
+            $floating_stop_location = 'bottom-left';
+        }
+        $default_pin_raw = (string)($preset['defaultPin'] ?? 'unpinned');
+        $default_speed_raw = (string)($preset['defaultSpeed'] ?? '1');
+        $car_mode_columns_desktop_raw = (string)($preset['carModeColumnsDesktop'] ?? '2');
+        $car_mode_columns_mobile_raw = (string)($preset['carModeColumnsMobile'] ?? '1');
+        $car_mode_columns_desktop = in_array($car_mode_columns_desktop_raw, ['1', '2'], true) ? $car_mode_columns_desktop_raw : '2';
+        $car_mode_columns_mobile = in_array($car_mode_columns_mobile_raw, ['1', '2'], true) ? $car_mode_columns_mobile_raw : '1';
+        $car_mode_button_radius = max(0, min(48, intval($preset['carModeButtonRadius'] ?? 16)));
+        $car_mode_button_min_height = max(44, min(240, intval($preset['carModeButtonMinHeight'] ?? 90)));
+        $car_mode_main_button_min_height = max(84, min(320, intval($preset['carModeMainButtonMinHeight'] ?? 180)));
 
         return [
             'message' => sanitize_text_field((string)($preset['message'] ?? 'Listen to the article')),
@@ -68,14 +81,16 @@ class PlayerDesignAdmin
             'lightBg' => $hex($preset['lightBg'] ?? '', '#ffffff'),
             'lightAccent' => $hex($preset['lightAccent'] ?? '', '#ea8606'),
             'lightText' => $hex($preset['lightText'] ?? '', '#000000'),
-            'defaultPin' => in_array(($preset['defaultPin'] ?? 'unpinned'), ['pinned', 'unpinned'], true) ? $preset['defaultPin'] : 'unpinned',
+            'defaultPin' => in_array($default_pin_raw, ['pinned', 'unpinned'], true) ? $default_pin_raw : 'unpinned',
             'defaultFollow' => (($preset['defaultFollow'] ?? '1') === '0') ? '0' : '1',
             'defaultTheme' => (($preset['defaultTheme'] ?? 'dark') === 'light') ? 'light' : 'dark',
-            'defaultSpeed' => in_array((string)($preset['defaultSpeed'] ?? '1'), ['0.5', '0.75', '1', '1.25', '1.5', '1.75', '2'], true) ? (string)$preset['defaultSpeed'] : '1',
+            'defaultSpeed' => in_array($default_speed_raw, ['0.5', '0.75', '1', '1.25', '1.5', '1.75', '2'], true) ? $default_speed_raw : '1',
             'showPin' => (($preset['showPin'] ?? '1') === '0') ? '0' : '1',
             'showFollow' => (($preset['showFollow'] ?? '1') === '0') ? '0' : '1',
             'showTheme' => (($preset['showTheme'] ?? '1') === '0') ? '0' : '1',
             'showSpeed' => (($preset['showSpeed'] ?? '1') === '0') ? '0' : '1',
+            'showFloatingStop' => (($preset['showFloatingStop'] ?? '1') === '0') ? '0' : '1',
+            'floatingStopLocation' => $floating_stop_location,
             'visualizerEnabled' => (($preset['visualizerEnabled'] ?? '1') === '0') ? '0' : '1',
             'bgImageEnabled' => (($preset['bgImageEnabled'] ?? '0') === '1') ? '1' : '0',
             'bgImageUseSame' => $bg_image_use_same,
@@ -89,6 +104,27 @@ class PlayerDesignAdmin
             'iconPin' => sanitize_text_field((string)($preset['iconPin'] ?? 'fas fa-thumbtack')),
             'iconFollow' => sanitize_text_field((string)($preset['iconFollow'] ?? 'fas fa-highlighter')),
             'iconTheme' => sanitize_text_field((string)($preset['iconTheme'] ?? 'fas fa-moon')),
+            'showCarModeToggle' => (($preset['showCarModeToggle'] ?? '1') === '0') ? '0' : '1',
+            'carModeAutoFullscreen' => (($preset['carModeAutoFullscreen'] ?? '1') === '0') ? '0' : '1',
+            'carModeAutoplayDefault' => (($preset['carModeAutoplayDefault'] ?? '0') === '1') ? '1' : '0',
+            'carModeRememberAutoplay' => (($preset['carModeRememberAutoplay'] ?? '1') === '0') ? '0' : '1',
+            'carModeExitOnEscape' => (($preset['carModeExitOnEscape'] ?? '1') === '0') ? '0' : '1',
+            'carModeExitOnFullscreenExit' => (($preset['carModeExitOnFullscreenExit'] ?? '1') === '0') ? '0' : '1',
+            'carModeShowPrevNext' => (($preset['carModeShowPrevNext'] ?? '1') === '0') ? '0' : '1',
+            'carModeShowSpeed' => (($preset['carModeShowSpeed'] ?? '1') === '0') ? '0' : '1',
+            'carModeShowAutoplay' => (($preset['carModeShowAutoplay'] ?? '1') === '0') ? '0' : '1',
+            'carModeShowOff' => (($preset['carModeShowOff'] ?? '1') === '0') ? '0' : '1',
+            'carModeOverlayBg' => $hex($preset['carModeOverlayBg'] ?? '', '#000000'),
+            'carModeButtonBg' => $hex($preset['carModeButtonBg'] ?? '', '#2e2e2e'),
+            'carModeButtonText' => $hex($preset['carModeButtonText'] ?? '', '#ffffff'),
+            'carModeButtonBorder' => $hex($preset['carModeButtonBorder'] ?? '', '#ffffff'),
+            'carModeMainButtonBg' => $hex($preset['carModeMainButtonBg'] ?? '', '#ea8606'),
+            'carModeMainButtonText' => $hex($preset['carModeMainButtonText'] ?? '', '#ffffff'),
+            'carModeButtonRadius' => (string)$car_mode_button_radius,
+            'carModeButtonMinHeight' => (string)$car_mode_button_min_height,
+            'carModeMainButtonMinHeight' => (string)$car_mode_main_button_min_height,
+            'carModeColumnsDesktop' => $car_mode_columns_desktop,
+            'carModeColumnsMobile' => $car_mode_columns_mobile,
         ];
     }
 
@@ -119,8 +155,8 @@ class PlayerDesignAdmin
     private static function allowedPlayerHtml(): array
     {
         return [
-            'div' => ['class' => true, 'id' => true, 'style' => true],
-            'button' => ['class' => true, 'id' => true, 'type' => true],
+            'div' => ['class' => true, 'id' => true, 'style' => true, 'role' => true, 'aria-label' => true, 'aria-hidden' => true, 'data-article-title'=> true, 'data-prev-post-url' => true, 'data-next-post-url' => true, 'data-play-label' => true, 'data-pause-label' => true],
+            'button' => ['class' => true, 'id' => true, 'type' => true, 'aria-label' => true, 'aria-disabled' => true, 'disabled' => true, 'data-on-label' => true, 'data-off-label' => true],
             'i' => ['class' => true, 'id' => true],
             'input' => ['type' => true, 'class' => true, 'id' => true, 'value' => true, 'step' => true, 'min' => true, 'max' => true],
             'span' => ['id' => true, 'class' => true],
@@ -156,8 +192,55 @@ class PlayerDesignAdmin
         $template = file_exists($template_path) ? (string) file_get_contents($template_path) : '';
         $player_html = '';
         if ($template !== '') {
-            $template = str_replace('{{audio_url}}', esc_url(self::PREVIEW_TEST_AUDIO_URL), $template);
-            $template = str_replace('{{listen_to_article}}', esc_html__('Listen to the article', 'ats-moknah-article-to-speech'), $template);
+            $template = str_replace(
+                [
+                    '{{audio_url}}',
+                    '{{listen_to_article}}',
+                    '{{prev_post_url}}',
+                    '{{next_post_url}}',
+                    '{{car_mode_on_label}}',
+                    '{{car_mode_group_label}}',
+                    '{{now_playing_label}}',
+                    '{{play_audio_label}}',
+                    '{{pause_audio_label}}',
+                    '{{previous_post_label}}',
+                    '{{next_post_label}}',
+                    '{{previous_post_short_label}}',
+                    '{{next_post_short_label}}',
+                    '{{speed_label}}',
+                    '{{autoplay_label}}',
+                    '{{autoplay_on_label}}',
+                    '{{autoplay_off_label}}',
+                    '{{car_mode_off_label}}',
+                    '{{car_mode_off_short_label}}',
+                    '{{signature_prefix}}',
+                    '{{signature_link_text}}',
+                ],
+                [
+                    esc_url(self::PREVIEW_TEST_AUDIO_URL),
+                    esc_html__('Listen to the article', 'ats-moknah-article-to-speech'),
+                    '',
+                    '',
+                    esc_html__('Enable car mode', 'ats-moknah-article-to-speech'),
+                    esc_html__('Car mode controls', 'ats-moknah-article-to-speech'),
+                    esc_html__('Now Playing', 'ats-moknah-article-to-speech'),
+                    esc_html__('Play audio', 'ats-moknah-article-to-speech'),
+                    esc_html__('Pause audio', 'ats-moknah-article-to-speech'),
+                    esc_html__('Go to previous post', 'ats-moknah-article-to-speech'),
+                    esc_html__('Go to next post', 'ats-moknah-article-to-speech'),
+                    esc_html__('Previous', 'ats-moknah-article-to-speech'),
+                    esc_html__('Next', 'ats-moknah-article-to-speech'),
+                    esc_html__('Playback speed', 'ats-moknah-article-to-speech'),
+                    esc_html__('Autoplay', 'ats-moknah-article-to-speech'),
+                    esc_html__('Autoplay On', 'ats-moknah-article-to-speech'),
+                    esc_html__('Autoplay Off', 'ats-moknah-article-to-speech'),
+                    esc_html__('Exit car mode', 'ats-moknah-article-to-speech'),
+                    esc_html__('Exit', 'ats-moknah-article-to-speech'),
+                    esc_html__('AI Voice Generated by', 'ats-moknah-article-to-speech'),
+                    esc_html__('Moknah.io', 'ats-moknah-article-to-speech'),
+                ],
+                $template
+            );
             $player_html = wp_kses($template, self::allowedPlayerHtml());
         }
 
@@ -198,6 +281,16 @@ class PlayerDesignAdmin
         $preview_body_classes = array_values(array_filter($preview_body_classes, function ($class) {
             return $class !== 'rtl';
         }));
+        $preview_paragraphs = [
+            __('This extended preview article helps you test how the pinned player behaves during long reading sessions.', 'ats-moknah-article-to-speech'),
+            __('Scroll down until the player leaves the viewport, then verify the floating play/pause rescue button appears in the configured screen position.', 'ats-moknah-article-to-speech'),
+            __('Use this area to validate spacing, contrast, and readability across dark and light theme modes with your current design preset.', 'ats-moknah-article-to-speech'),
+            __('The preview runs inside your active WordPress setup so theme styles, typography, and global CSS can affect the player as they do on real pages.', 'ats-moknah-article-to-speech'),
+            __('Try different device widths from the toolbar to confirm controls remain reachable and do not overlap article text on mobile breakpoints.', 'ats-moknah-article-to-speech'),
+            __('If your site uses aggressive sticky headers or custom animations, this longer content makes those interactions easier to catch before publishing.', 'ats-moknah-article-to-speech'),
+            __('Keep scrolling to reach the footer section and validate that the floating rescue button remains visible while the main player is out of view.', 'ats-moknah-article-to-speech'),
+            __('After testing, return to Design Controls to adjust visibility options and preferred corner position for the floating button.', 'ats-moknah-article-to-speech'),
+        ];
 
         ?>
         <!doctype html>
@@ -205,29 +298,77 @@ class PlayerDesignAdmin
         <head>
             <meta charset="<?php bloginfo('charset'); ?>">
             <meta name="viewport" content="width=device-width, initial-scale=1">
+            <style>
+                .ats-preview-main {
+                    max-width: min(920px, 92vw);
+                    margin: 32px auto;
+                    padding: 0 16px;
+                }
+                .ats-preview-site-header,
+                .ats-preview-site-footer {
+                    max-width: min(1160px, 96vw);
+                    margin: 0 auto;
+                    padding: 16px;
+                }
+                .ats-preview-site-header {
+                    border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+                    margin-top: 8px;
+                }
+                .ats-preview-site-footer {
+                    border-top: 1px solid rgba(127, 127, 127, 0.25);
+                    margin-top: 40px;
+                    margin-bottom: 24px;
+                }
+                .ats-preview-site-footer .ats-preview-footer-columns {
+                    display: grid;
+                    gap: 16px;
+                    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                }
+            </style>
             <?php wp_head(); ?>
         </head>
         <body class="<?php echo esc_attr(implode(' ', $preview_body_classes)); ?>" dir="ltr">
         <?php wp_body_open(); ?>
-        <main id="primary" class="site-main" style="max-width: 920px; margin: 32px auto; padding: 0 16px;">
-            <article class="post type-post status-publish" style="direction: ltr!important;">
-                <header class="entry-header">
-                    <h1 class="entry-title"><?php esc_html_e('Dummy Preview Article', 'ats-moknah-article-to-speech'); ?></h1>
-                    <div class="entry-meta"><span class="byline"><?php esc_html_e('By ATS Moknah', 'ats-moknah-article-to-speech'); ?></span></div>
-                </header>
+        <div id="page" class="site ats-moknah-theme-preview-page">
+            <header class="site-header ats-preview-site-header highlighter-skip">
+                <strong><?php esc_html_e('Theme Preview Header', 'ats-moknah-article-to-speech'); ?></strong>
+                <p><?php esc_html_e('This generic header helps simulate common theme structure while still using your active site styles.', 'ats-moknah-article-to-speech'); ?></p>
+            </header>
+            <div class="wp-site-blocks">
+                <main id="primary" class="site-main ats-preview-main">
+                    <article class="post type-post status-publish" style="direction: ltr!important;">
+                        <header class="entry-header">
+                            <h1 class="entry-title"><?php esc_html_e('Dummy Preview Article', 'ats-moknah-article-to-speech'); ?></h1>
+                            <div class="entry-meta"><span class="byline"><?php esc_html_e('By ATS Moknah', 'ats-moknah-article-to-speech'); ?></span></div>
+                        </header>
 
-                <?php if ($player_html !== ''): ?>
-                    <div class="mk-mp-player-wrapper">
-                        <?php echo $player_html; ?>
+                        <?php if ($player_html !== ''): ?>
+                            <div class="mk-mp-player-wrapper">
+                                <?php echo $player_html; ?>
+                            </div>
+                        <?php endif; ?>
+
+                        <div class="entry-content">
+                            <?php foreach ($preview_paragraphs as $paragraph): ?>
+                                <p><?php echo esc_html($paragraph); ?></p>
+                            <?php endforeach; ?>
+                        </div>
+                    </article>
+                </main>
+                <footer class="site-footer ats-preview-site-footer highlighter-skip">
+                    <div class="ats-preview-footer-columns">
+                        <section>
+                            <h2><?php esc_html_e('Footer Area', 'ats-moknah-article-to-speech'); ?></h2>
+                            <p><?php esc_html_e('Use this section to test long-scroll behavior and confirm floating controls remain easy to reach.', 'ats-moknah-article-to-speech'); ?></p>
+                        </section>
+                        <section>
+                            <h2><?php esc_html_e('Preview Tips', 'ats-moknah-article-to-speech'); ?></h2>
+                            <p><?php esc_html_e('Pin the player, scroll down, and verify the floating play/pause button appears only when the player is out of view.', 'ats-moknah-article-to-speech'); ?></p>
+                        </section>
                     </div>
-                <?php endif; ?>
-
-                <div class="entry-content">
-                    <p><?php esc_html_e('This is a dummy article preview so you can see how the audio player appears inside your active website theme.', 'ats-moknah-article-to-speech'); ?></p>
-                    <p><?php esc_html_e('Switch desktop, tablet, and mobile in the admin preview page to verify spacing, typography, and visibility behavior exactly as frontend users will see it.', 'ats-moknah-article-to-speech'); ?></p>
-                </div>
-            </article>
-        </main>
+                </footer>
+            </div>
+        </div>
         <?php wp_footer(); ?>
         </body>
         </html>

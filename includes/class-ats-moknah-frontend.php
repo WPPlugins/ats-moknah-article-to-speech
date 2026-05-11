@@ -54,6 +54,18 @@ class AtsMoknahFrontend
         $bg_image_dark = esc_url_raw((string)($preset['bgImageDarkUrl'] ?? $legacy_bg_image));
         $bg_image_light = esc_url_raw((string)($preset['bgImageLightUrl'] ?? ($bg_image_use_same === '1' ? $bg_image_dark : $legacy_bg_image)));
         $bg_image_min_width = max(0, min(2000, intval($preset['bgImageMinWidth'] ?? 712)));
+        $floating_stop_location = (string)($preset['floatingStopLocation'] ?? 'bottom-left');
+        if (!in_array($floating_stop_location, ['bottom-left', 'bottom-right', 'top-left', 'top-right'], true)) {
+            $floating_stop_location = 'bottom-left';
+        }
+        $default_speed_raw = (string)($preset['defaultSpeed'] ?? '1');
+        $car_mode_columns_desktop_raw = (string)($preset['carModeColumnsDesktop'] ?? '2');
+        $car_mode_columns_mobile_raw = (string)($preset['carModeColumnsMobile'] ?? '1');
+        $car_mode_columns_desktop = in_array($car_mode_columns_desktop_raw, ['1', '2'], true) ? $car_mode_columns_desktop_raw : '2';
+        $car_mode_columns_mobile = in_array($car_mode_columns_mobile_raw, ['1', '2'], true) ? $car_mode_columns_mobile_raw : '1';
+        $car_mode_button_radius = max(0, min(48, intval($preset['carModeButtonRadius'] ?? 16)));
+        $car_mode_button_min_height = max(44, min(240, intval($preset['carModeButtonMinHeight'] ?? 90)));
+        $car_mode_main_button_min_height = max(84, min(320, intval($preset['carModeMainButtonMinHeight'] ?? 180)));
 
         return [
             'message' => sanitize_text_field((string)($preset['message'] ?? 'Listen to the article')),
@@ -66,11 +78,13 @@ class AtsMoknahFrontend
             'defaultPin' => (($preset['defaultPin'] ?? 'unpinned') === 'pinned') ? 'pinned' : 'unpinned',
             'defaultFollow' => (($preset['defaultFollow'] ?? '1') === '0') ? '0' : '1',
             'defaultTheme' => (($preset['defaultTheme'] ?? 'dark') === 'light') ? 'light' : 'dark',
-            'defaultSpeed' => in_array((string)($preset['defaultSpeed'] ?? '1'), ['0.5', '0.75', '1', '1.25', '1.5', '1.75', '2'], true) ? (string)$preset['defaultSpeed'] : '1',
+            'defaultSpeed' => in_array($default_speed_raw, ['0.5', '0.75', '1', '1.25', '1.5', '1.75', '2'], true) ? $default_speed_raw : '1',
             'showPin' => (($preset['showPin'] ?? '1') === '0') ? '0' : '1',
             'showFollow' => (($preset['showFollow'] ?? '1') === '0') ? '0' : '1',
             'showTheme' => (($preset['showTheme'] ?? '1') === '0') ? '0' : '1',
             'showSpeed' => (($preset['showSpeed'] ?? '1') === '0') ? '0' : '1',
+            'showFloatingStop' => (($preset['showFloatingStop'] ?? '1') === '0') ? '0' : '1',
+            'floatingStopLocation' => $floating_stop_location,
             'visualizerEnabled' => (($preset['visualizerEnabled'] ?? '1') === '0') ? '0' : '1',
             'bgImageEnabled' => (($preset['bgImageEnabled'] ?? '0') === '1') ? '1' : '0',
             'bgImageUseSame' => $bg_image_use_same,
@@ -84,12 +98,76 @@ class AtsMoknahFrontend
             'iconPin' => sanitize_text_field((string)($preset['iconPin'] ?? 'fas fa-thumbtack')),
             'iconFollow' => sanitize_text_field((string)($preset['iconFollow'] ?? 'fas fa-highlighter')),
             'iconTheme' => sanitize_text_field((string)($preset['iconTheme'] ?? 'fas fa-moon')),
+            'showCarModeToggle' => (($preset['showCarModeToggle'] ?? '1') === '0') ? '0' : '1',
+            'carModeAutoFullscreen' => (($preset['carModeAutoFullscreen'] ?? '1') === '0') ? '0' : '1',
+            'carModeAutoplayDefault' => (($preset['carModeAutoplayDefault'] ?? '0') === '1') ? '1' : '0',
+            'carModeRememberAutoplay' => (($preset['carModeRememberAutoplay'] ?? '1') === '0') ? '0' : '1',
+            'carModeExitOnEscape' => (($preset['carModeExitOnEscape'] ?? '1') === '0') ? '0' : '1',
+            'carModeExitOnFullscreenExit' => (($preset['carModeExitOnFullscreenExit'] ?? '1') === '0') ? '0' : '1',
+            'carModeShowPrevNext' => (($preset['carModeShowPrevNext'] ?? '1') === '0') ? '0' : '1',
+            'carModeShowSpeed' => (($preset['carModeShowSpeed'] ?? '1') === '0') ? '0' : '1',
+            'carModeShowAutoplay' => (($preset['carModeShowAutoplay'] ?? '1') === '0') ? '0' : '1',
+            'carModeShowOff' => (($preset['carModeShowOff'] ?? '1') === '0') ? '0' : '1',
+            'carModeOverlayBg' => $hex($preset['carModeOverlayBg'] ?? '', '#000000'),
+            'carModeButtonBg' => $hex($preset['carModeButtonBg'] ?? '', '#2e2e2e'),
+            'carModeButtonText' => $hex($preset['carModeButtonText'] ?? '', '#ffffff'),
+            'carModeButtonBorder' => $hex($preset['carModeButtonBorder'] ?? '', '#ffffff'),
+            'carModeMainButtonBg' => $hex($preset['carModeMainButtonBg'] ?? '', '#ea8606'),
+            'carModeMainButtonText' => $hex($preset['carModeMainButtonText'] ?? '', '#ffffff'),
+            'carModeButtonRadius' => (string)$car_mode_button_radius,
+            'carModeButtonMinHeight' => (string)$car_mode_button_min_height,
+            'carModeMainButtonMinHeight' => (string)$car_mode_main_button_min_height,
+            'carModeColumnsDesktop' => $car_mode_columns_desktop,
+            'carModeColumnsMobile' => $car_mode_columns_mobile,
         ];
     }
 
     private static function build_analytics_track_token(int $post_id): string
     {
         return hash_hmac('sha256', $post_id . '|' . wp_date('Y-m-d', null, wp_timezone()), wp_salt('nonce'));
+    }
+
+    private static function get_playable_adjacent_post_url(\WP_Post $current_post, bool $previous): string
+    {
+        $date_query = $previous
+            ? [['column' => 'post_date', 'before' => $current_post->post_date, 'inclusive' => false]]
+            : [['column' => 'post_date', 'after' => $current_post->post_date, 'inclusive' => false]];
+
+        $query = new \WP_Query([
+            'post_type' => 'post',
+            'post_status' => 'publish',
+            'posts_per_page' => 1,
+            'post__not_in' => [(int)$current_post->ID],
+            'orderby' => [
+                'date' => $previous ? 'DESC' : 'ASC',
+                'ID' => $previous ? 'DESC' : 'ASC',
+            ],
+            'date_query' => $date_query,
+            'meta_query' => [
+                'relation' => 'AND',
+                [
+                    'key' => '_ats_moknah_enabled',
+                    'value' => '1',
+                    'compare' => '=',
+                ],
+                [
+                    'key' => '_ats_moknah_audio_url',
+                    'compare' => 'EXISTS',
+                ],
+                [
+                    'key' => '_ats_moknah_audio_url',
+                    'value' => '',
+                    'compare' => '!=',
+                ],
+            ],
+            'no_found_rows' => true,
+            'ignore_sticky_posts' => true,
+            'fields' => 'ids',
+        ]);
+
+        $post_id = !empty($query->posts) ? (int)$query->posts[0] : 0;
+        wp_reset_postdata();
+        return $post_id > 0 ? (string)get_permalink($post_id) : '';
     }
 
     public static function init()
@@ -206,9 +284,35 @@ class AtsMoknahFrontend
                 'root.classList.toggle("mk-mp-hide-follow",preset.showFollow==="0");' .
                 'root.classList.toggle("mk-mp-hide-theme",preset.showTheme==="0");' .
                 'root.classList.toggle("mk-mp-hide-speed",preset.showSpeed==="0");' .
+                'root.classList.toggle("mk-mp-hide-floating-stop",preset.showFloatingStop==="0");' .
+                'root.classList.toggle("mk-mp-hide-car-mode-toggle",preset.showCarModeToggle==="0");' .
+                'root.classList.toggle("mk-mp-car-hide-prev-next",preset.carModeShowPrevNext==="0");' .
+                'root.classList.toggle("mk-mp-car-hide-speed",preset.carModeShowSpeed==="0");' .
+                'root.classList.toggle("mk-mp-car-hide-autoplay",preset.carModeShowAutoplay==="0");' .
+                'root.classList.toggle("mk-mp-car-hide-off",preset.carModeShowOff==="0");' .
                 'root.classList.toggle("mk-mp-no-visualizer",preset.visualizerEnabled==="0");' .
                 'root.classList.toggle("mk-mp-no-bg-image",preset.bgImageEnabled==="0");' .
+                'root.classList.remove("mk-mp-floating-stop-bottom-left","mk-mp-floating-stop-bottom-right","mk-mp-floating-stop-top-left","mk-mp-floating-stop-top-right");' .
+                'var stopLocation=(preset.floatingStopLocation||"bottom-left").toLowerCase();' .
+                'if(["bottom-left","bottom-right","top-left","top-right"].indexOf(stopLocation)===-1){stopLocation="bottom-left";}' .
+                'root.classList.add("mk-mp-floating-stop-"+stopLocation);' .
                 'root.dataset.bgImageMinWidth=(preset.bgImageMinWidth||"712");' .
+                'root.dataset.carModeAutoFullscreen=(preset.carModeAutoFullscreen||"1");' .
+                'root.dataset.carModeAutoplayDefault=(preset.carModeAutoplayDefault||"0");' .
+                'root.dataset.carModeRememberAutoplay=(preset.carModeRememberAutoplay||"1");' .
+                'root.dataset.carModeExitOnEscape=(preset.carModeExitOnEscape||"1");' .
+                'root.dataset.carModeExitOnFullscreenExit=(preset.carModeExitOnFullscreenExit||"1");' .
+                'root.style.setProperty("--mk-mp-d1-car-overlay-bg",preset.carModeOverlayBg||"#000000");' .
+                'root.style.setProperty("--mk-mp-d1-car-button-bg",preset.carModeButtonBg||"#2e2e2e");' .
+                'root.style.setProperty("--mk-mp-d1-car-button-text",preset.carModeButtonText||"#ffffff");' .
+                'root.style.setProperty("--mk-mp-d1-car-button-border",preset.carModeButtonBorder||"#ffffff");' .
+                'root.style.setProperty("--mk-mp-d1-car-main-button-bg",preset.carModeMainButtonBg||"#ea8606");' .
+                'root.style.setProperty("--mk-mp-d1-car-main-button-text",preset.carModeMainButtonText||"#ffffff");' .
+                'root.style.setProperty("--mk-mp-d1-car-button-radius",(preset.carModeButtonRadius||"16")+"px");' .
+                'root.style.setProperty("--mk-mp-d1-car-button-min-height",(preset.carModeButtonMinHeight||"90")+"px");' .
+                'root.style.setProperty("--mk-mp-d1-car-main-button-min-height",(preset.carModeMainButtonMinHeight||"180")+"px");' .
+                'root.style.setProperty("--mk-mp-d1-car-columns-desktop",preset.carModeColumnsDesktop||"2");' .
+                'root.style.setProperty("--mk-mp-d1-car-columns-mobile",preset.carModeColumnsMobile||"1");' .
                 '}' .
             '});';
             wp_add_inline_script('mk-mp-d1', $after_js, 'after');
@@ -287,16 +391,68 @@ class AtsMoknahFrontend
 
         // Get dynamic audio URL from post meta (or generate from post ID)
         $audio_url = get_post_meta($post_id, '_ats_moknah_audio_url', true);
-
+        $post = get_post($post_id);
+        $article_title = $post->post_title;
         $template_path = ATS_MOKNAH_PATH . 'templates/mk-mp-player-template.html';
         $template = file_exists($template_path) ? (string)file_get_contents($template_path) : '';
         if ($template === '') return $content;
 
         $published_preset = self::get_published_player_preset();
         $listen_label = self::resolve_player_message($published_preset);
+        $previous_post_url = self::get_playable_adjacent_post_url($post, true);
+        $next_post_url = self::get_playable_adjacent_post_url($post, false);
 
-        $player_html = str_replace('{{audio_url}}', esc_url($audio_url), $template);
-        $player_html = str_replace('{{listen_to_article}}', esc_html($listen_label), $player_html);
+        $player_html = str_replace(
+            [
+                '{{audio_url}}',
+                '{{listen_to_article}}',
+                '{{prev_post_url}}',
+                '{{next_post_url}}',
+                '{{car_mode_on_label}}',
+                '{{car_mode_group_label}}',
+                '{{now_playing_label}}',
+                '{{play_audio_label}}',
+                '{{pause_audio_label}}',
+                '{{previous_post_label}}',
+                '{{next_post_label}}',
+                '{{previous_post_short_label}}',
+                '{{next_post_short_label}}',
+                '{{speed_label}}',
+                '{{autoplay_label}}',
+                '{{autoplay_on_label}}',
+                '{{autoplay_off_label}}',
+                '{{article_title}}',
+                '{{car_mode_off_label}}',
+                '{{car_mode_off_short_label}}',
+                '{{signature_prefix}}',
+                '{{signature_link_text}}',
+            ],
+            [
+                esc_url($audio_url),
+                esc_html($listen_label),
+                esc_url($previous_post_url),
+                esc_url($next_post_url),
+                esc_html__('Enable car mode', 'ats-moknah-article-to-speech'),
+                esc_html__('Car mode controls', 'ats-moknah-article-to-speech'),
+                esc_html__('Now Playing', 'ats-moknah-article-to-speech'),
+                esc_html__('Play audio', 'ats-moknah-article-to-speech'),
+                esc_html__('Pause audio', 'ats-moknah-article-to-speech'),
+                esc_html__('Go to previous post', 'ats-moknah-article-to-speech'),
+                esc_html__('Go to next post', 'ats-moknah-article-to-speech'),
+                esc_html__('Previous', 'ats-moknah-article-to-speech'),
+                esc_html__('Next', 'ats-moknah-article-to-speech'),
+                esc_html__('Playback speed', 'ats-moknah-article-to-speech'),
+                esc_html__('Autoplay', 'ats-moknah-article-to-speech'),
+                esc_html__('Autoplay On', 'ats-moknah-article-to-speech'),
+                esc_html__('Autoplay Off', 'ats-moknah-article-to-speech'),
+                esc_html($article_title),
+                esc_html__('Exit car mode', 'ats-moknah-article-to-speech'),
+                esc_html__('Exit', 'ats-moknah-article-to-speech'),
+                esc_html__('AI Voice Generated by', 'ats-moknah-article-to-speech'),
+                esc_html__('Moknah.io', 'ats-moknah-article-to-speech'),
+            ],
+            $template
+        );
         $player_html = wp_kses($player_html, self::allowed_player_html());
 
         // Insert after featured image
@@ -312,8 +468,8 @@ class AtsMoknahFrontend
     private static function allowed_player_html(): array
     {
         return [
-            'div' => ['class' => true, 'id' => true, 'style' => true],
-            'button' => ['class' => true, 'id' => true, 'type' => true],
+            'div' => ['class' => true, 'id' => true, 'style' => true, 'role' => true, 'aria-label' => true, 'aria-hidden' => true, 'data-article-title'=> true, 'data-prev-post-url' => true, 'data-next-post-url' => true, 'data-play-label' => true, 'data-pause-label' => true],
+            'button' => ['class' => true, 'id' => true, 'type' => true, 'aria-label' => true, 'aria-disabled' => true, 'disabled' => true, 'data-on-label' => true, 'data-off-label' => true],
             'i' => ['class' => true, 'id' => true],
             'input' => ['type' => true, 'class' => true, 'id' => true, 'value' => true, 'step' => true, 'min' => true, 'max' => true],
             'span' => ['id' => true, 'class' => true],

@@ -8,6 +8,17 @@
     --mk-mp-d1-accent-hover: #d17805;
     --mk-mp-d1-track-bg: rgba(255, 255, 255, 0.25);
     --mk-mp-d1-track-fill: #ea8606;
+    --mk-mp-d1-car-overlay-bg: rgba(0, 0, 0, 0.96);
+    --mk-mp-d1-car-button-bg: rgba(255, 255, 255, 0.06);
+    --mk-mp-d1-car-button-text: #ffffff;
+    --mk-mp-d1-car-button-border: rgba(255, 255, 255, 0.8);
+    --mk-mp-d1-car-main-button-bg: #ea8606;
+    --mk-mp-d1-car-main-button-text: #ffffff;
+    --mk-mp-d1-car-button-radius: 16px;
+    --mk-mp-d1-car-button-min-height: clamp(76px, 13vh, 122px);
+    --mk-mp-d1-car-main-button-min-height: clamp(120px, 24vh, 260px);
+    --mk-mp-d1-car-columns-desktop: 2;
+    --mk-mp-d1-car-columns-mobile: 1;
 }
 
 .mk-mp-d1 {
@@ -28,6 +39,17 @@
     --mk-mp-d1-bg-image-dark: none;
     --mk-mp-d1-bg-image-light: none;
     --mk-mp-d1-bg-image: var(--mk-mp-d1-bg-image-dark);
+    --mk-mp-d1-car-overlay-bg: rgba(0, 0, 0, 0.96);
+    --mk-mp-d1-car-button-bg: rgba(255, 255, 255, 0.06);
+    --mk-mp-d1-car-button-text: #ffffff;
+    --mk-mp-d1-car-button-border: rgba(255, 255, 255, 0.8);
+    --mk-mp-d1-car-main-button-bg: var(--mk-mp-d1-accent);
+    --mk-mp-d1-car-main-button-text: #ffffff;
+    --mk-mp-d1-car-button-radius: 16px;
+    --mk-mp-d1-car-button-min-height: clamp(76px, 13vh, 122px);
+    --mk-mp-d1-car-main-button-min-height: clamp(120px, 24vh, 260px);
+    --mk-mp-d1-car-columns-desktop: 2;
+    --mk-mp-d1-car-columns-mobile: 1;
     container-type: inline-size;
     width: 100%;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
@@ -277,6 +299,489 @@
 
 .mk-mp-d1.mk-mp-hide-pin #mk-mp-d1-pin-toggle {
     display: none !important;
+}
+
+.mk-mp-d1.mk-mp-hide-floating-stop #mk-mp-d1-floating-stop {
+    display: none !important;
+}
+
+.mk-mp-d1.mk-mp-hide-car-mode-toggle #mk-mp-d1-car-mode-toggle {
+    display: none !important;
+}
+
+.mk-mp-d1.mk-mp-car-hide-prev-next #mk-mp-d1-car-prev,
+.mk-mp-d1.mk-mp-car-hide-prev-next #mk-mp-d1-car-next {
+    display: none !important;
+}
+
+.mk-mp-d1.mk-mp-car-hide-speed #mk-mp-d1-car-speed {
+    display: none !important;
+}
+
+.mk-mp-d1.mk-mp-car-hide-prev-next #mk-mp-d1-car-prev,
+.mk-mp-d1.mk-mp-car-hide-prev-next #mk-mp-d1-car-next {
+    display: none !important;
+}
+
+.mk-mp-d1.mk-mp-car-hide-speed #mk-mp-d1-car-speed {
+    display: none !important;
+}
+
+.mk-mp-d1.mk-mp-car-hide-autoplay #mk-mp-d1-car-autoplay {
+    display: none !important;
+}
+
+.mk-mp-d1.mk-mp-car-hide-off #mk-mp-d1-car-off {
+    display: none !important;
+}
+
+/* --- Car Mode Redesign --- */
+.mk-mp-d1-car-mode {
+    position: fixed;
+    inset: 0;
+    z-index: 10003;
+    background: var(--mk-mp-d1-car-overlay-bg, #0d0d12);
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    overflow: hidden;
+    color: #fff;
+    font-family: inherit;
+    box-sizing: border-box;
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.5s;
+}
+
+/* Glassmorphism effect if supported */
+@supports (backdrop-filter: blur(20px)) {
+    .mk-mp-d1-car-mode {
+        background: rgba(10, 10, 15, 0.85);
+        backdrop-filter: blur(24px) saturate(180%);
+    }
+}
+
+.mk-mp-d1.mk-mp-car-mode-active .mk-mp-d1-car-mode {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.mk-mp-d1-car-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(20px, 5vh, 40px);
+    box-sizing: border-box;
+    max-width: 1400px;
+    margin: 0 auto;
+    transform: scale(1.05);
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mk-mp-d1.mk-mp-car-mode-active .mk-mp-d1-car-inner {
+    transform: scale(1);
+}
+
+/* Header */
+.mk-mp-d1-car-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: clamp(20px, 5vh, 60px);
+    flex-shrink: 0;
+}
+
+.mk-mp-d1-car-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(14px, 2vw, 18px);
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.mk-mp-d1-car-status i {
+    color: var(--mk-mp-d1-accent);
+}
+
+.mk-mp-d1-car-btn-close {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #fff;
+    width: clamp(44px, 8vw, 60px);
+    height: clamp(44px, 8vw, 60px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.2s ease;
+}
+
+.mk-mp-d1-car-btn-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(90deg);
+}
+
+/* Body */
+.mk-mp-d1-car-body {
+    flex: 1;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 40px;
+    min-height: 0;
+}
+
+.mk-mp-d1-car-info {
+    text-align: center;
+    width: 100%;
+}
+
+.mk-mp-d1-car-now-playing {
+    display: block;
+    font-size: clamp(12px, 1.5vw, 16px);
+    color: var(--mk-mp-d1-accent);
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+}
+
+.mk-mp-d1-car-title-wrap {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.mk-mp-d1-car-title-text {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: clamp(24px, 5vw, 48px);
+    font-weight: 800;
+    line-height: 1.2;
+    padding-inline-start: 100%;
+    animation: mk-mp-d1-marquee-ltr 15s linear infinite;
+}
+
+@keyframes mk-mp-d1-marquee-ltr {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+}
+
+html[dir="rtl"] .mk-mp-d1-car-title-text {
+    padding-inline-start: 0;
+    padding-inline-end: 100%;
+    animation: mk-mp-d1-marquee-rtl 15s linear infinite;
+}
+@keyframes mk-mp-d1-marquee-rtl {
+    from { transform: translateX(0); }
+    to { transform: translateX(100%); }
+}
+
+
+/* Controls */
+.mk-mp-d1-car-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(24px, 5vh, 48px);
+    width: 100%;
+}
+
+.mk-mp-d1-car-main-row {
+    display: flex;
+    align-items: center;
+    gap: clamp(30px, 8vw, 80px);
+}
+
+.mk-mp-d1-car-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.mk-mp-d1-car-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.05);
+}
+
+.mk-mp-d1-car-btn:active {
+    transform: scale(0.95);
+}
+
+.mk-mp-d1-car-btn-nav {
+    width: clamp(70px, 12vw, 150px);
+    height: clamp(70px, 12vw, 150px);
+    border-radius: 50%;
+    font-size: clamp(24px, 4vw, 36px);
+}
+
+.mk-mp-d1-car-btn-play {
+    width: clamp(100px, 18vw, 250px);
+    height: clamp(100px, 18vw, 250px);
+    border-radius: 50%;
+    background: var(--mk-mp-d1-accent) !important;
+    border: none !important;
+    font-size: clamp(40px, 7vw, 64px);
+    box-shadow: 0 10px 30px rgba(234, 134, 6, 0.3);
+}
+
+.mk-mp-d1-car-btn-play:hover {
+    box-shadow: 0 15px 40px rgba(234, 134, 6, 0.5);
+    transform: scale(1.08);
+}
+
+.mk-mp-d1-car-secondary-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.mk-mp-d1-car-btn-pill {
+    padding: 0 24px;
+    height: 70px;
+    border-radius: 28px;
+    font-size: 18px;
+    font-weight: 600;
+    gap: 12px;
+}
+
+.mk-mp-d1-car-btn-autoplay {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.mk-mp-d1-car-autoplay-track {
+    width: 44px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    position: relative;
+    transition: background 0.3s ease;
+}
+
+.mk-mp-d1-car-autoplay-thumb {
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mk-mp-d1-car-autoplay-thumb i {
+    font-size: 10px;
+    color: #000;
+}
+
+.mk-mp-d1-car-btn-autoplay.is-active .mk-mp-d1-car-autoplay-track {
+    background: var(--mk-mp-d1-accent);
+}
+
+.mk-mp-d1-car-btn-autoplay.is-active .mk-mp-d1-car-autoplay-thumb {
+    transform: translateX(20px);
+}
+
+/* Footer & Progress */
+.mk-mp-d1-car-footer {
+    width: 100%;
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+.mk-mp-d1-car-progress-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mk-mp-d1-car-time-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: clamp(14px, 2vw, 18px);
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.5);
+    font-variant-numeric: tabular-nums;
+}
+
+.mk-mp-d1-car-progress-track {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.mk-mp-d1-car-progress-fill {
+    height: 100%;
+    background: var(--mk-mp-d1-accent);
+    width: 0%;
+    border-radius: 4px;
+    transition: width 0.1s linear;
+}
+
+.mk-mp-d1-car-btn.is-disabled,
+.mk-mp-d1-car-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Landscape Mode */
+@media (orientation: landscape) {
+    .mk-mp-d1-car-header {
+        margin-bottom: 20px;
+    }
+
+    .mk-mp-d1-car-body {
+        flex-direction: row;
+        gap: clamp(30px, 5vw, 100px);
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .mk-mp-d1-car-info {
+        flex: 1;
+        text-align: left;
+        max-width: 30%;
+    }
+
+    .mk-mp-d1-car-title-wrap {
+        margin: 0;
+    }
+
+    .mk-mp-d1-car-controls {
+        flex: 3;
+        width: auto;
+    }
+}
+
+/* Small Landscape (Mobile) */
+@media (orientation: landscape) and (max-height: 500px) {
+    .mk-mp-d1-car-inner {
+        padding: 15px 30px;
+    }
+    
+    .mk-mp-d1-car-header {
+        position: absolute;
+        top: 15px;
+        left: 30px;
+        right: 30px;
+        margin-bottom: 0;
+        z-index: 10;
+    }
+
+    .mk-mp-d1-car-status {
+        display: none;
+    }
+
+    .mk-mp-d1-car-body {
+        padding-top: 20px;
+        gap: 30px;
+    }
+
+    .mk-mp-d1-car-title-text {
+        font-size: clamp(20px, 8vh, 36px);
+    }
+
+    .mk-mp-d1-car-btn-nav {
+        width: clamp(50px, 15vh, 80px);
+        height: clamp(50px, 15vh, 80px);
+        font-size: clamp(18px, 5vh, 28px);
+    }
+
+    
+    .mk-mp-d1-car-btn-pill {
+        height: clamp(36px, 10vh, 50px);
+        font-size: 14px;
+        padding: 0 16px;
+    }
+
+    .mk-mp-d1-car-controls {
+        gap: 15px;
+    }
+
+    .mk-mp-d1-car-main-row {
+        gap: 20px;
+    }
+}
+
+body.mk-mp-d1-car-mode-lock {
+    overflow: hidden !important;
+}
+
+.mk-mp-d1-floating-stop {
+    position: fixed;
+    z-index: 10002;
+    width: 58px;
+    height: 58px;
+    border: none;
+    border-radius: 50%;
+    background: var(--mk-mp-d1-accent);
+    color: var(--mk-mp-d1-text-primary);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(0.96);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.mk-mp-d1-floating-stop:hover {
+    transform: scale(1.04);
+}
+
+.mk-mp-d1-floating-stop.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.mk-mp-d1-floating-stop.is-playing {
+    padding-left: 0;
+}
+
+.mk-mp-d1.mk-mp-floating-stop-bottom-left .mk-mp-d1-floating-stop {
+    left: 20px;
+    bottom: 20px;
+}
+
+.mk-mp-d1.mk-mp-floating-stop-bottom-right .mk-mp-d1-floating-stop {
+    right: 20px;
+    bottom: 20px;
+}
+
+.mk-mp-d1.mk-mp-floating-stop-top-left .mk-mp-d1-floating-stop {
+    left: 20px;
+    top: 20px;
+}
+
+.mk-mp-d1.mk-mp-floating-stop-top-right .mk-mp-d1-floating-stop {
+    right: 20px;
+    top: 20px;
 }
 
 .mk-mp-d1-bar {
@@ -546,27 +1051,52 @@
     .mk-mp-d1.mk-mp-unpinned {
         bottom: 12px;
     }
-}
 
-@media screen and (max-width: 380px) {
-    .mk-mp-d1.mk-mp-unpinned {
-        bottom: 8px;
+    .mk-mp-d1.mk-mp-floating-stop-bottom-left .mk-mp-d1-floating-stop,
+    .mk-mp-d1.mk-mp-floating-stop-bottom-right .mk-mp-d1-floating-stop {
+        bottom: 12px;
+    }
+
+    .mk-mp-d1.mk-mp-floating-stop-top-left .mk-mp-d1-floating-stop,
+    .mk-mp-d1.mk-mp-floating-stop-top-right .mk-mp-d1-floating-stop {
+        top: 12px;
+    }
+
+    .mk-mp-d1.mk-mp-floating-stop-bottom-left .mk-mp-d1-floating-stop,
+    .mk-mp-d1.mk-mp-floating-stop-top-left .mk-mp-d1-floating-stop {
+        left: 12px;
+    }
+
+    .mk-mp-d1.mk-mp-floating-stop-bottom-right .mk-mp-d1-floating-stop,
+    .mk-mp-d1.mk-mp-floating-stop-top-right .mk-mp-d1-floating-stop {
+        right: 12px;
     }
 }
 
-.mk-mp-d1-audio-player:after {
-    content: "";
-    z-index: 0;
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 100%;
-    background: var(--mk-mp-d1-bg-image, none) no-repeat center right;
-    background-size: 160%;
+@media screen and (max-width: 720px) {
+    @media screen and (max-width: 380px) {
+        .mk-mp-d1.mk-mp-unpinned {
+            bottom: 8px;
+        }
+    }
+
+    .mk-mp-d1-audio-player:after {
+        content: "";
+        z-index: 0;
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 100%;
+        background: var(--mk-mp-d1-bg-image, none);
+        background-repeat: no-repeat;
+        background-position: 100% 50%;
+        background-size: 160%;
+    }
+
+    .mk-mp-d1.mk-mp-no-bg-image .mk-mp-d1-audio-player:after,
+    .mk-mp-d1.mk-mp-bg-below-breakpoint .mk-mp-d1-audio-player:after {
+        display: none;
+    }
 }
 
-.mk-mp-d1.mk-mp-no-bg-image .mk-mp-d1-audio-player:after,
-.mk-mp-d1.mk-mp-bg-below-breakpoint .mk-mp-d1-audio-player:after {
-    display: none;
-}

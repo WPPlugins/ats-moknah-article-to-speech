@@ -190,6 +190,11 @@ GNU General Public License for more details.
 ---
 ## Changelog
 
+### Version 1.3.0
+- Added Car Mode for optimized listening experience while driving.
+- Improved player UI/UX for better accessibility and usability.
+- Enhanced frontend and admin player design controls.
+
 ### Version 1.2.0
 - Added Player Design settings page with live preview and responsive viewport testing.
 - Added built-in synced color presets and improved preset management.

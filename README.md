@@ -190,6 +190,13 @@ GNU General Public License for more details.
 ---
 ## Changelog
 
+### Version 1.3.1
+- Fixed Car Mode title marquee animation for perfect RTL/LTR support.
+- Fixed marquee animation speed calculation based on text length and container size.
+- Fixed marquee looping to eliminate visual glitches and jarring jumps on all screen sizes.
+- Improved animation performance with adaptive speeds (50px/sec on mobile, 120px/sec on desktop).
+- Enhanced marquee duration calculation to ensure seamless infinite loops in both directions.
+
 ### Version 1.3.0
 - Added Car Mode for optimized listening experience while driving.
 - Improved player UI/UX for better accessibility and usability.

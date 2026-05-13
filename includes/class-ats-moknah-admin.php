@@ -2473,22 +2473,19 @@ JS;
                                 <span class="ats-settings-label-desc"><?php esc_html_e('Enter the callback URL to receive audio file notifications.', 'ats-moknah-article-to-speech'); ?></span>
                             </label>
                             <div class="ats-settings-field">
+                                <?php
+                                $default_callback_placeholder = sprintf(
+                                /* translators: %s: Default callback URL */
+                                        __('Default: %s', 'ats-moknah-article-to-speech'),
+                                        rest_url('ats-moknah/v1/callback')
+                                );
+                                ?>
+
                                 <input type="url"
                                        name="ats_moknah_callback_url"
                                        value="<?php echo esc_attr(get_option('ats_moknah_callback_url')); ?>"
                                        class="ats-input ats-input-large"
-                                        <?php
-                                        printf(
-                                                'placeholder="%s"',
-                                                esc_attr(
-                                                        sprintf(
-                                                        /* translators: %s: Default callback URL */
-                                                                __('Default: %s', 'ats-moknah-article-to-speech'),
-                                                                rest_url('ats-moknah/v1/callback')
-                                                        )
-                                                )
-                                        );
-                                        ?>
+                                       placeholder="<?php echo esc_attr($default_callback_placeholder); ?>"
                                 >
                             </div>
                         </div>

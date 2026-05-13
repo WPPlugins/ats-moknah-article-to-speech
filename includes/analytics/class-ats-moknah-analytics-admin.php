@@ -445,8 +445,68 @@ class AtsMoknahAnalyticsAdmin
         ];
     }
 
+    private static function fetch_heatmap_data(int $post_id, string $range, string $from, string $to): array
+    {
+        global $wpdb;
+
+        AtsMoknahAnalyticsDb::maybe_create_tables();
+
+        $heatmap_table = AtsMoknahAnalyticsDb::qt($wpdb, AtsMoknahAnalyticsDb::TABLE_LISTEN_HEATMAP);
+        [$date_start, $date_end] = AtsMoknahAnalyticsDb::date_range_bounds($range, $from, $to);
+
+        $where = "WHERE h.post_id = %d";
+        $params = [$post_id];
+
+        if ($range !== 'all' && $date_start && $date_end) {
+            $where .= " AND h.day BETWEEN %s AND %s";
+            $params[] = $date_start;
+            $params[] = $date_end;
+        }
+
+        // Get heatmap data
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        $heatmap_rows = $wpdb->get_results($wpdb->prepare(
+            "SELECT h.time_bucket, SUM(h.visitor_count) AS listener_count
+             FROM {$heatmap_table} h
+             {$where}
+             GROUP BY h.time_bucket
+             ORDER BY h.time_bucket ASC",
+            $params
+        ));
+
+        // Get post duration from audio file
+        $audio_url = get_post_meta($post_id, '_ats_moknah_audio_url', true);
+        $duration = 0;
+        if (!empty($audio_url)) {
+            // Try to read ID3 or just approximate based on file
+            // For now, we'll estimate based on max listening position
+        }
+
+        $heatmap_data = [];
+        $max_listeners = 0;
+        if (!empty($heatmap_rows)) {
+            foreach ($heatmap_rows as $row) {
+                $heatmap_data[(int)$row->time_bucket] = (int)$row->listener_count;
+                $max_listeners = max($max_listeners, (int)$row->listener_count);
+                $duration = max($duration, (int)$row->time_bucket + 5);
+            }
+        }
+
+        return [
+            'post_id' => $post_id,
+            'heatmap' => $heatmap_data,
+            'max_listeners' => $max_listeners,
+            'duration' => $duration,
+            'date_start' => $date_start,
+            'date_end' => $date_end,
+        ];
+    }
+
     public static function render_page(): void
     {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $tab = sanitize_key($_GET['tab'] ?? 'overview');
+        
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         $search = sanitize_text_field(wp_unslash($_GET['s'] ?? ''));
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -463,20 +523,39 @@ class AtsMoknahAnalyticsAdmin
         $per = AtsMoknahAnalyticsDb::REPORT_LIMIT;
         $offset = ($paged - 1) * $per;
 
-        $report = self::fetch_report_data($search, $range, $from, $to, $group_by, $per, $offset, true);
+        if ($tab === 'heatmap') {
+            // Heatmap tab logic
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            $post_id = isset($_GET['post_id']) ? absint(wp_unslash($_GET['post_id'])) : 0;
+            
+            // Get all posts for dropdown
+            $report = self::fetch_report_data($search, 'all', '', '', 'post', 1000, 0, false);
+            $rows = $report['rows'];
+            
+            $heatmap_data = [];
+            if ($post_id > 0) {
+                $heatmap_data = self::fetch_heatmap_data($post_id, $range, $from, $to);
+                $heatmap_data['post_title'] = get_the_title($post_id);
+            }
+            
+            include dirname(__DIR__, 2) . '/views/views-ats-moknah-admin-heatmap.php';
+        } else {
+            // Overview tab (original logic)
+            $report = self::fetch_report_data($search, $range, $from, $to, $group_by, $per, $offset, true);
 
-        $rows = $report['rows'];
-        $totals = $report['totals'];
-        $total_rows = $report['total_rows'];
-        $total_pages = max(1, (int) ceil($total_rows / $per));
-        $total_unique_visits = $report['total_unique_visits'];
+            $rows = $report['rows'];
+            $totals = $report['totals'];
+            $total_rows = $report['total_rows'];
+            $total_pages = max(1, (int) ceil($total_rows / $per));
+            $total_unique_visits = $report['total_unique_visits'];
 
-        $tot_play_rate = ($totals->impressions > 0) ? round($totals->plays * 100 / $totals->impressions, 2) : 0;
-        $tot_completion_rate = ($totals->plays > 0) ? round($totals->completions * 100 / $totals->plays, 2) : 0;
-        $group_title = self::get_group_title($group_by);
-        $unique_visitors_note = self::get_unique_visitors_note($group_by);
-        $show_segment_unique_visitors = self::should_show_segment_unique_visitors($group_by);
-        include dirname(__DIR__, 2) . '/views/views-ats-moknah-admin-analytics.php';
+            $tot_play_rate = ($totals->impressions > 0) ? round($totals->plays * 100 / $totals->impressions, 2) : 0;
+            $tot_completion_rate = ($totals->plays > 0) ? round($totals->completions * 100 / $totals->plays, 2) : 0;
+            $group_title = self::get_group_title($group_by);
+            $unique_visitors_note = self::get_unique_visitors_note($group_by);
+            $show_segment_unique_visitors = self::should_show_segment_unique_visitors($group_by);
+            include dirname(__DIR__, 2) . '/views/views-ats-moknah-admin-analytics.php';
+        }
     }
 
     public static function export_csv(): void

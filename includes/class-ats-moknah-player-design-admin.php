@@ -222,7 +222,7 @@ class PlayerDesignAdmin
                     '',
                     '',
                     esc_html__('Enable car mode', 'ats-moknah-article-to-speech'),
-                    esc_html__('Car mode controls', 'ats-moknah-article-to-speech'),
+                    esc_html__('Car Mode', 'ats-moknah-article-to-speech'),
                     esc_html__('Now Playing', 'ats-moknah-article-to-speech'),
                     esc_html__('Play audio', 'ats-moknah-article-to-speech'),
                     esc_html__('Pause audio', 'ats-moknah-article-to-speech'),

@@ -456,34 +456,33 @@
 
 .mk-mp-d1-car-title-wrap {
     width: 100%;
+    display: flex;
     overflow: hidden;
     position: relative;
 }
 
 .mk-mp-d1-car-title-text {
     display: inline-block;
+    flex: 0 0 auto;
     white-space: nowrap;
-    font-size: clamp(24px, 5vw, 48px);
-    font-weight: 800;
-    line-height: 1.2;
-    padding-inline-start: 100%;
-    animation: mk-mp-d1-marquee-ltr 15s linear infinite;
+    will-change: transform;
+    animation: mk-mp-d1-marquee-ltr var(--mk-mp-d1-marquee-duration) linear infinite;
 }
 
 @keyframes mk-mp-d1-marquee-ltr {
-    from { transform: translateX(0); }
-    to { transform: translateX(-100%); }
+    0% {
+        transform: translateX(var(--mk-mp-move-x));
+    }
+    100% {
+        transform: translateX(-100%);
+    }
 }
 
 html[dir="rtl"] .mk-mp-d1-car-title-text {
-    padding-inline-start: 0;
-    padding-inline-end: 100%;
-    animation: mk-mp-d1-marquee-rtl 15s linear infinite;
+    animation-direction: reverse;
 }
-@keyframes mk-mp-d1-marquee-rtl {
-    from { transform: translateX(0); }
-    to { transform: translateX(100%); }
-}
+
+
 
 
 /* Controls */

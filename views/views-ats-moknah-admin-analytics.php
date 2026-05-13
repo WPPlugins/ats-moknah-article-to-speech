@@ -41,6 +41,16 @@ $export_action = admin_url('admin-post.php', is_ssl() ? 'https' : 'http');
         </div>
     </div>
 
+    <!-- Analytics Tabs -->
+    <nav class="nav-tab-wrapper wp-clearfix" style="margin-bottom: 20px;">
+        <a href="?page=ats-moknah-analytics" class="nav-tab nav-tab-active">
+            <?php esc_html_e('Overview', 'ats-moknah-article-to-speech'); ?>
+        </a>
+        <a href="?page=ats-moknah-analytics&tab=heatmap" class="nav-tab">
+            <?php esc_html_e('Listen Heatmap', 'ats-moknah-article-to-speech'); ?>
+        </a>
+    </nav>
+
     <div class="ats-kpi-grid" role="group"
          aria-label="<?php esc_attr_e('Key performance indicators', 'ats-moknah-article-to-speech'); ?>">
         <div class="ats-kpi-card">

@@ -47,6 +47,39 @@ class AtsMoknahAnalyticsRest {
                 'callback'            => array( self::class, 'handle_event' ),
             )
         );
+
+        // Listen progress/heatmap endpoint
+        register_rest_route(
+            'ats-moknah/v1',
+            '/analytics-progress',
+            array(
+                'methods'             => 'POST',
+                'permission_callback' => array( self::class, 'can_track_event' ),
+                'args'                => array(
+                    'post_id'        => array(
+                        'type'              => 'integer',
+                        'required'          => true,
+                        'sanitize_callback' => 'absint',
+                    ),
+                    'current_time'   => array(
+                        'type'              => 'number',
+                        'required'          => true,
+                        'sanitize_callback' => 'floatval',
+                    ),
+                    'duration'       => array(
+                        'type'              => 'number',
+                        'required'          => false,
+                        'sanitize_callback' => 'floatval',
+                    ),
+                    'track_token'     => array(
+                        'type'              => 'string',
+                        'required'          => true,
+                        'sanitize_callback' => 'sanitize_text_field',
+                    ),
+                ),
+                'callback'            => array( self::class, 'handle_progress' ),
+            )
+        );
     }
 
     public static function can_track_event( \WP_REST_Request $request ) {
@@ -560,12 +593,68 @@ class AtsMoknahAnalyticsRest {
             return new \WP_REST_Response( array( 'error' => 'persist_failed' ), 500 );
         }
 
-        return new \WP_REST_Response(
-            array(
-                'ok'    => true,
-                'event' => $event,
-            ),
-            200
-        );
-    }
+         return new \WP_REST_Response(
+             array(
+                 'ok'    => true,
+                 'event' => $event,
+             ),
+             200
+         );
+     }
+
+     public static function handle_progress( \WP_REST_Request $request ): \WP_REST_Response {
+         if ( ! self::check_rate_limit() ) {
+             return new \WP_REST_Response( array( 'error' => 'rate_limited' ), 429 );
+         }
+
+         $post_id = (int) $request->get_param( 'post_id' );
+         $current_time = (float) $request->get_param( 'current_time' );
+         $duration = (float) $request->get_param( 'duration' );
+         $current_time = max( 0, $current_time );
+
+         if ( ! $post_id || ! self::is_trackable_post( $post_id ) ) {
+             return new \WP_REST_Response( array( 'error' => 'invalid_post' ), 400 );
+         }
+
+         if ( ! self::persist_listen_position( $post_id, $current_time, $duration ) ) {
+             return new \WP_REST_Response( array( 'error' => 'persist_failed' ), 500 );
+         }
+
+         return new \WP_REST_Response(
+             array(
+                 'ok'    => true,
+                 'time'  => $current_time,
+             ),
+             200
+         );
+     }
+
+     private static function persist_listen_position( int $post_id, float $current_time, float $duration ): bool {
+         global $wpdb;
+         AtsMoknahAnalyticsDb::maybe_create_tables();
+
+         $heatmap_table = AtsMoknahAnalyticsDb::qt( $wpdb, AtsMoknahAnalyticsDb::TABLE_LISTEN_HEATMAP );
+         $now = current_time( 'mysql' );
+         $day = ( new \DateTime( 'now', wp_timezone() ) )->format( 'Y-m-d' );
+
+         // Round to nearest bucket
+         $bucket_size = AtsMoknahAnalyticsDb::HEATMAP_BUCKET_SIZE;
+         $time_bucket = (int) floor( $current_time / $bucket_size ) * $bucket_size;
+
+         $wpdb->query( $wpdb->prepare(
+             "INSERT INTO {$heatmap_table}
+                 (post_id, day, time_bucket, visitor_count, updated_at)
+              VALUES (%d, %s, %d, 1, %s)
+              ON DUPLICATE KEY UPDATE
+                  visitor_count = visitor_count + 1,
+                  updated_at = %s",
+             $post_id,
+             $day,
+             $time_bucket,
+             $now,
+             $now
+         ) );
+
+         return true;
+     }
 }

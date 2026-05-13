@@ -10,15 +10,17 @@ class AtsMoknahAnalyticsDb
     const TABLE_DAILY_DIMENSIONS = 'ats_moknah_stats_daily_dimensions';
     const TABLE_EVENTS = 'ats_moknah_stats_events';
     const TABLE_UNIQUE_VISITS = 'ats_moknah_stats_unique_visits';
+    const TABLE_LISTEN_HEATMAP = 'ats_moknah_stats_listen_heatmap';
     const TABLE_RATE_LIMIT = 'ats_rate_limit';
     const CRON_CLEANUP_HOOK = 'ats_moknah_cleanup_rate_limit';
     const SCHEMA_OPTION = 'ats_moknah_analytics_schema_version';
-    const SCHEMA_VERSION = '2.1.0';
+    const SCHEMA_VERSION = '2.2.0';
     const REPORT_LIMIT = 100;
     const EXPORT_MAX   = 5000;
     const LISTEN_CAP   = 3600;
     const RATE_LIMIT_WINDOW   = 60;
     const RATE_LIMIT_MAX_HITS = 30;
+    const HEATMAP_BUCKET_SIZE = 5; // Track in 5-second buckets
 
     public static function activate_hook(): void
     {
@@ -188,12 +190,28 @@ class AtsMoknahAnalyticsDb
             KEY reset_at_idx (reset_at)
         ) {$collate};";
 
+        $listen_heatmap = self::qt($wpdb, self::TABLE_LISTEN_HEATMAP);
+        $sql_listen_heatmap = "CREATE TABLE IF NOT EXISTS {$listen_heatmap} (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            post_id BIGINT UNSIGNED NOT NULL,
+            day DATE NOT NULL,
+            time_bucket INT UNSIGNED NOT NULL,
+            visitor_count BIGINT UNSIGNED NOT NULL DEFAULT 0,
+            updated_at DATETIME NOT NULL,
+            PRIMARY KEY (id),
+            UNIQUE KEY uniq_post_day_bucket (post_id, day, time_bucket),
+            KEY day_idx (day),
+            KEY post_idx (post_id),
+            KEY bucket_idx (time_bucket)
+        ) {$collate};";
+
         require_once ABSPATH . 'wp-admin/includes/upgrade.php';
         dbDelta($sql_totals);
         dbDelta($sql_daily);
         dbDelta($sql_daily_dimensions);
         dbDelta($sql_events);
         dbDelta($sql_unique_visits);
+        dbDelta($sql_listen_heatmap);
         dbDelta($sql_rate_limit);
 
         update_option(self::SCHEMA_OPTION, self::SCHEMA_VERSION, false);

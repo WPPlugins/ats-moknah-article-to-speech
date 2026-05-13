@@ -214,9 +214,16 @@ document.addEventListener("DOMContentLoaded", function () {
 				throw new Error('missing_player');
 			}
 
+			// Store current playback speed before loading new audio
+			const currentSpeed = mkMpD1Audio.playbackRate;
+
 			mkMpD1Audio.pause();
 			mkMpD1Audio.src = targetAudioUrl;
 			mkMpD1Audio.load();
+
+			// Restore the playback speed after loading
+			mkMpD1Audio.playbackRate = currentSpeed;
+			mkMpD1SyncSpeedIndexFromAudio();
 
 			mkMpD1PrevPostUrl = (targetRoot.getAttribute('data-prev-post-url') || '').trim();
 			mkMpD1NextPostUrl = (targetRoot.getAttribute('data-next-post-url') || '').trim();
@@ -227,6 +234,15 @@ document.addEventListener("DOMContentLoaded", function () {
 			mkMpD1.dataset.nextPostUrl = mkMpD1NextPostUrl;
 			mkMpD1CurrentAudioPostUrl = response.url || url;
 
+			// Update analytics configuration when loading a new post in car mode
+			const newPostId = parseInt(targetRoot.getAttribute('data-post-id'), 10) || null;
+			const newVoiceId = targetRoot.getAttribute('data-voice-id') || '';
+			const newTrackToken = targetRoot.getAttribute('data-track-token') || '';
+			if (window.atsmoknahAnalytics && newPostId) {
+				window.atsmoknahAnalytics.postId = newPostId;
+				window.atsmoknahAnalytics.voiceId = newVoiceId;
+				window.atsmoknahAnalytics.trackToken = newTrackToken;
+			}
 
 			const currentTitle = document.querySelector('.mk-mp-d1-title');
 			const targetTitle = pageDoc.querySelector('.mk-mp-d1-title');
@@ -235,6 +251,8 @@ document.addEventListener("DOMContentLoaded", function () {
 			}
 			if (mkMpD1CarTitleText && targetTitle) {
 				mkMpD1CarTitleText.textContent = (mkMpD1CarModeTitle || mkMpD1CarTitleText.textContent).trim();
+				// Recalculate marquee duration when text changes
+				mkMpD1ScheduleMarqueeUpdate();
 			}
 
 			mkMpD1CurrentTimeDisplay.textContent = '0:00';
@@ -464,6 +482,51 @@ document.addEventListener("DOMContentLoaded", function () {
 		mkMpD1UpdateSpeedButtons();
 	};
 
+	// Marquee animation duration calculation based on text length
+	const mkMpD1UpdateMarqueeDuration = () => {
+		if (!mkMpD1CarTitleText || !mkMpD1CarTitleText.parentElement) return;
+
+		const el = mkMpD1CarTitleText;
+		const container = el.parentElement;
+
+		const textWidth = el.getBoundingClientRect().width;
+		const containerWidth = container.getBoundingClientRect().width;
+
+		if (textWidth <= 0 || containerWidth <= 0) return;
+
+		const distance = containerWidth + textWidth;
+
+		let pixelsPerSecond = 50;
+		if (containerWidth >= 768) pixelsPerSecond = 120;
+		else if (containerWidth >= 500) pixelsPerSecond = 80;
+
+		const duration = Math.max(12, Math.ceil(distance / pixelsPerSecond));
+
+		mkMpD1.style.setProperty('--mk-mp-d1-marquee-duration', `${duration}s`);
+
+		mkMpD1.style.setProperty('--mk-mp-move-x', `${containerWidth}px`);
+		mkMpD1.style.setProperty('--mk-mp-move-x-rtl', `${containerWidth}px`);
+	};
+	// Recalculate with better timing and fallbacks
+	const mkMpD1ScheduleMarqueeUpdate = () => {
+		if (mkMpD1CarTitleText) {
+			// Reset animation to restart from beginning
+			mkMpD1CarTitleText.style.animation = 'none';
+
+			// First update after short delay for DOM stability
+			setTimeout(() => {
+				mkMpD1UpdateMarqueeDuration();
+				// Restore animation
+				mkMpD1CarTitleText.style.animation = '';
+			}, 100);
+
+			// Second update after layout stabilization
+			setTimeout(mkMpD1UpdateMarqueeDuration, 300);
+			// Third update for any lingering layout shifts
+			setTimeout(mkMpD1UpdateMarqueeDuration, 800);
+		}
+	};
+
 	const mkMpD1speedBtn = document.getElementById("mk-mp-d1-speed-btn");
 	if (mkMpD1speedBtn) {
 		mkMpD1speedBtn.addEventListener("click", mkMpD1CycleSpeed);
@@ -527,10 +590,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			mkMpD1CarModeToggle.classList.toggle('is-active', active);
 		}
 		if (active) {
-			// const mainTitle = document.querySelector('.mk-mp-d1-title');
-			// if (mkMpD1CarTitleText && mainTitle) {
-			// 	mkMpD1CarTitleText.textContent = mainTitle.textContent.trim();
-			// }
+			// ...existing code...
 			if (mkMpD1CarProgressFill && mkMpD1Audio.duration) {
 				mkMpD1CarProgressFill.style.width = `${(mkMpD1Audio.currentTime / mkMpD1Audio.duration) * 100}%`;
 			}
@@ -546,6 +606,8 @@ document.addEventListener("DOMContentLoaded", function () {
 			if (mkMpD1CarPlayPause) {
 				mkMpD1CarPlayPause.focus();
 			}
+			// Calculate marquee duration when entering car mode
+			mkMpD1ScheduleMarqueeUpdate();
 		} else {
 			if (mkMpD1CarModeConfig.autoFullscreen) {
 				mkMpD1ExitFullscreen();
@@ -604,5 +666,26 @@ document.addEventListener("DOMContentLoaded", function () {
 	mkMpD1SetAutoplayState(mkMpD1InitialAutoplay);
 	if (mkMpD1VolumeControl) {
 		mkMpD1VolumeControl.style.setProperty('--mk-mp-d1-volume-percentage', `${mkMpD1VolumeControl.value * 100}%`);
+	}
+
+	// Initialize marquee animation duration
+	if (mkMpD1CarTitleText) {
+		mkMpD1ScheduleMarqueeUpdate();
+
+		// Recalculate on window resize or orientation change
+		window.addEventListener('resize', mkMpD1ScheduleMarqueeUpdate);
+		window.addEventListener('orientationchange', mkMpD1ScheduleMarqueeUpdate);
+
+		// Also observer for visibility changes (tab switching, fullscreen etc)
+		if (typeof MutationObserver !== 'undefined') {
+			const mkMpD1MarqueeObserver = new MutationObserver(() => {
+				mkMpD1ScheduleMarqueeUpdate();
+			});
+			mkMpD1MarqueeObserver.observe(mkMpD1CarTitleText, {
+				characterData: true,
+				subtree: true,
+				childList: true
+			});
+		}
 	}
 });

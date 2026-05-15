@@ -4,7 +4,7 @@ Tags: text-to-speech, tts, accessibility, audio, ai-voice
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 8.2
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -177,6 +177,15 @@ Audio generation time depends on article length and API load. You'll receive an 
 
 == Changelog ==
 
+= 1.3.2 =
+* Redesigned Listen Heatmap with a canvas-based chart featuring Y-axis, X-axis time labels, hover tooltip, and a retention curve line.
+* Fixed heatmap bar colors — high-retention segments now correctly display green, low-retention segments red.
+* Fixed heatmap search dropdown positioning so it floats above the form instead of shifting the layout.
+* Added flatpickr date-range picker support to the heatmap tab.
+* Fixed mute icon not updating visually when audio is muted via the volume icon button.
+* Fixed volume slider dragged to zero not showing the mute icon (string-to-number type coercion).
+* Fixed Car Mode autoplay advancing to the next article when Car Mode is not active.
+
 = 1.3.1 =
 * Fixed Car Mode title marquee animation for perfect RTL/LTR support.
 * Fixed marquee animation speed calculation based on text length and container size.
@@ -219,6 +228,9 @@ Audio generation time depends on article length and API load. You'll receive an 
 * Frontend audio player integration
 
 == Upgrade Notice ==
+
+= 1.3.2 =
+Bug fix and enhancement release: Redesigned heatmap analytics with canvas chart, fixed mute icon display, and fixed Car Mode autoplay running outside of Car Mode.
 
 = 1.3.1 =
 Bug fix release: Improves Car Mode title marquee animation with perfect RTL/LTR support, seamless looping on all screen sizes, and adaptive animation speeds.

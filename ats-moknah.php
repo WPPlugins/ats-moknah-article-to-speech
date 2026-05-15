@@ -2,7 +2,7 @@
 /*
 Plugin Name: ATS Moknah
 Description: Convert WordPress articles to speech using Moknah TTS API.
-Version: 1.3.1
+Version: 1.3.2
 Requires PHP: 8.2
 Requires at least: 5.8
 Author: Moknah.io

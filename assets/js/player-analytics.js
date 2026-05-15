@@ -50,7 +50,7 @@
 		// Re-read cfg from global in case it was updated
 		cfg = window.atsmoknahAnalytics;
 		if (!cfg || !cfg.postId || !cfg.restUrl) return;
-		if (player.paused || !player.duration || player.duration === 0) return;
+		if (!player.duration || player.duration === 0) return;
 
 		const currentTime = player.currentTime || 0;
 		const duration = player.duration || 0;

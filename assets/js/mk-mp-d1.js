@@ -355,7 +355,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	mkMpD1Audio.addEventListener('play', mkMpD1UpdatePlayPauseButton);
 	mkMpD1Audio.addEventListener('pause', mkMpD1UpdatePlayPauseButton);
 	mkMpD1Audio.addEventListener('ended', () => {
-		if (mkMpD1CarModeAutoplay && mkMpD1NextPostUrl) {
+		if (mkMpD1CarModeActive && mkMpD1CarModeAutoplay && mkMpD1NextPostUrl) {
 			mkMpD1LoadPostInPlace(mkMpD1NextPostUrl, { autoplay: true });
 		}
 	});
@@ -418,6 +418,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		if (!mkMpD1VolumeIcon) {
 			return;
 		}
+		volume = parseFloat(volume);
 		if (volume > 0 && mkMpD1Audio.muted) {
 			mkMpD1Audio.muted = !mkMpD1Audio.muted;
 		}

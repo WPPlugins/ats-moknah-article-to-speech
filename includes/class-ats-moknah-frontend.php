@@ -259,7 +259,6 @@ class AtsMoknahFrontend
                 'window.mkMpD1IconOverrides.volumeUp=window.atsMoknahPublishedPreset.iconVolume;' .
                 'window.mkMpD1IconOverrides.volumeDown=window.atsMoknahPublishedPreset.iconVolume;' .
                 'window.mkMpD1IconOverrides.volumeOff=window.atsMoknahPublishedPreset.iconVolume;' .
-                'window.mkMpD1IconOverrides.volumeMute=window.atsMoknahPublishedPreset.iconVolume;' .
                 'window.mkMpD1IconOverrides.themeDark=window.atsMoknahPublishedPreset.iconTheme;' .
                 'window.mkMpD1IconOverrides.themeLight=window.atsMoknahPublishedPreset.iconTheme;' .
                 'window.mkMpD1IconOverrides.followOn=window.atsMoknahPublishedPreset.iconFollow;' .

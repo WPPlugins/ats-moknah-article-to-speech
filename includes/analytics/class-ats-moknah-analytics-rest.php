@@ -64,12 +64,12 @@ class AtsMoknahAnalyticsRest {
                     'current_time'   => array(
                         'type'              => 'number',
                         'required'          => true,
-                        'sanitize_callback' => 'floatval',
+                        'sanitize_callback' => array( self::class, 'sanitize_rest_float' ),
                     ),
                     'duration'       => array(
                         'type'              => 'number',
                         'required'          => false,
-                        'sanitize_callback' => 'floatval',
+                        'sanitize_callback' => array( self::class, 'sanitize_rest_float' ),
                     ),
                     'track_token'     => array(
                         'type'              => 'string',
@@ -169,6 +169,10 @@ class AtsMoknahAnalyticsRest {
         }
 
         return $event;
+    }
+
+    public static function sanitize_rest_float( $value, \WP_REST_Request $request = null, string $param = '' ): float {
+        return floatval( $value );
     }
 
     private static function sanitize_voice_id( string $voice_id ): string {

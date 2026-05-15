@@ -365,7 +365,282 @@
     justify-content: flex-end;
 }
 
-/* Responsive */
+/* ============================================================
+   HEATMAP
+   ============================================================ */
+
+/* Filter form */
+.ats-heatmap-filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.ats-heatmap-search-control {
+    flex: 1 1 260px;
+    min-width: 220px;
+    position: relative;
+}
+
+/* Search autocomplete wrapper */
+.ats-heatmap-search-wrap {
+    position: relative;
+}
+
+.ats-heatmap-post-input {
+    width: 100%;
+    height: 34px;
+    box-sizing: border-box;
+}
+
+.ats-heatmap-search-results {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    max-height: 260px;
+    overflow-y: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,.12);
+    display: none;
+}
+
+.ats-heatmap-search-results.is-active {
+    display: block;
+}
+
+.ats-heatmap-search-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid #f0f0f1;
+    background: transparent;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #1d2327;
+    line-height: 1.4;
+}
+
+.ats-heatmap-search-item:last-child {
+    border-bottom: 0;
+}
+
+.ats-heatmap-search-item:hover,
+.ats-heatmap-search-item:focus {
+    background: #f0f6fc;
+    color: #2271b1;
+    outline: none;
+}
+
+.ats-heatmap-search-more {
+    display: block;
+    width: 100%;
+    text-align: center;
+    border-top: 1px solid #f0f0f1;
+    background: #f9f9f9;
+    padding: 7px 12px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* Custom dates */
+.ats-heatmap-custom-dates {
+    display: none;
+}
+
+.ats-heatmap-custom-dates.is-active {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ats-custom-range-input {
+    min-width: 190px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    cursor: pointer;
+    background: #fff;
+    font-size: 13px;
+    color: #1d2327;
+    box-sizing: border-box;
+}
+
+.ats-custom-range-input:focus {
+    outline: none;
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+}
+
+.ats-heatmap-submit-wrap {
+    flex-shrink: 0;
+}
+
+/* Notice inline */
+.ats-heatmap-notice {
+    margin: 16px !important;
+}
+
+/* ── Panel ─────────────────────────────────────────────────── */
+.ats-heatmap-panel {
+    border-top: 1px solid #dcdcde;
+}
+
+.ats-heatmap-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 20px 12px;
+    flex-wrap: wrap;
+}
+
+.ats-heatmap-panel-title {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.ats-heatmap-panel-meta {
+    margin: 0;
+    font-size: 12px;
+    color: #646970;
+}
+
+/* Legend */
+.ats-heatmap-legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.ats-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #50575e;
+}
+
+.ats-legend-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.ats-legend-swatch--line {
+    background: linear-gradient(90deg, rgba(34,113,177,0) 0%, rgba(34,113,177,1) 50%, rgba(34,113,177,0) 100%);
+    height: 3px;
+    border-radius: 2px;
+    width: 24px;
+}
+
+/* ── Canvas chart ──────────────────────────────────────────── */
+.ats-heatmap-chart-wrap {
+    position: relative;
+    padding: 8px 20px 12px;
+    background: #f9fafb;
+    border-top: 1px solid #f0f0f1;
+    border-bottom: 1px solid #f0f0f1;
+}
+
+.ats-heatmap-canvas {
+    display: block;
+    width: 100%;
+    cursor: crosshair;
+}
+
+/* Tooltip */
+.ats-heatmap-tooltip {
+    position: absolute;
+    display: none;
+    background: rgba(23, 25, 28, 0.88);
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.5;
+    padding: 6px 10px;
+    border-radius: 5px;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+
+/* ── Stats row ─────────────────────────────────────────────── */
+.ats-heatmap-stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0;
+    border-top: 1px solid #dcdcde;
+}
+
+.ats-heatmap-stat-card {
+    padding: 14px 20px;
+    border-right: 1px solid #dcdcde;
+}
+
+.ats-heatmap-stat-card:last-child {
+    border-right: 0;
+}
+
+.ats-kpi-val--sm {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-top: 4px;
+}
+
+/* ── Empty state ───────────────────────────────────────────── */
+.ats-heatmap-empty-state {
+    padding: 60px 24px;
+    text-align: center;
+    color: #8c8f94;
+}
+
+.ats-heatmap-empty-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 48px;
+    color: #d0d4d8;
+    display: block;
+    margin: 0 auto 16px;
+}
+
+.ats-heatmap-empty-state h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #50575e;
+}
+
+.ats-heatmap-empty-state p {
+    margin: 0 auto;
+    max-width: 480px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ── Tabs ──────────────────────────────────────────────────── */
+.ats-moknah-tabs {
+    margin: 8px 0 0;
+    border-bottom: 1px solid #c3c4c7;
+    display: flex;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
 @media screen and (max-width: 960px) {
     .ats-page-header {
         flex-direction: column;
@@ -393,5 +668,35 @@
 
     .ats-num {
         text-align: left !important;
+    }
+
+    .ats-heatmap-filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ats-heatmap-search-control {
+        min-width: 0;
+    }
+
+    .ats-heatmap-panel-header {
+        flex-direction: column;
+    }
+
+    .ats-heatmap-legend {
+        gap: 10px;
+    }
+
+    .ats-heatmap-stats-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ats-heatmap-stat-card:nth-child(2) {
+        border-right: 0;
+    }
+
+    .ats-heatmap-stat-card:nth-child(3),
+    .ats-heatmap-stat-card:nth-child(4) {
+        border-top: 1px solid #dcdcde;
     }
 }

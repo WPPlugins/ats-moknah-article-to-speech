@@ -11,6 +11,7 @@ class AtsMoknahAnalyticsAdmin
         add_action('admin_menu', [self::class, 'menu']);
         add_action('admin_enqueue_scripts', [self::class, 'enqueue_admin_assets']);
         add_action('admin_post_atsmoknah_export_csv', [self::class, 'export_csv']);
+        add_action('wp_ajax_ats_moknah_heatmap_search_posts', [self::class, 'ajax_search_heatmap_posts']);
     }
 
     public static function menu(): void
@@ -59,6 +60,18 @@ class AtsMoknahAnalyticsAdmin
             true
         );
         wp_enqueue_script('ats-moknah-admin-analytics', ATS_MOKNAH_URL . 'assets/js/admin-analytics.js', ['ats-moknah-flatpickr'], $js_ver, true);
+
+        wp_localize_script('ats-moknah-admin-analytics', 'atsMoknahAnalyticsAdmin', [
+            'ajaxUrl' => admin_url('admin-ajax.php'),
+            'heatmapSearchNonce' => wp_create_nonce('ats_moknah_heatmap_search_posts'),
+            'i18n' => [
+                'searchPlaceholder' => __('Search posts by title…', 'ats-moknah-article-to-speech'),
+                'searchHint' => __('Type at least 2 characters to search any post.', 'ats-moknah-article-to-speech'),
+                'searching' => __('Searching…', 'ats-moknah-article-to-speech'),
+                'noResults' => __('No posts found.', 'ats-moknah-article-to-speech'),
+                'loadMore' => __('Load more results', 'ats-moknah-article-to-speech'),
+            ],
+        ]);
     }
 
     private static function normalize_group_by($raw): string
@@ -463,43 +476,70 @@ class AtsMoknahAnalyticsAdmin
             $params[] = $date_end;
         }
 
-        // Get heatmap data
+        $cache_key = 'ats_moknah_heatmap_' . md5(wp_json_encode([$post_id, $range, $date_start, $date_end]));
+        $cached = get_transient($cache_key);
+        if (is_array($cached)) {
+            return $cached;
+        }
+
         // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-        $heatmap_rows = $wpdb->get_results($wpdb->prepare(
-            "SELECT h.time_bucket, SUM(h.visitor_count) AS listener_count
+        $duration = (int) $wpdb->get_var($wpdb->prepare(
+            "SELECT MAX(h.time_bucket)
              FROM {$heatmap_table} h
-             {$where}
-             GROUP BY h.time_bucket
-             ORDER BY h.time_bucket ASC",
+             {$where}",
             $params
         ));
+        $duration = max(0, $duration + AtsMoknahAnalyticsDb::HEATMAP_BUCKET_SIZE);
 
-        // Get post duration from audio file
-        $audio_url = get_post_meta($post_id, '_ats_moknah_audio_url', true);
-        $duration = 0;
-        if (!empty($audio_url)) {
-            // Try to read ID3 or just approximate based on file
-            // For now, we'll estimate based on max listening position
+        $max_points = 240;
+        $native_bucket = max(1, (int) AtsMoknahAnalyticsDb::HEATMAP_BUCKET_SIZE);
+        $target_bucket = $native_bucket;
+
+        if ($duration > 0) {
+            $target_bucket = (int) ceil($duration / $max_points);
+            $target_bucket = max($native_bucket, $target_bucket);
+            if ($target_bucket % $native_bucket !== 0) {
+                $target_bucket = (int) (ceil($target_bucket / $native_bucket) * $native_bucket);
+            }
         }
+
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        $heatmap_rows = $wpdb->get_results($wpdb->prepare(
+            "SELECT FLOOR(h.time_bucket / %d) * %d AS time_bucket, SUM(h.visitor_count) AS listener_count
+             FROM {$heatmap_table} h
+             {$where}
+             GROUP BY FLOOR(h.time_bucket / %d)
+             ORDER BY time_bucket ASC",
+            array_merge([$target_bucket, $target_bucket], $params, [$target_bucket])
+        ));
 
         $heatmap_data = [];
         $max_listeners = 0;
         if (!empty($heatmap_rows)) {
             foreach ($heatmap_rows as $row) {
-                $heatmap_data[(int)$row->time_bucket] = (int)$row->listener_count;
-                $max_listeners = max($max_listeners, (int)$row->listener_count);
-                $duration = max($duration, (int)$row->time_bucket + 5);
+                $bucket = max(0, (int) $row->time_bucket);
+                $listeners = (int) $row->listener_count;
+                $heatmap_data[$bucket] = $listeners;
+                $max_listeners = max($max_listeners, $listeners);
+                $duration = max($duration, $bucket + $target_bucket);
             }
         }
 
-        return [
+        $result = [
             'post_id' => $post_id,
             'heatmap' => $heatmap_data,
             'max_listeners' => $max_listeners,
             'duration' => $duration,
             'date_start' => $date_start,
             'date_end' => $date_end,
+            'bucket_size' => $target_bucket,
+            'points' => count($heatmap_data),
+            'is_aggregated' => $target_bucket > $native_bucket,
         ];
+
+        set_transient($cache_key, $result, 300);
+
+        return $result;
     }
 
     public static function render_page(): void
@@ -528,14 +568,18 @@ class AtsMoknahAnalyticsAdmin
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             $post_id = isset($_GET['post_id']) ? absint(wp_unslash($_GET['post_id'])) : 0;
             
-            // Get all posts for dropdown
-            $report = self::fetch_report_data($search, 'all', '', '', 'post', 1000, 0, false);
-            $rows = $report['rows'];
-            
+            $selected_post_title = '';
+            if ($post_id > 0) {
+                $selected_post_title = get_the_title($post_id);
+                if ($selected_post_title === '') {
+                    $selected_post_title = sprintf(__('(no title) #%d', 'ats-moknah-article-to-speech'), $post_id);
+                }
+            }
+
             $heatmap_data = [];
             if ($post_id > 0) {
                 $heatmap_data = self::fetch_heatmap_data($post_id, $range, $from, $to);
-                $heatmap_data['post_title'] = get_the_title($post_id);
+                $heatmap_data['post_title'] = $selected_post_title;
             }
             
             include dirname(__DIR__, 2) . '/views/views-ats-moknah-admin-heatmap.php';
@@ -556,6 +600,64 @@ class AtsMoknahAnalyticsAdmin
             $show_segment_unique_visitors = self::should_show_segment_unique_visitors($group_by);
             include dirname(__DIR__, 2) . '/views/views-ats-moknah-admin-analytics.php';
         }
+    }
+
+    public static function ajax_search_heatmap_posts(): void
+    {
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(['message' => __('You do not have permission.', 'ats-moknah-article-to-speech')], 403);
+        }
+
+        check_ajax_referer('ats_moknah_heatmap_search_posts', 'nonce');
+
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $query = sanitize_text_field(wp_unslash($_GET['q'] ?? ''));
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $page = max(1, absint(wp_unslash($_GET['page'] ?? 1)));
+        $per_page = 20;
+        $offset = ($page - 1) * $per_page;
+
+        $args = [
+            'post_type' => 'post',
+            'post_status' => 'publish',
+            's' => $query,
+            'posts_per_page' => $per_page + 1,
+            'offset' => $offset,
+            'orderby' => 'date',
+            'order' => 'DESC',
+            'no_found_rows' => true,
+            'ignore_sticky_posts' => true,
+            'fields' => 'ids',
+        ];
+
+        if (mb_strlen($query) < 2) {
+            $args['s'] = '';
+        }
+
+        $query_posts = new WP_Query($args);
+        $ids = is_array($query_posts->posts) ? $query_posts->posts : [];
+        $has_more = count($ids) > $per_page;
+        if ($has_more) {
+            $ids = array_slice($ids, 0, $per_page);
+        }
+
+        $results = [];
+        foreach ($ids as $id) {
+            $title = get_the_title((int) $id);
+            if ($title === '') {
+                $title = sprintf(__('(no title) #%d', 'ats-moknah-article-to-speech'), (int) $id);
+            }
+            $results[] = [
+                'id' => (int) $id,
+                'text' => $title,
+            ];
+        }
+
+        wp_send_json_success([
+            'results' => $results,
+            'has_more' => $has_more,
+            'page' => $page,
+        ]);
     }
 
     public static function export_csv(): void

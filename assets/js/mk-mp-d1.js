@@ -340,6 +340,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			? `<i class="${iconClass('play', 'fas fa-play')}"></i>`
 			: `<i class="${iconClass('pause', 'fas fa-pause')}"></i>`;
 		mkMpD1PlayPauseButton.innerHTML = icon;
+		mkMpD1.classList.toggle('mk-mp-is-playing', !mkMpD1Audio.paused); // styling hook for presets
 		mkMpD1PlayPauseButton.setAttribute('aria-label', mkMpD1Audio.paused ? mkMpD1PlayLabel : mkMpD1PauseLabel);
 		if (mkMpD1CarPlayPause) {
 			mkMpD1CarPlayPause.innerHTML = icon;

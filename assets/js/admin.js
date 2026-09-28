@@ -178,6 +178,55 @@
 		}
 
 		// -------------------------
+		// Inline error card (mirrors the PHP markup)
+		// -------------------------
+		function describeError(raw) {
+			const r = String(raw || '').toLowerCase();
+			const rules = [
+				[['credit', 'balance', 'insufficient', 'quota', 'limit exceeded', '402'], __('Not enough credits', 'ats-moknah-article-to-speech'), __('Your Moknah balance is too low for this article. Top up, then try again.', 'ats-moknah-article-to-speech')],
+				[['api key', 'apikey', 'unauthor', 'forbidden', 'invalid key', '401'], __('API key rejected', 'ats-moknah-article-to-speech'), __('Moknah did not accept your API key. Check it in settings.', 'ats-moknah-article-to-speech')],
+				[['permission denied', 'refresh the page', '403', 'nonce'], __('Session expired', 'ats-moknah-article-to-speech'), __('Refresh the page and try again.', 'ats-moknah-article-to-speech')],
+				[['timeout', 'timed out'], __('Generation timed out', 'ats-moknah-article-to-speech'), __('Moknah did not finish within 5 minutes. This is usually temporary — try again.', 'ats-moknah-article-to-speech')],
+				[['no connection', 'network', 'curl', 'connection'], __('Could not reach Moknah', 'ats-moknah-article-to-speech'), __('Check your internet connection and try again.', 'ats-moknah-article-to-speech')],
+				[['server error', '500'], __('Server error', 'ats-moknah-article-to-speech'), __('Your site returned an error. Try again in a moment.', 'ats-moknah-article-to-speech')],
+				[['in progress', 'queued', 'please wait'], __('Already generating', 'ats-moknah-article-to-speech'), __('A generation is already running for this post. Wait for it to finish.', 'ats-moknah-article-to-speech')]
+			];
+			for (const [needles, title, hint] of rules) {
+				if (needles.some(n => r.includes(n))) return { title, hint };
+			}
+			return {
+				title: __('Audio generation failed', 'ats-moknah-article-to-speech'),
+				hint: __('Try again. If it keeps failing, send the details below to sales@moknah.io.', 'ats-moknah-article-to-speech')
+			};
+		}
+
+		function renderErrorCard(raw) {
+			const info = describeError(raw);
+			const $card = $('<div class="ats-mb-error ats-mb-error--new" role="alert"></div>');
+			const $head = $('<div class="ats-mb-error-head"></div>')
+				.append('<span class="ats-mb-error-icon dashicons dashicons-warning" aria-hidden="true"></span>');
+			const $text = $('<div class="ats-mb-error-text"></div>')
+				.append($('<strong class="ats-mb-error-title"></strong>').text(info.title))
+				.append($('<span class="ats-mb-error-hint"></span>').text(info.hint));
+			$head.append($text);
+			const $details = $('<details class="ats-mb-error-details"></details>')
+				.append($('<summary></summary>').text(__('Technical details', 'ats-moknah-article-to-speech')))
+				.append($('<code></code>').text(String(raw || '')));
+			$card.append($head, $details);
+			$('#ats-mb-error-slot').empty().append($card);
+
+			$('#ats-mb-pill')
+				.attr('class', 'ats-mb-pill ats-mb-pill--failed')
+				.empty()
+				.append('<span class="dashicons dashicons-warning" aria-hidden="true"></span>')
+				.append(document.createTextNode(' ' + __('Failed', 'ats-moknah-article-to-speech')));
+		}
+
+		function clearErrorCard() {
+			$('#ats-mb-error-slot').empty();
+		}
+
+		// -------------------------
 		// UI Helpers
 		// -------------------------
 		function lockInterface(buttonText) {
@@ -255,7 +304,8 @@
 							if (countdownInterval) clearInterval(countdownInterval);
 
 							const details = response.data.details || 'Unknown error';
-							showToast('Generation Failed: ' + details, 'error', 6000);
+							renderErrorCard(details);
+							showToast(describeError(details).title, 'error', 5000);
 							unlockInterface('Regenerate Audio');
 
 							setTimeout(function() {
@@ -271,7 +321,7 @@
 		}
 
 		// Check if page loaded in processing state
-		if (generateBtn.text().trim() === 'Processing...') {
+		if (String(generateBtn.data('locked')) === '1' || generateBtn.text().trim() === 'Processing...') {
 			pollInterval = setInterval(checkAudioStatus, POLL_INTERVAL);
 			checkAudioStatus(); // Immediate check
 		}
@@ -312,6 +362,7 @@
 					'Yes, Generate Audio',
 					function() {
 						$btn.prop('disabled', true);
+						clearErrorCard();
 						lockInterface('Starting...');
 
 						$.ajax({
@@ -359,8 +410,9 @@
 							if (pollInterval) clearInterval(pollInterval);
 							if (countdownInterval) clearInterval(countdownInterval);
 
-							showToast(message, 'error', 5000);
-							unlockInterface(originalText);
+							renderErrorCard(message);
+							showToast(describeError(message).title, 'error', 4000);
+							unlockInterface(__('Try Again', 'ats-moknah-article-to-speech'));
 							$btn.prop('disabled', false);
 						}
 					},

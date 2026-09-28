@@ -199,8 +199,8 @@ class AtsMoknahAnalyticsAdmin
         $total_unique_visits = 0;
 
         if ($group_by === 'post') {
-            $where = "WHERE p.post_type = %s AND p.post_status <> %s";
-            $params = ['post', 'trash'];
+            $where = "WHERE p.post_type <> %s AND p.post_status <> %s";
+            $params = ['revision', 'trash'];
             if ($search !== '') {
                 $where .= " AND p.post_title LIKE %s";
                 $params[] = '%' . $wpdb->esc_like($search) . '%';
@@ -255,8 +255,8 @@ class AtsMoknahAnalyticsAdmin
                     $params_daily
                 ));
 
-                $where_unique = "WHERE p.post_type = %s AND p.post_status <> %s AND u.day BETWEEN %s AND %s";
-                $params_unique = ['post', 'trash', $date_start, $date_end];
+                $where_unique = "WHERE p.post_type <> %s AND p.post_status <> %s AND u.day BETWEEN %s AND %s";
+                $params_unique = ['revision', 'trash', $date_start, $date_end];
                 if ($search !== '') {
                     $where_unique .= " AND p.post_title LIKE %s";
                     $params_unique[] = '%' . $wpdb->esc_like($search) . '%';
@@ -302,8 +302,8 @@ class AtsMoknahAnalyticsAdmin
                     $params
                 ));
 
-                $where_unique = "WHERE p.post_type = %s AND p.post_status <> %s";
-                $params_unique = ['post', 'trash'];
+                $where_unique = "WHERE p.post_type <> %s AND p.post_status <> %s";
+                $params_unique = ['revision', 'trash'];
                 if ($search !== '') {
                     $where_unique .= " AND p.post_title LIKE %s";
                     $params_unique[] = '%' . $wpdb->esc_like($search) . '%';
@@ -341,8 +341,8 @@ class AtsMoknahAnalyticsAdmin
             $group_field_d = self::get_dimension_field($group_by, 'd');
             $group_field_u = self::get_dimension_field($group_by, 'u');
 
-            $where_d = "WHERE p.post_type = %s AND p.post_status <> %s";
-            $params_d = ['post', 'trash'];
+            $where_d = "WHERE p.post_type <> %s AND p.post_status <> %s";
+            $params_d = ['revision', 'trash'];
             if ($date_start && $date_end) {
                 $where_d .= " AND d.day BETWEEN %s AND %s";
                 $params_d[] = $date_start;
@@ -398,8 +398,8 @@ class AtsMoknahAnalyticsAdmin
                 $params_d
             ));
 
-            $where_u = "WHERE p.post_type = %s AND p.post_status <> %s";
-            $params_u = ['post', 'trash'];
+            $where_u = "WHERE p.post_type <> %s AND p.post_status <> %s";
+            $params_u = ['revision', 'trash'];
             if ($date_start && $date_end) {
                 $where_u .= " AND u.day BETWEEN %s AND %s";
                 $params_u[] = $date_start;
@@ -618,7 +618,7 @@ class AtsMoknahAnalyticsAdmin
         $offset = ($page - 1) * $per_page;
 
         $args = [
-            'post_type' => 'post',
+            'post_type' => \AtsMoknahPlugin\Admin::getEnabledPostTypes() ?: ['post'],
             'post_status' => 'publish',
             's' => $query,
             'posts_per_page' => $per_page + 1,

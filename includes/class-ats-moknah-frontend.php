@@ -134,7 +134,7 @@ class AtsMoknahFrontend
             : [['column' => 'post_date', 'after' => $current_post->post_date, 'inclusive' => false]];
 
         $query = new \WP_Query([
-            'post_type' => 'post',
+            'post_type' => $current_post->post_type,
             'post_status' => 'publish',
             'posts_per_page' => 1,
             'post__not_in' => [(int)$current_post->ID],
@@ -170,6 +170,20 @@ class AtsMoknahFrontend
         return $post_id > 0 ? (string)get_permalink($post_id) : '';
     }
 
+    /** Guard so the player is rendered only once per request . */
+    private static bool $player_rendered = false;
+
+    private static function get_enabled_post_types(): array
+    {
+        return \AtsMoknahPlugin\Admin::getEnabledPostTypes();
+    }
+
+    private static function is_enabled_singular(): bool
+    {
+        $types = self::get_enabled_post_types();
+        return !empty($types) && is_singular($types);
+    }
+
     public static function init()
     {
         add_action('wp_enqueue_scripts', [__CLASS__, 'enqueue_assets']);
@@ -185,7 +199,7 @@ class AtsMoknahFrontend
 
     public static function enqueue_assets()
     {
-        if (!is_singular('post')) return;
+        if (!self::is_enabled_singular()) return;
 
         global $post;
         if (!$post) return;
@@ -203,15 +217,26 @@ class AtsMoknahFrontend
             '1.0'
         );
 
-        // Plugin CSS
-        wp_enqueue_style(
-            'mk-mp-d1',
-            ATS_MOKNAH_URL . 'assets/css/mk-mp-d1.css',
-            [],
-            filemtime(ATS_MOKNAH_PATH . 'assets/css/mk-mp-d1.css')
-        );
-
         $published_preset = self::get_published_player_preset();
+
+        // Plugin CSS — or the site owner's edited copy of it (Player Design → Custom CSS → Player stylesheet).
+        $base_css = \AtsMoknahPlugin\PlayerDesignAdmin::sanitizeCustomCss(
+            (string)($published_preset['baseCss'] ?? ''),
+            \AtsMoknahPlugin\PlayerDesignAdmin::BASE_CSS_MAX
+        );
+        if ($base_css !== '') {
+            wp_register_style('mk-mp-d1', false, [], null);
+            wp_enqueue_style('mk-mp-d1');
+            wp_add_inline_style('mk-mp-d1', "/* ATS Moknah: edited player stylesheet */\n" . $base_css);
+        } else {
+            wp_enqueue_style(
+                'mk-mp-d1',
+                ATS_MOKNAH_URL . 'assets/css/mk-mp-d1.css',
+                [],
+                filemtime(ATS_MOKNAH_PATH . 'assets/css/mk-mp-d1.css')
+            );
+        }
+
         if (!empty($published_preset)) {
             $background_image_dark = !empty($published_preset['bgImageDarkUrl'])
                 ? $published_preset['bgImageDarkUrl']
@@ -231,6 +256,11 @@ class AtsMoknahFrontend
                 '--mk-mp-d1-bg-image:url("' . esc_url_raw($background_image_dark) . '");' .
             '}';
             wp_add_inline_style('mk-mp-d1', $inline_css);
+
+            $custom_css = \AtsMoknahPlugin\PlayerDesignAdmin::sanitizeCustomCss((string)($published_preset['customCss'] ?? ''));
+            if ($custom_css !== '') {
+                wp_add_inline_style('mk-mp-d1', "/* ATS Moknah: custom player CSS */\n" . $custom_css);
+            }
         }
 
         // Scripts
@@ -249,6 +279,16 @@ class AtsMoknahFrontend
             filemtime(ATS_MOKNAH_PATH . 'assets/js/mk-mp-d1.js'),
             true
         );
+
+        // Custom element position: move the player next to the chosen element.
+        // Footer scripts run after the whole body is parsed, so the target exists anywhere on the page.
+        wp_add_inline_script('mk-mp-d1', '(function(){'
+            . 'var w=document.querySelector(".mk-mp-player-wrapper[data-ats-target]");if(!w){return;}'
+            . 'var t=null;try{t=document.querySelector(w.getAttribute("data-ats-target"));}catch(e){}'
+            . 'if(t&&t.parentNode&&!w.contains(t)){t.parentNode.insertBefore(w,w.getAttribute("data-ats-where")==="before"?t:t.nextSibling);}'
+            . 'else if(window.console){console.warn("[ATS Moknah] Player target not found:",w.getAttribute("data-ats-target"));}'
+            . 'w.style.display="";'
+            . '})();', 'before');
 
         if (!empty($published_preset)) {
             $preset_json = wp_json_encode($published_preset, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
@@ -376,25 +416,50 @@ class AtsMoknahFrontend
 
     public static function add_audio_player($content)
     {
-        if (is_admin() || !is_singular('post') || !is_main_query()) return $content;
-        global $post;
-        if (!$post) return $content;
+        if (is_admin() || !self::is_enabled_singular() || !is_main_query()) return $content;
+        // Only inject into the main post's content (not related-post excerpts, etc.).
+        if ((int)get_the_ID() !== (int)get_queried_object_id()) return $content;
+        if (self::$player_rendered) return $content;
+
+        $post_type = (string)get_post_type();
+        $position = \AtsMoknahPlugin\Admin::getPlayerPosition($post_type);
+
+        $target = '';
+        if (\AtsMoknahPlugin\Admin::positionNeedsSelector($position)) {
+            $target = \AtsMoknahPlugin\Admin::getPlayerSelector($post_type);
+        }
+
+        $wrapped = self::get_player_markup($target, $position === 'before_element' ? 'before' : 'after');
+        if ($wrapped === '') return $content;
+        self::$player_rendered = true;
+
+        if ($position === 'after_content') {
+            return $content . "\n" . $wrapped;
+        }
+        // Top of content, and the fallback spot for element positions
+        // (the frontend script moves it next to the custom element).
+        return $wrapped . $content;
+    }
+
+    /**
+     * Builds the wrapped player HTML for the current queried post, or '' when unavailable.
+     */
+    private static function get_player_markup(string $target_selector = '', string $where = 'after'): string
+    {
+        $post = get_queried_object();
+        if (!$post instanceof \WP_Post) return '';
+        if (!\AtsMoknahPlugin\Admin::isPostTypeEnabled((string)$post->post_type)) return '';
 
         $enabled = get_post_meta($post->ID, '_ats_moknah_enabled', true);
-        if ($enabled !== '1') return $content;
+        if ($enabled !== '1') return '';
 
         $audio_url = get_post_meta($post->ID, '_ats_moknah_audio_url', true);
-        if (empty($audio_url)) return $content;
+        if (empty($audio_url)) return '';
 
-        $post_id = get_the_ID();
-
-        // Get dynamic audio URL from post meta (or generate from post ID)
-        $audio_url = get_post_meta($post_id, '_ats_moknah_audio_url', true);
-        $post = get_post($post_id);
         $article_title = $post->post_title;
         $template_path = ATS_MOKNAH_PATH . 'templates/mk-mp-player-template.html';
         $template = file_exists($template_path) ? (string)file_get_contents($template_path) : '';
-        if ($template === '') return $content;
+        if ($template === '') return '';
 
         $published_preset = self::get_published_player_preset();
         $listen_label = self::resolve_player_message($published_preset);
@@ -463,14 +528,17 @@ class AtsMoknahFrontend
          );
         $player_html = wp_kses($player_html, self::allowed_player_html());
 
-        // Insert after featured image
-        if (preg_match('/(<span class="byline">.*?<\/span>)/i', $content, $matches)) {
-            $content = str_replace($matches[1], $matches[1] . "\n<div class='mk-mp-player-wrapper'>\n{$player_html}\n</div>\n", $content);
-        } else {
-            $content = "<div class='mk-mp-player-wrapper'>\n{$player_html}\n</div>\n" . $content;
+        if ($target_selector !== '') {
+            // Hidden until the mover script places it (avoids a jump); the script un-hides it
+            // in place if the selector matches nothing.
+            return sprintf(
+                "<div class='mk-mp-player-wrapper' data-ats-target='%s' data-ats-where='%s' style='display:none'>\n%s\n</div>\n",
+                esc_attr($target_selector),
+                $where === 'before' ? 'before' : 'after',
+                $player_html
+            );
         }
-        return $content;
-
+        return "<div class='mk-mp-player-wrapper'>\n{$player_html}\n</div>\n";
     }
 
      private static function allowed_player_html(): array

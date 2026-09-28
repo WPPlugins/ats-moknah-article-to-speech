@@ -2,9 +2,9 @@
 Contributors: moknah
 Tags: text-to-speech, tts, accessibility, audio, ai-voice
 Requires at least: 5.8
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.3.2
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,9 +28,14 @@ Now featuring a robust **Audio Analytics Dashboard**, you can track exactly how 
 * 📊 **Advanced Audio Analytics** - Track impressions, plays, completion rates, and listen times
 * 📈 **Exportable Reports** - Generate structured, business-ready CSV reports with date filtering
 * ⚙️ **Per-Post Control** - Enable/disable speech generation for individual posts
+* 🗂️ **Any Post Type** - Enable ATS for posts, pages, and custom post types
+* 📍 **Player Position per Post Type** - Top or bottom of content, or before/after any element (CSS selector)
 * 🤖 **AI Preprocessing** - Clean and optimize text for better speech quality
 * 🔐 **Secure API Integration** - Uses the Moknah TTS API for reliable voice generation
-* 🎨 **Frontend Display** - Automatically displays audio player on enabled posts
+* 🎨 **Player Design Studio** - Live preview, colors, icons, presets, and publish site-wide
+* ✨ **Pro Player Presets** - Aurora Card, Waveform, Editorial, Vinyl, and Island layouts
+* 🧩 **Custom CSS** - Add your own CSS, or edit the player's full built-in stylesheet
+* 🚗 **Car Mode** - Large-button, distraction-free listening mode
 * 📧 **Email Notifications** - Get notified when audio generation is complete
 
 = How It Works =
@@ -129,7 +134,7 @@ Yes! Each post can be configured with its own voice, language, and dialect setti
 
 = Does it work with all post types? =
 
-The plugin is designed for standard WordPress posts. Custom post type support may vary.
+Yes. In **Settings → ATS Moknah → Display Settings**, choose which public post types (posts, pages, custom post types) get ATS. You can also choose the player position for each post type: top of content, bottom of content, or before/after any element you choose by CSS selector (e.g. `.entry-meta`).
 
 = Can I use this on multiple sites? =
 
@@ -137,17 +142,38 @@ API key usage terms depend on your agreement with Moknah. Contact sales@moknah.i
 
 = How do I enable speech for a post? =
 
-1. Create or edit a post
-2. Locate the **ATS Moknah** meta box in the post editor
-3. Check the option to **Enable Speech Generation**
-4. Enable **AI Preprocessing** if desired
-5. Select your preferred **voice**
-6. Click **Generate Audio**
+1. Create or edit a post (or any enabled post type)
+2. Find the **ATS Options** box in the editor sidebar
+3. Turn on **Enable Text-to-Speech**
+4. Turn on **AI preprocessing** if desired
+5. Select your preferred **voice** and listen to the preview
+6. Save your edits, then click **Generate Audio**
 7. You'll be notified by email when the audio is ready (if enabled in settings)
 
 = Can I customize the audio player design? =
 
-Yes, the frontend display can be customized through CSS and WordPress hooks.
+Yes. Go to **ATS Moknah → Player Design**:
+
+* Change colors (dark and light themes), texts, icons, default states, and Car Mode options with a live preview.
+* Start from a built-in preset, including the **Pro** presets (Aurora Card, Waveform, Editorial, Vinyl, Island).
+* Open **Custom CSS**:
+  * **Additional CSS** – add your own rules on top of the player styles. One-click buttons insert selectors for common parts of the player.
+  * **Player stylesheet** – click **Customize stylesheet** to edit or remove any built-in rule. Your copy replaces the plugin's stylesheet after you publish; **Reset to default** restores it.
+* Save your design as a preset, then **Publish** to apply it on your site.
+
+Tip: start rules with `#mk-mp-d1` so they only affect the player. While the player is playing, it has the class `mk-mp-is-playing`.
+
+= Where do I put the player on the page? =
+
+In **Settings → ATS Moknah → Display Settings**, each enabled post type has its own position:
+
+* **Top of content** (default)
+* **Bottom of content**
+* **Before a custom element** / **After a custom element** – enter a CSS selector such as `.entry-meta`, `#post-title` or `.wp-block-post-featured-image`. The first match on the page is used. If nothing matches, the player shows at the top of the content.
+
+= What happens when audio generation fails? =
+
+The ATS Options box shows a clear error card: what went wrong (for example not enough credits, API key rejected, timed out, could not reach Moknah), what to do next, and the technical details. Existing audio stays live on the post, and you can click **Try Again**.
 
 = Is there a limit on article length? =
 
@@ -176,6 +202,20 @@ Audio generation time depends on article length and API load. You'll receive an 
 5. Frontend audio player (playback state) - Demonstrates active playback controls and highlighting context
 
 == Changelog ==
+
+= 1.4.0 =
+* Added support for pages and custom post types – choose which post types get ATS in Display Settings.
+* Added player position per post type: top of content, bottom of content, or before/after a custom element (CSS selector).
+* Redesigned the ATS Options box in the post editor: status badge, clearer toggles, voice preview, generated audio section, and current player position.
+* Added clear, actionable error messages for failed generations (credits, API key, timeout, connection, callback, and more) with technical details.
+* Added Custom CSS to Player Design, with a code editor, live preview, and one-click selector buttons.
+* Added "Player stylesheet" editing: customize or remove any built-in player style, with reset to default and a notice when a plugin update changes the default stylesheet.
+* Added five Pro player presets: Aurora Card, Waveform, Editorial, Vinyl, and Island.
+* Added the `mk-mp-is-playing` class on the player while audio is playing, for styling.
+* Analytics now include all post types; heatmap post search covers enabled post types.
+* Added filters: `ats_moknah_enabled_post_types`, `ats_moknah_player_position`, `ats_moknah_player_selector`.
+* Fixed the "Generate Audio" button being invisible in the block editor.
+* Removed the "After byline" position; existing sites now use "Top of content" (use "After a custom element" with `.byline` for the old behavior).
 
 = 1.3.2 =
 * Redesigned Listen Heatmap with a canvas-based chart featuring Y-axis, X-axis time labels, hover tooltip, and a retention curve line.
@@ -228,6 +268,9 @@ Audio generation time depends on article length and API load. You'll receive an 
 * Frontend audio player integration
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Custom post types, per-type player position (including custom CSS selectors), a redesigned post editor box with clear error messages, Custom CSS and stylesheet editing, and five new Pro player presets. Note: "After byline" was replaced by "Top of content" – set "After a custom element" with `.byline` to keep the old placement.
 
 = 1.3.2 =
 Bug fix and enhancement release: Redesigned heatmap analytics with canvas chart, fixed mute icon display, and fixed Car Mode autoplay running outside of Car Mode.

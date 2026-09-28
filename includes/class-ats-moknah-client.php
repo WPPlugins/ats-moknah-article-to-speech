@@ -23,7 +23,7 @@ class MoknahClient {
         string $articleId,
         string $voiceId,
         string $callbackURL,
-        string $preprocessType = "2", # 1: default, 2: AI enhanced ( AI enhanced not working correct now, so use 1 for testing )
+        string $preprocessType = "2", # 1: default, 2: AI enhanced ( AI enhanced not working correctly now, so use 1 for testing)
         bool $regenerate = false
     ): string {
         $payload = [

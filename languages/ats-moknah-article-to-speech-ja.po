@@ -1,0 +1,2521 @@
+# Copyright (C) 2026 Moknah.io
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: ATS Moknah 1.4.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ats-moknah-"
+"article-to-speech\n"
+"POT-Creation-Date: 2026-10-04T17:19:10+00:00\n"
+"PO-Revision-Date: 2026-10-04 16:10+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: ats-moknah-article-to-speech\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: ats-moknah.php
+msgid "ATS Moknah – Text to Speech, AI Voice & Audio Player"
+msgstr "ATS Moknah – テキスト読み上げ・AI 音声・オーディオプレーヤー"
+
+#. Plugin URI of the plugin
+#: ats-moknah.php
+msgid "https://github.com/Moknahio/Moknah-ATS"
+msgstr "https://github.com/Moknahio/Moknah-ATS"
+
+#. Description of the plugin
+#: ats-moknah.php
+msgid ""
+"Turn posts into natural AI voice audio. Text to speech in Arabic, English "
+"and more, with an audio player, word highlighting and listener analytics."
+msgstr ""
+"投稿を自然な AI 音声に変換します。アラビア語・英語などに対応したテキスト読み"
+"上げに、オーディオプレーヤー、単語ハイライト、リスナー分析機能を備えていま"
+"す。"
+
+#. Author of the plugin
+#: ats-moknah.php includes/class-ats-moknah-frontend.php:522
+#: includes/class-ats-moknah-player-design-admin.php:568
+msgid "Moknah.io"
+msgstr "Moknah.io"
+
+#. Author URI of the plugin
+#: ats-moknah.php
+msgid "https://moknah.io/"
+msgstr "https://moknah.io/"
+
+#: ats-moknah.php:60
+msgid ""
+"ATS Moknah sends post content to the Moknah TTS API to generate audio files."
+msgstr ""
+"ATS Moknah は音声ファイルを生成するため、投稿コンテンツを Moknah TTS API に送"
+"信します。"
+
+#: ats-moknah.php:61
+msgid ""
+"The analytics module stores playback events and aggregated totals in your "
+"WordPress database."
+msgstr ""
+"分析モジュールは再生イベントと集計値を WordPress データベースに保存します。"
+
+#: ats-moknah.php:62
+msgid ""
+"For abuse prevention and deduplication, ATS Moknah stores a salted visitor "
+"hash, a salted IP hash, an anonymized IP value, and a truncated user-agent "
+"string. An anonymous first-party cookie (ats_vid) may be set for visitor "
+"deduplication."
+msgstr ""
+"不正利用の防止と重複排除のため、ATS Moknah はソルト付き訪問者ハッシュ、ソルト"
+"付き IP ハッシュ、匿名化された IP 値、切り詰めたユーザーエージェント文字列を"
+"保存します。訪問者の重複排除のため、匿名のファーストパーティ Cookie "
+"(ats_vid) が設定される場合があります。"
+
+#: ats-moknah.php:63
+msgid ""
+"Analytics data retention is controlled by your site policy; a common "
+"retention window is 30 to 90 days for raw event data."
+msgstr ""
+"分析データの保存期間はサイトのポリシーによって決まります。生のイベントデータ"
+"の一般的な保存期間は30日から90日です。"
+
+#: ats-moknah.php:64
+msgid ""
+"When GeoIP headers are unavailable, ATS Moknah may send the visitor IP to "
+"ipapi.co (third-party geolocation service) to resolve a 2-letter country "
+"code and cache it locally."
+msgstr ""
+"GeoIP ヘッダーが利用できない場合、ATS Moknah は2文字の国コードを取得するため"
+"訪問者の IP を ipapi.co (サードパーティの位置情報サービス) に送信し、結果を"
+"ローカルにキャッシュすることがあります。"
+
+#: ats-moknah.php:65
+msgid ""
+"If an administrator chooses to send feedback from the plugin, the message, "
+"star rating, site URL, plugin/WordPress/PHP versions and (only if allowed) "
+"the administrator's email are emailed to Moknah."
+msgstr ""
+"管理者がプラグインからフィードバックを送信した場合、メッセージ、星評価、サイ"
+"ト URL、プラグイン/WordPress/PHP のバージョン、および（許可した場合のみ）管理"
+"者のメールアドレスが Moknah にメールで送信されます。"
+
+#: ats-moknah.php:66
+msgid ""
+"If listener feedback is enabled, visitors can rate the audio in the player. "
+"Their vote, chosen reasons, optional comment, the voice and device type are "
+"stored in this site's database with a salted visitor hash (no IP address). "
+"Nothing is sent to Moknah."
+msgstr ""
+"リスナーフィードバックを有効にすると、訪問者はプレーヤーで音声を評価できま"
+"す。評価、選択された理由、任意のコメント、ボイスとデバイスの種類は、ソルト付"
+"きの訪問者ハッシュ（IP アドレスは含みません）とともにこのサイトのデータベース"
+"に保存されます。Moknah には何も送信されません。"
+
+#: ats-moknah.php:69 includes/class-ats-moknah-admin.php:46
+#: includes/class-ats-moknah-admin.php:47
+msgid "ATS Moknah"
+msgstr "ATS Moknah"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:21
+#: includes/analytics/class-ats-moknah-analytics-admin.php:22
+msgid "Analytics"
+msgstr "分析"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:68
+msgid "Search posts by title…"
+msgstr "タイトルで投稿を検索…"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:69
+msgid "Type at least 2 characters to search any post."
+msgstr "投稿を検索するには2文字以上入力してください。"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:70
+msgid "Searching…"
+msgstr "検索中…"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:71
+msgid "No posts found."
+msgstr "投稿が見つかりません。"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:72
+msgid "Load more results"
+msgstr "さらに結果を読み込む"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:86
+#: includes/class-ats-moknah-admin.php:2885
+#: views/views-ats-moknah-admin-analytics.php:98
+msgid "Voice"
+msgstr "音声"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:89
+#: views/views-ats-moknah-admin-analytics.php:99
+msgid "Country"
+msgstr "国"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:92
+#: includes/class-ats-moknah-feedback.php:851
+#: views/views-ats-moknah-admin-analytics.php:100
+msgid "Device"
+msgstr "デバイス"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:94
+msgid "Post Title"
+msgstr "投稿タイトル"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:100
+msgid ""
+"Voice view counts unique visitors per voice preference: one visitor can be "
+"counted once in each voice they used."
+msgstr ""
+"音声ビューでは音声ごとのユニーク訪問者数を集計します。1人の訪問者は、利用した"
+"各音声で1回ずつカウントされます。"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:103
+msgid ""
+"Country and device views use website-wide unique visitors: each visitor is "
+"counted once in totals for the selected filters."
+msgstr ""
+"国とデバイスのビューではサイト全体のユニーク訪問者数を使用します。各訪問者"
+"は、選択したフィルターの合計で1回だけカウントされます。"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:106
+msgid ""
+"Post view counts unique visitors per post: one visitor is counted once per "
+"post they visited."
+msgstr ""
+"投稿ビューでは投稿ごとのユニーク訪問者数を集計します。1人の訪問者は、訪れた投"
+"稿ごとに1回カウントされます。"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:129
+#: includes/analytics/class-ats-moknah-analytics-admin.php:132
+#: includes/analytics/class-ats-moknah-analytics-admin.php:168
+msgid "Unknown"
+msgstr "不明"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:575
+#: includes/analytics/class-ats-moknah-analytics-admin.php:648
+#, php-format
+msgid "(no title) #%d"
+msgstr "(タイトルなし) #%d"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:608
+#: includes/analytics/class-ats-moknah-analytics-admin.php:666
+msgid "You do not have permission."
+msgstr "権限がありません。"
+
+#: includes/analytics/class-ats-moknah-analytics-db.php:224
+msgid "Invalid table name."
+msgstr "テーブル名が無効です。"
+
+#: includes/class-ats-moknah-admin.php:35
+msgid "Failed to load voices. Please check your API key and try again."
+msgstr ""
+"音声を読み込めませんでした。API キーを確認して、もう一度お試しください。"
+
+#: includes/class-ats-moknah-admin.php:56
+#: includes/class-ats-moknah-admin.php:57
+msgid "Settings"
+msgstr "設定"
+
+#: includes/class-ats-moknah-admin.php:167
+msgid "Top of content (default)"
+msgstr "コンテンツの上部 (デフォルト)"
+
+#: includes/class-ats-moknah-admin.php:168
+msgid "Bottom of content"
+msgstr "コンテンツの下部"
+
+#: includes/class-ats-moknah-admin.php:169
+msgid "Before a custom element"
+msgstr "カスタム要素の前"
+
+#: includes/class-ats-moknah-admin.php:170
+msgid "After a custom element"
+msgstr "カスタム要素の後"
+
+#: includes/class-ats-moknah-admin.php:278
+#: includes/class-ats-moknah-admin.php:282
+msgid "ATS Moknah:"
+msgstr "ATS Moknah:"
+
+#: includes/class-ats-moknah-admin.php:300
+msgid "Security verification failed. Please refresh the page and try again."
+msgstr ""
+"セキュリティ確認に失敗しました。ページを再読み込みして、もう一度お試しくださ"
+"い。"
+
+#: includes/class-ats-moknah-admin.php:305
+msgid "Invalid post ID provided."
+msgstr "無効な投稿 ID です。"
+
+#: includes/class-ats-moknah-admin.php:310
+msgid "Post not found. It may have been deleted."
+msgstr "投稿が見つかりません。削除された可能性があります。"
+
+#: includes/class-ats-moknah-admin.php:314
+msgid "You do not have permission to generate audio for this post."
+msgstr "この投稿の音声を生成する権限がありません。"
+
+#: includes/class-ats-moknah-admin.php:327
+msgid "Audio generation is currently in progress or queued. Please wait."
+msgstr "音声を生成中、または待機中です。しばらくお待ちください。"
+
+#: includes/class-ats-moknah-admin.php:351
+msgid "Unable to load available voices. Please check your API key in settings."
+msgstr "利用可能な音声を読み込めません。設定で API キーを確認してください。"
+
+#: includes/class-ats-moknah-admin.php:355
+msgid "Selected voice is not available. Please choose a different voice."
+msgstr "選択した音声は利用できません。別の音声を選択してください。"
+
+#: includes/class-ats-moknah-admin.php:362
+msgid "Please enable Text-to-Speech before generating audio."
+msgstr "音声を生成する前にテキスト読み上げを有効にしてください。"
+
+#: includes/class-ats-moknah-admin.php:367
+msgid "API key not configured. Please add your Moknah API key in settings."
+msgstr ""
+"API キーが設定されていません。設定で Moknah API キーを追加してください。"
+
+#: includes/class-ats-moknah-admin.php:372
+msgid "Post content is empty. Please add content before generating audio."
+msgstr ""
+"投稿コンテンツが空です。音声を生成する前にコンテンツを追加してください。"
+
+#: includes/class-ats-moknah-admin.php:376
+msgid ""
+"Post content is too short. Please add at least 50 characters of content."
+msgstr "投稿コンテンツが短すぎます。50文字以上のコンテンツを追加してください。"
+
+#: includes/class-ats-moknah-admin.php:380
+msgid "Audio generation started. Notifications to post author are disabled."
+msgstr "音声の生成を開始しました。投稿者への通知は無効になっています。"
+
+#: includes/class-ats-moknah-admin.php:382
+msgid ""
+"Audio generation started successfully. Notifications to post author are "
+"disabled."
+msgstr "音声の生成を正常に開始しました。投稿者への通知は無効になっています。"
+
+#: includes/class-ats-moknah-admin.php:470
+#: includes/class-ats-moknah-admin.php:1129
+#: includes/class-ats-moknah-admin.php:1429
+#: includes/class-ats-moknah-frontend.php:11
+#: includes/class-ats-moknah-player-design-admin.php:549
+msgid "Listen to the article"
+msgstr "記事を聴く"
+
+#: includes/class-ats-moknah-admin.php:485
+#: includes/class-ats-moknah-player-design-admin.php:41
+#: includes/class-ats-moknah-player-design-admin.php:42
+msgid "Player Design"
+msgstr "プレーヤーデザイン"
+
+#: includes/class-ats-moknah-admin.php:486
+msgid "Customize player text, colors, states, and icons with a live preview."
+msgstr ""
+"ライブプレビューを見ながら、プレーヤーのテキスト、色、状態、アイコンをカスタ"
+"マイズできます。"
+
+#: includes/class-ats-moknah-admin.php:490
+msgid "Overwrite preset?"
+msgstr "プリセットを上書きしますか ?"
+
+#: includes/class-ats-moknah-admin.php:494
+#: includes/class-ats-moknah-admin.php:506
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: includes/class-ats-moknah-admin.php:496
+msgid "Overwrite"
+msgstr "上書き"
+
+#: includes/class-ats-moknah-admin.php:502
+msgid "Delete preset?"
+msgstr "プリセットを削除しますか ?"
+
+#: includes/class-ats-moknah-admin.php:508
+#: includes/class-ats-moknah-admin.php:1021
+msgid "Delete"
+msgstr "削除"
+
+#: includes/class-ats-moknah-admin.php:998
+msgid "Design Controls"
+msgstr "デザイン設定"
+
+#: includes/class-ats-moknah-admin.php:1003
+msgid "Presets"
+msgstr "プリセット"
+
+#: includes/class-ats-moknah-admin.php:1008
+msgid "Preset name…"
+msgstr "プリセット名…"
+
+#: includes/class-ats-moknah-admin.php:1010
+msgid "Save"
+msgstr "保存"
+
+#: includes/class-ats-moknah-admin.php:1014
+msgid "Select a preset…"
+msgstr "プリセットを選択…"
+
+#: includes/class-ats-moknah-admin.php:1017
+#: includes/class-ats-moknah-admin.php:1427
+msgid "Published"
+msgstr "公開中"
+
+#: includes/class-ats-moknah-admin.php:1019
+msgid "Publish"
+msgstr "公開"
+
+#: includes/class-ats-moknah-admin.php:1023
+msgid "Export"
+msgstr "エクスポート"
+
+#: includes/class-ats-moknah-admin.php:1025
+msgid "Import"
+msgstr "インポート"
+
+#: includes/class-ats-moknah-admin.php:1035
+msgid "Appearance"
+msgstr "外観"
+
+#: includes/class-ats-moknah-admin.php:1040
+msgid "Player Colors"
+msgstr "プレーヤーの色"
+
+#: includes/class-ats-moknah-admin.php:1043
+msgid "Dark Theme"
+msgstr "ダークテーマ"
+
+#: includes/class-ats-moknah-admin.php:1045
+#: includes/class-ats-moknah-admin.php:1057
+msgid "Background"
+msgstr "背景"
+
+#: includes/class-ats-moknah-admin.php:1047
+#: includes/class-ats-moknah-admin.php:1059
+msgid "Accent"
+msgstr "アクセント"
+
+#: includes/class-ats-moknah-admin.php:1050
+#: includes/class-ats-moknah-admin.php:1062
+msgid "Text"
+msgstr "テキスト"
+
+#: includes/class-ats-moknah-admin.php:1055
+msgid "Light Theme"
+msgstr "ライトテーマ"
+
+#: includes/class-ats-moknah-admin.php:1070
+msgid "Background Image"
+msgstr "背景画像"
+
+#: includes/class-ats-moknah-admin.php:1072
+msgid "Enable Background Image"
+msgstr "背景画像を有効化"
+
+#: includes/class-ats-moknah-admin.php:1074
+msgid "Yes"
+msgstr "はい"
+
+#: includes/class-ats-moknah-admin.php:1075
+msgid "No"
+msgstr "いいえ"
+
+#: includes/class-ats-moknah-admin.php:1077
+msgid "Image Mode"
+msgstr "画像モード"
+
+#: includes/class-ats-moknah-admin.php:1079
+msgid "Same for both themes"
+msgstr "両テーマ共通"
+
+#: includes/class-ats-moknah-admin.php:1080
+msgid "Separate per theme"
+msgstr "テーマごとに設定"
+
+#: includes/class-ats-moknah-admin.php:1082
+msgid "Show Above Width (px)"
+msgstr "表示する最小幅 (px)"
+
+#: includes/class-ats-moknah-admin.php:1087
+msgid "Dark Theme Image"
+msgstr "ダークテーマの画像"
+
+#: includes/class-ats-moknah-admin.php:1090
+#: includes/class-ats-moknah-admin.php:1103
+msgid "No image set"
+msgstr "画像が設定されていません"
+
+#: includes/class-ats-moknah-admin.php:1093
+#: includes/class-ats-moknah-admin.php:1106
+msgid "Pick"
+msgstr "選択"
+
+#: includes/class-ats-moknah-admin.php:1095
+#: includes/class-ats-moknah-admin.php:1108
+#: views/views-ats-moknah-admin-analytics.php:164
+msgid "Clear"
+msgstr "クリア"
+
+#: includes/class-ats-moknah-admin.php:1100
+msgid "Light Theme Image"
+msgstr "ライトテーマの画像"
+
+#: includes/class-ats-moknah-admin.php:1120
+msgid "Player Settings"
+msgstr "プレーヤー設定"
+
+#: includes/class-ats-moknah-admin.php:1125
+msgid "Defaults"
+msgstr "デフォルト"
+
+#: includes/class-ats-moknah-admin.php:1127
+msgid "Audio Message"
+msgstr "音声メッセージ"
+
+#: includes/class-ats-moknah-admin.php:1130
+msgid "Default Theme"
+msgstr "デフォルトのテーマ"
+
+#: includes/class-ats-moknah-admin.php:1132
+msgid "Dark"
+msgstr "ダーク"
+
+#: includes/class-ats-moknah-admin.php:1133
+msgid "Light"
+msgstr "ライト"
+
+#: includes/class-ats-moknah-admin.php:1135
+msgid "Default Speed"
+msgstr "デフォルトの再生速度"
+
+#: includes/class-ats-moknah-admin.php:1145
+msgid "Default Pin"
+msgstr "デフォルトの固定"
+
+#: includes/class-ats-moknah-admin.php:1147
+msgid "Unpinned"
+msgstr "固定しない"
+
+#: includes/class-ats-moknah-admin.php:1148
+msgid "Pinned"
+msgstr "固定"
+
+#: includes/class-ats-moknah-admin.php:1150
+msgid "Default Follow"
+msgstr "デフォルトの追従"
+
+#: includes/class-ats-moknah-admin.php:1152
+#: includes/class-ats-moknah-admin.php:1222
+msgid "On"
+msgstr "オン"
+
+#: includes/class-ats-moknah-admin.php:1153
+#: includes/class-ats-moknah-admin.php:1221
+msgid "Off"
+msgstr "オフ"
+
+#: includes/class-ats-moknah-admin.php:1159
+msgid "Visible Controls"
+msgstr "表示するコントロール"
+
+#: includes/class-ats-moknah-admin.php:1161
+msgid "Pin Button"
+msgstr "固定ボタン"
+
+#: includes/class-ats-moknah-admin.php:1163
+#: includes/class-ats-moknah-admin.php:1168
+#: includes/class-ats-moknah-admin.php:1173
+#: includes/class-ats-moknah-admin.php:1178
+#: includes/class-ats-moknah-admin.php:1183
+#: includes/class-ats-moknah-admin.php:1188
+#: includes/class-ats-moknah-admin.php:1193
+#: includes/class-ats-moknah-admin.php:1226
+#: includes/class-ats-moknah-admin.php:1231
+#: includes/class-ats-moknah-admin.php:1236
+#: includes/class-ats-moknah-admin.php:1241
+msgid "Show"
+msgstr "表示"
+
+#: includes/class-ats-moknah-admin.php:1164
+#: includes/class-ats-moknah-admin.php:1169
+#: includes/class-ats-moknah-admin.php:1174
+#: includes/class-ats-moknah-admin.php:1179
+#: includes/class-ats-moknah-admin.php:1184
+#: includes/class-ats-moknah-admin.php:1189
+#: includes/class-ats-moknah-admin.php:1194
+#: includes/class-ats-moknah-admin.php:1227
+#: includes/class-ats-moknah-admin.php:1232
+#: includes/class-ats-moknah-admin.php:1237
+#: includes/class-ats-moknah-admin.php:1242
+msgid "Hide"
+msgstr "非表示"
+
+#: includes/class-ats-moknah-admin.php:1166
+msgid "Follow Button"
+msgstr "追従ボタン"
+
+#: includes/class-ats-moknah-admin.php:1171
+msgid "Theme Toggle"
+msgstr "テーマ切り替え"
+
+#: includes/class-ats-moknah-admin.php:1176
+#: includes/class-ats-moknah-admin.php:1229
+msgid "Speed Control"
+msgstr "速度調整"
+
+#: includes/class-ats-moknah-admin.php:1181
+#: includes/class-ats-moknah-admin.php:1321
+msgid "Visualizer"
+msgstr "ビジュアライザー"
+
+#: includes/class-ats-moknah-admin.php:1186
+msgid "Car Mode Button"
+msgstr "ドライブモードボタン"
+
+#: includes/class-ats-moknah-admin.php:1191
+msgid "Floating Button"
+msgstr "フローティングボタン"
+
+#: includes/class-ats-moknah-admin.php:1196
+msgid "Floating Button Position"
+msgstr "フローティングボタンの位置"
+
+#: includes/class-ats-moknah-admin.php:1198
+msgid "Bottom Left"
+msgstr "左下"
+
+#: includes/class-ats-moknah-admin.php:1199
+msgid "Bottom Right"
+msgstr "右下"
+
+#: includes/class-ats-moknah-admin.php:1200
+msgid "Top Left"
+msgstr "左上"
+
+#: includes/class-ats-moknah-admin.php:1201
+msgid "Top Right"
+msgstr "右上"
+
+#: includes/class-ats-moknah-admin.php:1212
+#: includes/class-ats-moknah-frontend.php:506
+#: includes/class-ats-moknah-player-design-admin.php:553
+msgid "Car Mode"
+msgstr "ドライブモード"
+
+#: includes/class-ats-moknah-admin.php:1217
+msgid "Behavior"
+msgstr "動作"
+
+#: includes/class-ats-moknah-admin.php:1219
+msgid "Default Autoplay"
+msgstr "デフォルトの自動再生"
+
+#: includes/class-ats-moknah-admin.php:1224
+msgid "Previous / Next"
+msgstr "前へ / 次へ"
+
+#: includes/class-ats-moknah-admin.php:1234
+msgid "Autoplay Toggle"
+msgstr "自動再生の切り替え"
+
+#: includes/class-ats-moknah-admin.php:1239
+msgid "Exit Button"
+msgstr "終了ボタン"
+
+#: includes/class-ats-moknah-admin.php:1248
+msgid "Colors"
+msgstr "色"
+
+#: includes/class-ats-moknah-admin.php:1250
+msgid "Overlay"
+msgstr "オーバーレイ"
+
+#: includes/class-ats-moknah-admin.php:1252
+msgid "Button Background"
+msgstr "ボタンの背景"
+
+#: includes/class-ats-moknah-admin.php:1254
+msgid "Button Text"
+msgstr "ボタンのテキスト"
+
+#: includes/class-ats-moknah-admin.php:1256
+msgid "Button Border"
+msgstr "ボタンの枠線"
+
+#: includes/class-ats-moknah-admin.php:1258
+msgid "Play Button Background"
+msgstr "再生ボタンの背景"
+
+#: includes/class-ats-moknah-admin.php:1260
+msgid "Play Button Text"
+msgstr "再生ボタンのテキスト"
+
+#: includes/class-ats-moknah-admin.php:1271
+msgid "Icons"
+msgstr "アイコン"
+
+#: includes/class-ats-moknah-admin.php:1274
+msgid "Font Awesome class names for each player icon (e.g. fas fa-play)."
+msgstr "各プレーヤーアイコンの Font Awesome クラス名 (例: fas fa-play)。"
+
+#: includes/class-ats-moknah-admin.php:1276
+msgid "Play"
+msgstr "再生"
+
+#: includes/class-ats-moknah-admin.php:1279
+msgid "Pause"
+msgstr "一時停止"
+
+#: includes/class-ats-moknah-admin.php:1282
+msgid "Volume"
+msgstr "音量"
+
+#: includes/class-ats-moknah-admin.php:1285
+msgid "Pin"
+msgstr "固定"
+
+#: includes/class-ats-moknah-admin.php:1288
+msgid "Follow"
+msgstr "追従"
+
+#: includes/class-ats-moknah-admin.php:1291
+msgid "Theme"
+msgstr "テーマ"
+
+#: includes/class-ats-moknah-admin.php:1299
+msgid "Custom CSS"
+msgstr "カスタム CSS"
+
+#: includes/class-ats-moknah-admin.php:1303
+msgid "Additional CSS"
+msgstr "追加 CSS"
+
+#: includes/class-ats-moknah-admin.php:1305
+msgid "Player stylesheet"
+msgstr "プレーヤーのスタイルシート"
+
+#: includes/class-ats-moknah-admin.php:1306
+msgid "Edited"
+msgstr "編集済み"
+
+#: includes/class-ats-moknah-admin.php:1311
+msgid ""
+"Add your own CSS on top of the player styles. It previews live and is saved "
+"with the preset; Publish to apply it on your site."
+msgstr ""
+"プレーヤーのスタイルに独自の CSS を追加します。ライブでプレビューされ、プリ"
+"セットと一緒に保存されます。サイトに適用するには「公開」してください。"
+
+#: includes/class-ats-moknah-admin.php:1312
+msgid "Insert a selector"
+msgstr "セレクターを挿入"
+
+#: includes/class-ats-moknah-admin.php:1313
+msgid "Insert:"
+msgstr "挿入:"
+
+#: includes/class-ats-moknah-admin.php:1314
+msgid "Player"
+msgstr "プレーヤー"
+
+#: includes/class-ats-moknah-admin.php:1315
+msgid "Dark theme"
+msgstr "ダークテーマ"
+
+#: includes/class-ats-moknah-admin.php:1316
+msgid "Light theme"
+msgstr "ライトテーマ"
+
+#: includes/class-ats-moknah-admin.php:1317
+msgid "Pinned (sticky)"
+msgstr "固定 (スティッキー)"
+
+#: includes/class-ats-moknah-admin.php:1318
+msgid "Play button"
+msgstr "再生ボタン"
+
+#: includes/class-ats-moknah-admin.php:1319
+msgid "Title"
+msgstr "タイトル"
+
+#: includes/class-ats-moknah-admin.php:1320
+msgid "Progress bar"
+msgstr "プログレスバー"
+
+#: includes/class-ats-moknah-admin.php:1322
+msgid "Icon buttons"
+msgstr "アイコンボタン"
+
+#: includes/class-ats-moknah-admin.php:1323
+msgid "Signature"
+msgstr "署名"
+
+#: includes/class-ats-moknah-admin.php:1324
+msgid "Floating button"
+msgstr "フローティングボタン"
+
+#: includes/class-ats-moknah-admin.php:1325
+msgid "Car mode"
+msgstr "ドライブモード"
+
+#: includes/class-ats-moknah-admin.php:1326
+msgid "Highlighted word"
+msgstr "ハイライトされた単語"
+
+#: includes/class-ats-moknah-admin.php:1327
+msgid "Mobile only"
+msgstr "モバイルのみ"
+
+#: includes/class-ats-moknah-admin.php:1332
+msgid ""
+"Tip: start rules with #mk-mp-d1 so they only affect the player. Use !"
+"important if a built-in style wins."
+msgstr ""
+"ヒント: ルールを #mk-mp-d1 で始めると、プレーヤーにのみ適用されます。組み込み"
+"のスタイルが優先される場合は !important を使用してください。"
+
+#: includes/class-ats-moknah-admin.php:1338
+msgid ""
+"The player's full built-in stylesheet. Customize it to change or remove any "
+"existing rule; your copy replaces the plugin's file on the site after you "
+"Publish."
+msgstr ""
+"プレーヤーの組み込みスタイルシート全体です。カスタマイズして既存のルールを変"
+"更・削除できます。公開すると、編集したコピーがサイト上のプラグインのファイル"
+"に置き換わります。"
+
+#: includes/class-ats-moknah-admin.php:1342
+msgid "Customize stylesheet"
+msgstr "スタイルシートをカスタマイズ"
+
+#: includes/class-ats-moknah-admin.php:1343
+msgid "Reset to default"
+msgstr "デフォルトに戻す"
+
+#: includes/class-ats-moknah-admin.php:1347
+msgid ""
+"The plugin's default stylesheet has changed (plugin update) since this copy "
+"was edited. New fixes won't apply until you reset or merge them in."
+msgstr ""
+"このコピーの編集後に、プラグインのデフォルトスタイルシートが (プラグインの更"
+"新により) 変更されました。リセットするか変更を統合するまで、新しい修正は適用"
+"されません。"
+
+#: includes/class-ats-moknah-admin.php:1351
+msgid ""
+"While you use an edited copy, plugin updates to the player styles won't "
+"reach your site. Prefer \"Additional CSS\" for small changes."
+msgstr ""
+"編集したコピーを使用している間は、プレーヤースタイルに関するプラグインの更新"
+"がサイトに反映されません。小さな変更には「追加 CSS」をおすすめします。"
+
+#: includes/class-ats-moknah-admin.php:1361
+msgid "Live Preview"
+msgstr "ライブプレビュー"
+
+#: includes/class-ats-moknah-admin.php:1364
+msgid "Preview Device"
+msgstr "プレビューデバイス"
+
+#: includes/class-ats-moknah-admin.php:1366
+#: includes/class-ats-moknah-feedback.php:853
+msgid "Desktop"
+msgstr "デスクトップ"
+
+#: includes/class-ats-moknah-admin.php:1368
+#: includes/class-ats-moknah-feedback.php:854
+msgid "Mobile"
+msgstr "モバイル"
+
+#: includes/class-ats-moknah-admin.php:1371
+msgid "Width"
+msgstr "幅"
+
+#: includes/class-ats-moknah-admin.php:1377
+#: includes/class-ats-moknah-admin.php:1586
+msgid "Fullscreen"
+msgstr "全画面表示"
+
+#: includes/class-ats-moknah-admin.php:1383
+msgid "Audio Player Preview Frame"
+msgstr "オーディオプレーヤーのプレビューフレーム"
+
+#: includes/class-ats-moknah-admin.php:1387
+msgid "Player template not found."
+msgstr "プレーヤーテンプレートが見つかりません。"
+
+#: includes/class-ats-moknah-admin.php:1430
+msgid "Using the plugin's default stylesheet (read-only)."
+msgstr "プラグインのデフォルトスタイルシートを使用中 (読み取り専用)。"
+
+#: includes/class-ats-moknah-admin.php:1431
+msgid "Using your edited stylesheet."
+msgstr "編集したスタイルシートを使用中。"
+
+#: includes/class-ats-moknah-admin.php:1432
+msgid "Discard your edited stylesheet and go back to the plugin default?"
+msgstr "編集したスタイルシートを破棄して、プラグインのデフォルトに戻しますか ?"
+
+#: includes/class-ats-moknah-admin.php:1433
+msgid "Select preset"
+msgstr "プリセットを選択"
+
+#: includes/class-ats-moknah-admin.php:1434
+msgid "(Built-in)"
+msgstr "(組み込み)"
+
+#: includes/class-ats-moknah-admin.php:1435
+#, php-format
+msgid "A preset named \"%s\" already exists. Do you want to overwrite it?"
+msgstr "プリセット「%s」はすでに存在します。上書きしますか ?"
+
+#: includes/class-ats-moknah-admin.php:1436
+#, php-format
+msgid "Delete preset \"%s\"? This action cannot be undone."
+msgstr "プリセット「%s」を削除しますか ? この操作は取り消せません。"
+
+#: includes/class-ats-moknah-admin.php:1437
+msgid "Preset overwritten."
+msgstr "プリセットを上書きしました。"
+
+#: includes/class-ats-moknah-admin.php:1438
+msgid "Preset saved."
+msgstr "プリセットを保存しました。"
+
+#: includes/class-ats-moknah-admin.php:1439
+msgid "Preset not found."
+msgstr "プリセットが見つかりません。"
+
+#: includes/class-ats-moknah-admin.php:1440
+msgid "Preset loaded."
+msgstr "プリセットを読み込みました。"
+
+#: includes/class-ats-moknah-admin.php:1441
+msgid "Media library is not available."
+msgstr "メディアライブラリを利用できません。"
+
+#: includes/class-ats-moknah-admin.php:1442
+msgid "Select background image"
+msgstr "背景画像を選択"
+
+#: includes/class-ats-moknah-admin.php:1443
+msgid "Use this image"
+msgstr "この画像を使用"
+
+#: includes/class-ats-moknah-admin.php:1444
+msgid "Please enter a preset name."
+msgstr "プリセット名を入力してください。"
+
+#: includes/class-ats-moknah-admin.php:1445
+msgid "Built-in preset names are reserved."
+msgstr "組み込みプリセットの名前は予約されています。"
+
+#: includes/class-ats-moknah-admin.php:1446
+msgid "Preset deleted."
+msgstr "プリセットを削除しました。"
+
+#: includes/class-ats-moknah-admin.php:1447
+msgid "Please select a preset first."
+msgstr "先にプリセットを選択してください。"
+
+#: includes/class-ats-moknah-admin.php:1448
+msgid "Built-in presets cannot be deleted."
+msgstr "組み込みプリセットは削除できません。"
+
+#: includes/class-ats-moknah-admin.php:1449
+msgid "Published preset cannot be deleted. Publish another preset first."
+msgstr ""
+"公開中のプリセットは削除できません。先に別のプリセットを公開してください。"
+
+#: includes/class-ats-moknah-admin.php:1450
+msgid "Preset exported."
+msgstr "プリセットをエクスポートしました。"
+
+#: includes/class-ats-moknah-admin.php:1451
+msgid "Preset imported."
+msgstr "プリセットをインポートしました。"
+
+#: includes/class-ats-moknah-admin.php:1452
+msgid "Invalid preset file."
+msgstr "無効なプリセットファイルです。"
+
+#: includes/class-ats-moknah-admin.php:1453
+msgid ""
+"The published preset cannot be overwritten. Publish a different preset first."
+msgstr ""
+"公開中のプリセットは上書きできません。先に別のプリセットを公開してください。"
+
+#: includes/class-ats-moknah-admin.php:1454
+msgid "Failed to publish preset."
+msgstr "プリセットを公開できませんでした。"
+
+#: includes/class-ats-moknah-admin.php:1455
+#: includes/class-ats-moknah-player-design-admin.php:480
+msgid "Preset published successfully."
+msgstr "プリセットを公開しました。"
+
+#: includes/class-ats-moknah-admin.php:1456
+msgid "Aurora Mint"
+msgstr "オーロラミント"
+
+#: includes/class-ats-moknah-admin.php:1457
+msgid "Royal Amethyst"
+msgstr "ロイヤルアメジスト"
+
+#: includes/class-ats-moknah-admin.php:1458
+msgid "Ocean Teal"
+msgstr "オーシャンティール"
+
+#: includes/class-ats-moknah-admin.php:1459
+msgid "Sunset Ember"
+msgstr "サンセットエンバー"
+
+#: includes/class-ats-moknah-admin.php:1460
+msgid "Charcoal Lime"
+msgstr "チャコールライム"
+
+#: includes/class-ats-moknah-admin.php:1585
+msgid "Exit Fullscreen"
+msgstr "全画面表示を終了"
+
+#: includes/class-ats-moknah-admin.php:2660
+msgid "ATS Options"
+msgstr "ATS オプション"
+
+#: includes/class-ats-moknah-admin.php:2680 assets/js/admin.js:186
+msgid "Not enough credits"
+msgstr "クレジットが不足しています"
+
+#: includes/class-ats-moknah-admin.php:2681 assets/js/admin.js:186
+msgid ""
+"Your Moknah balance is too low for this article. Top up, then try again."
+msgstr ""
+"この記事には Moknah の残高が不足しています。チャージしてから、もう一度お試し"
+"ください。"
+
+#: includes/class-ats-moknah-admin.php:2682
+msgid "Top up credits"
+msgstr "クレジットをチャージ"
+
+#: includes/class-ats-moknah-admin.php:2684 assets/js/admin.js:187
+msgid "API key rejected"
+msgstr "API キーが拒否されました"
+
+#: includes/class-ats-moknah-admin.php:2685 assets/js/admin.js:187
+msgid "Moknah did not accept your API key. Check it in settings."
+msgstr "Moknah が API キーを受け付けませんでした。設定で確認してください。"
+
+#: includes/class-ats-moknah-admin.php:2686
+#: includes/class-ats-moknah-admin.php:2706
+#: includes/class-ats-moknah-admin.php:2800
+#: includes/class-ats-moknah-admin.php:2811
+#: includes/class-ats-moknah-feedback.php:665
+msgid "Open settings"
+msgstr "設定を開く"
+
+#: includes/class-ats-moknah-admin.php:2688 assets/js/admin.js:189
+msgid "Generation timed out"
+msgstr "生成がタイムアウトしました"
+
+#: includes/class-ats-moknah-admin.php:2689 assets/js/admin.js:189
+msgid ""
+"Moknah did not finish within 5 minutes. This is usually temporary — try "
+"again."
+msgstr ""
+"Moknah の処理が5分以内に完了しませんでした。通常は一時的な問題です。もう一度"
+"お試しください。"
+
+#: includes/class-ats-moknah-admin.php:2692 assets/js/admin.js:190
+msgid "Could not reach Moknah"
+msgstr "Moknah に接続できませんでした"
+
+#: includes/class-ats-moknah-admin.php:2693
+msgid ""
+"Your server could not connect to the Moknah API. Check the site's internet "
+"access and try again."
+msgstr ""
+"サーバーが Moknah API に接続できませんでした。サイトのインターネット接続を確"
+"認して、もう一度お試しください。"
+
+#: includes/class-ats-moknah-admin.php:2696
+msgid "Nothing to convert"
+msgstr "変換するテキストがありません"
+
+#: includes/class-ats-moknah-admin.php:2697
+msgid "The post has no readable text. Add content, save, then try again."
+msgstr ""
+"投稿に読み上げ可能なテキストがありません。コンテンツを追加して保存してから、"
+"もう一度お試しください。"
+
+#: includes/class-ats-moknah-admin.php:2700
+msgid "Article too long"
+msgstr "記事が長すぎます"
+
+#: includes/class-ats-moknah-admin.php:2701
+msgid ""
+"This post is longer than the API allows in one request. Shorten it or "
+"contact Moknah."
+msgstr ""
+"この投稿は API が1回のリクエストで処理できる長さを超えています。短くするか、"
+"Moknah にお問い合わせください。"
+
+#: includes/class-ats-moknah-admin.php:2704
+msgid "Callback failed"
+msgstr "コールバックに失敗しました"
+
+#: includes/class-ats-moknah-admin.php:2705
+msgid ""
+"The audio was made but your site could not receive it. Check the Callback "
+"URL in settings."
+msgstr ""
+"音声は作成されましたが、サイトで受信できませんでした。設定でコールバック URL "
+"を確認してください。"
+
+#: includes/class-ats-moknah-admin.php:2716 assets/js/admin.js:198
+msgid "Audio generation failed"
+msgstr "音声の生成に失敗しました"
+
+#: includes/class-ats-moknah-admin.php:2717 assets/js/admin.js:199
+msgid ""
+"Try again. If it keeps failing, send the details below to sales@moknah.io."
+msgstr ""
+"もう一度お試しください。失敗が続く場合は、以下の詳細を sales@moknah.io までお"
+"送りください。"
+
+#: includes/class-ats-moknah-admin.php:2739
+msgid "Regenerate Audio"
+msgstr "音声を再生成"
+
+#: includes/class-ats-moknah-admin.php:2739
+msgid "Generate Audio"
+msgstr "音声を生成"
+
+#: includes/class-ats-moknah-admin.php:2742 assets/js/admin.js:415
+msgid "Try Again"
+msgstr "再試行"
+
+#: includes/class-ats-moknah-admin.php:2747
+msgid "Processing..."
+msgstr "処理中..."
+
+#: includes/class-ats-moknah-admin.php:2763
+msgid "Processing"
+msgstr "処理中"
+
+#: includes/class-ats-moknah-admin.php:2765 assets/js/admin.js:222
+msgid "Failed"
+msgstr "失敗"
+
+#: includes/class-ats-moknah-admin.php:2767
+msgid "Audio ready"
+msgstr "音声の準備完了"
+
+#: includes/class-ats-moknah-admin.php:2769
+msgid "No audio yet"
+msgstr "音声はまだありません"
+
+#: includes/class-ats-moknah-admin.php:2776
+msgid "Before"
+msgstr "前"
+
+#: includes/class-ats-moknah-admin.php:2777
+msgid "After"
+msgstr "後"
+
+#: includes/class-ats-moknah-admin.php:2787
+msgid "Article to Speech"
+msgstr "記事読み上げ"
+
+#: includes/class-ats-moknah-admin.php:2797
+msgid "API key required"
+msgstr "API キーが必要です"
+
+#: includes/class-ats-moknah-admin.php:2799
+msgid "Add your Moknah API key to start generating audio."
+msgstr "音声の生成を始めるには Moknah API キーを追加してください。"
+
+#: includes/class-ats-moknah-admin.php:2802
+#: includes/class-ats-moknah-notices.php:242
+msgid "Get an API key"
+msgstr "API キーを取得"
+
+#: includes/class-ats-moknah-admin.php:2804
+msgid ""
+"Register with an email on your website's domain — company access requires a "
+"matching email domain."
+msgstr ""
+"サイトのドメインのメールアドレスで登録してください。企業アクセスにはドメイン"
+"が一致するメールアドレスが必要です。"
+
+#: includes/class-ats-moknah-admin.php:2808
+#: includes/class-ats-moknah-admin.php:2900
+msgid "No voices available"
+msgstr "利用可能な音声がありません"
+
+#: includes/class-ats-moknah-admin.php:2810
+msgid "Voices could not be loaded. Check your API key."
+msgstr "音声を読み込めませんでした。API キーを確認してください。"
+
+#: includes/class-ats-moknah-admin.php:2818
+msgid "No details were returned."
+msgstr "詳細は返されませんでした。"
+
+#: includes/class-ats-moknah-admin.php:2833
+msgid "Your previous audio is still live on the post."
+msgstr "以前の音声は引き続き投稿で公開されています。"
+
+#: includes/class-ats-moknah-admin.php:2838 assets/js/admin.js:213
+msgid "Technical details"
+msgstr "技術的な詳細"
+
+#. translators: %s: human time difference, e.g. "5 mins"
+#: includes/class-ats-moknah-admin.php:2844
+#: includes/class-ats-moknah-feedback.php:888
+#, php-format
+msgid "%s ago"
+msgstr "%s前"
+
+#: includes/class-ats-moknah-admin.php:2866
+msgid "Enable Text-to-Speech"
+msgstr "テキスト読み上げを有効化"
+
+#: includes/class-ats-moknah-admin.php:2867
+msgid "Generate audio and show the player on this post."
+msgstr "この投稿の音声を生成し、プレーヤーを表示します。"
+
+#: includes/class-ats-moknah-admin.php:2875
+msgid "AI preprocessing"
+msgstr "AI 前処理"
+
+#: includes/class-ats-moknah-admin.php:2876
+msgid "Clean and add tashkeel before speech (Arabic)."
+msgstr ""
+"読み上げ前にテキストを整え、タシュキール (母音記号) を付加します (アラビア"
+"語)。"
+
+#: includes/class-ats-moknah-admin.php:2890
+#: includes/class-ats-moknah-admin.php:3137
+msgid "Select a voice"
+msgstr "音声を選択"
+
+#: includes/class-ats-moknah-admin.php:2906
+msgid "Preview"
+msgstr "プレビュー"
+
+#: includes/class-ats-moknah-admin.php:2916
+msgid "Generated audio"
+msgstr "生成された音声"
+
+#: includes/class-ats-moknah-admin.php:2919
+msgid "AI preprocessed"
+msgstr "AI 前処理済み"
+
+#: includes/class-ats-moknah-admin.php:2920
+msgid "No preprocessing"
+msgstr "前処理なし"
+
+#: includes/class-ats-moknah-admin.php:2926
+msgid "Listeners"
+msgstr "リスナー"
+
+#: includes/class-ats-moknah-admin.php:2939
+#: includes/class-ats-moknah-admin.php:3184
+msgid "Player position"
+msgstr "プレーヤーの位置"
+
+#: includes/class-ats-moknah-admin.php:2940
+msgid "Change"
+msgstr "変更"
+
+#: includes/class-ats-moknah-admin.php:2954
+msgid "Regenerate after editing the post so the audio matches."
+msgstr "音声を内容と一致させるため、投稿を編集した後は再生成してください。"
+
+#: includes/class-ats-moknah-admin.php:2955
+msgid "Save your latest edits first — the saved content is converted."
+msgstr ""
+"先に最新の編集内容を保存してください。保存されたコンテンツが変換されます。"
+
+#: includes/class-ats-moknah-admin.php:3004
+msgid "Settings saved successfully."
+msgstr "設定を保存しました。"
+
+#: includes/class-ats-moknah-admin.php:3014
+msgid "Moknah Logo"
+msgstr "Moknah ロゴ"
+
+#: includes/class-ats-moknah-admin.php:3016
+msgid "ATS Moknah Settings"
+msgstr "ATS Moknah 設定"
+
+#: includes/class-ats-moknah-admin.php:3018
+msgid "Configure your Article to Speech settings and default preferences."
+msgstr "記事読み上げの設定とデフォルトの環境設定を行います。"
+
+#: includes/class-ats-moknah-admin.php:3024
+msgid "Warning:"
+msgstr "警告:"
+
+#: includes/class-ats-moknah-admin.php:3025
+msgid ""
+"Unable to load voices from Moknah API. Please verify your API key is correct "
+"and has the necessary permissions."
+msgstr ""
+"Moknah API から音声を読み込めません。API キーが正しく、必要な権限があることを"
+"確認してください。"
+
+#: includes/class-ats-moknah-admin.php:3038
+msgid "API Configuration"
+msgstr "API 設定"
+
+#: includes/class-ats-moknah-admin.php:3043
+msgid "Moknah API Key"
+msgstr "Moknah API キー"
+
+#: includes/class-ats-moknah-admin.php:3044
+msgid "Enter your Moknah API key to enable text-to-speech conversion."
+msgstr ""
+"テキスト読み上げ変換を有効にするには Moknah API キーを入力してください。"
+
+#: includes/class-ats-moknah-admin.php:3052
+msgid "Enter a new API key to replace current key"
+msgstr "現在のキーを置き換える新しい API キーを入力"
+
+#. translators: %s: masked API key suffix
+#: includes/class-ats-moknah-admin.php:3058
+#, php-format
+msgid "Current key: %s"
+msgstr "現在のキー: %s"
+
+#: includes/class-ats-moknah-admin.php:3071
+msgid "Article Selector"
+msgstr "記事セレクター"
+
+#: includes/class-ats-moknah-admin.php:3072
+msgid ""
+"Enter the innermost CSS selector that directly contains the post title and "
+"body."
+msgstr ""
+"投稿のタイトルと本文を直接含む、最も内側の CSS セレクターを入力してください。"
+
+#: includes/class-ats-moknah-admin.php:3084
+msgid "Skipped Selectors"
+msgstr "除外セレクター"
+
+#: includes/class-ats-moknah-admin.php:3085
+msgid ""
+"A list of CSS selectors inside \"Article Selector\" which you plan to ignore "
+"them from being highlighted"
+msgstr ""
+"「記事セレクター」内で、ハイライト対象から除外する CSS セレクターのリスト"
+
+#: includes/class-ats-moknah-admin.php:3086
+msgid "'.highlighter-skip' Selector is included by default"
+msgstr "'.highlighter-skip' セレクターはデフォルトで含まれています"
+
+#: includes/class-ats-moknah-admin.php:3098
+msgid "Callback url"
+msgstr "コールバック URL"
+
+#: includes/class-ats-moknah-admin.php:3099
+msgid "( optional )"
+msgstr "(任意)"
+
+#: includes/class-ats-moknah-admin.php:3100
+msgid "Enter the callback URL to receive audio file notifications."
+msgstr "音声ファイルの通知を受け取るコールバック URL を入力してください。"
+
+#. translators: %s: Default callback URL
+#: includes/class-ats-moknah-admin.php:3106
+#, php-format
+msgid "Default: %s"
+msgstr "デフォルト: %s"
+
+#: includes/class-ats-moknah-admin.php:3124
+msgid "Voice Settings"
+msgstr "音声設定"
+
+#: includes/class-ats-moknah-admin.php:3129
+msgid "Default Voice"
+msgstr "デフォルトの音声"
+
+#: includes/class-ats-moknah-admin.php:3130
+msgid "Select the default voice for new articles."
+msgstr "新しい記事のデフォルトの音声を選択してください。"
+
+#: includes/class-ats-moknah-admin.php:3159
+msgid "Please save your API key first to load available voices."
+msgstr "利用可能な音声を読み込むには、先に API キーを保存してください。"
+
+#: includes/class-ats-moknah-admin.php:3169
+msgid "Display Settings"
+msgstr "表示設定"
+
+#: includes/class-ats-moknah-admin.php:3174
+msgid "Post Types & Player Position"
+msgstr "投稿タイプとプレーヤーの位置"
+
+#: includes/class-ats-moknah-admin.php:3175
+msgid "Enable ATS per content type and choose where its player appears."
+msgstr ""
+"コンテンツタイプごとに ATS を有効にし、プレーヤーの表示位置を選択します。"
+
+#: includes/class-ats-moknah-admin.php:3182
+msgid "Post type"
+msgstr "投稿タイプ"
+
+#: includes/class-ats-moknah-admin.php:3183
+msgid "Enabled"
+msgstr "有効"
+
+#: includes/class-ats-moknah-admin.php:3234
+msgid "e.g. .entry-meta  or  #post-title  or  .wp-block-post-featured-image"
+msgstr ""
+"例: .entry-meta  または  #post-title  または  .wp-block-post-featured-image"
+
+#: includes/class-ats-moknah-admin.php:3236
+msgid ""
+"CSS selector of the element (class, ID…). The first match on the page is "
+"used; if nothing matches, the player shows at the top of the content."
+msgstr ""
+"要素の CSS セレクター (クラス、ID など)。ページ上で最初に一致した要素が使用さ"
+"れます。一致しない場合、プレーヤーはコンテンツの上部に表示されます。"
+
+#: includes/class-ats-moknah-admin.php:3249
+#: includes/class-ats-moknah-feedback.php:446
+#: includes/class-ats-moknah-feedback.php:447
+#: includes/class-ats-moknah-feedback.php:659
+msgid "Listener Feedback"
+msgstr "リスナーフィードバック"
+
+#: includes/class-ats-moknah-admin.php:3250
+msgid ""
+"Ask listeners \"How was this audio?\" in the player after they listen to "
+"half of an article. Results appear under ATS Moknah → Listener Feedback."
+msgstr ""
+"記事の半分を聴いたリスナーに、プレーヤーで「この音声はいかがでしたか？」と尋"
+"ねます。結果は ATS Moknah → リスナーフィードバック に表示されます。"
+
+#: includes/class-ats-moknah-admin.php:3257
+msgid "Show the feedback question in the player"
+msgstr "プレーヤーにフィードバックの質問を表示する"
+
+#: includes/class-ats-moknah-admin.php:3260
+msgid "Keep plain \"Good\" votes for"
+msgstr "通常の「良い」評価の保存期間"
+
+#: includes/class-ats-moknah-admin.php:3266
+msgid ""
+"Totals and charts are kept forever. \"Not good\" votes, reasons and comments "
+"are never removed automatically."
+msgstr ""
+"合計とグラフは永久に保存されます。「良くない」評価、理由、コメントが自動的に"
+"削除されることはありません。"
+
+#: includes/class-ats-moknah-admin.php:3268
+msgid "View listener feedback"
+msgstr "リスナーフィードバックを表示"
+
+#: includes/class-ats-moknah-admin.php:3276
+msgid "Save Settings"
+msgstr "設定を保存"
+
+#: includes/class-ats-moknah-admin.php:3422
+msgid "API authentication failed. Please check your API key in settings."
+msgstr "API 認証に失敗しました。設定で API キーを確認してください。"
+
+#: includes/class-ats-moknah-admin.php:3426
+msgid "Invalid request data. Please check your input and try again."
+msgstr ""
+"リクエストデータが無効です。入力内容を確認して、もう一度お試しください。"
+
+#: includes/class-ats-moknah-admin.php:3430
+msgid ""
+"The selected voice ID is invalid. Please choose a valid voice and try again."
+msgstr ""
+"選択した音声 ID は無効です。有効な音声を選択して、もう一度お試しください。"
+
+#: includes/class-ats-moknah-admin.php:3434
+msgid "Trial limit exceeded. Please contact api@moknah.io."
+msgstr "トライアルの上限を超えました。api@moknah.io までお問い合わせください。"
+
+#: includes/class-ats-moknah-admin.php:3438
+msgid "Your account is suspended or inactive. Please contact api@moknah.io."
+msgstr ""
+"アカウントが停止中または無効です。api@moknah.io までお問い合わせください。"
+
+#: includes/class-ats-moknah-admin.php:3442
+msgid "This article is already being processed. Please wait until it finishes."
+msgstr "この記事はすでに処理中です。完了するまでお待ちください。"
+
+#: includes/class-ats-moknah-admin.php:3446
+msgid ""
+"An error occurred while processing your request. Please try again later."
+msgstr ""
+"リクエストの処理中にエラーが発生しました。しばらくしてから、もう一度お試しく"
+"ださい。"
+
+#: includes/class-ats-moknah-admin.php:3450
+msgid ""
+"Unable to connect to Moknah API. Please check your internet connection and "
+"try again."
+msgstr ""
+"Moknah API に接続できません。インターネット接続を確認して、もう一度お試しくだ"
+"さい。"
+
+#: includes/class-ats-moknah-admin.php:3454
+msgid "Request timed out. Please try again later."
+msgstr ""
+"リクエストがタイムアウトしました。しばらくしてから、もう一度お試しください。"
+
+#: includes/class-ats-moknah-admin.php:3458
+msgid "Too many requests. Please wait and try again."
+msgstr "リクエストが多すぎます。しばらく待ってから、もう一度お試しください。"
+
+#: includes/class-ats-moknah-feedback.php:42
+msgid "Pronunciation"
+msgstr "発音"
+
+#: includes/class-ats-moknah-feedback.php:43
+msgid "Voice quality"
+msgstr "音声品質"
+
+#: includes/class-ats-moknah-feedback.php:44
+msgid "Too fast or too slow"
+msgstr "速すぎる・遅すぎる"
+
+#: includes/class-ats-moknah-feedback.php:45
+msgid "Wrong or missing text"
+msgstr "テキストの誤りや欠落"
+
+#: includes/class-ats-moknah-feedback.php:46
+msgid "Player problem"
+msgstr "プレーヤーの不具合"
+
+#: includes/class-ats-moknah-feedback.php:47
+msgid "Other"
+msgstr "その他"
+
+#: includes/class-ats-moknah-feedback.php:54
+#: includes/class-ats-moknah-feedback.php:655
+msgid "30 days"
+msgstr "30日間"
+
+#: includes/class-ats-moknah-feedback.php:55
+#: includes/class-ats-moknah-feedback.php:655
+msgid "90 days"
+msgstr "90日間"
+
+#: includes/class-ats-moknah-feedback.php:56
+msgid "180 days"
+msgstr "180日間"
+
+#: includes/class-ats-moknah-feedback.php:57
+msgid "1 year"
+msgstr "1年間"
+
+#: includes/class-ats-moknah-feedback.php:58
+msgid "Forever"
+msgstr "無期限"
+
+#: includes/class-ats-moknah-feedback.php:428
+msgid "How was this audio?"
+msgstr "この音声はいかがでしたか？"
+
+#: includes/class-ats-moknah-feedback.php:429
+#: includes/class-ats-moknah-feedback.php:711
+#: includes/class-ats-moknah-feedback.php:797
+msgid "Good"
+msgstr "良い"
+
+#: includes/class-ats-moknah-feedback.php:430
+#: includes/class-ats-moknah-feedback.php:711
+#: includes/class-ats-moknah-feedback.php:798
+msgid "Not good"
+msgstr "良くない"
+
+#: includes/class-ats-moknah-feedback.php:431
+msgid "Close"
+msgstr "閉じる"
+
+#: includes/class-ats-moknah-feedback.php:432
+msgid "What could be better?"
+msgstr "改善できる点は何ですか？"
+
+#: includes/class-ats-moknah-feedback.php:433
+msgid "Optional: tell us more…"
+msgstr "任意：詳しく教えてください…"
+
+#: includes/class-ats-moknah-feedback.php:434
+msgid "Send"
+msgstr "送信"
+
+#: includes/class-ats-moknah-feedback.php:435
+msgid "Thanks for your feedback!"
+msgstr "フィードバックありがとうございます！"
+
+#: includes/class-ats-moknah-feedback.php:629
+#: includes/class-ats-moknah-frontend.php:512
+#: includes/class-ats-moknah-player-design-admin.php:559
+msgid "Previous"
+msgstr "前へ"
+
+#. translators: %d: page number
+#: includes/class-ats-moknah-feedback.php:632
+#, php-format
+msgid "Page %d"
+msgstr "%d ページ"
+
+#: includes/class-ats-moknah-feedback.php:634
+#: includes/class-ats-moknah-frontend.php:513
+#: includes/class-ats-moknah-player-design-admin.php:560
+msgid "Next"
+msgstr "次へ"
+
+#: includes/class-ats-moknah-feedback.php:655
+msgid "7 days"
+msgstr "7日間"
+
+#: includes/class-ats-moknah-feedback.php:655
+msgid "All time"
+msgstr "全期間"
+
+#: includes/class-ats-moknah-feedback.php:660
+msgid ""
+"What your readers say about the audio, from the \"How was this audio?\" "
+"question in the player."
+msgstr ""
+"プレーヤーの「この音声はいかがでしたか？」という質問から集めた、音声に対する"
+"読者の声です。"
+
+#: includes/class-ats-moknah-feedback.php:664
+msgid ""
+"Listener feedback is turned off. Turn it on in Settings → Display Settings."
+msgstr ""
+"リスナーフィードバックはオフになっています。設定 → 表示設定 でオンにしてくだ"
+"さい。"
+
+#: includes/class-ats-moknah-feedback.php:679
+msgid "From"
+msgstr "開始日"
+
+#: includes/class-ats-moknah-feedback.php:682
+msgid "To"
+msgstr "終了日"
+
+#: includes/class-ats-moknah-feedback.php:684
+msgid "Apply"
+msgstr "適用"
+
+#: includes/class-ats-moknah-feedback.php:686
+#: views/views-ats-moknah-admin-analytics.php:38
+msgid "Export CSV"
+msgstr "CSV をエクスポート"
+
+#: includes/class-ats-moknah-feedback.php:690
+#: includes/class-ats-moknah-feedback.php:796
+msgid "Responses"
+msgstr "回答数"
+
+#: includes/class-ats-moknah-feedback.php:692
+#: includes/class-ats-moknah-feedback.php:799
+msgid "Satisfaction"
+msgstr "満足度"
+
+#: includes/class-ats-moknah-feedback.php:696
+#: includes/class-ats-moknah-feedback.php:800
+msgid "Comments"
+msgstr "コメント"
+
+#: includes/class-ats-moknah-feedback.php:702
+msgid "Responses by month"
+msgstr "月別の回答数"
+
+#: includes/class-ats-moknah-feedback.php:702
+msgid "Responses by day"
+msgstr "日別の回答数"
+
+#: includes/class-ats-moknah-feedback.php:704
+msgid "Responses over time"
+msgstr "回答数の推移"
+
+#: includes/class-ats-moknah-feedback.php:714
+msgid "Top reasons for \"Not good\""
+msgstr "「良くない」の主な理由"
+
+#: includes/class-ats-moknah-feedback.php:716
+msgid "No reasons selected yet."
+msgstr "まだ理由は選択されていません。"
+
+#: includes/class-ats-moknah-feedback.php:729
+msgid "Articles"
+msgstr "記事"
+
+#: includes/class-ats-moknah-feedback.php:730
+msgid "Comments & issues"
+msgstr "コメントと問題"
+
+#: includes/class-ats-moknah-feedback.php:759
+msgid "Most \"Not good\""
+msgstr "「良くない」が多い順"
+
+#: includes/class-ats-moknah-feedback.php:760
+msgid "Most responses"
+msgstr "回答が多い順"
+
+#: includes/class-ats-moknah-feedback.php:761
+msgid "Lowest satisfaction"
+msgstr "満足度が低い順"
+
+#: includes/class-ats-moknah-feedback.php:762
+msgid "Highest satisfaction"
+msgstr "満足度が高い順"
+
+#: includes/class-ats-moknah-feedback.php:763
+msgid "Most recent"
+msgstr "新しい順"
+
+#: includes/class-ats-moknah-feedback.php:770
+msgid "Search article title or ID…"
+msgstr "記事のタイトルまたは ID を検索…"
+
+#: includes/class-ats-moknah-feedback.php:771
+msgid "Sort by"
+msgstr "並べ替え"
+
+#: includes/class-ats-moknah-feedback.php:778
+msgid "Min. responses"
+msgstr "最小回答数"
+
+#: includes/class-ats-moknah-feedback.php:781
+#: includes/class-ats-moknah-feedback.php:859
+msgid "Filter"
+msgstr "絞り込み"
+
+#: includes/class-ats-moknah-feedback.php:783
+#: includes/class-ats-moknah-feedback.php:861
+msgid "Clear filters"
+msgstr "フィルターをクリア"
+
+#: includes/class-ats-moknah-feedback.php:789
+msgid ""
+"No articles match these filters. Readers see the question after listening to "
+"half of an article."
+msgstr ""
+"このフィルターに一致する記事はありません。読者には記事の半分を聴いた後に質問"
+"が表示されます。"
+
+#: includes/class-ats-moknah-feedback.php:795
+#: views/views-ats-moknah-admin-heatmap.php:51
+msgid "Article"
+msgstr "記事"
+
+#: includes/class-ats-moknah-feedback.php:810
+msgid "Edit post"
+msgstr "投稿を編集"
+
+#: includes/class-ats-moknah-feedback.php:817
+msgid "View feedback"
+msgstr "フィードバックを表示"
+
+#: includes/class-ats-moknah-feedback.php:840
+msgid "Remove article filter"
+msgstr "記事の絞り込みを解除"
+
+#: includes/class-ats-moknah-feedback.php:843
+msgid "Article title or ID…"
+msgstr "記事のタイトルまたは ID…"
+
+#: includes/class-ats-moknah-feedback.php:845
+msgid "Reason"
+msgstr "理由"
+
+#: includes/class-ats-moknah-feedback.php:846
+msgid "All reasons"
+msgstr "すべての理由"
+
+#: includes/class-ats-moknah-feedback.php:852
+msgid "All devices"
+msgstr "すべてのデバイス"
+
+#: includes/class-ats-moknah-feedback.php:855
+msgid "Tablet"
+msgstr "タブレット"
+
+#: includes/class-ats-moknah-feedback.php:857
+msgid "With comment"
+msgstr "コメントあり"
+
+#: includes/class-ats-moknah-feedback.php:858
+msgid "Search in comments…"
+msgstr "コメントを検索…"
+
+#: includes/class-ats-moknah-feedback.php:867
+msgid "No feedback matches these filters."
+msgstr "このフィルターに一致するフィードバックはありません。"
+
+#: includes/class-ats-moknah-feedback.php:867
+msgid "Nothing to review — readers only left positive votes."
+msgstr ""
+"確認が必要な項目はありません — 読者からは肯定的な評価のみが寄せられています。"
+
+#: includes/class-ats-moknah-feedback.php:875
+msgid "Select all"
+msgstr "すべて選択"
+
+#: includes/class-ats-moknah-feedback.php:876
+msgid "Delete selected"
+msgstr "選択項目を削除"
+
+#: includes/class-ats-moknah-feedback.php:881
+msgid "Select"
+msgstr "選択"
+
+#: includes/class-ats-moknah-feedback.php:914
+msgid "Delete the selected feedback? This cannot be undone."
+msgstr "選択したフィードバックを削除しますか？この操作は元に戻せません。"
+
+#: includes/class-ats-moknah-feedback.php:1001
+#: includes/class-ats-moknah-feedback.php:1032
+msgid "Not allowed."
+msgstr "許可されていません。"
+
+#: includes/class-ats-moknah-frontend.php:505
+#: includes/class-ats-moknah-player-design-admin.php:552
+msgid "Enable car mode"
+msgstr "ドライブモードを有効化"
+
+#: includes/class-ats-moknah-frontend.php:507
+#: includes/class-ats-moknah-player-design-admin.php:554
+msgid "Now Playing"
+msgstr "再生中"
+
+#: includes/class-ats-moknah-frontend.php:508
+#: includes/class-ats-moknah-player-design-admin.php:555
+msgid "Play audio"
+msgstr "音声を再生"
+
+#: includes/class-ats-moknah-frontend.php:509
+#: includes/class-ats-moknah-player-design-admin.php:556
+msgid "Pause audio"
+msgstr "音声を一時停止"
+
+#: includes/class-ats-moknah-frontend.php:510
+#: includes/class-ats-moknah-player-design-admin.php:557
+msgid "Go to previous post"
+msgstr "前の投稿へ"
+
+#: includes/class-ats-moknah-frontend.php:511
+#: includes/class-ats-moknah-player-design-admin.php:558
+msgid "Go to next post"
+msgstr "次の投稿へ"
+
+#: includes/class-ats-moknah-frontend.php:514
+#: includes/class-ats-moknah-player-design-admin.php:561
+msgid "Playback speed"
+msgstr "再生速度"
+
+#: includes/class-ats-moknah-frontend.php:515
+#: includes/class-ats-moknah-player-design-admin.php:562
+msgid "Autoplay"
+msgstr "自動再生"
+
+#: includes/class-ats-moknah-frontend.php:516
+#: includes/class-ats-moknah-player-design-admin.php:563
+msgid "Autoplay On"
+msgstr "自動再生オン"
+
+#: includes/class-ats-moknah-frontend.php:517
+#: includes/class-ats-moknah-player-design-admin.php:564
+msgid "Autoplay Off"
+msgstr "自動再生オフ"
+
+#: includes/class-ats-moknah-frontend.php:519
+#: includes/class-ats-moknah-player-design-admin.php:565
+msgid "Exit car mode"
+msgstr "ドライブモードを終了"
+
+#: includes/class-ats-moknah-frontend.php:520
+#: includes/class-ats-moknah-player-design-admin.php:566
+msgid "Exit"
+msgstr "終了"
+
+#: includes/class-ats-moknah-frontend.php:521
+#: includes/class-ats-moknah-player-design-admin.php:567
+msgid "AI Voice Generated by"
+msgstr "AI 音声生成:"
+
+#. translators: %s: new version number
+#: includes/class-ats-moknah-notices.php:110
+#, php-format
+msgid "ATS Moknah %s is available"
+msgstr "ATS Moknah %s が利用可能です"
+
+#: includes/class-ats-moknah-notices.php:116
+msgid "Auto-updates are on — it will update automatically soon."
+msgstr "自動更新が有効です。まもなく自動的に更新されます。"
+
+#. translators: %s: installed version number
+#: includes/class-ats-moknah-notices.php:119
+#, php-format
+msgid "You are using version %s. Update to get the latest features and fixes."
+msgstr ""
+"現在バージョン %s を使用しています。最新の機能と修正を利用するには更新してく"
+"ださい。"
+
+#: includes/class-ats-moknah-notices.php:126
+msgid "Update now"
+msgstr "今すぐ更新"
+
+#: includes/class-ats-moknah-notices.php:128
+msgid "What's new"
+msgstr "新機能"
+
+#: includes/class-ats-moknah-notices.php:142
+msgid ""
+"Get an API key in a few clicks: register on Moknah.io, request company "
+"access, and paste the key in Settings."
+msgstr ""
+"数クリックで API キーを取得: Moknah.io に登録し、企業アクセスをリクエストし"
+"て、キーを設定に貼り付けます。"
+
+#: includes/class-ats-moknah-notices.php:143
+msgid ""
+"ATS works on pages and custom post types, with a player position per post "
+"type."
+msgstr ""
+"ATS が固定ページとカスタム投稿タイプで動作し、投稿タイプごとにプレーヤーの位"
+"置を設定できるようになりました。"
+
+#: includes/class-ats-moknah-notices.php:144
+msgid ""
+"Player Design: Custom CSS, editable player stylesheet and five new Pro "
+"presets."
+msgstr ""
+"プレーヤーデザイン: カスタム CSS、編集可能なプレーヤースタイルシート、5つの新"
+"しい Pro プリセット。"
+
+#: includes/class-ats-moknah-notices.php:145
+msgid "Admin translated into more languages."
+msgstr "管理画面の対応言語が増えました。"
+
+#. translators: %s: version number
+#: includes/class-ats-moknah-notices.php:159
+#, php-format
+msgid "What's new in ATS Moknah %s"
+msgstr "ATS Moknah %s の新機能"
+
+#: includes/class-ats-moknah-notices.php:167
+msgid "Full changelog"
+msgstr "完全な変更履歴"
+
+#: includes/class-ats-moknah-notices.php:170
+msgid "Got it"
+msgstr "OK"
+
+#: includes/class-ats-moknah-notices.php:224
+msgid "Get API key"
+msgstr "API キーを取得"
+
+#: includes/class-ats-moknah-notices.php:225
+msgid "Rate ATS Moknah on WordPress.org"
+msgstr "WordPress.org で ATS Moknah を評価"
+
+#: includes/class-ats-moknah-notices.php:225
+msgid "Rate"
+msgstr "評価"
+
+#: includes/class-ats-moknah-notices.php:232
+msgid ""
+"Register with an email on your website's domain (e.g. you@yourcompany.com "
+"for yourcompany.com). Company access can only be requested when the email "
+"domain matches the website."
+msgstr ""
+"サイトのドメインのメールアドレスで登録してください (例: yourcompany.com なら "
+"you@yourcompany.com)。企業アクセスは、メールアドレスのドメインがサイトと一致"
+"する場合にのみリクエストできます。"
+
+#: includes/class-ats-moknah-notices.php:234
+msgid "Important:"
+msgstr "重要:"
+
+#: includes/class-ats-moknah-notices.php:237
+msgid "Create a Moknah account"
+msgstr "Moknah アカウントを作成"
+
+#: includes/class-ats-moknah-notices.php:238
+msgid "Request company access"
+msgstr "企業アクセスをリクエスト"
+
+#: includes/class-ats-moknah-notices.php:239
+msgid ""
+"After approval, copy your API key from your Moknah account and paste it here."
+msgstr ""
+"承認後、Moknah アカウントから API キーをコピーしてここに貼り付けてください。"
+
+#: includes/class-ats-moknah-player-design-admin.php:63
+msgid "Pro: Aurora Card"
+msgstr "Pro: オーロラカード"
+
+#: includes/class-ats-moknah-player-design-admin.php:120
+msgid "Pro: Waveform"
+msgstr "Pro: ウェーブフォーム"
+
+#: includes/class-ats-moknah-player-design-admin.php:175
+msgid "Pro: Editorial"
+msgstr "Pro: エディトリアル"
+
+#: includes/class-ats-moknah-player-design-admin.php:233
+msgid "Pro: Vinyl"
+msgstr "Pro: ヴァイナル"
+
+#: includes/class-ats-moknah-player-design-admin.php:302
+msgid "Pro: Island"
+msgstr "Pro: アイランド"
+
+#: includes/class-ats-moknah-player-design-admin.php:462
+msgid "Security check failed."
+msgstr "セキュリティチェックに失敗しました。"
+
+#: includes/class-ats-moknah-player-design-admin.php:466
+msgid "You are not allowed to publish player design."
+msgstr "プレーヤーデザインを公開する権限がありません。"
+
+#: includes/class-ats-moknah-player-design-admin.php:473
+msgid "Invalid preset payload."
+msgstr "無効なプリセットデータです。"
+
+#: includes/class-ats-moknah-player-design-admin.php:504
+msgid "You are not allowed to access this preview."
+msgstr "このプレビューにアクセスする権限がありません。"
+
+#: includes/class-ats-moknah-player-design-admin.php:613
+msgid ""
+"This extended preview article helps you test how the pinned player behaves "
+"during long reading sessions."
+msgstr ""
+"この長めのプレビュー記事で、長時間の閲覧中に固定プレーヤーがどのように動作す"
+"るかをテストできます。"
+
+#: includes/class-ats-moknah-player-design-admin.php:614
+msgid ""
+"Scroll down until the player leaves the viewport, then verify the floating "
+"play/pause rescue button appears in the configured screen position."
+msgstr ""
+"プレーヤーが表示領域から外れるまでスクロールし、設定した画面位置にフローティ"
+"ング再生/一時停止ボタンが表示されることを確認してください。"
+
+#: includes/class-ats-moknah-player-design-admin.php:615
+msgid ""
+"Use this area to validate spacing, contrast, and readability across dark and "
+"light theme modes with your current design preset."
+msgstr ""
+"このエリアで、現在のデザインプリセットを使ってダーク・ライト両テーマの余白、"
+"コントラスト、読みやすさを確認してください。"
+
+#: includes/class-ats-moknah-player-design-admin.php:616
+msgid ""
+"The preview runs inside your active WordPress setup so theme styles, "
+"typography, and global CSS can affect the player as they do on real pages."
+msgstr ""
+"プレビューは現在の WordPress 環境内で実行されるため、実際のページと同様に、"
+"テーマのスタイル、タイポグラフィ、グローバル CSS がプレーヤーに影響する場合が"
+"あります。"
+
+#: includes/class-ats-moknah-player-design-admin.php:617
+msgid ""
+"Try different device widths from the toolbar to confirm controls remain "
+"reachable and do not overlap article text on mobile breakpoints."
+msgstr ""
+"ツールバーからさまざまなデバイス幅を試し、モバイルのブレークポイントでもコン"
+"トロールが操作でき、記事テキストと重ならないことを確認してください。"
+
+#: includes/class-ats-moknah-player-design-admin.php:618
+msgid ""
+"If your site uses aggressive sticky headers or custom animations, this "
+"longer content makes those interactions easier to catch before publishing."
+msgstr ""
+"サイトで強力なスティッキーヘッダーやカスタムアニメーションを使用している場"
+"合、この長いコンテンツで公開前にそれらの干渉を見つけやすくなります。"
+
+#: includes/class-ats-moknah-player-design-admin.php:619
+msgid ""
+"Keep scrolling to reach the footer section and validate that the floating "
+"rescue button remains visible while the main player is out of view."
+msgstr ""
+"フッターまでスクロールを続け、メインプレーヤーが画面外にある間もフローティン"
+"グボタンが表示され続けることを確認してください。"
+
+#: includes/class-ats-moknah-player-design-admin.php:620
+msgid ""
+"After testing, return to Design Controls to adjust visibility options and "
+"preferred corner position for the floating button."
+msgstr ""
+"テスト後は「デザイン設定」に戻り、フローティングボタンの表示オプションと配置"
+"する角を調整してください。"
+
+#: includes/class-ats-moknah-player-design-admin.php:662
+msgid "Theme Preview Header"
+msgstr "テーマプレビューのヘッダー"
+
+#: includes/class-ats-moknah-player-design-admin.php:663
+msgid ""
+"This generic header helps simulate common theme structure while still using "
+"your active site styles."
+msgstr ""
+"この汎用ヘッダーは、サイトの現在のスタイルを使いつつ、一般的なテーマ構造を再"
+"現します。"
+
+#: includes/class-ats-moknah-player-design-admin.php:669
+msgid "Dummy Preview Article"
+msgstr "プレビュー用のダミー記事"
+
+#: includes/class-ats-moknah-player-design-admin.php:670
+msgid "By ATS Moknah"
+msgstr "作成: ATS Moknah"
+
+#: includes/class-ats-moknah-player-design-admin.php:689
+msgid "Footer Area"
+msgstr "フッターエリア"
+
+#: includes/class-ats-moknah-player-design-admin.php:690
+msgid ""
+"Use this section to test long-scroll behavior and confirm floating controls "
+"remain easy to reach."
+msgstr ""
+"このセクションで長いスクロール時の動作をテストし、フローティングコントロール"
+"が操作しやすいことを確認してください。"
+
+#: includes/class-ats-moknah-player-design-admin.php:693
+msgid "Preview Tips"
+msgstr "プレビューのヒント"
+
+#: includes/class-ats-moknah-player-design-admin.php:694
+msgid ""
+"Pin the player, scroll down, and verify the floating play/pause button "
+"appears only when the player is out of view."
+msgstr ""
+"プレーヤーを固定してスクロールし、プレーヤーが画面外にあるときだけフローティ"
+"ング再生/一時停止ボタンが表示されることを確認してください。"
+
+#: includes/class-ats-moknah-rating.php:65
+msgid "How does this audio sound?"
+msgstr "この音声はいかがですか？"
+
+#: includes/class-ats-moknah-rating.php:66
+msgid "How would you rate ATS Moknah?"
+msgstr "ATS Moknah を評価してください"
+
+#: includes/class-ats-moknah-rating.php:74
+msgid "Tap a star — it takes one second and helps us a lot."
+msgstr ""
+"星をタップしてください。1 秒で終わり、私たちにとって大きな助けになります。"
+
+#: includes/class-ats-moknah-rating.php:77
+msgid "Rating"
+msgstr "評価"
+
+#. translators: %d: number of stars
+#: includes/class-ats-moknah-rating.php:80
+#, php-format
+msgid "%d star"
+msgid_plural "%d stars"
+msgstr[0] "%d つ星"
+
+#: includes/class-ats-moknah-rating.php:83
+msgid "Not now"
+msgstr "今はしない"
+
+#: includes/class-ats-moknah-rating.php:88
+msgid "Thank you! Would you share that on WordPress.org?"
+msgstr "ありがとうございます！WordPress.org で共有していただけますか？"
+
+#: includes/class-ats-moknah-rating.php:89
+msgid ""
+"It takes about 30 seconds. Sign in to WordPress.org and you land right on "
+"the review form."
+msgstr ""
+"約 30 秒で完了します。WordPress.org にログインすると、レビューフォームに直接"
+"移動します。"
+
+#: includes/class-ats-moknah-rating.php:93
+msgid "Share on WordPress.org"
+msgstr "WordPress.org で共有"
+
+#: includes/class-ats-moknah-rating.php:95
+msgid "Maybe later"
+msgstr "後で"
+
+#: includes/class-ats-moknah-rating.php:101
+msgid "Sorry to hear that. What should we improve?"
+msgstr "申し訳ありません。どこを改善すべきでしょうか？"
+
+#: includes/class-ats-moknah-rating.php:102
+msgid "Your message goes privately to the Moknah team — no account needed."
+msgstr "メッセージは Moknah チームに非公開で届きます。アカウントは不要です。"
+
+#: includes/class-ats-moknah-rating.php:104
+msgid "Tell us what went wrong or what is missing…"
+msgstr "うまくいかなかった点や足りない点を教えてください…"
+
+#. translators: %s: the current user's email address
+#: includes/class-ats-moknah-rating.php:109
+#, php-format
+msgid "Moknah may reply to %s"
+msgstr "Moknah から %s に返信する場合があります"
+
+#: includes/class-ats-moknah-rating.php:113
+msgid "Send feedback"
+msgstr "フィードバックを送信"
+
+#: includes/class-ats-moknah-rating.php:114
+msgid "Or post a public review on WordPress.org"
+msgstr "または WordPress.org で公開レビューを投稿"
+
+#: includes/class-ats-moknah-rating.php:120
+msgid "Thank you — we read every message."
+msgstr "ありがとうございます。すべてのメッセージに目を通しています。"
+
+#: includes/class-ats-moknah-rating.php:170
+msgid "Please write a short message."
+msgstr "短いメッセージを入力してください。"
+
+#: views/views-ats-moknah-admin-analytics.php:16
+msgid "Audio Analytics"
+msgstr "音声分析"
+
+#: views/views-ats-moknah-admin-analytics.php:17
+msgid "Analyze listening by post, voice, country, and device."
+msgstr "投稿、音声、国、デバイスごとの再生状況を分析します。"
+
+#: views/views-ats-moknah-admin-analytics.php:32
+msgid "Export scope"
+msgstr "エクスポート範囲"
+
+#: views/views-ats-moknah-admin-analytics.php:33
+msgid "Export Current Page"
+msgstr "現在のページをエクスポート"
+
+#: views/views-ats-moknah-admin-analytics.php:34
+msgid "Export All Pages"
+msgstr "全ページをエクスポート"
+
+#: views/views-ats-moknah-admin-analytics.php:47
+#: views/views-ats-moknah-admin-heatmap.php:36
+msgid "Overview"
+msgstr "概要"
+
+#: views/views-ats-moknah-admin-analytics.php:50
+#: views/views-ats-moknah-admin-heatmap.php:37
+msgid "Listen Heatmap"
+msgstr "再生ヒートマップ"
+
+#: views/views-ats-moknah-admin-analytics.php:55
+msgid "Key performance indicators"
+msgstr "主要業績評価指標"
+
+#: views/views-ats-moknah-admin-analytics.php:57
+#: views/views-ats-moknah-admin-analytics.php:180
+msgid "Unique Visitors"
+msgstr "ユニーク訪問者"
+
+#: views/views-ats-moknah-admin-analytics.php:61
+#: views/views-ats-moknah-admin-analytics.php:183
+msgid "Impressions"
+msgstr "インプレッション"
+
+#: views/views-ats-moknah-admin-analytics.php:65
+#: views/views-ats-moknah-admin-analytics.php:185
+msgid "Plays"
+msgstr "再生数"
+
+#: views/views-ats-moknah-admin-analytics.php:69
+#: views/views-ats-moknah-admin-analytics.php:187
+msgid "Play Rate"
+msgstr "再生率"
+
+#: views/views-ats-moknah-admin-analytics.php:74
+#: views/views-ats-moknah-admin-analytics.php:191
+msgid "Completion Rate"
+msgstr "完了率"
+
+#: views/views-ats-moknah-admin-analytics.php:79
+msgid "Total Listen Time"
+msgstr "合計再生時間"
+
+#: views/views-ats-moknah-admin-analytics.php:93
+msgid "Group By"
+msgstr "グループ化"
+
+#: views/views-ats-moknah-admin-analytics.php:95
+msgid "Group analytics by"
+msgstr "分析のグループ化"
+
+#: views/views-ats-moknah-admin-analytics.php:97
+msgid "Post"
+msgstr "投稿"
+
+#: views/views-ats-moknah-admin-analytics.php:106
+msgid "Date Preset"
+msgstr "期間プリセット"
+
+#: views/views-ats-moknah-admin-analytics.php:108
+msgid "Date range quick filters"
+msgstr "期間のクイックフィルター"
+
+#: views/views-ats-moknah-admin-analytics.php:110
+#: views/views-ats-moknah-admin-heatmap.php:84
+#: views/views-ats-moknah-admin-heatmap.php:206
+msgid "All Time"
+msgstr "全期間"
+
+#: views/views-ats-moknah-admin-analytics.php:111
+msgid "Day"
+msgstr "日"
+
+#: views/views-ats-moknah-admin-analytics.php:112
+#: views/views-ats-moknah-admin-heatmap.php:85
+msgid "Today"
+msgstr "今日"
+
+#: views/views-ats-moknah-admin-analytics.php:113
+#: views/views-ats-moknah-admin-heatmap.php:86
+msgid "Yesterday"
+msgstr "昨日"
+
+#: views/views-ats-moknah-admin-analytics.php:115
+msgid "Week"
+msgstr "週"
+
+#: views/views-ats-moknah-admin-analytics.php:116
+#: views/views-ats-moknah-admin-heatmap.php:87
+msgid "This Week"
+msgstr "今週"
+
+#: views/views-ats-moknah-admin-analytics.php:117
+#: views/views-ats-moknah-admin-heatmap.php:88
+msgid "Last Week"
+msgstr "先週"
+
+#: views/views-ats-moknah-admin-analytics.php:119
+msgid "Month"
+msgstr "月"
+
+#: views/views-ats-moknah-admin-analytics.php:120
+#: views/views-ats-moknah-admin-heatmap.php:89
+msgid "This Month"
+msgstr "今月"
+
+#: views/views-ats-moknah-admin-analytics.php:121
+#: views/views-ats-moknah-admin-heatmap.php:90
+msgid "Last Month"
+msgstr "先月"
+
+#: views/views-ats-moknah-admin-analytics.php:123
+msgid "Year"
+msgstr "年"
+
+#: views/views-ats-moknah-admin-analytics.php:124
+msgid "This Year"
+msgstr "今年"
+
+#: views/views-ats-moknah-admin-analytics.php:125
+msgid "Last Year"
+msgstr "昨年"
+
+#: views/views-ats-moknah-admin-analytics.php:127
+#: views/views-ats-moknah-admin-analytics.php:148
+#: views/views-ats-moknah-admin-heatmap.php:91
+msgid "Custom Range"
+msgstr "カスタム期間"
+
+#: views/views-ats-moknah-admin-analytics.php:133
+msgid "Search"
+msgstr "検索"
+
+#: views/views-ats-moknah-admin-analytics.php:136
+msgid "Search analytics"
+msgstr "分析を検索"
+
+#: views/views-ats-moknah-admin-analytics.php:140
+msgid "Search current view…"
+msgstr "現在のビューを検索…"
+
+#: views/views-ats-moknah-admin-analytics.php:149
+msgid "Choose a start and end date to drill down"
+msgstr "開始日と終了日を選択して絞り込みます"
+
+#: views/views-ats-moknah-admin-analytics.php:155
+msgid "Select date range"
+msgstr "期間を選択"
+
+#: views/views-ats-moknah-admin-analytics.php:156
+msgid "Select Date Range"
+msgstr "期間を選択"
+
+#: views/views-ats-moknah-admin-analytics.php:159
+msgid "Open date range calendar"
+msgstr "期間カレンダーを開く"
+
+#: views/views-ats-moknah-admin-analytics.php:189
+msgid "Completions"
+msgstr "完了数"
+
+#: views/views-ats-moknah-admin-analytics.php:193
+msgid "Listen Time"
+msgstr "再生時間"
+
+#: views/views-ats-moknah-admin-analytics.php:230
+msgid "No analytics data found for this period."
+msgstr "この期間の分析データが見つかりません。"
+
+#: views/views-ats-moknah-admin-analytics.php:237
+msgid "Totals"
+msgstr "合計"
+
+#: views/views-ats-moknah-admin-analytics.php:270
+#, php-format
+msgid "%s items"
+msgstr "%s 件"
+
+#: views/views-ats-moknah-admin-analytics.php:276
+#, php-format
+msgid "%1$s of %2$s"
+msgstr "%1$s / %2$s"
+
+#: views/views-ats-moknah-admin-heatmap.php:30
+msgid "Audio Listen Heatmap"
+msgstr "音声再生ヒートマップ"
+
+#: views/views-ats-moknah-admin-heatmap.php:31
+msgid "See exactly where listeners drop off across your audio articles."
+msgstr "音声記事のどこでリスナーが離脱しているかを正確に把握できます。"
+
+#: views/views-ats-moknah-admin-heatmap.php:58
+msgid "Search by title…"
+msgstr "タイトルで検索…"
+
+#: views/views-ats-moknah-admin-heatmap.php:67
+msgid "Type at least 2 characters to search posts."
+msgstr "投稿を検索するには2文字以上入力してください。"
+
+#: views/views-ats-moknah-admin-heatmap.php:81
+#: views/views-ats-moknah-admin-heatmap.php:200
+msgid "Date Range"
+msgstr "期間"
+
+#: views/views-ats-moknah-admin-heatmap.php:98
+msgid "Custom Period"
+msgstr "カスタム期間"
+
+#: views/views-ats-moknah-admin-heatmap.php:105
+msgid "From — To"
+msgstr "開始 — 終了"
+
+#: views/views-ats-moknah-admin-heatmap.php:122
+msgid "Load Heatmap"
+msgstr "ヒートマップを読み込む"
+
+#: views/views-ats-moknah-admin-heatmap.php:139
+#, php-format
+msgid "Peak listeners: %1$d · Duration: %2$d:%3$02d"
+msgstr "最大リスナー数: %1$d · 長さ: %2$d:%3$02d"
+
+#: views/views-ats-moknah-admin-heatmap.php:146
+#, php-format
+msgid " · Aggregated into %d-second segments"
+msgstr " · %d秒単位のセグメントに集計"
+
+#: views/views-ats-moknah-admin-heatmap.php:153
+msgid "Chart legend"
+msgstr "凡例"
+
+#: views/views-ats-moknah-admin-heatmap.php:156
+msgid "High retention"
+msgstr "高い維持率"
+
+#: views/views-ats-moknah-admin-heatmap.php:160
+msgid "Medium"
+msgstr "中"
+
+#: views/views-ats-moknah-admin-heatmap.php:164
+msgid "Low retention"
+msgstr "低い維持率"
+
+#: views/views-ats-moknah-admin-heatmap.php:168
+msgid "Retention curve"
+msgstr "維持率曲線"
+
+#: views/views-ats-moknah-admin-heatmap.php:176
+msgid "Listen heatmap chart"
+msgstr "再生ヒートマップグラフ"
+
+#: views/views-ats-moknah-admin-heatmap.php:186
+msgid "Peak Listeners"
+msgstr "最大リスナー数"
+
+#: views/views-ats-moknah-admin-heatmap.php:190
+msgid "Data Points"
+msgstr "データポイント"
+
+#: views/views-ats-moknah-admin-heatmap.php:194
+msgid "Duration"
+msgstr "長さ"
+
+#: views/views-ats-moknah-admin-heatmap.php:222
+msgid ""
+"No listen data found for this post in the selected period. Data is recorded "
+"as visitors listen to the audio."
+msgstr ""
+"選択した期間にこの投稿の再生データが見つかりません。データは訪問者が音声を聴"
+"くと記録されます。"
+
+#: views/views-ats-moknah-admin-heatmap.php:229
+msgid "Select an article to view its heatmap"
+msgstr "記事を選択するとヒートマップが表示されます"
+
+#: views/views-ats-moknah-admin-heatmap.php:230
+msgid ""
+"The heatmap shows where listeners stop listening, helping you identify "
+"engagement patterns and optimise your audio content."
+msgstr ""
+"ヒートマップはリスナーが再生をやめた位置を示し、エンゲージメントの傾向を把握"
+"して音声コンテンツを最適化するのに役立ちます。"
+
+#: assets/js/admin.js:188
+msgid "Session expired"
+msgstr "セッションの有効期限が切れました"
+
+#: assets/js/admin.js:188
+msgid "Refresh the page and try again."
+msgstr "ページを再読み込みして、もう一度お試しください。"
+
+#: assets/js/admin.js:190
+msgid "Check your internet connection and try again."
+msgstr "インターネット接続を確認して、もう一度お試しください。"
+
+#: assets/js/admin.js:191
+msgid "Server error"
+msgstr "サーバーエラー"
+
+#: assets/js/admin.js:191
+msgid "Your site returned an error. Try again in a moment."
+msgstr "サイトがエラーを返しました。しばらくしてから、もう一度お試しください。"
+
+#: assets/js/admin.js:192
+msgid "Already generating"
+msgstr "すでに生成中です"
+
+#: assets/js/admin.js:192
+msgid "A generation is already running for this post. Wait for it to finish."
+msgstr "この投稿の生成はすでに実行中です。完了するまでお待ちください。"
+
+#: assets/js/admin.js:360
+msgid "Confirm Audio Generation"
+msgstr "音声生成の確認"

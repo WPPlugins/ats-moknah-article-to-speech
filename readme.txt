@@ -1,18 +1,20 @@
-=== ATS Moknah ===
+=== ATS Moknah – Text to Speech, AI Voice & Audio Player ===
 Contributors: moknah
-Tags: text-to-speech, tts, accessibility, audio, ai-voice
+Tags: text-to-speech, tts, ai voice, audio player, arabic
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Convert WordPress articles into engaging AI-powered speech with text highlighting and track listener engagement with advanced audio analytics.
+Turn posts into natural AI voice audio. Text to speech in Arabic, English and more, with an audio player, word highlighting and listener analytics.
 
 == Description ==
 
-ATS Moknah (Article to Speech) transforms your written content into high-quality AI voice narration using the Moknah TTS API. Each post can be converted to speech with synchronized text highlighting, providing enhanced accessibility and a better listening experience for your readers.
+**ATS Moknah** is a text to speech plugin for WordPress that turns your posts, pages and articles into natural AI voice audio. Add a "Listen to the article" audio player to every post, highlight each word as it is read, and see how many readers listen with built-in audio analytics.
+
+Built by Moknah, an Arabic-first AI voice platform, ATS Moknah delivers some of the most natural **Arabic text to speech** available for WordPress, including Gulf, Egyptian, Levantine and Maghrebi dialects, alongside English and other languages. It is ideal for news sites, blogs and publishers who want to offer audio articles, improve accessibility for visually impaired readers, and keep visitors on the page longer.
 
 With **over 95 different AI voices** supporting **multiple Arabic dialects** and **multiple languages**, you can deliver content that resonates with your diverse audience in their preferred voice and language.
 
@@ -26,6 +28,7 @@ Now featuring a robust **Audio Analytics Dashboard**, you can track exactly how 
 * 🌐 **Multi-Language Support** - Generate speech in multiple languages
 * 📝 **Text Highlighting** - Synchronized text highlighting follows the audio
 * 📊 **Advanced Audio Analytics** - Track impressions, plays, completion rates, and listen times
+* 💬 **Listener Feedback** - Readers rate the audio in the player (good / not good + reasons); see results per article in your dashboard
 * 📈 **Exportable Reports** - Generate structured, business-ready CSV reports with date filtering
 * ⚙️ **Per-Post Control** - Enable/disable speech generation for individual posts
 * 🗂️ **Any Post Type** - Enable ATS for posts, pages, and custom post types
@@ -41,7 +44,7 @@ Now featuring a robust **Audio Analytics Dashboard**, you can track exactly how 
 = How It Works =
 
 1. Install and activate the plugin
-2. Get your API key from Moknah.io (contact sales@moknah.io)
+2. Create an account on Moknah.io **with an email on your website's domain**, request company access, and get your API key once approved
 3. Configure your settings and choose from 95+ voices
 4. Enable speech generation for individual posts
 5. Audio player automatically appears on the frontend
@@ -60,10 +63,12 @@ Now featuring a robust **Audio Analytics Dashboard**, you can track exactly how 
 
 To use ATS Moknah, you need an API key from Moknah.io.
 
-**Email**: sales@moknah.io
-**Subject**: API Key Request for ATS Moknah Plugin
+**⚠️ Important: register with an email on your website's domain.** Company access can only be requested from an account whose email domain matches the company website. For `https://yourcompany.com`, register with an address like `you@yourcompany.com`. Accounts using Gmail, Outlook, Yahoo or another domain cannot submit the request.
 
-Include your website URL and intended usage in your request.
+1. Create an account at [moknah.io](https://moknah.io/app/acc/register/) using your company email (see above).
+2. Open [Request Company Access](https://moknah.io/en/app/acc/my-company/request/) and submit your company name and website.
+3. Wait for your company to be approved.
+4. After approval, manage your API key from your Moknah account and paste it into **Settings → ATS Moknah → Moknah API Key**.
 
 = Privacy & Data Usage =
 
@@ -74,6 +79,10 @@ ATS Moknah stores generated audio metadata and analytics events in your WordPres
 Analytics may use anonymized identifiers (for example: salted visitor hash, salted IP hash, masked IP, truncated user-agent) to support deduplication and reporting.
 
 When country headers are unavailable, the plugin may call `ipapi.co` to resolve a 2-letter country code.
+
+If listener feedback is enabled, visitors can rate the audio in the player. Their vote, chosen reasons, optional comment, the voice and device type are stored in your WordPress database with a salted visitor hash (no IP address); nothing is sent to Moknah.
+
+If an administrator chooses to send feedback from the plugin's rating card, the message, star rating, site URL, plugin/WordPress/PHP versions and (only if they allow it) their email address are emailed to Moknah. Nothing is sent unless they click **Send feedback**.
 
 For your site’s full policy text, WordPress provides a detailed template in **Settings → Privacy → Privacy Policy Guide**.
 
@@ -114,7 +123,7 @@ For technical support, API questions, or feature requests:
 
 = Do I need an API key? =
 
-Yes, you need a Moknah API key to use this plugin. Contact sales@moknah.io to request your API key.
+Yes. Register at [moknah.io](https://moknah.io/app/acc/register/) with an email on your website's domain (e.g. you@yourcompany.com), submit the [Request Company Access](https://moknah.io/en/app/acc/my-company/request/) form, and once your company is approved you can create and manage your API key from your Moknah account. See **API Key Required** above.
 
 = How much does the API cost? =
 
@@ -203,6 +212,19 @@ Audio generation time depends on article length and API load. You'll receive an 
 
 == Changelog ==
 
+= 1.4.1 =
+* New: "Get an API key" links and step-by-step help in Settings and the post editor (register on Moknah.io, request company access, paste the key), with a clear warning that your Moknah account email must use your website's domain.
+* New: notice on ATS Moknah screens when a new version is available, with one-click update (or a note when auto-updates are on).
+* New: one-time "What's new" notice after updating.
+* New: in-plugin star rating, on ATS Moknah screens and in the post editor right after audio is ready. 4–5 stars can be shared on WordPress.org in one click (sign-in lands directly on the review form); 1–3 stars open a private feedback form sent to the Moknah team, no account needed.
+* New: "Rate" and "Get API key" links on the Plugins screen.
+* New: Listener Feedback. After listening to half of an article, readers can answer "How was this audio?" in the player (good / not good, reasons like pronunciation or speed, optional comment). Results are stored on your site and shown under ATS Moknah → Listener Feedback, with satisfaction per article, top issues, recent comments and CSV export. Can be turned off in Settings.
+* New: Listener Feedback filters - date range (7/30/90 days, all time or custom dates), article search, sorting (most "Not good", most responses, lowest/highest satisfaction, most recent), minimum responses, and for comments: reason, device, "with comment" and text search. Bulk delete and CSV export follow the filters.
+* Improved: Listener Feedback is built for large sites (hundreds of thousands of articles, millions of votes) using running totals, paginated lists and a daily clean-up of old plain "Good" votes (retention setting; totals, "Not good" votes and comments are always kept).
+* New: admin translations for Hindi, Spanish, French, Chinese (Simplified), Japanese, Russian, German, Portuguese (Brazil), Turkish, Indonesian, Urdu, Persian, Korean and Italian.
+* Improved: complete Arabic translation, including the post editor messages.
+* Improved: clearer plugin name and description.
+
 = 1.4.0 =
 * Added support for pages and custom post types – choose which post types get ATS in Display Settings.
 * Added player position per post type: top of content, bottom of content, or before/after a custom element (CSS selector).
@@ -268,6 +290,9 @@ Audio generation time depends on article length and API load. You'll receive an 
 * Frontend audio player integration
 
 == Upgrade Notice ==
+
+= 1.4.1 =
+Listener feedback in the player, easier API key setup, in-plugin rating, update notices and admin translations in 15 languages.
 
 = 1.4.0 =
 Custom post types, per-type player position (including custom CSS selectors), a redesigned post editor box with clear error messages, Custom CSS and stylesheet editing, and five new Pro player presets. Note: "After byline" was replaced by "Top of content" – set "After a custom element" with `.byline` to keep the old placement.

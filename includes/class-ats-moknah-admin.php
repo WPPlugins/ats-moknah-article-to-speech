@@ -2798,7 +2798,10 @@ JS;
                     <span>
                         <?php esc_html_e('Add your Moknah API key to start generating audio.', 'ats-moknah-article-to-speech'); ?>
                         <a href="<?php echo esc_url($settingsUrl); ?>"><?php esc_html_e('Open settings', 'ats-moknah-article-to-speech'); ?></a>
+                        &middot;
+                        <a href="<?php echo esc_url(Notices::REGISTER_URL); ?>" target="_blank" rel="noopener"><?php esc_html_e('Get an API key', 'ats-moknah-article-to-speech'); ?></a>
                     </span>
+                    <span class="ats-mb-alert-note"><?php esc_html_e('Register with an email on your website\'s domain — company access requires a matching email domain.', 'ats-moknah-article-to-speech'); ?></span>
                 </div>
             <?php elseif (!$hasVoices) : ?>
                 <div class="ats-mb-alert ats-mb-alert--warning">
@@ -2918,7 +2921,17 @@ JS;
                         </span>
                     </div>
                     <audio controls preload="metadata" src="<?php echo esc_url($audioUrl); ?>"></audio>
+                    <?php $fb = Feedback::postSummary((int)$post->ID); if ($fb['up'] + $fb['down'] > 0): ?>
+                        <a class="ats-mb-listeners" href="<?php echo esc_url(admin_url('admin.php?page=' . Feedback::PAGE_SLUG . '&range=all')); ?>">
+                            <span><?php esc_html_e('Listeners', 'ats-moknah-article-to-speech'); ?></span>
+                            <b class="is-up"><span class="dashicons dashicons-thumbs-up" aria-hidden="true"></span><?php echo esc_html(number_format_i18n($fb['up'])); ?></b>
+                            <b class="is-down"><span class="dashicons dashicons-thumbs-down" aria-hidden="true"></span><?php echo esc_html(number_format_i18n($fb['down'])); ?></b>
+                        </a>
+                    <?php endif; ?>
                 </div>
+                <?php if (!$is_locked && $status !== 'failed' && Rating::shouldShowInEditor()) {
+                    Rating::renderCard('editor');
+                } ?>
             <?php endif; ?>
 
             <div class="ats-mb-section ats-mb-placement">
@@ -3047,6 +3060,9 @@ JS;
                                         );
                                         ?>
                                     </p>
+                                <?php else: ?>
+                                    <style><?php echo Notices::apiKeyHelpCss(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static CSS ?></style>
+                                    <?php echo Notices::apiKeyHelpHtml(false); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside ?>
                                 <?php endif; ?>
                             </div>
                         </div>
@@ -3225,6 +3241,31 @@ JS;
                                     <?php endforeach; ?>
                                     </tbody>
                                 </table>
+                            </div>
+                        </div>
+
+                        <div class="ats-settings-row">
+                            <label class="ats-settings-label" for="ats-listener-feedback">
+                                <span class="ats-settings-label-text"><?php esc_html_e('Listener Feedback', 'ats-moknah-article-to-speech'); ?></span>
+                                <span class="ats-settings-label-desc"><?php esc_html_e('Ask listeners "How was this audio?" in the player after they listen to half of an article. Results appear under ATS Moknah → Listener Feedback.', 'ats-moknah-article-to-speech'); ?></span>
+                            </label>
+                            <div class="ats-settings-field">
+                                <input type="hidden" name="<?php echo esc_attr(Feedback::OPTION_ENABLED); ?>" value="0">
+                                <label class="ats-toggle">
+                                    <input type="checkbox" id="ats-listener-feedback" name="<?php echo esc_attr(Feedback::OPTION_ENABLED); ?>" value="1" <?php checked(Feedback::isEnabled()); ?>>
+                                    <span class="ats-toggle-slider"></span>
+                                    <span class="ats-toggle-label"><?php esc_html_e('Show the feedback question in the player', 'ats-moknah-article-to-speech'); ?></span>
+                                </label>
+                                <p class="description" style="margin-top:10px">
+                                    <label for="ats-feedback-retention"><?php esc_html_e('Keep plain "Good" votes for', 'ats-moknah-article-to-speech'); ?></label>
+                                    <select id="ats-feedback-retention" name="<?php echo esc_attr(Feedback::OPTION_RETENTION); ?>">
+                                        <?php $ats_ret = (string)get_option(Feedback::OPTION_RETENTION, '90'); foreach (Feedback::retentionChoices() as $ats_k => $ats_l): ?>
+                                            <option value="<?php echo esc_attr((string)$ats_k); ?>" <?php selected($ats_ret, (string)$ats_k); ?>><?php echo esc_html($ats_l); ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                    <br><?php esc_html_e('Totals and charts are kept forever. "Not good" votes, reasons and comments are never removed automatically.', 'ats-moknah-article-to-speech'); ?>
+                                </p>
+                                <p class="description"><a href="<?php echo esc_url(admin_url('admin.php?page=' . Feedback::PAGE_SLUG)); ?>"><?php esc_html_e('View listener feedback', 'ats-moknah-article-to-speech'); ?> &rarr;</a></p>
                             </div>
                         </div>
                     </div>

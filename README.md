@@ -1,4 +1,4 @@
-# ATS Moknah - Article to Speech WordPress Plugin
+# ATS Moknah – Text to Speech, AI Voice & Audio Player for WordPress
 
 Convert your WordPress articles into engaging AI-powered speech with text highlighting and advanced listener analytics.
 
@@ -25,6 +25,7 @@ With **over 95 different AI voices** supporting **multiple Arabic dialects** and
 - ✨ **Pro Player Presets** - Aurora Card, Waveform, Editorial, Vinyl, and Island
 - 🧩 **Custom CSS** - Add your own CSS, or edit the player's full built-in stylesheet
 - 🚗 **Car Mode** - Large-button, distraction-free listening mode
+- 💬 **Listener Feedback** - Readers rate the audio in the player; see satisfaction and issues per article
 - 🔐 **Secure API Integration** - Uses the Moknah TTS API for reliable voice generation
 - 🎨 **Frontend Display** - Automatically displays an accessible audio player on enabled posts
 
@@ -46,12 +47,18 @@ With **over 95 different AI voices** supporting **multiple Arabic dialects** and
 ---
 ## Getting Your API Key
 
-To use ATS Moknah, you need an API key from Moknah.io:
+To use ATS Moknah, you need an API key from Moknah.io.
 
-📧 **Email**: sales@moknah.io  
-**Subject**: API Key Request for ATS Moknah Plugin
+> [!IMPORTANT]
+> **Register with an email on your website's domain.** Company access can only be requested from an account whose email domain matches the company website. For `https://yourcompany.com`, register with `you@yourcompany.com`. Accounts using Gmail, Outlook, Yahoo or any other domain **cannot** submit the request.
 
-Include your website URL and intended usage in your request.
+1. **Register** at [https://moknah.io/app/acc/register/](https://moknah.io/app/acc/register/) using your company email.
+2. **Request Company access** at [https://moknah.io/en/app/acc/my-company/request/](https://moknah.io/en/app/acc/my-company/request/): submit your company name, website, and (optionally) your purpose.
+3. **Wait for approval.** Company requests are reviewed by Moknah.
+4. **Get your API key.** Once approved, create and manage your API key from your Moknah account.
+5. **Connect WordPress.** Paste the key into **Settings → ATS Moknah → Moknah API Key** and save.
+
+Approved companies can use ATS Moknah services. The WordPress plugin is the primary integration, but not the only supported channel.
 
 ---
 ## Configuration
@@ -270,6 +277,19 @@ GNU General Public License for more details.
 
 ---
 ## Changelog
+
+### Version 1.4.1
+- New: "Get an API key" links and step-by-step help in Settings and the post editor (register on Moknah.io, request company access, paste the key), with a clear warning that your Moknah account email must use your website's domain.
+- New: notice on ATS Moknah screens when a new version is available, with one-click update (or a note when auto-updates are on).
+- New: one-time "What's new" notice after updating.
+- New: in-plugin star rating (ATS Moknah screens + post editor after audio is ready). 4–5 stars → one-click share on WordPress.org (sign-in lands on the review form); 1–3 stars → private feedback to the Moknah team, no account needed.
+- New: "Rate" and "Get API key" links on the Plugins screen.
+- New: Listener Feedback — readers answer "How was this audio?" in the player (good / not good + reasons + optional comment); results under ATS Moknah → Listener Feedback with per-article satisfaction, top issues, recent comments and CSV export.
+- New: Listener Feedback filters — date range or custom dates, article search, sorting, minimum responses, reason / device / with-comment / text search; bulk delete and filtered CSV export.
+- Improved: scales to very large sites (running totals, pagination, retention setting for old plain "Good" votes).
+- New: admin translations for Hindi, Spanish, French, Chinese (Simplified), Japanese, Russian, German, Portuguese (Brazil), Turkish, Indonesian, Urdu, Persian, Korean and Italian.
+- Improved: complete Arabic translation, including the post editor messages.
+- Improved: clearer plugin name and description.
 
 ### Version 1.4.0
 - Added support for pages and custom post types – choose which post types get ATS in Display Settings.

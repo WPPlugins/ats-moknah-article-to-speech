@@ -1,8 +1,8 @@
 <?php
 /*
-Plugin Name: ATS Moknah
-Description: Convert WordPress articles to speech using Moknah TTS API.
-Version: 1.4.0
+Plugin Name: ATS Moknah – Text to Speech, AI Voice & Audio Player
+Description: Turn posts into natural AI voice audio. Text to speech in Arabic, English and more, with an audio player, word highlighting and listener analytics.
+Version: 1.4.1
 Requires PHP: 8.2
 Requires at least: 5.8
 Author: Moknah.io
@@ -32,6 +32,7 @@ register_activation_hook(__FILE__, function () {
 
 define('ATS_MOKNAH_PATH', plugin_dir_path(__FILE__));
 define('ATS_MOKNAH_URL', plugin_dir_url(__FILE__));
+define('ATS_MOKNAH_VERSION', '1.4.1');
 
 add_filter('plugin_action_links_' . plugin_basename(__FILE__), function ($links) {
 
@@ -60,7 +61,9 @@ add_action('admin_init', function () {
         . '<p>' . esc_html__('The analytics module stores playback events and aggregated totals in your WordPress database.', 'ats-moknah-article-to-speech') . '</p>'
         . '<p>' . esc_html__('For abuse prevention and deduplication, ATS Moknah stores a salted visitor hash, a salted IP hash, an anonymized IP value, and a truncated user-agent string. An anonymous first-party cookie (ats_vid) may be set for visitor deduplication.', 'ats-moknah-article-to-speech') . '</p>'
         . '<p>' . esc_html__('Analytics data retention is controlled by your site policy; a common retention window is 30 to 90 days for raw event data.', 'ats-moknah-article-to-speech') . '</p>'
-        . '<p>' . esc_html__('When GeoIP headers are unavailable, ATS Moknah may send the visitor IP to ipapi.co (third-party geolocation service) to resolve a 2-letter country code and cache it locally.', 'ats-moknah-article-to-speech') . '</p>';
+        . '<p>' . esc_html__('When GeoIP headers are unavailable, ATS Moknah may send the visitor IP to ipapi.co (third-party geolocation service) to resolve a 2-letter country code and cache it locally.', 'ats-moknah-article-to-speech') . '</p>'
+        . '<p>' . esc_html__('If an administrator chooses to send feedback from the plugin, the message, star rating, site URL, plugin/WordPress/PHP versions and (only if allowed) the administrator\'s email are emailed to Moknah.', 'ats-moknah-article-to-speech') . '</p>'
+        . '<p>' . esc_html__('If listener feedback is enabled, visitors can rate the audio in the player. Their vote, chosen reasons, optional comment, the voice and device type are stored in this site\'s database with a salted visitor hash (no IP address). Nothing is sent to Moknah.', 'ats-moknah-article-to-speech') . '</p>';
 
     wp_add_privacy_policy_content(
         __('ATS Moknah', 'ats-moknah-article-to-speech'),
@@ -80,6 +83,9 @@ require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-client.php';
 require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-admin.php';
 require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-player-design-admin.php';
 require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-callback.php';
+require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-notices.php';
+require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-rating.php';
+require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-feedback.php';
 
 require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-frontend.php';
 \AtsMoknahFrontend::init();
@@ -87,6 +93,10 @@ require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-frontend.php';
 // Register admin page
 \AtsMoknahPlugin\Admin::register();
 \AtsMoknahPlugin\PlayerDesignAdmin::register();
+\AtsMoknahPlugin\Notices::register();
+\AtsMoknahPlugin\Rating::register();
+\AtsMoknahPlugin\Feedback::register();
+register_deactivation_hook(__FILE__, ['\\AtsMoknahPlugin\\Feedback', 'deactivate']);
 
 // Register REST callback
 add_action('plugins_loaded', function () {

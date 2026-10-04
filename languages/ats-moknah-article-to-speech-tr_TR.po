@@ -1,0 +1,2529 @@
+# Copyright (C) 2026 Moknah.io
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: ATS Moknah 1.4.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ats-moknah-"
+"article-to-speech\n"
+"POT-Creation-Date: 2026-10-04T17:19:10+00:00\n"
+"PO-Revision-Date: 2026-10-04 16:10+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Turkish\n"
+"Language: tr_TR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: ats-moknah-article-to-speech\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: ats-moknah.php
+msgid "ATS Moknah – Text to Speech, AI Voice & Audio Player"
+msgstr "ATS Moknah – Metin Okuma, Yapay Zekâ Sesi ve Ses Oynatıcı"
+
+#. Plugin URI of the plugin
+#: ats-moknah.php
+msgid "https://github.com/Moknahio/Moknah-ATS"
+msgstr "https://github.com/Moknahio/Moknah-ATS"
+
+#. Description of the plugin
+#: ats-moknah.php
+msgid ""
+"Turn posts into natural AI voice audio. Text to speech in Arabic, English "
+"and more, with an audio player, word highlighting and listener analytics."
+msgstr ""
+"Yazıları doğal yapay zekâ sesiyle sese dönüştürün. Arapça, İngilizce ve daha "
+"fazla dilde metin okuma; ses oynatıcı, kelime vurgulama ve dinleyici "
+"analitiği ile."
+
+#. Author of the plugin
+#: ats-moknah.php includes/class-ats-moknah-frontend.php:522
+#: includes/class-ats-moknah-player-design-admin.php:568
+msgid "Moknah.io"
+msgstr "Moknah.io"
+
+#. Author URI of the plugin
+#: ats-moknah.php
+msgid "https://moknah.io/"
+msgstr "https://moknah.io/"
+
+#: ats-moknah.php:60
+msgid ""
+"ATS Moknah sends post content to the Moknah TTS API to generate audio files."
+msgstr ""
+"ATS Moknah, ses dosyaları oluşturmak için yazı içeriğini Moknah TTS API'sine "
+"gönderir."
+
+#: ats-moknah.php:61
+msgid ""
+"The analytics module stores playback events and aggregated totals in your "
+"WordPress database."
+msgstr ""
+"Analitik modülü, oynatma olaylarını ve toplam değerleri WordPress "
+"veritabanınızda saklar."
+
+#: ats-moknah.php:62
+msgid ""
+"For abuse prevention and deduplication, ATS Moknah stores a salted visitor "
+"hash, a salted IP hash, an anonymized IP value, and a truncated user-agent "
+"string. An anonymous first-party cookie (ats_vid) may be set for visitor "
+"deduplication."
+msgstr ""
+"Kötüye kullanımı önlemek ve tekrarları ayıklamak için ATS Moknah tuzlanmış "
+"bir ziyaretçi karması, tuzlanmış bir IP karması, anonimleştirilmiş bir IP "
+"değeri ve kısaltılmış bir kullanıcı aracısı dizesi saklar. Ziyaretçi "
+"tekrarlarını ayıklamak için anonim bir birinci taraf çerezi (ats_vid) "
+"ayarlanabilir."
+
+#: ats-moknah.php:63
+msgid ""
+"Analytics data retention is controlled by your site policy; a common "
+"retention window is 30 to 90 days for raw event data."
+msgstr ""
+"Analitik verilerinin saklama süresi sitenizin politikasına bağlıdır; ham "
+"olay verileri için yaygın saklama süresi 30 ila 90 gündür."
+
+#: ats-moknah.php:64
+msgid ""
+"When GeoIP headers are unavailable, ATS Moknah may send the visitor IP to "
+"ipapi.co (third-party geolocation service) to resolve a 2-letter country "
+"code and cache it locally."
+msgstr ""
+"GeoIP başlıkları mevcut olmadığında ATS Moknah, 2 harfli ülke kodunu "
+"belirlemek ve yerel olarak önbelleğe almak için ziyaretçi IP adresini ipapi."
+"co'ya (üçüncü taraf coğrafi konum hizmeti) gönderebilir."
+
+#: ats-moknah.php:65
+msgid ""
+"If an administrator chooses to send feedback from the plugin, the message, "
+"star rating, site URL, plugin/WordPress/PHP versions and (only if allowed) "
+"the administrator's email are emailed to Moknah."
+msgstr ""
+"Bir yönetici eklentiden geri bildirim göndermeyi seçerse mesaj, yıldız "
+"puanı, site URL’si, eklenti/WordPress/PHP sürümleri ve (yalnızca izin "
+"verilirse) yöneticinin e-postası Moknah’a e-postayla gönderilir."
+
+#: ats-moknah.php:66
+msgid ""
+"If listener feedback is enabled, visitors can rate the audio in the player. "
+"Their vote, chosen reasons, optional comment, the voice and device type are "
+"stored in this site's database with a salted visitor hash (no IP address). "
+"Nothing is sent to Moknah."
+msgstr ""
+"Dinleyici geri bildirimi etkinse ziyaretçiler oynatıcıda sesi "
+"değerlendirebilir. Oyları, seçtikleri nedenler, isteğe bağlı yorumları, "
+"kullanılan ses ve cihaz türü, tuzlanmış bir ziyaretçi karmasıyla (IP adresi "
+"olmadan) bu sitenin veritabanında saklanır. Moknah'a hiçbir şey gönderilmez."
+
+#: ats-moknah.php:69 includes/class-ats-moknah-admin.php:46
+#: includes/class-ats-moknah-admin.php:47
+msgid "ATS Moknah"
+msgstr "ATS Moknah"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:21
+#: includes/analytics/class-ats-moknah-analytics-admin.php:22
+msgid "Analytics"
+msgstr "Analitik"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:68
+msgid "Search posts by title…"
+msgstr "Yazıları başlığa göre ara…"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:69
+msgid "Type at least 2 characters to search any post."
+msgstr "Herhangi bir yazıyı aramak için en az 2 karakter yazın."
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:70
+msgid "Searching…"
+msgstr "Aranıyor…"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:71
+msgid "No posts found."
+msgstr "Yazı bulunamadı."
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:72
+msgid "Load more results"
+msgstr "Daha fazla sonuç yükle"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:86
+#: includes/class-ats-moknah-admin.php:2885
+#: views/views-ats-moknah-admin-analytics.php:98
+msgid "Voice"
+msgstr "Ses"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:89
+#: views/views-ats-moknah-admin-analytics.php:99
+msgid "Country"
+msgstr "Ülke"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:92
+#: includes/class-ats-moknah-feedback.php:851
+#: views/views-ats-moknah-admin-analytics.php:100
+msgid "Device"
+msgstr "Cihaz"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:94
+msgid "Post Title"
+msgstr "Yazı başlığı"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:100
+msgid ""
+"Voice view counts unique visitors per voice preference: one visitor can be "
+"counted once in each voice they used."
+msgstr ""
+"Ses görünümü, ses tercihi başına benzersiz ziyaretçileri sayar: bir "
+"ziyaretçi kullandığı her seste bir kez sayılabilir."
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:103
+msgid ""
+"Country and device views use website-wide unique visitors: each visitor is "
+"counted once in totals for the selected filters."
+msgstr ""
+"Ülke ve cihaz görünümleri site genelindeki benzersiz ziyaretçileri kullanır: "
+"her ziyaretçi seçili filtrelerin toplamında bir kez sayılır."
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:106
+msgid ""
+"Post view counts unique visitors per post: one visitor is counted once per "
+"post they visited."
+msgstr ""
+"Yazı görünümü, yazı başına benzersiz ziyaretçileri sayar: bir ziyaretçi "
+"ziyaret ettiği her yazıda bir kez sayılır."
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:129
+#: includes/analytics/class-ats-moknah-analytics-admin.php:132
+#: includes/analytics/class-ats-moknah-analytics-admin.php:168
+msgid "Unknown"
+msgstr "Bilinmiyor"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:575
+#: includes/analytics/class-ats-moknah-analytics-admin.php:648
+#, php-format
+msgid "(no title) #%d"
+msgstr "(başlıksız) #%d"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:608
+#: includes/analytics/class-ats-moknah-analytics-admin.php:666
+msgid "You do not have permission."
+msgstr "Yetkiniz yok."
+
+#: includes/analytics/class-ats-moknah-analytics-db.php:224
+msgid "Invalid table name."
+msgstr "Geçersiz tablo adı."
+
+#: includes/class-ats-moknah-admin.php:35
+msgid "Failed to load voices. Please check your API key and try again."
+msgstr ""
+"Sesler yüklenemedi. Lütfen API anahtarınızı kontrol edip tekrar deneyin."
+
+#: includes/class-ats-moknah-admin.php:56
+#: includes/class-ats-moknah-admin.php:57
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: includes/class-ats-moknah-admin.php:167
+msgid "Top of content (default)"
+msgstr "İçeriğin üstü (varsayılan)"
+
+#: includes/class-ats-moknah-admin.php:168
+msgid "Bottom of content"
+msgstr "İçeriğin altı"
+
+#: includes/class-ats-moknah-admin.php:169
+msgid "Before a custom element"
+msgstr "Özel bir öğeden önce"
+
+#: includes/class-ats-moknah-admin.php:170
+msgid "After a custom element"
+msgstr "Özel bir öğeden sonra"
+
+#: includes/class-ats-moknah-admin.php:278
+#: includes/class-ats-moknah-admin.php:282
+msgid "ATS Moknah:"
+msgstr "ATS Moknah:"
+
+#: includes/class-ats-moknah-admin.php:300
+msgid "Security verification failed. Please refresh the page and try again."
+msgstr ""
+"Güvenlik doğrulaması başarısız oldu. Lütfen sayfayı yenileyip tekrar deneyin."
+
+#: includes/class-ats-moknah-admin.php:305
+msgid "Invalid post ID provided."
+msgstr "Geçersiz yazı ID'si."
+
+#: includes/class-ats-moknah-admin.php:310
+msgid "Post not found. It may have been deleted."
+msgstr "Yazı bulunamadı. Silinmiş olabilir."
+
+#: includes/class-ats-moknah-admin.php:314
+msgid "You do not have permission to generate audio for this post."
+msgstr "Bu yazı için ses oluşturma yetkiniz yok."
+
+#: includes/class-ats-moknah-admin.php:327
+msgid "Audio generation is currently in progress or queued. Please wait."
+msgstr "Ses oluşturma şu anda devam ediyor veya sırada. Lütfen bekleyin."
+
+#: includes/class-ats-moknah-admin.php:351
+msgid "Unable to load available voices. Please check your API key in settings."
+msgstr ""
+"Kullanılabilir sesler yüklenemiyor. Lütfen ayarlardan API anahtarınızı "
+"kontrol edin."
+
+#: includes/class-ats-moknah-admin.php:355
+msgid "Selected voice is not available. Please choose a different voice."
+msgstr "Seçilen ses kullanılamıyor. Lütfen farklı bir ses seçin."
+
+#: includes/class-ats-moknah-admin.php:362
+msgid "Please enable Text-to-Speech before generating audio."
+msgstr "Ses oluşturmadan önce lütfen Metin Okuma özelliğini etkinleştirin."
+
+#: includes/class-ats-moknah-admin.php:367
+msgid "API key not configured. Please add your Moknah API key in settings."
+msgstr ""
+"API anahtarı yapılandırılmamış. Lütfen ayarlardan Moknah API anahtarınızı "
+"ekleyin."
+
+#: includes/class-ats-moknah-admin.php:372
+msgid "Post content is empty. Please add content before generating audio."
+msgstr "Yazı içeriği boş. Ses oluşturmadan önce lütfen içerik ekleyin."
+
+#: includes/class-ats-moknah-admin.php:376
+msgid ""
+"Post content is too short. Please add at least 50 characters of content."
+msgstr "Yazı içeriği çok kısa. Lütfen en az 50 karakterlik içerik ekleyin."
+
+#: includes/class-ats-moknah-admin.php:380
+msgid "Audio generation started. Notifications to post author are disabled."
+msgstr "Ses oluşturma başladı. Yazı yazarına bildirimler devre dışı."
+
+#: includes/class-ats-moknah-admin.php:382
+msgid ""
+"Audio generation started successfully. Notifications to post author are "
+"disabled."
+msgstr "Ses oluşturma başarıyla başladı. Yazı yazarına bildirimler devre dışı."
+
+#: includes/class-ats-moknah-admin.php:470
+#: includes/class-ats-moknah-admin.php:1129
+#: includes/class-ats-moknah-admin.php:1429
+#: includes/class-ats-moknah-frontend.php:11
+#: includes/class-ats-moknah-player-design-admin.php:549
+msgid "Listen to the article"
+msgstr "Makaleyi dinleyin"
+
+#: includes/class-ats-moknah-admin.php:485
+#: includes/class-ats-moknah-player-design-admin.php:41
+#: includes/class-ats-moknah-player-design-admin.php:42
+msgid "Player Design"
+msgstr "Oynatıcı Tasarımı"
+
+#: includes/class-ats-moknah-admin.php:486
+msgid "Customize player text, colors, states, and icons with a live preview."
+msgstr ""
+"Oynatıcı metnini, renklerini, durumlarını ve simgelerini canlı önizlemeyle "
+"özelleştirin."
+
+#: includes/class-ats-moknah-admin.php:490
+msgid "Overwrite preset?"
+msgstr "Hazır ayarın üzerine yazılsın mı?"
+
+#: includes/class-ats-moknah-admin.php:494
+#: includes/class-ats-moknah-admin.php:506
+msgid "Cancel"
+msgstr "İptal"
+
+#: includes/class-ats-moknah-admin.php:496
+msgid "Overwrite"
+msgstr "Üzerine yaz"
+
+#: includes/class-ats-moknah-admin.php:502
+msgid "Delete preset?"
+msgstr "Hazır ayar silinsin mi?"
+
+#: includes/class-ats-moknah-admin.php:508
+#: includes/class-ats-moknah-admin.php:1021
+msgid "Delete"
+msgstr "Sil"
+
+#: includes/class-ats-moknah-admin.php:998
+msgid "Design Controls"
+msgstr "Tasarım Kontrolleri"
+
+#: includes/class-ats-moknah-admin.php:1003
+msgid "Presets"
+msgstr "Hazır Ayarlar"
+
+#: includes/class-ats-moknah-admin.php:1008
+msgid "Preset name…"
+msgstr "Hazır ayar adı…"
+
+#: includes/class-ats-moknah-admin.php:1010
+msgid "Save"
+msgstr "Kaydet"
+
+#: includes/class-ats-moknah-admin.php:1014
+msgid "Select a preset…"
+msgstr "Bir hazır ayar seçin…"
+
+#: includes/class-ats-moknah-admin.php:1017
+#: includes/class-ats-moknah-admin.php:1427
+msgid "Published"
+msgstr "Yayımlandı"
+
+#: includes/class-ats-moknah-admin.php:1019
+msgid "Publish"
+msgstr "Yayımla"
+
+#: includes/class-ats-moknah-admin.php:1023
+msgid "Export"
+msgstr "Dışa aktar"
+
+#: includes/class-ats-moknah-admin.php:1025
+msgid "Import"
+msgstr "İçe aktar"
+
+#: includes/class-ats-moknah-admin.php:1035
+msgid "Appearance"
+msgstr "Görünüm"
+
+#: includes/class-ats-moknah-admin.php:1040
+msgid "Player Colors"
+msgstr "Oynatıcı Renkleri"
+
+#: includes/class-ats-moknah-admin.php:1043
+msgid "Dark Theme"
+msgstr "Koyu Tema"
+
+#: includes/class-ats-moknah-admin.php:1045
+#: includes/class-ats-moknah-admin.php:1057
+msgid "Background"
+msgstr "Arka plan"
+
+#: includes/class-ats-moknah-admin.php:1047
+#: includes/class-ats-moknah-admin.php:1059
+msgid "Accent"
+msgstr "Vurgu"
+
+#: includes/class-ats-moknah-admin.php:1050
+#: includes/class-ats-moknah-admin.php:1062
+msgid "Text"
+msgstr "Metin"
+
+#: includes/class-ats-moknah-admin.php:1055
+msgid "Light Theme"
+msgstr "Açık Tema"
+
+#: includes/class-ats-moknah-admin.php:1070
+msgid "Background Image"
+msgstr "Arka Plan Görseli"
+
+#: includes/class-ats-moknah-admin.php:1072
+msgid "Enable Background Image"
+msgstr "Arka Plan Görselini Etkinleştir"
+
+#: includes/class-ats-moknah-admin.php:1074
+msgid "Yes"
+msgstr "Evet"
+
+#: includes/class-ats-moknah-admin.php:1075
+msgid "No"
+msgstr "Hayır"
+
+#: includes/class-ats-moknah-admin.php:1077
+msgid "Image Mode"
+msgstr "Görsel Modu"
+
+#: includes/class-ats-moknah-admin.php:1079
+msgid "Same for both themes"
+msgstr "Her iki tema için aynı"
+
+#: includes/class-ats-moknah-admin.php:1080
+msgid "Separate per theme"
+msgstr "Her tema için ayrı"
+
+#: includes/class-ats-moknah-admin.php:1082
+msgid "Show Above Width (px)"
+msgstr "Şu genişliğin üzerinde göster (px)"
+
+#: includes/class-ats-moknah-admin.php:1087
+msgid "Dark Theme Image"
+msgstr "Koyu Tema Görseli"
+
+#: includes/class-ats-moknah-admin.php:1090
+#: includes/class-ats-moknah-admin.php:1103
+msgid "No image set"
+msgstr "Görsel ayarlanmadı"
+
+#: includes/class-ats-moknah-admin.php:1093
+#: includes/class-ats-moknah-admin.php:1106
+msgid "Pick"
+msgstr "Seç"
+
+#: includes/class-ats-moknah-admin.php:1095
+#: includes/class-ats-moknah-admin.php:1108
+#: views/views-ats-moknah-admin-analytics.php:164
+msgid "Clear"
+msgstr "Temizle"
+
+#: includes/class-ats-moknah-admin.php:1100
+msgid "Light Theme Image"
+msgstr "Açık Tema Görseli"
+
+#: includes/class-ats-moknah-admin.php:1120
+msgid "Player Settings"
+msgstr "Oynatıcı Ayarları"
+
+#: includes/class-ats-moknah-admin.php:1125
+msgid "Defaults"
+msgstr "Varsayılanlar"
+
+#: includes/class-ats-moknah-admin.php:1127
+msgid "Audio Message"
+msgstr "Sesli Mesaj"
+
+#: includes/class-ats-moknah-admin.php:1130
+msgid "Default Theme"
+msgstr "Varsayılan Tema"
+
+#: includes/class-ats-moknah-admin.php:1132
+msgid "Dark"
+msgstr "Koyu"
+
+#: includes/class-ats-moknah-admin.php:1133
+msgid "Light"
+msgstr "Açık"
+
+#: includes/class-ats-moknah-admin.php:1135
+msgid "Default Speed"
+msgstr "Varsayılan Hız"
+
+#: includes/class-ats-moknah-admin.php:1145
+msgid "Default Pin"
+msgstr "Varsayılan Sabitleme"
+
+#: includes/class-ats-moknah-admin.php:1147
+msgid "Unpinned"
+msgstr "Sabitlenmemiş"
+
+#: includes/class-ats-moknah-admin.php:1148
+msgid "Pinned"
+msgstr "Sabitlenmiş"
+
+#: includes/class-ats-moknah-admin.php:1150
+msgid "Default Follow"
+msgstr "Varsayılan Takip"
+
+#: includes/class-ats-moknah-admin.php:1152
+#: includes/class-ats-moknah-admin.php:1222
+msgid "On"
+msgstr "Açık"
+
+#: includes/class-ats-moknah-admin.php:1153
+#: includes/class-ats-moknah-admin.php:1221
+msgid "Off"
+msgstr "Kapalı"
+
+#: includes/class-ats-moknah-admin.php:1159
+msgid "Visible Controls"
+msgstr "Görünür Kontroller"
+
+#: includes/class-ats-moknah-admin.php:1161
+msgid "Pin Button"
+msgstr "Sabitleme Düğmesi"
+
+#: includes/class-ats-moknah-admin.php:1163
+#: includes/class-ats-moknah-admin.php:1168
+#: includes/class-ats-moknah-admin.php:1173
+#: includes/class-ats-moknah-admin.php:1178
+#: includes/class-ats-moknah-admin.php:1183
+#: includes/class-ats-moknah-admin.php:1188
+#: includes/class-ats-moknah-admin.php:1193
+#: includes/class-ats-moknah-admin.php:1226
+#: includes/class-ats-moknah-admin.php:1231
+#: includes/class-ats-moknah-admin.php:1236
+#: includes/class-ats-moknah-admin.php:1241
+msgid "Show"
+msgstr "Göster"
+
+#: includes/class-ats-moknah-admin.php:1164
+#: includes/class-ats-moknah-admin.php:1169
+#: includes/class-ats-moknah-admin.php:1174
+#: includes/class-ats-moknah-admin.php:1179
+#: includes/class-ats-moknah-admin.php:1184
+#: includes/class-ats-moknah-admin.php:1189
+#: includes/class-ats-moknah-admin.php:1194
+#: includes/class-ats-moknah-admin.php:1227
+#: includes/class-ats-moknah-admin.php:1232
+#: includes/class-ats-moknah-admin.php:1237
+#: includes/class-ats-moknah-admin.php:1242
+msgid "Hide"
+msgstr "Gizle"
+
+#: includes/class-ats-moknah-admin.php:1166
+msgid "Follow Button"
+msgstr "Takip Düğmesi"
+
+#: includes/class-ats-moknah-admin.php:1171
+msgid "Theme Toggle"
+msgstr "Tema Değiştirici"
+
+#: includes/class-ats-moknah-admin.php:1176
+#: includes/class-ats-moknah-admin.php:1229
+msgid "Speed Control"
+msgstr "Hız Kontrolü"
+
+#: includes/class-ats-moknah-admin.php:1181
+#: includes/class-ats-moknah-admin.php:1321
+msgid "Visualizer"
+msgstr "Görselleştirici"
+
+#: includes/class-ats-moknah-admin.php:1186
+msgid "Car Mode Button"
+msgstr "Sürüş Modu Düğmesi"
+
+#: includes/class-ats-moknah-admin.php:1191
+msgid "Floating Button"
+msgstr "Kayan Düğme"
+
+#: includes/class-ats-moknah-admin.php:1196
+msgid "Floating Button Position"
+msgstr "Kayan Düğme Konumu"
+
+#: includes/class-ats-moknah-admin.php:1198
+msgid "Bottom Left"
+msgstr "Sol Alt"
+
+#: includes/class-ats-moknah-admin.php:1199
+msgid "Bottom Right"
+msgstr "Sağ Alt"
+
+#: includes/class-ats-moknah-admin.php:1200
+msgid "Top Left"
+msgstr "Sol Üst"
+
+#: includes/class-ats-moknah-admin.php:1201
+msgid "Top Right"
+msgstr "Sağ Üst"
+
+#: includes/class-ats-moknah-admin.php:1212
+#: includes/class-ats-moknah-frontend.php:506
+#: includes/class-ats-moknah-player-design-admin.php:553
+msgid "Car Mode"
+msgstr "Sürüş Modu"
+
+#: includes/class-ats-moknah-admin.php:1217
+msgid "Behavior"
+msgstr "Davranış"
+
+#: includes/class-ats-moknah-admin.php:1219
+msgid "Default Autoplay"
+msgstr "Varsayılan Otomatik Oynatma"
+
+#: includes/class-ats-moknah-admin.php:1224
+msgid "Previous / Next"
+msgstr "Önceki / Sonraki"
+
+#: includes/class-ats-moknah-admin.php:1234
+msgid "Autoplay Toggle"
+msgstr "Otomatik Oynatma Değiştirici"
+
+#: includes/class-ats-moknah-admin.php:1239
+msgid "Exit Button"
+msgstr "Çıkış Düğmesi"
+
+#: includes/class-ats-moknah-admin.php:1248
+msgid "Colors"
+msgstr "Renkler"
+
+#: includes/class-ats-moknah-admin.php:1250
+msgid "Overlay"
+msgstr "Kaplama"
+
+#: includes/class-ats-moknah-admin.php:1252
+msgid "Button Background"
+msgstr "Düğme Arka Planı"
+
+#: includes/class-ats-moknah-admin.php:1254
+msgid "Button Text"
+msgstr "Düğme Metni"
+
+#: includes/class-ats-moknah-admin.php:1256
+msgid "Button Border"
+msgstr "Düğme Kenarlığı"
+
+#: includes/class-ats-moknah-admin.php:1258
+msgid "Play Button Background"
+msgstr "Oynat Düğmesi Arka Planı"
+
+#: includes/class-ats-moknah-admin.php:1260
+msgid "Play Button Text"
+msgstr "Oynat Düğmesi Metni"
+
+#: includes/class-ats-moknah-admin.php:1271
+msgid "Icons"
+msgstr "Simgeler"
+
+#: includes/class-ats-moknah-admin.php:1274
+msgid "Font Awesome class names for each player icon (e.g. fas fa-play)."
+msgstr "Her oynatıcı simgesi için Font Awesome sınıf adları (ör. fas fa-play)."
+
+#: includes/class-ats-moknah-admin.php:1276
+msgid "Play"
+msgstr "Oynat"
+
+#: includes/class-ats-moknah-admin.php:1279
+msgid "Pause"
+msgstr "Duraklat"
+
+#: includes/class-ats-moknah-admin.php:1282
+msgid "Volume"
+msgstr "Ses düzeyi"
+
+#: includes/class-ats-moknah-admin.php:1285
+msgid "Pin"
+msgstr "Sabitle"
+
+#: includes/class-ats-moknah-admin.php:1288
+msgid "Follow"
+msgstr "Takip et"
+
+#: includes/class-ats-moknah-admin.php:1291
+msgid "Theme"
+msgstr "Tema"
+
+#: includes/class-ats-moknah-admin.php:1299
+msgid "Custom CSS"
+msgstr "Özel CSS"
+
+#: includes/class-ats-moknah-admin.php:1303
+msgid "Additional CSS"
+msgstr "Ek CSS"
+
+#: includes/class-ats-moknah-admin.php:1305
+msgid "Player stylesheet"
+msgstr "Oynatıcı stil dosyası"
+
+#: includes/class-ats-moknah-admin.php:1306
+msgid "Edited"
+msgstr "Düzenlendi"
+
+#: includes/class-ats-moknah-admin.php:1311
+msgid ""
+"Add your own CSS on top of the player styles. It previews live and is saved "
+"with the preset; Publish to apply it on your site."
+msgstr ""
+"Oynatıcı stillerinin üzerine kendi CSS kodunuzu ekleyin. Canlı olarak "
+"önizlenir ve hazır ayarla birlikte kaydedilir; sitenizde uygulamak için "
+"Yayımla'ya tıklayın."
+
+#: includes/class-ats-moknah-admin.php:1312
+msgid "Insert a selector"
+msgstr "Seçici ekle"
+
+#: includes/class-ats-moknah-admin.php:1313
+msgid "Insert:"
+msgstr "Ekle:"
+
+#: includes/class-ats-moknah-admin.php:1314
+msgid "Player"
+msgstr "Oynatıcı"
+
+#: includes/class-ats-moknah-admin.php:1315
+msgid "Dark theme"
+msgstr "Koyu tema"
+
+#: includes/class-ats-moknah-admin.php:1316
+msgid "Light theme"
+msgstr "Açık tema"
+
+#: includes/class-ats-moknah-admin.php:1317
+msgid "Pinned (sticky)"
+msgstr "Sabitlenmiş (yapışkan)"
+
+#: includes/class-ats-moknah-admin.php:1318
+msgid "Play button"
+msgstr "Oynat düğmesi"
+
+#: includes/class-ats-moknah-admin.php:1319
+msgid "Title"
+msgstr "Başlık"
+
+#: includes/class-ats-moknah-admin.php:1320
+msgid "Progress bar"
+msgstr "İlerleme çubuğu"
+
+#: includes/class-ats-moknah-admin.php:1322
+msgid "Icon buttons"
+msgstr "Simge düğmeleri"
+
+#: includes/class-ats-moknah-admin.php:1323
+msgid "Signature"
+msgstr "İmza"
+
+#: includes/class-ats-moknah-admin.php:1324
+msgid "Floating button"
+msgstr "Kayan düğme"
+
+#: includes/class-ats-moknah-admin.php:1325
+msgid "Car mode"
+msgstr "Sürüş modu"
+
+#: includes/class-ats-moknah-admin.php:1326
+msgid "Highlighted word"
+msgstr "Vurgulanan kelime"
+
+#: includes/class-ats-moknah-admin.php:1327
+msgid "Mobile only"
+msgstr "Yalnızca mobil"
+
+#: includes/class-ats-moknah-admin.php:1332
+msgid ""
+"Tip: start rules with #mk-mp-d1 so they only affect the player. Use !"
+"important if a built-in style wins."
+msgstr ""
+"İpucu: Kuralları yalnızca oynatıcıyı etkilemesi için #mk-mp-d1 ile başlatın. "
+"Yerleşik bir stil baskın gelirse !important kullanın."
+
+#: includes/class-ats-moknah-admin.php:1338
+msgid ""
+"The player's full built-in stylesheet. Customize it to change or remove any "
+"existing rule; your copy replaces the plugin's file on the site after you "
+"Publish."
+msgstr ""
+"Oynatıcının tam yerleşik stil dosyası. Mevcut herhangi bir kuralı "
+"değiştirmek veya kaldırmak için özelleştirin; Yayımla'ya tıkladıktan sonra "
+"kopyanız sitedeki eklenti dosyasının yerini alır."
+
+#: includes/class-ats-moknah-admin.php:1342
+msgid "Customize stylesheet"
+msgstr "Stil dosyasını özelleştir"
+
+#: includes/class-ats-moknah-admin.php:1343
+msgid "Reset to default"
+msgstr "Varsayılana sıfırla"
+
+#: includes/class-ats-moknah-admin.php:1347
+msgid ""
+"The plugin's default stylesheet has changed (plugin update) since this copy "
+"was edited. New fixes won't apply until you reset or merge them in."
+msgstr ""
+"Bu kopya düzenlendikten sonra eklentinin varsayılan stil dosyası değişti "
+"(eklenti güncellemesi). Sıfırlayana veya birleştirene kadar yeni düzeltmeler "
+"uygulanmaz."
+
+#: includes/class-ats-moknah-admin.php:1351
+msgid ""
+"While you use an edited copy, plugin updates to the player styles won't "
+"reach your site. Prefer \"Additional CSS\" for small changes."
+msgstr ""
+"Düzenlenmiş bir kopya kullandığınız sürece oynatıcı stillerine yönelik "
+"eklenti güncellemeleri sitenize ulaşmaz. Küçük değişiklikler için \"Ek CSS\" "
+"seçeneğini tercih edin."
+
+#: includes/class-ats-moknah-admin.php:1361
+msgid "Live Preview"
+msgstr "Canlı Önizleme"
+
+#: includes/class-ats-moknah-admin.php:1364
+msgid "Preview Device"
+msgstr "Önizleme Cihazı"
+
+#: includes/class-ats-moknah-admin.php:1366
+#: includes/class-ats-moknah-feedback.php:853
+msgid "Desktop"
+msgstr "Masaüstü"
+
+#: includes/class-ats-moknah-admin.php:1368
+#: includes/class-ats-moknah-feedback.php:854
+msgid "Mobile"
+msgstr "Mobil"
+
+#: includes/class-ats-moknah-admin.php:1371
+msgid "Width"
+msgstr "Genişlik"
+
+#: includes/class-ats-moknah-admin.php:1377
+#: includes/class-ats-moknah-admin.php:1586
+msgid "Fullscreen"
+msgstr "Tam ekran"
+
+#: includes/class-ats-moknah-admin.php:1383
+msgid "Audio Player Preview Frame"
+msgstr "Ses Oynatıcı Önizleme Çerçevesi"
+
+#: includes/class-ats-moknah-admin.php:1387
+msgid "Player template not found."
+msgstr "Oynatıcı şablonu bulunamadı."
+
+#: includes/class-ats-moknah-admin.php:1430
+msgid "Using the plugin's default stylesheet (read-only)."
+msgstr "Eklentinin varsayılan stil dosyası kullanılıyor (salt okunur)."
+
+#: includes/class-ats-moknah-admin.php:1431
+msgid "Using your edited stylesheet."
+msgstr "Düzenlenmiş stil dosyanız kullanılıyor."
+
+#: includes/class-ats-moknah-admin.php:1432
+msgid "Discard your edited stylesheet and go back to the plugin default?"
+msgstr ""
+"Düzenlenmiş stil dosyanız silinsin ve eklenti varsayılanına dönülsün mü?"
+
+#: includes/class-ats-moknah-admin.php:1433
+msgid "Select preset"
+msgstr "Hazır ayar seç"
+
+#: includes/class-ats-moknah-admin.php:1434
+msgid "(Built-in)"
+msgstr "(Yerleşik)"
+
+#: includes/class-ats-moknah-admin.php:1435
+#, php-format
+msgid "A preset named \"%s\" already exists. Do you want to overwrite it?"
+msgstr "\"%s\" adlı bir hazır ayar zaten var. Üzerine yazmak istiyor musunuz?"
+
+#: includes/class-ats-moknah-admin.php:1436
+#, php-format
+msgid "Delete preset \"%s\"? This action cannot be undone."
+msgstr "\"%s\" hazır ayarı silinsin mi? Bu işlem geri alınamaz."
+
+#: includes/class-ats-moknah-admin.php:1437
+msgid "Preset overwritten."
+msgstr "Hazır ayarın üzerine yazıldı."
+
+#: includes/class-ats-moknah-admin.php:1438
+msgid "Preset saved."
+msgstr "Hazır ayar kaydedildi."
+
+#: includes/class-ats-moknah-admin.php:1439
+msgid "Preset not found."
+msgstr "Hazır ayar bulunamadı."
+
+#: includes/class-ats-moknah-admin.php:1440
+msgid "Preset loaded."
+msgstr "Hazır ayar yüklendi."
+
+#: includes/class-ats-moknah-admin.php:1441
+msgid "Media library is not available."
+msgstr "Ortam kütüphanesi kullanılamıyor."
+
+#: includes/class-ats-moknah-admin.php:1442
+msgid "Select background image"
+msgstr "Arka plan görseli seçin"
+
+#: includes/class-ats-moknah-admin.php:1443
+msgid "Use this image"
+msgstr "Bu görseli kullan"
+
+#: includes/class-ats-moknah-admin.php:1444
+msgid "Please enter a preset name."
+msgstr "Lütfen bir hazır ayar adı girin."
+
+#: includes/class-ats-moknah-admin.php:1445
+msgid "Built-in preset names are reserved."
+msgstr "Yerleşik hazır ayar adları ayrılmıştır."
+
+#: includes/class-ats-moknah-admin.php:1446
+msgid "Preset deleted."
+msgstr "Hazır ayar silindi."
+
+#: includes/class-ats-moknah-admin.php:1447
+msgid "Please select a preset first."
+msgstr "Lütfen önce bir hazır ayar seçin."
+
+#: includes/class-ats-moknah-admin.php:1448
+msgid "Built-in presets cannot be deleted."
+msgstr "Yerleşik hazır ayarlar silinemez."
+
+#: includes/class-ats-moknah-admin.php:1449
+msgid "Published preset cannot be deleted. Publish another preset first."
+msgstr ""
+"Yayımlanmış hazır ayar silinemez. Önce başka bir hazır ayarı yayımlayın."
+
+#: includes/class-ats-moknah-admin.php:1450
+msgid "Preset exported."
+msgstr "Hazır ayar dışa aktarıldı."
+
+#: includes/class-ats-moknah-admin.php:1451
+msgid "Preset imported."
+msgstr "Hazır ayar içe aktarıldı."
+
+#: includes/class-ats-moknah-admin.php:1452
+msgid "Invalid preset file."
+msgstr "Geçersiz hazır ayar dosyası."
+
+#: includes/class-ats-moknah-admin.php:1453
+msgid ""
+"The published preset cannot be overwritten. Publish a different preset first."
+msgstr ""
+"Yayımlanmış hazır ayarın üzerine yazılamaz. Önce farklı bir hazır ayarı "
+"yayımlayın."
+
+#: includes/class-ats-moknah-admin.php:1454
+msgid "Failed to publish preset."
+msgstr "Hazır ayar yayımlanamadı."
+
+#: includes/class-ats-moknah-admin.php:1455
+#: includes/class-ats-moknah-player-design-admin.php:480
+msgid "Preset published successfully."
+msgstr "Hazır ayar başarıyla yayımlandı."
+
+#: includes/class-ats-moknah-admin.php:1456
+msgid "Aurora Mint"
+msgstr "Aurora Nane"
+
+#: includes/class-ats-moknah-admin.php:1457
+msgid "Royal Amethyst"
+msgstr "Kraliyet Ametisti"
+
+#: includes/class-ats-moknah-admin.php:1458
+msgid "Ocean Teal"
+msgstr "Okyanus Turkuazı"
+
+#: includes/class-ats-moknah-admin.php:1459
+msgid "Sunset Ember"
+msgstr "Gün Batımı Közü"
+
+#: includes/class-ats-moknah-admin.php:1460
+msgid "Charcoal Lime"
+msgstr "Kömür Limon"
+
+#: includes/class-ats-moknah-admin.php:1585
+msgid "Exit Fullscreen"
+msgstr "Tam Ekrandan Çık"
+
+#: includes/class-ats-moknah-admin.php:2660
+msgid "ATS Options"
+msgstr "ATS Seçenekleri"
+
+#: includes/class-ats-moknah-admin.php:2680 assets/js/admin.js:186
+msgid "Not enough credits"
+msgstr "Yetersiz kredi"
+
+#: includes/class-ats-moknah-admin.php:2681 assets/js/admin.js:186
+msgid ""
+"Your Moknah balance is too low for this article. Top up, then try again."
+msgstr ""
+"Moknah bakiyeniz bu makale için çok düşük. Kredi yükleyip tekrar deneyin."
+
+#: includes/class-ats-moknah-admin.php:2682
+msgid "Top up credits"
+msgstr "Kredi yükle"
+
+#: includes/class-ats-moknah-admin.php:2684 assets/js/admin.js:187
+msgid "API key rejected"
+msgstr "API anahtarı reddedildi"
+
+#: includes/class-ats-moknah-admin.php:2685 assets/js/admin.js:187
+msgid "Moknah did not accept your API key. Check it in settings."
+msgstr "Moknah API anahtarınızı kabul etmedi. Ayarlardan kontrol edin."
+
+#: includes/class-ats-moknah-admin.php:2686
+#: includes/class-ats-moknah-admin.php:2706
+#: includes/class-ats-moknah-admin.php:2800
+#: includes/class-ats-moknah-admin.php:2811
+#: includes/class-ats-moknah-feedback.php:665
+msgid "Open settings"
+msgstr "Ayarları aç"
+
+#: includes/class-ats-moknah-admin.php:2688 assets/js/admin.js:189
+msgid "Generation timed out"
+msgstr "Oluşturma zaman aşımına uğradı"
+
+#: includes/class-ats-moknah-admin.php:2689 assets/js/admin.js:189
+msgid ""
+"Moknah did not finish within 5 minutes. This is usually temporary — try "
+"again."
+msgstr ""
+"Moknah 5 dakika içinde tamamlamadı. Bu genellikle geçicidir — tekrar deneyin."
+
+#: includes/class-ats-moknah-admin.php:2692 assets/js/admin.js:190
+msgid "Could not reach Moknah"
+msgstr "Moknah'a ulaşılamadı"
+
+#: includes/class-ats-moknah-admin.php:2693
+msgid ""
+"Your server could not connect to the Moknah API. Check the site's internet "
+"access and try again."
+msgstr ""
+"Sunucunuz Moknah API'sine bağlanamadı. Sitenin internet erişimini kontrol "
+"edip tekrar deneyin."
+
+#: includes/class-ats-moknah-admin.php:2696
+msgid "Nothing to convert"
+msgstr "Dönüştürülecek içerik yok"
+
+#: includes/class-ats-moknah-admin.php:2697
+msgid "The post has no readable text. Add content, save, then try again."
+msgstr ""
+"Yazıda okunabilir metin yok. İçerik ekleyin, kaydedin ve tekrar deneyin."
+
+#: includes/class-ats-moknah-admin.php:2700
+msgid "Article too long"
+msgstr "Makale çok uzun"
+
+#: includes/class-ats-moknah-admin.php:2701
+msgid ""
+"This post is longer than the API allows in one request. Shorten it or "
+"contact Moknah."
+msgstr ""
+"Bu yazı, API'nin tek istekte izin verdiğinden daha uzun. Kısaltın veya "
+"Moknah ile iletişime geçin."
+
+#: includes/class-ats-moknah-admin.php:2704
+msgid "Callback failed"
+msgstr "Geri çağırma başarısız oldu"
+
+#: includes/class-ats-moknah-admin.php:2705
+msgid ""
+"The audio was made but your site could not receive it. Check the Callback "
+"URL in settings."
+msgstr ""
+"Ses oluşturuldu ancak siteniz onu alamadı. Ayarlardaki Geri Çağırma URL'sini "
+"kontrol edin."
+
+#: includes/class-ats-moknah-admin.php:2716 assets/js/admin.js:198
+msgid "Audio generation failed"
+msgstr "Ses oluşturma başarısız oldu"
+
+#: includes/class-ats-moknah-admin.php:2717 assets/js/admin.js:199
+msgid ""
+"Try again. If it keeps failing, send the details below to sales@moknah.io."
+msgstr ""
+"Tekrar deneyin. Sorun devam ederse aşağıdaki ayrıntıları sales@moknah.io "
+"adresine gönderin."
+
+#: includes/class-ats-moknah-admin.php:2739
+msgid "Regenerate Audio"
+msgstr "Sesi Yeniden Oluştur"
+
+#: includes/class-ats-moknah-admin.php:2739
+msgid "Generate Audio"
+msgstr "Ses Oluştur"
+
+#: includes/class-ats-moknah-admin.php:2742 assets/js/admin.js:415
+msgid "Try Again"
+msgstr "Tekrar Dene"
+
+#: includes/class-ats-moknah-admin.php:2747
+msgid "Processing..."
+msgstr "İşleniyor..."
+
+#: includes/class-ats-moknah-admin.php:2763
+msgid "Processing"
+msgstr "İşleniyor"
+
+#: includes/class-ats-moknah-admin.php:2765 assets/js/admin.js:222
+msgid "Failed"
+msgstr "Başarısız"
+
+#: includes/class-ats-moknah-admin.php:2767
+msgid "Audio ready"
+msgstr "Ses hazır"
+
+#: includes/class-ats-moknah-admin.php:2769
+msgid "No audio yet"
+msgstr "Henüz ses yok"
+
+#: includes/class-ats-moknah-admin.php:2776
+msgid "Before"
+msgstr "Önce"
+
+#: includes/class-ats-moknah-admin.php:2777
+msgid "After"
+msgstr "Sonra"
+
+#: includes/class-ats-moknah-admin.php:2787
+msgid "Article to Speech"
+msgstr "Makaleden Sese"
+
+#: includes/class-ats-moknah-admin.php:2797
+msgid "API key required"
+msgstr "API anahtarı gerekli"
+
+#: includes/class-ats-moknah-admin.php:2799
+msgid "Add your Moknah API key to start generating audio."
+msgstr "Ses oluşturmaya başlamak için Moknah API anahtarınızı ekleyin."
+
+#: includes/class-ats-moknah-admin.php:2802
+#: includes/class-ats-moknah-notices.php:242
+msgid "Get an API key"
+msgstr "API anahtarı alın"
+
+#: includes/class-ats-moknah-admin.php:2804
+msgid ""
+"Register with an email on your website's domain — company access requires a "
+"matching email domain."
+msgstr ""
+"Web sitenizin alan adına ait bir e-posta ile kaydolun — şirket erişimi "
+"eşleşen bir e-posta alan adı gerektirir."
+
+#: includes/class-ats-moknah-admin.php:2808
+#: includes/class-ats-moknah-admin.php:2900
+msgid "No voices available"
+msgstr "Kullanılabilir ses yok"
+
+#: includes/class-ats-moknah-admin.php:2810
+msgid "Voices could not be loaded. Check your API key."
+msgstr "Sesler yüklenemedi. API anahtarınızı kontrol edin."
+
+#: includes/class-ats-moknah-admin.php:2818
+msgid "No details were returned."
+msgstr "Ayrıntı döndürülmedi."
+
+#: includes/class-ats-moknah-admin.php:2833
+msgid "Your previous audio is still live on the post."
+msgstr "Önceki sesiniz yazıda hâlâ yayında."
+
+#: includes/class-ats-moknah-admin.php:2838 assets/js/admin.js:213
+msgid "Technical details"
+msgstr "Teknik ayrıntılar"
+
+#. translators: %s: human time difference, e.g. "5 mins"
+#: includes/class-ats-moknah-admin.php:2844
+#: includes/class-ats-moknah-feedback.php:888
+#, php-format
+msgid "%s ago"
+msgstr "%s önce"
+
+#: includes/class-ats-moknah-admin.php:2866
+msgid "Enable Text-to-Speech"
+msgstr "Metin Okumayı Etkinleştir"
+
+#: includes/class-ats-moknah-admin.php:2867
+msgid "Generate audio and show the player on this post."
+msgstr "Bu yazı için ses oluşturun ve oynatıcıyı gösterin."
+
+#: includes/class-ats-moknah-admin.php:2875
+msgid "AI preprocessing"
+msgstr "Yapay zekâ ön işleme"
+
+#: includes/class-ats-moknah-admin.php:2876
+msgid "Clean and add tashkeel before speech (Arabic)."
+msgstr "Seslendirmeden önce metni temizleyin ve harekeleri ekleyin (Arapça)."
+
+#: includes/class-ats-moknah-admin.php:2890
+#: includes/class-ats-moknah-admin.php:3137
+msgid "Select a voice"
+msgstr "Bir ses seçin"
+
+#: includes/class-ats-moknah-admin.php:2906
+msgid "Preview"
+msgstr "Önizleme"
+
+#: includes/class-ats-moknah-admin.php:2916
+msgid "Generated audio"
+msgstr "Oluşturulan ses"
+
+#: includes/class-ats-moknah-admin.php:2919
+msgid "AI preprocessed"
+msgstr "Yapay zekâ ile ön işlendi"
+
+#: includes/class-ats-moknah-admin.php:2920
+msgid "No preprocessing"
+msgstr "Ön işleme yok"
+
+#: includes/class-ats-moknah-admin.php:2926
+msgid "Listeners"
+msgstr "Dinleyiciler"
+
+#: includes/class-ats-moknah-admin.php:2939
+#: includes/class-ats-moknah-admin.php:3184
+msgid "Player position"
+msgstr "Oynatıcı konumu"
+
+#: includes/class-ats-moknah-admin.php:2940
+msgid "Change"
+msgstr "Değiştir"
+
+#: includes/class-ats-moknah-admin.php:2954
+msgid "Regenerate after editing the post so the audio matches."
+msgstr "Sesin eşleşmesi için yazıyı düzenledikten sonra yeniden oluşturun."
+
+#: includes/class-ats-moknah-admin.php:2955
+msgid "Save your latest edits first — the saved content is converted."
+msgstr "Önce son düzenlemelerinizi kaydedin — kaydedilmiş içerik dönüştürülür."
+
+#: includes/class-ats-moknah-admin.php:3004
+msgid "Settings saved successfully."
+msgstr "Ayarlar başarıyla kaydedildi."
+
+#: includes/class-ats-moknah-admin.php:3014
+msgid "Moknah Logo"
+msgstr "Moknah Logosu"
+
+#: includes/class-ats-moknah-admin.php:3016
+msgid "ATS Moknah Settings"
+msgstr "ATS Moknah Ayarları"
+
+#: includes/class-ats-moknah-admin.php:3018
+msgid "Configure your Article to Speech settings and default preferences."
+msgstr "Makaleden Sese ayarlarınızı ve varsayılan tercihlerinizi yapılandırın."
+
+#: includes/class-ats-moknah-admin.php:3024
+msgid "Warning:"
+msgstr "Uyarı:"
+
+#: includes/class-ats-moknah-admin.php:3025
+msgid ""
+"Unable to load voices from Moknah API. Please verify your API key is correct "
+"and has the necessary permissions."
+msgstr ""
+"Moknah API'sinden sesler yüklenemiyor. Lütfen API anahtarınızın doğru "
+"olduğunu ve gerekli izinlere sahip olduğunu doğrulayın."
+
+#: includes/class-ats-moknah-admin.php:3038
+msgid "API Configuration"
+msgstr "API Yapılandırması"
+
+#: includes/class-ats-moknah-admin.php:3043
+msgid "Moknah API Key"
+msgstr "Moknah API Anahtarı"
+
+#: includes/class-ats-moknah-admin.php:3044
+msgid "Enter your Moknah API key to enable text-to-speech conversion."
+msgstr ""
+"Metin okuma dönüşümünü etkinleştirmek için Moknah API anahtarınızı girin."
+
+#: includes/class-ats-moknah-admin.php:3052
+msgid "Enter a new API key to replace current key"
+msgstr "Mevcut anahtarı değiştirmek için yeni bir API anahtarı girin"
+
+#. translators: %s: masked API key suffix
+#: includes/class-ats-moknah-admin.php:3058
+#, php-format
+msgid "Current key: %s"
+msgstr "Mevcut anahtar: %s"
+
+#: includes/class-ats-moknah-admin.php:3071
+msgid "Article Selector"
+msgstr "Makale Seçicisi"
+
+#: includes/class-ats-moknah-admin.php:3072
+msgid ""
+"Enter the innermost CSS selector that directly contains the post title and "
+"body."
+msgstr ""
+"Yazı başlığını ve gövdesini doğrudan içeren en içteki CSS seçicisini girin."
+
+#: includes/class-ats-moknah-admin.php:3084
+msgid "Skipped Selectors"
+msgstr "Atlanan Seçiciler"
+
+#: includes/class-ats-moknah-admin.php:3085
+msgid ""
+"A list of CSS selectors inside \"Article Selector\" which you plan to ignore "
+"them from being highlighted"
+msgstr ""
+"\"Makale Seçicisi\" içinde vurgulanmasını istemediğiniz CSS seçicilerinin "
+"listesi"
+
+#: includes/class-ats-moknah-admin.php:3086
+msgid "'.highlighter-skip' Selector is included by default"
+msgstr "'.highlighter-skip' seçicisi varsayılan olarak dahildir"
+
+#: includes/class-ats-moknah-admin.php:3098
+msgid "Callback url"
+msgstr "Geri çağırma URL'si"
+
+#: includes/class-ats-moknah-admin.php:3099
+msgid "( optional )"
+msgstr "( isteğe bağlı )"
+
+#: includes/class-ats-moknah-admin.php:3100
+msgid "Enter the callback URL to receive audio file notifications."
+msgstr "Ses dosyası bildirimlerini almak için geri çağırma URL'sini girin."
+
+#. translators: %s: Default callback URL
+#: includes/class-ats-moknah-admin.php:3106
+#, php-format
+msgid "Default: %s"
+msgstr "Varsayılan: %s"
+
+#: includes/class-ats-moknah-admin.php:3124
+msgid "Voice Settings"
+msgstr "Ses Ayarları"
+
+#: includes/class-ats-moknah-admin.php:3129
+msgid "Default Voice"
+msgstr "Varsayılan Ses"
+
+#: includes/class-ats-moknah-admin.php:3130
+msgid "Select the default voice for new articles."
+msgstr "Yeni makaleler için varsayılan sesi seçin."
+
+#: includes/class-ats-moknah-admin.php:3159
+msgid "Please save your API key first to load available voices."
+msgstr ""
+"Kullanılabilir sesleri yüklemek için lütfen önce API anahtarınızı kaydedin."
+
+#: includes/class-ats-moknah-admin.php:3169
+msgid "Display Settings"
+msgstr "Görüntüleme Ayarları"
+
+#: includes/class-ats-moknah-admin.php:3174
+msgid "Post Types & Player Position"
+msgstr "Yazı Türleri ve Oynatıcı Konumu"
+
+#: includes/class-ats-moknah-admin.php:3175
+msgid "Enable ATS per content type and choose where its player appears."
+msgstr ""
+"ATS'yi içerik türüne göre etkinleştirin ve oynatıcının nerede görüneceğini "
+"seçin."
+
+#: includes/class-ats-moknah-admin.php:3182
+msgid "Post type"
+msgstr "Yazı türü"
+
+#: includes/class-ats-moknah-admin.php:3183
+msgid "Enabled"
+msgstr "Etkin"
+
+#: includes/class-ats-moknah-admin.php:3234
+msgid "e.g. .entry-meta  or  #post-title  or  .wp-block-post-featured-image"
+msgstr ""
+"ör. .entry-meta  veya  #post-title  veya  .wp-block-post-featured-image"
+
+#: includes/class-ats-moknah-admin.php:3236
+msgid ""
+"CSS selector of the element (class, ID…). The first match on the page is "
+"used; if nothing matches, the player shows at the top of the content."
+msgstr ""
+"Öğenin CSS seçicisi (sınıf, ID…). Sayfadaki ilk eşleşme kullanılır; hiçbir "
+"şey eşleşmezse oynatıcı içeriğin üstünde gösterilir."
+
+#: includes/class-ats-moknah-admin.php:3249
+#: includes/class-ats-moknah-feedback.php:446
+#: includes/class-ats-moknah-feedback.php:447
+#: includes/class-ats-moknah-feedback.php:659
+msgid "Listener Feedback"
+msgstr "Dinleyici Geri Bildirimi"
+
+#: includes/class-ats-moknah-admin.php:3250
+msgid ""
+"Ask listeners \"How was this audio?\" in the player after they listen to "
+"half of an article. Results appear under ATS Moknah → Listener Feedback."
+msgstr ""
+"Bir makalenin yarısını dinleyen kullanıcılara oynatıcıda \"Bu ses nasıldı?\" "
+"diye sorun. Sonuçlar ATS Moknah → Dinleyici Geri Bildirimi altında görünür."
+
+#: includes/class-ats-moknah-admin.php:3257
+msgid "Show the feedback question in the player"
+msgstr "Geri bildirim sorusunu oynatıcıda göster"
+
+#: includes/class-ats-moknah-admin.php:3260
+msgid "Keep plain \"Good\" votes for"
+msgstr "Sade \"İyi\" oylarını şu süre sakla"
+
+#: includes/class-ats-moknah-admin.php:3266
+msgid ""
+"Totals and charts are kept forever. \"Not good\" votes, reasons and comments "
+"are never removed automatically."
+msgstr ""
+"Toplamlar ve grafikler sonsuza kadar saklanır. \"İyi değil\" oyları, "
+"nedenler ve yorumlar asla otomatik olarak silinmez."
+
+#: includes/class-ats-moknah-admin.php:3268
+msgid "View listener feedback"
+msgstr "Dinleyici geri bildirimini görüntüle"
+
+#: includes/class-ats-moknah-admin.php:3276
+msgid "Save Settings"
+msgstr "Ayarları Kaydet"
+
+#: includes/class-ats-moknah-admin.php:3422
+msgid "API authentication failed. Please check your API key in settings."
+msgstr ""
+"API kimlik doğrulaması başarısız oldu. Lütfen ayarlardan API anahtarınızı "
+"kontrol edin."
+
+#: includes/class-ats-moknah-admin.php:3426
+msgid "Invalid request data. Please check your input and try again."
+msgstr "Geçersiz istek verisi. Lütfen girdinizi kontrol edip tekrar deneyin."
+
+#: includes/class-ats-moknah-admin.php:3430
+msgid ""
+"The selected voice ID is invalid. Please choose a valid voice and try again."
+msgstr ""
+"Seçilen ses ID'si geçersiz. Lütfen geçerli bir ses seçip tekrar deneyin."
+
+#: includes/class-ats-moknah-admin.php:3434
+msgid "Trial limit exceeded. Please contact api@moknah.io."
+msgstr "Deneme sınırı aşıldı. Lütfen api@moknah.io ile iletişime geçin."
+
+#: includes/class-ats-moknah-admin.php:3438
+msgid "Your account is suspended or inactive. Please contact api@moknah.io."
+msgstr ""
+"Hesabınız askıya alınmış veya etkin değil. Lütfen api@moknah.io ile "
+"iletişime geçin."
+
+#: includes/class-ats-moknah-admin.php:3442
+msgid "This article is already being processed. Please wait until it finishes."
+msgstr "Bu makale zaten işleniyor. Lütfen tamamlanana kadar bekleyin."
+
+#: includes/class-ats-moknah-admin.php:3446
+msgid ""
+"An error occurred while processing your request. Please try again later."
+msgstr ""
+"İsteğiniz işlenirken bir hata oluştu. Lütfen daha sonra tekrar deneyin."
+
+#: includes/class-ats-moknah-admin.php:3450
+msgid ""
+"Unable to connect to Moknah API. Please check your internet connection and "
+"try again."
+msgstr ""
+"Moknah API'sine bağlanılamıyor. Lütfen internet bağlantınızı kontrol edip "
+"tekrar deneyin."
+
+#: includes/class-ats-moknah-admin.php:3454
+msgid "Request timed out. Please try again later."
+msgstr "İstek zaman aşımına uğradı. Lütfen daha sonra tekrar deneyin."
+
+#: includes/class-ats-moknah-admin.php:3458
+msgid "Too many requests. Please wait and try again."
+msgstr "Çok fazla istek. Lütfen bekleyip tekrar deneyin."
+
+#: includes/class-ats-moknah-feedback.php:42
+msgid "Pronunciation"
+msgstr "Telaffuz"
+
+#: includes/class-ats-moknah-feedback.php:43
+msgid "Voice quality"
+msgstr "Ses kalitesi"
+
+#: includes/class-ats-moknah-feedback.php:44
+msgid "Too fast or too slow"
+msgstr "Çok hızlı veya çok yavaş"
+
+#: includes/class-ats-moknah-feedback.php:45
+msgid "Wrong or missing text"
+msgstr "Yanlış veya eksik metin"
+
+#: includes/class-ats-moknah-feedback.php:46
+msgid "Player problem"
+msgstr "Oynatıcı sorunu"
+
+#: includes/class-ats-moknah-feedback.php:47
+msgid "Other"
+msgstr "Diğer"
+
+#: includes/class-ats-moknah-feedback.php:54
+#: includes/class-ats-moknah-feedback.php:655
+msgid "30 days"
+msgstr "30 gün"
+
+#: includes/class-ats-moknah-feedback.php:55
+#: includes/class-ats-moknah-feedback.php:655
+msgid "90 days"
+msgstr "90 gün"
+
+#: includes/class-ats-moknah-feedback.php:56
+msgid "180 days"
+msgstr "180 gün"
+
+#: includes/class-ats-moknah-feedback.php:57
+msgid "1 year"
+msgstr "1 yıl"
+
+#: includes/class-ats-moknah-feedback.php:58
+msgid "Forever"
+msgstr "Süresiz"
+
+#: includes/class-ats-moknah-feedback.php:428
+msgid "How was this audio?"
+msgstr "Bu ses nasıldı?"
+
+#: includes/class-ats-moknah-feedback.php:429
+#: includes/class-ats-moknah-feedback.php:711
+#: includes/class-ats-moknah-feedback.php:797
+msgid "Good"
+msgstr "İyi"
+
+#: includes/class-ats-moknah-feedback.php:430
+#: includes/class-ats-moknah-feedback.php:711
+#: includes/class-ats-moknah-feedback.php:798
+msgid "Not good"
+msgstr "İyi değil"
+
+#: includes/class-ats-moknah-feedback.php:431
+msgid "Close"
+msgstr "Kapat"
+
+#: includes/class-ats-moknah-feedback.php:432
+msgid "What could be better?"
+msgstr "Neler daha iyi olabilir?"
+
+#: includes/class-ats-moknah-feedback.php:433
+msgid "Optional: tell us more…"
+msgstr "İsteğe bağlı: Biraz daha anlatın…"
+
+#: includes/class-ats-moknah-feedback.php:434
+msgid "Send"
+msgstr "Gönder"
+
+#: includes/class-ats-moknah-feedback.php:435
+msgid "Thanks for your feedback!"
+msgstr "Geri bildiriminiz için teşekkürler!"
+
+#: includes/class-ats-moknah-feedback.php:629
+#: includes/class-ats-moknah-frontend.php:512
+#: includes/class-ats-moknah-player-design-admin.php:559
+msgid "Previous"
+msgstr "Önceki"
+
+#. translators: %d: page number
+#: includes/class-ats-moknah-feedback.php:632
+#, php-format
+msgid "Page %d"
+msgstr "Sayfa %d"
+
+#: includes/class-ats-moknah-feedback.php:634
+#: includes/class-ats-moknah-frontend.php:513
+#: includes/class-ats-moknah-player-design-admin.php:560
+msgid "Next"
+msgstr "Sonraki"
+
+#: includes/class-ats-moknah-feedback.php:655
+msgid "7 days"
+msgstr "7 gün"
+
+#: includes/class-ats-moknah-feedback.php:655
+msgid "All time"
+msgstr "Tüm zamanlar"
+
+#: includes/class-ats-moknah-feedback.php:660
+msgid ""
+"What your readers say about the audio, from the \"How was this audio?\" "
+"question in the player."
+msgstr ""
+"Okuyucularınızın ses hakkında söyledikleri; oynatıcıdaki \"Bu ses nasıldı?\" "
+"sorusuna verilen yanıtlardan."
+
+#: includes/class-ats-moknah-feedback.php:664
+msgid ""
+"Listener feedback is turned off. Turn it on in Settings → Display Settings."
+msgstr ""
+"Dinleyici geri bildirimi kapalı. Ayarlar → Görüntüleme Ayarları bölümünden "
+"açabilirsiniz."
+
+#: includes/class-ats-moknah-feedback.php:679
+msgid "From"
+msgstr "Başlangıç"
+
+#: includes/class-ats-moknah-feedback.php:682
+msgid "To"
+msgstr "Bitiş"
+
+#: includes/class-ats-moknah-feedback.php:684
+msgid "Apply"
+msgstr "Uygula"
+
+#: includes/class-ats-moknah-feedback.php:686
+#: views/views-ats-moknah-admin-analytics.php:38
+msgid "Export CSV"
+msgstr "CSV Olarak Dışa Aktar"
+
+#: includes/class-ats-moknah-feedback.php:690
+#: includes/class-ats-moknah-feedback.php:796
+msgid "Responses"
+msgstr "Yanıtlar"
+
+#: includes/class-ats-moknah-feedback.php:692
+#: includes/class-ats-moknah-feedback.php:799
+msgid "Satisfaction"
+msgstr "Memnuniyet"
+
+#: includes/class-ats-moknah-feedback.php:696
+#: includes/class-ats-moknah-feedback.php:800
+msgid "Comments"
+msgstr "Yorumlar"
+
+#: includes/class-ats-moknah-feedback.php:702
+msgid "Responses by month"
+msgstr "Aya göre yanıtlar"
+
+#: includes/class-ats-moknah-feedback.php:702
+msgid "Responses by day"
+msgstr "Güne göre yanıtlar"
+
+#: includes/class-ats-moknah-feedback.php:704
+msgid "Responses over time"
+msgstr "Zaman içinde yanıtlar"
+
+#: includes/class-ats-moknah-feedback.php:714
+msgid "Top reasons for \"Not good\""
+msgstr "\"İyi değil\" için en sık nedenler"
+
+#: includes/class-ats-moknah-feedback.php:716
+msgid "No reasons selected yet."
+msgstr "Henüz neden seçilmedi."
+
+#: includes/class-ats-moknah-feedback.php:729
+msgid "Articles"
+msgstr "Makaleler"
+
+#: includes/class-ats-moknah-feedback.php:730
+msgid "Comments & issues"
+msgstr "Yorumlar ve sorunlar"
+
+#: includes/class-ats-moknah-feedback.php:759
+msgid "Most \"Not good\""
+msgstr "En çok \"İyi değil\""
+
+#: includes/class-ats-moknah-feedback.php:760
+msgid "Most responses"
+msgstr "En çok yanıt"
+
+#: includes/class-ats-moknah-feedback.php:761
+msgid "Lowest satisfaction"
+msgstr "En düşük memnuniyet"
+
+#: includes/class-ats-moknah-feedback.php:762
+msgid "Highest satisfaction"
+msgstr "En yüksek memnuniyet"
+
+#: includes/class-ats-moknah-feedback.php:763
+msgid "Most recent"
+msgstr "En yeni"
+
+#: includes/class-ats-moknah-feedback.php:770
+msgid "Search article title or ID…"
+msgstr "Makale başlığı veya kimliği ara…"
+
+#: includes/class-ats-moknah-feedback.php:771
+msgid "Sort by"
+msgstr "Sırala"
+
+#: includes/class-ats-moknah-feedback.php:778
+msgid "Min. responses"
+msgstr "Min. yanıt"
+
+#: includes/class-ats-moknah-feedback.php:781
+#: includes/class-ats-moknah-feedback.php:859
+msgid "Filter"
+msgstr "Filtrele"
+
+#: includes/class-ats-moknah-feedback.php:783
+#: includes/class-ats-moknah-feedback.php:861
+msgid "Clear filters"
+msgstr "Filtreleri temizle"
+
+#: includes/class-ats-moknah-feedback.php:789
+msgid ""
+"No articles match these filters. Readers see the question after listening to "
+"half of an article."
+msgstr ""
+"Bu filtrelerle eşleşen makale yok. Okuyucular soruyu bir makalenin yarısını "
+"dinledikten sonra görür."
+
+#: includes/class-ats-moknah-feedback.php:795
+#: views/views-ats-moknah-admin-heatmap.php:51
+msgid "Article"
+msgstr "Makale"
+
+#: includes/class-ats-moknah-feedback.php:810
+msgid "Edit post"
+msgstr "Yazıyı düzenle"
+
+#: includes/class-ats-moknah-feedback.php:817
+msgid "View feedback"
+msgstr "Geri bildirimi görüntüle"
+
+#: includes/class-ats-moknah-feedback.php:840
+msgid "Remove article filter"
+msgstr "Makale filtresini kaldır"
+
+#: includes/class-ats-moknah-feedback.php:843
+msgid "Article title or ID…"
+msgstr "Makale başlığı veya kimliği…"
+
+#: includes/class-ats-moknah-feedback.php:845
+msgid "Reason"
+msgstr "Neden"
+
+#: includes/class-ats-moknah-feedback.php:846
+msgid "All reasons"
+msgstr "Tüm nedenler"
+
+#: includes/class-ats-moknah-feedback.php:852
+msgid "All devices"
+msgstr "Tüm cihazlar"
+
+#: includes/class-ats-moknah-feedback.php:855
+msgid "Tablet"
+msgstr "Tablet"
+
+#: includes/class-ats-moknah-feedback.php:857
+msgid "With comment"
+msgstr "Yorumlu"
+
+#: includes/class-ats-moknah-feedback.php:858
+msgid "Search in comments…"
+msgstr "Yorumlarda ara…"
+
+#: includes/class-ats-moknah-feedback.php:867
+msgid "No feedback matches these filters."
+msgstr "Bu filtrelerle eşleşen geri bildirim yok."
+
+#: includes/class-ats-moknah-feedback.php:867
+msgid "Nothing to review — readers only left positive votes."
+msgstr "İncelenecek bir şey yok — okuyucular yalnızca olumlu oy bıraktı."
+
+#: includes/class-ats-moknah-feedback.php:875
+msgid "Select all"
+msgstr "Tümünü seç"
+
+#: includes/class-ats-moknah-feedback.php:876
+msgid "Delete selected"
+msgstr "Seçilenleri sil"
+
+#: includes/class-ats-moknah-feedback.php:881
+msgid "Select"
+msgstr "Seç"
+
+#: includes/class-ats-moknah-feedback.php:914
+msgid "Delete the selected feedback? This cannot be undone."
+msgstr "Seçilen geri bildirimler silinsin mi? Bu işlem geri alınamaz."
+
+#: includes/class-ats-moknah-feedback.php:1001
+#: includes/class-ats-moknah-feedback.php:1032
+msgid "Not allowed."
+msgstr "İzin verilmiyor."
+
+#: includes/class-ats-moknah-frontend.php:505
+#: includes/class-ats-moknah-player-design-admin.php:552
+msgid "Enable car mode"
+msgstr "Sürüş modunu etkinleştir"
+
+#: includes/class-ats-moknah-frontend.php:507
+#: includes/class-ats-moknah-player-design-admin.php:554
+msgid "Now Playing"
+msgstr "Şimdi Çalıyor"
+
+#: includes/class-ats-moknah-frontend.php:508
+#: includes/class-ats-moknah-player-design-admin.php:555
+msgid "Play audio"
+msgstr "Sesi oynat"
+
+#: includes/class-ats-moknah-frontend.php:509
+#: includes/class-ats-moknah-player-design-admin.php:556
+msgid "Pause audio"
+msgstr "Sesi duraklat"
+
+#: includes/class-ats-moknah-frontend.php:510
+#: includes/class-ats-moknah-player-design-admin.php:557
+msgid "Go to previous post"
+msgstr "Önceki yazıya git"
+
+#: includes/class-ats-moknah-frontend.php:511
+#: includes/class-ats-moknah-player-design-admin.php:558
+msgid "Go to next post"
+msgstr "Sonraki yazıya git"
+
+#: includes/class-ats-moknah-frontend.php:514
+#: includes/class-ats-moknah-player-design-admin.php:561
+msgid "Playback speed"
+msgstr "Oynatma hızı"
+
+#: includes/class-ats-moknah-frontend.php:515
+#: includes/class-ats-moknah-player-design-admin.php:562
+msgid "Autoplay"
+msgstr "Otomatik oynatma"
+
+#: includes/class-ats-moknah-frontend.php:516
+#: includes/class-ats-moknah-player-design-admin.php:563
+msgid "Autoplay On"
+msgstr "Otomatik Oynatma Açık"
+
+#: includes/class-ats-moknah-frontend.php:517
+#: includes/class-ats-moknah-player-design-admin.php:564
+msgid "Autoplay Off"
+msgstr "Otomatik Oynatma Kapalı"
+
+#: includes/class-ats-moknah-frontend.php:519
+#: includes/class-ats-moknah-player-design-admin.php:565
+msgid "Exit car mode"
+msgstr "Sürüş modundan çık"
+
+#: includes/class-ats-moknah-frontend.php:520
+#: includes/class-ats-moknah-player-design-admin.php:566
+msgid "Exit"
+msgstr "Çık"
+
+#: includes/class-ats-moknah-frontend.php:521
+#: includes/class-ats-moknah-player-design-admin.php:567
+msgid "AI Voice Generated by"
+msgstr "Yapay zekâ sesini oluşturan:"
+
+#. translators: %s: new version number
+#: includes/class-ats-moknah-notices.php:110
+#, php-format
+msgid "ATS Moknah %s is available"
+msgstr "ATS Moknah %s kullanıma sunuldu"
+
+#: includes/class-ats-moknah-notices.php:116
+msgid "Auto-updates are on — it will update automatically soon."
+msgstr "Otomatik güncellemeler açık — yakında otomatik olarak güncellenecek."
+
+#. translators: %s: installed version number
+#: includes/class-ats-moknah-notices.php:119
+#, php-format
+msgid "You are using version %s. Update to get the latest features and fixes."
+msgstr ""
+"%s sürümünü kullanıyorsunuz. En yeni özellikler ve düzeltmeler için "
+"güncelleyin."
+
+#: includes/class-ats-moknah-notices.php:126
+msgid "Update now"
+msgstr "Şimdi güncelle"
+
+#: includes/class-ats-moknah-notices.php:128
+msgid "What's new"
+msgstr "Yenilikler"
+
+#: includes/class-ats-moknah-notices.php:142
+msgid ""
+"Get an API key in a few clicks: register on Moknah.io, request company "
+"access, and paste the key in Settings."
+msgstr ""
+"Birkaç tıklamayla API anahtarı alın: Moknah.io'ya kaydolun, şirket erişimi "
+"isteyin ve anahtarı Ayarlar'a yapıştırın."
+
+#: includes/class-ats-moknah-notices.php:143
+msgid ""
+"ATS works on pages and custom post types, with a player position per post "
+"type."
+msgstr ""
+"ATS artık sayfalarda ve özel yazı türlerinde, yazı türü başına oynatıcı "
+"konumuyla çalışıyor."
+
+#: includes/class-ats-moknah-notices.php:144
+msgid ""
+"Player Design: Custom CSS, editable player stylesheet and five new Pro "
+"presets."
+msgstr ""
+"Oynatıcı Tasarımı: Özel CSS, düzenlenebilir oynatıcı stil dosyası ve beş "
+"yeni Pro hazır ayar."
+
+#: includes/class-ats-moknah-notices.php:145
+msgid "Admin translated into more languages."
+msgstr "Yönetim paneli daha fazla dile çevrildi."
+
+#. translators: %s: version number
+#: includes/class-ats-moknah-notices.php:159
+#, php-format
+msgid "What's new in ATS Moknah %s"
+msgstr "ATS Moknah %s sürümündeki yenilikler"
+
+#: includes/class-ats-moknah-notices.php:167
+msgid "Full changelog"
+msgstr "Tüm değişiklik günlüğü"
+
+#: includes/class-ats-moknah-notices.php:170
+msgid "Got it"
+msgstr "Anladım"
+
+#: includes/class-ats-moknah-notices.php:224
+msgid "Get API key"
+msgstr "API anahtarı al"
+
+#: includes/class-ats-moknah-notices.php:225
+msgid "Rate ATS Moknah on WordPress.org"
+msgstr "ATS Moknah'ı WordPress.org'da değerlendirin"
+
+#: includes/class-ats-moknah-notices.php:225
+msgid "Rate"
+msgstr "Değerlendir"
+
+#: includes/class-ats-moknah-notices.php:232
+msgid ""
+"Register with an email on your website's domain (e.g. you@yourcompany.com "
+"for yourcompany.com). Company access can only be requested when the email "
+"domain matches the website."
+msgstr ""
+"Web sitenizin alan adına ait bir e-posta ile kaydolun (ör. yourcompany.com "
+"için you@yourcompany.com). Şirket erişimi yalnızca e-posta alan adı web "
+"sitesiyle eşleştiğinde istenebilir."
+
+#: includes/class-ats-moknah-notices.php:234
+msgid "Important:"
+msgstr "Önemli:"
+
+#: includes/class-ats-moknah-notices.php:237
+msgid "Create a Moknah account"
+msgstr "Moknah hesabı oluşturun"
+
+#: includes/class-ats-moknah-notices.php:238
+msgid "Request company access"
+msgstr "Şirket erişimi isteyin"
+
+#: includes/class-ats-moknah-notices.php:239
+msgid ""
+"After approval, copy your API key from your Moknah account and paste it here."
+msgstr ""
+"Onaylandıktan sonra API anahtarınızı Moknah hesabınızdan kopyalayıp buraya "
+"yapıştırın."
+
+#: includes/class-ats-moknah-player-design-admin.php:63
+msgid "Pro: Aurora Card"
+msgstr "Pro: Aurora Kartı"
+
+#: includes/class-ats-moknah-player-design-admin.php:120
+msgid "Pro: Waveform"
+msgstr "Pro: Dalga Formu"
+
+#: includes/class-ats-moknah-player-design-admin.php:175
+msgid "Pro: Editorial"
+msgstr "Pro: Editoryal"
+
+#: includes/class-ats-moknah-player-design-admin.php:233
+msgid "Pro: Vinyl"
+msgstr "Pro: Plak"
+
+#: includes/class-ats-moknah-player-design-admin.php:302
+msgid "Pro: Island"
+msgstr "Pro: Ada"
+
+#: includes/class-ats-moknah-player-design-admin.php:462
+msgid "Security check failed."
+msgstr "Güvenlik kontrolü başarısız oldu."
+
+#: includes/class-ats-moknah-player-design-admin.php:466
+msgid "You are not allowed to publish player design."
+msgstr "Oynatıcı tasarımını yayımlama izniniz yok."
+
+#: includes/class-ats-moknah-player-design-admin.php:473
+msgid "Invalid preset payload."
+msgstr "Geçersiz hazır ayar verisi."
+
+#: includes/class-ats-moknah-player-design-admin.php:504
+msgid "You are not allowed to access this preview."
+msgstr "Bu önizlemeye erişim izniniz yok."
+
+#: includes/class-ats-moknah-player-design-admin.php:613
+msgid ""
+"This extended preview article helps you test how the pinned player behaves "
+"during long reading sessions."
+msgstr ""
+"Bu uzun önizleme makalesi, sabitlenmiş oynatıcının uzun okuma oturumlarında "
+"nasıl davrandığını test etmenize yardımcı olur."
+
+#: includes/class-ats-moknah-player-design-admin.php:614
+msgid ""
+"Scroll down until the player leaves the viewport, then verify the floating "
+"play/pause rescue button appears in the configured screen position."
+msgstr ""
+"Oynatıcı görünüm alanından çıkana kadar aşağı kaydırın, ardından kayan oynat/"
+"duraklat kurtarma düğmesinin yapılandırılan ekran konumunda göründüğünü "
+"doğrulayın."
+
+#: includes/class-ats-moknah-player-design-admin.php:615
+msgid ""
+"Use this area to validate spacing, contrast, and readability across dark and "
+"light theme modes with your current design preset."
+msgstr ""
+"Bu alanı, mevcut tasarım hazır ayarınızla koyu ve açık tema modlarında "
+"boşluk, kontrast ve okunabilirliği doğrulamak için kullanın."
+
+#: includes/class-ats-moknah-player-design-admin.php:616
+msgid ""
+"The preview runs inside your active WordPress setup so theme styles, "
+"typography, and global CSS can affect the player as they do on real pages."
+msgstr ""
+"Önizleme etkin WordPress kurulumunuzda çalışır; böylece tema stilleri, "
+"tipografi ve genel CSS oynatıcıyı gerçek sayfalardaki gibi etkileyebilir."
+
+#: includes/class-ats-moknah-player-design-admin.php:617
+msgid ""
+"Try different device widths from the toolbar to confirm controls remain "
+"reachable and do not overlap article text on mobile breakpoints."
+msgstr ""
+"Kontrollerin erişilebilir kaldığını ve mobil kesme noktalarında makale "
+"metniyle çakışmadığını doğrulamak için araç çubuğundan farklı cihaz "
+"genişliklerini deneyin."
+
+#: includes/class-ats-moknah-player-design-admin.php:618
+msgid ""
+"If your site uses aggressive sticky headers or custom animations, this "
+"longer content makes those interactions easier to catch before publishing."
+msgstr ""
+"Siteniz agresif yapışkan başlıklar veya özel animasyonlar kullanıyorsa, bu "
+"uzun içerik bu etkileşimleri yayımlamadan önce yakalamayı kolaylaştırır."
+
+#: includes/class-ats-moknah-player-design-admin.php:619
+msgid ""
+"Keep scrolling to reach the footer section and validate that the floating "
+"rescue button remains visible while the main player is out of view."
+msgstr ""
+"Alt bilgi bölümüne ulaşmak için kaydırmaya devam edin ve ana oynatıcı "
+"görünmezken kayan kurtarma düğmesinin görünür kaldığını doğrulayın."
+
+#: includes/class-ats-moknah-player-design-admin.php:620
+msgid ""
+"After testing, return to Design Controls to adjust visibility options and "
+"preferred corner position for the floating button."
+msgstr ""
+"Testten sonra, görünürlük seçeneklerini ve kayan düğme için tercih edilen "
+"köşe konumunu ayarlamak üzere Tasarım Kontrolleri'ne dönün."
+
+#: includes/class-ats-moknah-player-design-admin.php:662
+msgid "Theme Preview Header"
+msgstr "Tema Önizleme Başlığı"
+
+#: includes/class-ats-moknah-player-design-admin.php:663
+msgid ""
+"This generic header helps simulate common theme structure while still using "
+"your active site styles."
+msgstr ""
+"Bu genel başlık, etkin site stillerinizi kullanmaya devam ederken yaygın "
+"tema yapısını taklit etmeye yardımcı olur."
+
+#: includes/class-ats-moknah-player-design-admin.php:669
+msgid "Dummy Preview Article"
+msgstr "Örnek Önizleme Makalesi"
+
+#: includes/class-ats-moknah-player-design-admin.php:670
+msgid "By ATS Moknah"
+msgstr "Yazan: ATS Moknah"
+
+#: includes/class-ats-moknah-player-design-admin.php:689
+msgid "Footer Area"
+msgstr "Alt Bilgi Alanı"
+
+#: includes/class-ats-moknah-player-design-admin.php:690
+msgid ""
+"Use this section to test long-scroll behavior and confirm floating controls "
+"remain easy to reach."
+msgstr ""
+"Bu bölümü uzun kaydırma davranışını test etmek ve kayan kontrollere kolayca "
+"erişilebildiğini doğrulamak için kullanın."
+
+#: includes/class-ats-moknah-player-design-admin.php:693
+msgid "Preview Tips"
+msgstr "Önizleme İpuçları"
+
+#: includes/class-ats-moknah-player-design-admin.php:694
+msgid ""
+"Pin the player, scroll down, and verify the floating play/pause button "
+"appears only when the player is out of view."
+msgstr ""
+"Oynatıcıyı sabitleyin, aşağı kaydırın ve kayan oynat/duraklat düğmesinin "
+"yalnızca oynatıcı görünmediğinde göründüğünü doğrulayın."
+
+#: includes/class-ats-moknah-rating.php:65
+msgid "How does this audio sound?"
+msgstr "Bu ses nasıl?"
+
+#: includes/class-ats-moknah-rating.php:66
+msgid "How would you rate ATS Moknah?"
+msgstr "ATS Moknah’ı nasıl değerlendirirsiniz?"
+
+#: includes/class-ats-moknah-rating.php:74
+msgid "Tap a star — it takes one second and helps us a lot."
+msgstr ""
+"Bir yıldıza dokunun — yalnızca bir saniye sürer ve bize çok yardımcı olur."
+
+#: includes/class-ats-moknah-rating.php:77
+msgid "Rating"
+msgstr "Puan"
+
+#. translators: %d: number of stars
+#: includes/class-ats-moknah-rating.php:80
+#, php-format
+msgid "%d star"
+msgid_plural "%d stars"
+msgstr[0] "%d yıldız"
+msgstr[1] "%d yıldız"
+
+#: includes/class-ats-moknah-rating.php:83
+msgid "Not now"
+msgstr "Şimdi değil"
+
+#: includes/class-ats-moknah-rating.php:88
+msgid "Thank you! Would you share that on WordPress.org?"
+msgstr "Teşekkürler! Bunu WordPress.org’da paylaşır mısınız?"
+
+#: includes/class-ats-moknah-rating.php:89
+msgid ""
+"It takes about 30 seconds. Sign in to WordPress.org and you land right on "
+"the review form."
+msgstr ""
+"Yaklaşık 30 saniye sürer. WordPress.org’a giriş yapın, doğrudan "
+"değerlendirme formuna ulaşın."
+
+#: includes/class-ats-moknah-rating.php:93
+msgid "Share on WordPress.org"
+msgstr "WordPress.org’da paylaş"
+
+#: includes/class-ats-moknah-rating.php:95
+msgid "Maybe later"
+msgstr "Belki daha sonra"
+
+#: includes/class-ats-moknah-rating.php:101
+msgid "Sorry to hear that. What should we improve?"
+msgstr "Bunu duyduğumuza üzüldük. Neyi geliştirmeliyiz?"
+
+#: includes/class-ats-moknah-rating.php:102
+msgid "Your message goes privately to the Moknah team — no account needed."
+msgstr "Mesajınız Moknah ekibine gizli olarak iletilir — hesap gerekmez."
+
+#: includes/class-ats-moknah-rating.php:104
+msgid "Tell us what went wrong or what is missing…"
+msgstr "Neyin ters gittiğini veya neyin eksik olduğunu bize anlatın…"
+
+#. translators: %s: the current user's email address
+#: includes/class-ats-moknah-rating.php:109
+#, php-format
+msgid "Moknah may reply to %s"
+msgstr "Moknah %s adresine yanıt verebilir"
+
+#: includes/class-ats-moknah-rating.php:113
+msgid "Send feedback"
+msgstr "Geri bildirim gönder"
+
+#: includes/class-ats-moknah-rating.php:114
+msgid "Or post a public review on WordPress.org"
+msgstr "Ya da WordPress.org’da herkese açık bir değerlendirme yazın"
+
+#: includes/class-ats-moknah-rating.php:120
+msgid "Thank you — we read every message."
+msgstr "Teşekkürler — her mesajı okuyoruz."
+
+#: includes/class-ats-moknah-rating.php:170
+msgid "Please write a short message."
+msgstr "Lütfen kısa bir mesaj yazın."
+
+#: views/views-ats-moknah-admin-analytics.php:16
+msgid "Audio Analytics"
+msgstr "Ses Analitiği"
+
+#: views/views-ats-moknah-admin-analytics.php:17
+msgid "Analyze listening by post, voice, country, and device."
+msgstr "Dinlemeleri yazıya, sese, ülkeye ve cihaza göre analiz edin."
+
+#: views/views-ats-moknah-admin-analytics.php:32
+msgid "Export scope"
+msgstr "Dışa aktarma kapsamı"
+
+#: views/views-ats-moknah-admin-analytics.php:33
+msgid "Export Current Page"
+msgstr "Geçerli Sayfayı Dışa Aktar"
+
+#: views/views-ats-moknah-admin-analytics.php:34
+msgid "Export All Pages"
+msgstr "Tüm Sayfaları Dışa Aktar"
+
+#: views/views-ats-moknah-admin-analytics.php:47
+#: views/views-ats-moknah-admin-heatmap.php:36
+msgid "Overview"
+msgstr "Genel Bakış"
+
+#: views/views-ats-moknah-admin-analytics.php:50
+#: views/views-ats-moknah-admin-heatmap.php:37
+msgid "Listen Heatmap"
+msgstr "Dinleme Isı Haritası"
+
+#: views/views-ats-moknah-admin-analytics.php:55
+msgid "Key performance indicators"
+msgstr "Temel performans göstergeleri"
+
+#: views/views-ats-moknah-admin-analytics.php:57
+#: views/views-ats-moknah-admin-analytics.php:180
+msgid "Unique Visitors"
+msgstr "Benzersiz Ziyaretçi"
+
+#: views/views-ats-moknah-admin-analytics.php:61
+#: views/views-ats-moknah-admin-analytics.php:183
+msgid "Impressions"
+msgstr "Gösterim"
+
+#: views/views-ats-moknah-admin-analytics.php:65
+#: views/views-ats-moknah-admin-analytics.php:185
+msgid "Plays"
+msgstr "Oynatma"
+
+#: views/views-ats-moknah-admin-analytics.php:69
+#: views/views-ats-moknah-admin-analytics.php:187
+msgid "Play Rate"
+msgstr "Oynatma Oranı"
+
+#: views/views-ats-moknah-admin-analytics.php:74
+#: views/views-ats-moknah-admin-analytics.php:191
+msgid "Completion Rate"
+msgstr "Tamamlanma Oranı"
+
+#: views/views-ats-moknah-admin-analytics.php:79
+msgid "Total Listen Time"
+msgstr "Toplam Dinleme Süresi"
+
+#: views/views-ats-moknah-admin-analytics.php:93
+msgid "Group By"
+msgstr "Grupla"
+
+#: views/views-ats-moknah-admin-analytics.php:95
+msgid "Group analytics by"
+msgstr "Analitiği şuna göre grupla"
+
+#: views/views-ats-moknah-admin-analytics.php:97
+msgid "Post"
+msgstr "Yazı"
+
+#: views/views-ats-moknah-admin-analytics.php:106
+msgid "Date Preset"
+msgstr "Tarih Ön Ayarı"
+
+#: views/views-ats-moknah-admin-analytics.php:108
+msgid "Date range quick filters"
+msgstr "Tarih aralığı hızlı filtreleri"
+
+#: views/views-ats-moknah-admin-analytics.php:110
+#: views/views-ats-moknah-admin-heatmap.php:84
+#: views/views-ats-moknah-admin-heatmap.php:206
+msgid "All Time"
+msgstr "Tüm Zamanlar"
+
+#: views/views-ats-moknah-admin-analytics.php:111
+msgid "Day"
+msgstr "Gün"
+
+#: views/views-ats-moknah-admin-analytics.php:112
+#: views/views-ats-moknah-admin-heatmap.php:85
+msgid "Today"
+msgstr "Bugün"
+
+#: views/views-ats-moknah-admin-analytics.php:113
+#: views/views-ats-moknah-admin-heatmap.php:86
+msgid "Yesterday"
+msgstr "Dün"
+
+#: views/views-ats-moknah-admin-analytics.php:115
+msgid "Week"
+msgstr "Hafta"
+
+#: views/views-ats-moknah-admin-analytics.php:116
+#: views/views-ats-moknah-admin-heatmap.php:87
+msgid "This Week"
+msgstr "Bu Hafta"
+
+#: views/views-ats-moknah-admin-analytics.php:117
+#: views/views-ats-moknah-admin-heatmap.php:88
+msgid "Last Week"
+msgstr "Geçen Hafta"
+
+#: views/views-ats-moknah-admin-analytics.php:119
+msgid "Month"
+msgstr "Ay"
+
+#: views/views-ats-moknah-admin-analytics.php:120
+#: views/views-ats-moknah-admin-heatmap.php:89
+msgid "This Month"
+msgstr "Bu Ay"
+
+#: views/views-ats-moknah-admin-analytics.php:121
+#: views/views-ats-moknah-admin-heatmap.php:90
+msgid "Last Month"
+msgstr "Geçen Ay"
+
+#: views/views-ats-moknah-admin-analytics.php:123
+msgid "Year"
+msgstr "Yıl"
+
+#: views/views-ats-moknah-admin-analytics.php:124
+msgid "This Year"
+msgstr "Bu Yıl"
+
+#: views/views-ats-moknah-admin-analytics.php:125
+msgid "Last Year"
+msgstr "Geçen Yıl"
+
+#: views/views-ats-moknah-admin-analytics.php:127
+#: views/views-ats-moknah-admin-analytics.php:148
+#: views/views-ats-moknah-admin-heatmap.php:91
+msgid "Custom Range"
+msgstr "Özel Aralık"
+
+#: views/views-ats-moknah-admin-analytics.php:133
+msgid "Search"
+msgstr "Ara"
+
+#: views/views-ats-moknah-admin-analytics.php:136
+msgid "Search analytics"
+msgstr "Analitikte ara"
+
+#: views/views-ats-moknah-admin-analytics.php:140
+msgid "Search current view…"
+msgstr "Geçerli görünümde ara…"
+
+#: views/views-ats-moknah-admin-analytics.php:149
+msgid "Choose a start and end date to drill down"
+msgstr "Ayrıntıya inmek için bir başlangıç ve bitiş tarihi seçin"
+
+#: views/views-ats-moknah-admin-analytics.php:155
+msgid "Select date range"
+msgstr "Tarih aralığı seçin"
+
+#: views/views-ats-moknah-admin-analytics.php:156
+msgid "Select Date Range"
+msgstr "Tarih Aralığı Seçin"
+
+#: views/views-ats-moknah-admin-analytics.php:159
+msgid "Open date range calendar"
+msgstr "Tarih aralığı takvimini aç"
+
+#: views/views-ats-moknah-admin-analytics.php:189
+msgid "Completions"
+msgstr "Tamamlanma"
+
+#: views/views-ats-moknah-admin-analytics.php:193
+msgid "Listen Time"
+msgstr "Dinleme Süresi"
+
+#: views/views-ats-moknah-admin-analytics.php:230
+msgid "No analytics data found for this period."
+msgstr "Bu dönem için analitik verisi bulunamadı."
+
+#: views/views-ats-moknah-admin-analytics.php:237
+msgid "Totals"
+msgstr "Toplamlar"
+
+#: views/views-ats-moknah-admin-analytics.php:270
+#, php-format
+msgid "%s items"
+msgstr "%s öge"
+
+#: views/views-ats-moknah-admin-analytics.php:276
+#, php-format
+msgid "%1$s of %2$s"
+msgstr "%1$s / %2$s"
+
+#: views/views-ats-moknah-admin-heatmap.php:30
+msgid "Audio Listen Heatmap"
+msgstr "Ses Dinleme Isı Haritası"
+
+#: views/views-ats-moknah-admin-heatmap.php:31
+msgid "See exactly where listeners drop off across your audio articles."
+msgstr ""
+"Dinleyicilerin sesli makalelerinizde tam olarak nerede ayrıldığını görün."
+
+#: views/views-ats-moknah-admin-heatmap.php:58
+msgid "Search by title…"
+msgstr "Başlığa göre ara…"
+
+#: views/views-ats-moknah-admin-heatmap.php:67
+msgid "Type at least 2 characters to search posts."
+msgstr "Yazıları aramak için en az 2 karakter yazın."
+
+#: views/views-ats-moknah-admin-heatmap.php:81
+#: views/views-ats-moknah-admin-heatmap.php:200
+msgid "Date Range"
+msgstr "Tarih Aralığı"
+
+#: views/views-ats-moknah-admin-heatmap.php:98
+msgid "Custom Period"
+msgstr "Özel Dönem"
+
+#: views/views-ats-moknah-admin-heatmap.php:105
+msgid "From — To"
+msgstr "Başlangıç — Bitiş"
+
+#: views/views-ats-moknah-admin-heatmap.php:122
+msgid "Load Heatmap"
+msgstr "Isı Haritasını Yükle"
+
+#: views/views-ats-moknah-admin-heatmap.php:139
+#, php-format
+msgid "Peak listeners: %1$d · Duration: %2$d:%3$02d"
+msgstr "En yüksek dinleyici: %1$d · Süre: %2$d:%3$02d"
+
+#: views/views-ats-moknah-admin-heatmap.php:146
+#, php-format
+msgid " · Aggregated into %d-second segments"
+msgstr " · %d saniyelik bölümlerde toplandı"
+
+#: views/views-ats-moknah-admin-heatmap.php:153
+msgid "Chart legend"
+msgstr "Grafik açıklaması"
+
+#: views/views-ats-moknah-admin-heatmap.php:156
+msgid "High retention"
+msgstr "Yüksek elde tutma"
+
+#: views/views-ats-moknah-admin-heatmap.php:160
+msgid "Medium"
+msgstr "Orta"
+
+#: views/views-ats-moknah-admin-heatmap.php:164
+msgid "Low retention"
+msgstr "Düşük elde tutma"
+
+#: views/views-ats-moknah-admin-heatmap.php:168
+msgid "Retention curve"
+msgstr "Elde tutma eğrisi"
+
+#: views/views-ats-moknah-admin-heatmap.php:176
+msgid "Listen heatmap chart"
+msgstr "Dinleme ısı haritası grafiği"
+
+#: views/views-ats-moknah-admin-heatmap.php:186
+msgid "Peak Listeners"
+msgstr "En Yüksek Dinleyici"
+
+#: views/views-ats-moknah-admin-heatmap.php:190
+msgid "Data Points"
+msgstr "Veri Noktaları"
+
+#: views/views-ats-moknah-admin-heatmap.php:194
+msgid "Duration"
+msgstr "Süre"
+
+#: views/views-ats-moknah-admin-heatmap.php:222
+msgid ""
+"No listen data found for this post in the selected period. Data is recorded "
+"as visitors listen to the audio."
+msgstr ""
+"Seçili dönemde bu yazı için dinleme verisi bulunamadı. Veriler, ziyaretçiler "
+"sesi dinledikçe kaydedilir."
+
+#: views/views-ats-moknah-admin-heatmap.php:229
+msgid "Select an article to view its heatmap"
+msgstr "Isı haritasını görüntülemek için bir makale seçin"
+
+#: views/views-ats-moknah-admin-heatmap.php:230
+msgid ""
+"The heatmap shows where listeners stop listening, helping you identify "
+"engagement patterns and optimise your audio content."
+msgstr ""
+"Isı haritası, dinleyicilerin nerede dinlemeyi bıraktığını göstererek "
+"etkileşim kalıplarını belirlemenize ve ses içeriğinizi optimize etmenize "
+"yardımcı olur."
+
+#: assets/js/admin.js:188
+msgid "Session expired"
+msgstr "Oturum sona erdi"
+
+#: assets/js/admin.js:188
+msgid "Refresh the page and try again."
+msgstr "Sayfayı yenileyip tekrar deneyin."
+
+#: assets/js/admin.js:190
+msgid "Check your internet connection and try again."
+msgstr "İnternet bağlantınızı kontrol edip tekrar deneyin."
+
+#: assets/js/admin.js:191
+msgid "Server error"
+msgstr "Sunucu hatası"
+
+#: assets/js/admin.js:191
+msgid "Your site returned an error. Try again in a moment."
+msgstr "Siteniz bir hata döndürdü. Biraz sonra tekrar deneyin."
+
+#: assets/js/admin.js:192
+msgid "Already generating"
+msgstr "Zaten oluşturuluyor"
+
+#: assets/js/admin.js:192
+msgid "A generation is already running for this post. Wait for it to finish."
+msgstr "Bu yazı için zaten bir oluşturma işlemi çalışıyor. Bitmesini bekleyin."
+
+#: assets/js/admin.js:360
+msgid "Confirm Audio Generation"
+msgstr "Ses Oluşturmayı Onayla"

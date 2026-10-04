@@ -1,0 +1,2426 @@
+# Copyright (C) 2026 Moknah.io
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: ATS Moknah 1.4.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ats-moknah-"
+"article-to-speech\n"
+"POT-Creation-Date: 2026-10-04T17:19:10+00:00\n"
+"PO-Revision-Date: 2026-10-04 16:10+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Chinese (China)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: ats-moknah-article-to-speech\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: ats-moknah.php
+msgid "ATS Moknah – Text to Speech, AI Voice & Audio Player"
+msgstr "ATS Moknah – 文本转语音、AI 语音与音频播放器"
+
+#. Plugin URI of the plugin
+#: ats-moknah.php
+msgid "https://github.com/Moknahio/Moknah-ATS"
+msgstr "https://github.com/Moknahio/Moknah-ATS"
+
+#. Description of the plugin
+#: ats-moknah.php
+msgid ""
+"Turn posts into natural AI voice audio. Text to speech in Arabic, English "
+"and more, with an audio player, word highlighting and listener analytics."
+msgstr ""
+"将文章转换为自然的 AI 语音音频。支持阿拉伯语、英语等多种语言的文本转语音，并"
+"提供音频播放器、逐词高亮和听众分析。"
+
+#. Author of the plugin
+#: ats-moknah.php includes/class-ats-moknah-frontend.php:522
+#: includes/class-ats-moknah-player-design-admin.php:568
+msgid "Moknah.io"
+msgstr "Moknah.io"
+
+#. Author URI of the plugin
+#: ats-moknah.php
+msgid "https://moknah.io/"
+msgstr "https://moknah.io/"
+
+#: ats-moknah.php:60
+msgid ""
+"ATS Moknah sends post content to the Moknah TTS API to generate audio files."
+msgstr "ATS Moknah 会将文章内容发送至 Moknah TTS API 以生成音频文件。"
+
+#: ats-moknah.php:61
+msgid ""
+"The analytics module stores playback events and aggregated totals in your "
+"WordPress database."
+msgstr "分析模块会将播放事件和汇总数据存储在您的 WordPress 数据库中。"
+
+#: ats-moknah.php:62
+msgid ""
+"For abuse prevention and deduplication, ATS Moknah stores a salted visitor "
+"hash, a salted IP hash, an anonymized IP value, and a truncated user-agent "
+"string. An anonymous first-party cookie (ats_vid) may be set for visitor "
+"deduplication."
+msgstr ""
+"为防止滥用和去重，ATS Moknah 会存储加盐的访客哈希、加盐的 IP 哈希、匿名化的 "
+"IP 值以及截断的 User-Agent 字符串。还可能设置一个匿名的第一方 Cookie"
+"（ats_vid）用于访客去重。"
+
+#: ats-moknah.php:63
+msgid ""
+"Analytics data retention is controlled by your site policy; a common "
+"retention window is 30 to 90 days for raw event data."
+msgstr ""
+"分析数据的保留期限由您的网站政策决定；原始事件数据的常见保留期为 30 至 90 "
+"天。"
+
+#: ats-moknah.php:64
+msgid ""
+"When GeoIP headers are unavailable, ATS Moknah may send the visitor IP to "
+"ipapi.co (third-party geolocation service) to resolve a 2-letter country "
+"code and cache it locally."
+msgstr ""
+"当 GeoIP 标头不可用时，ATS Moknah 可能会将访客 IP 发送至 ipapi.co（第三方地理"
+"位置服务），以获取两位字母的国家代码并在本地缓存。"
+
+#: ats-moknah.php:65
+msgid ""
+"If an administrator chooses to send feedback from the plugin, the message, "
+"star rating, site URL, plugin/WordPress/PHP versions and (only if allowed) "
+"the administrator's email are emailed to Moknah."
+msgstr ""
+"如果管理员选择从插件发送反馈，消息、星级评分、站点 URL、插件/WordPress/PHP 版"
+"本以及（仅在允许时）管理员的电子邮件地址将通过电子邮件发送给 Moknah。"
+
+#: ats-moknah.php:66
+msgid ""
+"If listener feedback is enabled, visitors can rate the audio in the player. "
+"Their vote, chosen reasons, optional comment, the voice and device type are "
+"stored in this site's database with a salted visitor hash (no IP address). "
+"Nothing is sent to Moknah."
+msgstr ""
+"启用听众反馈后，访客可以在播放器中为音频评分。他们的投票、所选原因、可选评"
+"论、语音和设备类型会连同加盐的访客哈希值（不含 IP 地址）一起存储在本站数据库"
+"中。不会向 Moknah 发送任何数据。"
+
+#: ats-moknah.php:69 includes/class-ats-moknah-admin.php:46
+#: includes/class-ats-moknah-admin.php:47
+msgid "ATS Moknah"
+msgstr "ATS Moknah"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:21
+#: includes/analytics/class-ats-moknah-analytics-admin.php:22
+msgid "Analytics"
+msgstr "分析"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:68
+msgid "Search posts by title…"
+msgstr "按标题搜索文章…"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:69
+msgid "Type at least 2 characters to search any post."
+msgstr "输入至少 2 个字符以搜索任意文章。"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:70
+msgid "Searching…"
+msgstr "正在搜索…"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:71
+msgid "No posts found."
+msgstr "未找到文章。"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:72
+msgid "Load more results"
+msgstr "加载更多结果"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:86
+#: includes/class-ats-moknah-admin.php:2885
+#: views/views-ats-moknah-admin-analytics.php:98
+msgid "Voice"
+msgstr "语音"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:89
+#: views/views-ats-moknah-admin-analytics.php:99
+msgid "Country"
+msgstr "国家/地区"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:92
+#: includes/class-ats-moknah-feedback.php:851
+#: views/views-ats-moknah-admin-analytics.php:100
+msgid "Device"
+msgstr "设备"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:94
+msgid "Post Title"
+msgstr "文章标题"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:100
+msgid ""
+"Voice view counts unique visitors per voice preference: one visitor can be "
+"counted once in each voice they used."
+msgstr "语音视图按语音偏好统计独立访客：一位访客在其使用的每种语音中各计一次。"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:103
+msgid ""
+"Country and device views use website-wide unique visitors: each visitor is "
+"counted once in totals for the selected filters."
+msgstr ""
+"国家/地区和设备视图使用全站独立访客：在所选筛选条件的总计中，每位访客仅计一"
+"次。"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:106
+msgid ""
+"Post view counts unique visitors per post: one visitor is counted once per "
+"post they visited."
+msgstr "文章视图按文章统计独立访客：一位访客在其访问的每篇文章中各计一次。"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:129
+#: includes/analytics/class-ats-moknah-analytics-admin.php:132
+#: includes/analytics/class-ats-moknah-analytics-admin.php:168
+msgid "Unknown"
+msgstr "未知"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:575
+#: includes/analytics/class-ats-moknah-analytics-admin.php:648
+#, php-format
+msgid "(no title) #%d"
+msgstr "（无标题）#%d"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:608
+#: includes/analytics/class-ats-moknah-analytics-admin.php:666
+msgid "You do not have permission."
+msgstr "您没有权限。"
+
+#: includes/analytics/class-ats-moknah-analytics-db.php:224
+msgid "Invalid table name."
+msgstr "无效的表名。"
+
+#: includes/class-ats-moknah-admin.php:35
+msgid "Failed to load voices. Please check your API key and try again."
+msgstr "加载语音失败。请检查您的 API 密钥后重试。"
+
+#: includes/class-ats-moknah-admin.php:56
+#: includes/class-ats-moknah-admin.php:57
+msgid "Settings"
+msgstr "设置"
+
+#: includes/class-ats-moknah-admin.php:167
+msgid "Top of content (default)"
+msgstr "内容顶部（默认）"
+
+#: includes/class-ats-moknah-admin.php:168
+msgid "Bottom of content"
+msgstr "内容底部"
+
+#: includes/class-ats-moknah-admin.php:169
+msgid "Before a custom element"
+msgstr "自定义元素之前"
+
+#: includes/class-ats-moknah-admin.php:170
+msgid "After a custom element"
+msgstr "自定义元素之后"
+
+#: includes/class-ats-moknah-admin.php:278
+#: includes/class-ats-moknah-admin.php:282
+msgid "ATS Moknah:"
+msgstr "ATS Moknah："
+
+#: includes/class-ats-moknah-admin.php:300
+msgid "Security verification failed. Please refresh the page and try again."
+msgstr "安全验证失败。请刷新页面后重试。"
+
+#: includes/class-ats-moknah-admin.php:305
+msgid "Invalid post ID provided."
+msgstr "提供的文章 ID 无效。"
+
+#: includes/class-ats-moknah-admin.php:310
+msgid "Post not found. It may have been deleted."
+msgstr "未找到文章，可能已被删除。"
+
+#: includes/class-ats-moknah-admin.php:314
+msgid "You do not have permission to generate audio for this post."
+msgstr "您没有为此文章生成音频的权限。"
+
+#: includes/class-ats-moknah-admin.php:327
+msgid "Audio generation is currently in progress or queued. Please wait."
+msgstr "音频正在生成或排队中，请稍候。"
+
+#: includes/class-ats-moknah-admin.php:351
+msgid "Unable to load available voices. Please check your API key in settings."
+msgstr "无法加载可用语音。请在设置中检查您的 API 密钥。"
+
+#: includes/class-ats-moknah-admin.php:355
+msgid "Selected voice is not available. Please choose a different voice."
+msgstr "所选语音不可用。请选择其他语音。"
+
+#: includes/class-ats-moknah-admin.php:362
+msgid "Please enable Text-to-Speech before generating audio."
+msgstr "生成音频前请先启用文本转语音。"
+
+#: includes/class-ats-moknah-admin.php:367
+msgid "API key not configured. Please add your Moknah API key in settings."
+msgstr "尚未配置 API 密钥。请在设置中添加您的 Moknah API 密钥。"
+
+#: includes/class-ats-moknah-admin.php:372
+msgid "Post content is empty. Please add content before generating audio."
+msgstr "文章内容为空。请先添加内容再生成音频。"
+
+#: includes/class-ats-moknah-admin.php:376
+msgid ""
+"Post content is too short. Please add at least 50 characters of content."
+msgstr "文章内容过短。请至少添加 50 个字符的内容。"
+
+#: includes/class-ats-moknah-admin.php:380
+msgid "Audio generation started. Notifications to post author are disabled."
+msgstr "已开始生成音频。已禁用对文章作者的通知。"
+
+#: includes/class-ats-moknah-admin.php:382
+msgid ""
+"Audio generation started successfully. Notifications to post author are "
+"disabled."
+msgstr "已成功开始生成音频。已禁用对文章作者的通知。"
+
+#: includes/class-ats-moknah-admin.php:470
+#: includes/class-ats-moknah-admin.php:1129
+#: includes/class-ats-moknah-admin.php:1429
+#: includes/class-ats-moknah-frontend.php:11
+#: includes/class-ats-moknah-player-design-admin.php:549
+msgid "Listen to the article"
+msgstr "收听文章"
+
+#: includes/class-ats-moknah-admin.php:485
+#: includes/class-ats-moknah-player-design-admin.php:41
+#: includes/class-ats-moknah-player-design-admin.php:42
+msgid "Player Design"
+msgstr "播放器设计"
+
+#: includes/class-ats-moknah-admin.php:486
+msgid "Customize player text, colors, states, and icons with a live preview."
+msgstr "通过实时预览自定义播放器的文字、颜色、状态和图标。"
+
+#: includes/class-ats-moknah-admin.php:490
+msgid "Overwrite preset?"
+msgstr "覆盖预设？"
+
+#: includes/class-ats-moknah-admin.php:494
+#: includes/class-ats-moknah-admin.php:506
+msgid "Cancel"
+msgstr "取消"
+
+#: includes/class-ats-moknah-admin.php:496
+msgid "Overwrite"
+msgstr "覆盖"
+
+#: includes/class-ats-moknah-admin.php:502
+msgid "Delete preset?"
+msgstr "删除预设？"
+
+#: includes/class-ats-moknah-admin.php:508
+#: includes/class-ats-moknah-admin.php:1021
+msgid "Delete"
+msgstr "删除"
+
+#: includes/class-ats-moknah-admin.php:998
+msgid "Design Controls"
+msgstr "设计控件"
+
+#: includes/class-ats-moknah-admin.php:1003
+msgid "Presets"
+msgstr "预设"
+
+#: includes/class-ats-moknah-admin.php:1008
+msgid "Preset name…"
+msgstr "预设名称…"
+
+#: includes/class-ats-moknah-admin.php:1010
+msgid "Save"
+msgstr "保存"
+
+#: includes/class-ats-moknah-admin.php:1014
+msgid "Select a preset…"
+msgstr "选择预设…"
+
+#: includes/class-ats-moknah-admin.php:1017
+#: includes/class-ats-moknah-admin.php:1427
+msgid "Published"
+msgstr "已发布"
+
+#: includes/class-ats-moknah-admin.php:1019
+msgid "Publish"
+msgstr "发布"
+
+#: includes/class-ats-moknah-admin.php:1023
+msgid "Export"
+msgstr "导出"
+
+#: includes/class-ats-moknah-admin.php:1025
+msgid "Import"
+msgstr "导入"
+
+#: includes/class-ats-moknah-admin.php:1035
+msgid "Appearance"
+msgstr "外观"
+
+#: includes/class-ats-moknah-admin.php:1040
+msgid "Player Colors"
+msgstr "播放器颜色"
+
+#: includes/class-ats-moknah-admin.php:1043
+msgid "Dark Theme"
+msgstr "深色主题"
+
+#: includes/class-ats-moknah-admin.php:1045
+#: includes/class-ats-moknah-admin.php:1057
+msgid "Background"
+msgstr "背景"
+
+#: includes/class-ats-moknah-admin.php:1047
+#: includes/class-ats-moknah-admin.php:1059
+msgid "Accent"
+msgstr "强调色"
+
+#: includes/class-ats-moknah-admin.php:1050
+#: includes/class-ats-moknah-admin.php:1062
+msgid "Text"
+msgstr "文字"
+
+#: includes/class-ats-moknah-admin.php:1055
+msgid "Light Theme"
+msgstr "浅色主题"
+
+#: includes/class-ats-moknah-admin.php:1070
+msgid "Background Image"
+msgstr "背景图片"
+
+#: includes/class-ats-moknah-admin.php:1072
+msgid "Enable Background Image"
+msgstr "启用背景图片"
+
+#: includes/class-ats-moknah-admin.php:1074
+msgid "Yes"
+msgstr "是"
+
+#: includes/class-ats-moknah-admin.php:1075
+msgid "No"
+msgstr "否"
+
+#: includes/class-ats-moknah-admin.php:1077
+msgid "Image Mode"
+msgstr "图片模式"
+
+#: includes/class-ats-moknah-admin.php:1079
+msgid "Same for both themes"
+msgstr "两种主题相同"
+
+#: includes/class-ats-moknah-admin.php:1080
+msgid "Separate per theme"
+msgstr "每种主题单独设置"
+
+#: includes/class-ats-moknah-admin.php:1082
+msgid "Show Above Width (px)"
+msgstr "宽度大于此值时显示（px）"
+
+#: includes/class-ats-moknah-admin.php:1087
+msgid "Dark Theme Image"
+msgstr "深色主题图片"
+
+#: includes/class-ats-moknah-admin.php:1090
+#: includes/class-ats-moknah-admin.php:1103
+msgid "No image set"
+msgstr "未设置图片"
+
+#: includes/class-ats-moknah-admin.php:1093
+#: includes/class-ats-moknah-admin.php:1106
+msgid "Pick"
+msgstr "选择"
+
+#: includes/class-ats-moknah-admin.php:1095
+#: includes/class-ats-moknah-admin.php:1108
+#: views/views-ats-moknah-admin-analytics.php:164
+msgid "Clear"
+msgstr "清除"
+
+#: includes/class-ats-moknah-admin.php:1100
+msgid "Light Theme Image"
+msgstr "浅色主题图片"
+
+#: includes/class-ats-moknah-admin.php:1120
+msgid "Player Settings"
+msgstr "播放器设置"
+
+#: includes/class-ats-moknah-admin.php:1125
+msgid "Defaults"
+msgstr "默认值"
+
+#: includes/class-ats-moknah-admin.php:1127
+msgid "Audio Message"
+msgstr "音频提示文字"
+
+#: includes/class-ats-moknah-admin.php:1130
+msgid "Default Theme"
+msgstr "默认主题"
+
+#: includes/class-ats-moknah-admin.php:1132
+msgid "Dark"
+msgstr "深色"
+
+#: includes/class-ats-moknah-admin.php:1133
+msgid "Light"
+msgstr "浅色"
+
+#: includes/class-ats-moknah-admin.php:1135
+msgid "Default Speed"
+msgstr "默认速度"
+
+#: includes/class-ats-moknah-admin.php:1145
+msgid "Default Pin"
+msgstr "默认固定状态"
+
+#: includes/class-ats-moknah-admin.php:1147
+msgid "Unpinned"
+msgstr "未固定"
+
+#: includes/class-ats-moknah-admin.php:1148
+msgid "Pinned"
+msgstr "已固定"
+
+#: includes/class-ats-moknah-admin.php:1150
+msgid "Default Follow"
+msgstr "默认跟随"
+
+#: includes/class-ats-moknah-admin.php:1152
+#: includes/class-ats-moknah-admin.php:1222
+msgid "On"
+msgstr "开"
+
+#: includes/class-ats-moknah-admin.php:1153
+#: includes/class-ats-moknah-admin.php:1221
+msgid "Off"
+msgstr "关"
+
+#: includes/class-ats-moknah-admin.php:1159
+msgid "Visible Controls"
+msgstr "可见控件"
+
+#: includes/class-ats-moknah-admin.php:1161
+msgid "Pin Button"
+msgstr "固定按钮"
+
+#: includes/class-ats-moknah-admin.php:1163
+#: includes/class-ats-moknah-admin.php:1168
+#: includes/class-ats-moknah-admin.php:1173
+#: includes/class-ats-moknah-admin.php:1178
+#: includes/class-ats-moknah-admin.php:1183
+#: includes/class-ats-moknah-admin.php:1188
+#: includes/class-ats-moknah-admin.php:1193
+#: includes/class-ats-moknah-admin.php:1226
+#: includes/class-ats-moknah-admin.php:1231
+#: includes/class-ats-moknah-admin.php:1236
+#: includes/class-ats-moknah-admin.php:1241
+msgid "Show"
+msgstr "显示"
+
+#: includes/class-ats-moknah-admin.php:1164
+#: includes/class-ats-moknah-admin.php:1169
+#: includes/class-ats-moknah-admin.php:1174
+#: includes/class-ats-moknah-admin.php:1179
+#: includes/class-ats-moknah-admin.php:1184
+#: includes/class-ats-moknah-admin.php:1189
+#: includes/class-ats-moknah-admin.php:1194
+#: includes/class-ats-moknah-admin.php:1227
+#: includes/class-ats-moknah-admin.php:1232
+#: includes/class-ats-moknah-admin.php:1237
+#: includes/class-ats-moknah-admin.php:1242
+msgid "Hide"
+msgstr "隐藏"
+
+#: includes/class-ats-moknah-admin.php:1166
+msgid "Follow Button"
+msgstr "跟随按钮"
+
+#: includes/class-ats-moknah-admin.php:1171
+msgid "Theme Toggle"
+msgstr "主题切换"
+
+#: includes/class-ats-moknah-admin.php:1176
+#: includes/class-ats-moknah-admin.php:1229
+msgid "Speed Control"
+msgstr "速度控制"
+
+#: includes/class-ats-moknah-admin.php:1181
+#: includes/class-ats-moknah-admin.php:1321
+msgid "Visualizer"
+msgstr "可视化效果"
+
+#: includes/class-ats-moknah-admin.php:1186
+msgid "Car Mode Button"
+msgstr "驾驶模式按钮"
+
+#: includes/class-ats-moknah-admin.php:1191
+msgid "Floating Button"
+msgstr "浮动按钮"
+
+#: includes/class-ats-moknah-admin.php:1196
+msgid "Floating Button Position"
+msgstr "浮动按钮位置"
+
+#: includes/class-ats-moknah-admin.php:1198
+msgid "Bottom Left"
+msgstr "左下"
+
+#: includes/class-ats-moknah-admin.php:1199
+msgid "Bottom Right"
+msgstr "右下"
+
+#: includes/class-ats-moknah-admin.php:1200
+msgid "Top Left"
+msgstr "左上"
+
+#: includes/class-ats-moknah-admin.php:1201
+msgid "Top Right"
+msgstr "右上"
+
+#: includes/class-ats-moknah-admin.php:1212
+#: includes/class-ats-moknah-frontend.php:506
+#: includes/class-ats-moknah-player-design-admin.php:553
+msgid "Car Mode"
+msgstr "驾驶模式"
+
+#: includes/class-ats-moknah-admin.php:1217
+msgid "Behavior"
+msgstr "行为"
+
+#: includes/class-ats-moknah-admin.php:1219
+msgid "Default Autoplay"
+msgstr "默认自动播放"
+
+#: includes/class-ats-moknah-admin.php:1224
+msgid "Previous / Next"
+msgstr "上一篇 / 下一篇"
+
+#: includes/class-ats-moknah-admin.php:1234
+msgid "Autoplay Toggle"
+msgstr "自动播放开关"
+
+#: includes/class-ats-moknah-admin.php:1239
+msgid "Exit Button"
+msgstr "退出按钮"
+
+#: includes/class-ats-moknah-admin.php:1248
+msgid "Colors"
+msgstr "颜色"
+
+#: includes/class-ats-moknah-admin.php:1250
+msgid "Overlay"
+msgstr "遮罩层"
+
+#: includes/class-ats-moknah-admin.php:1252
+msgid "Button Background"
+msgstr "按钮背景"
+
+#: includes/class-ats-moknah-admin.php:1254
+msgid "Button Text"
+msgstr "按钮文字"
+
+#: includes/class-ats-moknah-admin.php:1256
+msgid "Button Border"
+msgstr "按钮边框"
+
+#: includes/class-ats-moknah-admin.php:1258
+msgid "Play Button Background"
+msgstr "播放按钮背景"
+
+#: includes/class-ats-moknah-admin.php:1260
+msgid "Play Button Text"
+msgstr "播放按钮文字"
+
+#: includes/class-ats-moknah-admin.php:1271
+msgid "Icons"
+msgstr "图标"
+
+#: includes/class-ats-moknah-admin.php:1274
+msgid "Font Awesome class names for each player icon (e.g. fas fa-play)."
+msgstr "每个播放器图标的 Font Awesome 类名（例如 fas fa-play）。"
+
+#: includes/class-ats-moknah-admin.php:1276
+msgid "Play"
+msgstr "播放"
+
+#: includes/class-ats-moknah-admin.php:1279
+msgid "Pause"
+msgstr "暂停"
+
+#: includes/class-ats-moknah-admin.php:1282
+msgid "Volume"
+msgstr "音量"
+
+#: includes/class-ats-moknah-admin.php:1285
+msgid "Pin"
+msgstr "固定"
+
+#: includes/class-ats-moknah-admin.php:1288
+msgid "Follow"
+msgstr "跟随"
+
+#: includes/class-ats-moknah-admin.php:1291
+msgid "Theme"
+msgstr "主题"
+
+#: includes/class-ats-moknah-admin.php:1299
+msgid "Custom CSS"
+msgstr "自定义 CSS"
+
+#: includes/class-ats-moknah-admin.php:1303
+msgid "Additional CSS"
+msgstr "额外 CSS"
+
+#: includes/class-ats-moknah-admin.php:1305
+msgid "Player stylesheet"
+msgstr "播放器样式表"
+
+#: includes/class-ats-moknah-admin.php:1306
+msgid "Edited"
+msgstr "已编辑"
+
+#: includes/class-ats-moknah-admin.php:1311
+msgid ""
+"Add your own CSS on top of the player styles. It previews live and is saved "
+"with the preset; Publish to apply it on your site."
+msgstr ""
+"在播放器样式之上添加您自己的 CSS。它会实时预览并随预设一起保存；发布后即可应"
+"用到您的网站。"
+
+#: includes/class-ats-moknah-admin.php:1312
+msgid "Insert a selector"
+msgstr "插入选择器"
+
+#: includes/class-ats-moknah-admin.php:1313
+msgid "Insert:"
+msgstr "插入："
+
+#: includes/class-ats-moknah-admin.php:1314
+msgid "Player"
+msgstr "播放器"
+
+#: includes/class-ats-moknah-admin.php:1315
+msgid "Dark theme"
+msgstr "深色主题"
+
+#: includes/class-ats-moknah-admin.php:1316
+msgid "Light theme"
+msgstr "浅色主题"
+
+#: includes/class-ats-moknah-admin.php:1317
+msgid "Pinned (sticky)"
+msgstr "已固定（粘性）"
+
+#: includes/class-ats-moknah-admin.php:1318
+msgid "Play button"
+msgstr "播放按钮"
+
+#: includes/class-ats-moknah-admin.php:1319
+msgid "Title"
+msgstr "标题"
+
+#: includes/class-ats-moknah-admin.php:1320
+msgid "Progress bar"
+msgstr "进度条"
+
+#: includes/class-ats-moknah-admin.php:1322
+msgid "Icon buttons"
+msgstr "图标按钮"
+
+#: includes/class-ats-moknah-admin.php:1323
+msgid "Signature"
+msgstr "署名"
+
+#: includes/class-ats-moknah-admin.php:1324
+msgid "Floating button"
+msgstr "浮动按钮"
+
+#: includes/class-ats-moknah-admin.php:1325
+msgid "Car mode"
+msgstr "驾驶模式"
+
+#: includes/class-ats-moknah-admin.php:1326
+msgid "Highlighted word"
+msgstr "高亮单词"
+
+#: includes/class-ats-moknah-admin.php:1327
+msgid "Mobile only"
+msgstr "仅限移动端"
+
+#: includes/class-ats-moknah-admin.php:1332
+msgid ""
+"Tip: start rules with #mk-mp-d1 so they only affect the player. Use !"
+"important if a built-in style wins."
+msgstr ""
+"提示：规则以 #mk-mp-d1 开头，即可仅作用于播放器。如果内置样式优先生效，请使"
+"用 !important。"
+
+#: includes/class-ats-moknah-admin.php:1338
+msgid ""
+"The player's full built-in stylesheet. Customize it to change or remove any "
+"existing rule; your copy replaces the plugin's file on the site after you "
+"Publish."
+msgstr ""
+"播放器完整的内置样式表。自定义它可修改或删除任意现有规则；发布后，您的副本将"
+"在网站上替换插件自带的文件。"
+
+#: includes/class-ats-moknah-admin.php:1342
+msgid "Customize stylesheet"
+msgstr "自定义样式表"
+
+#: includes/class-ats-moknah-admin.php:1343
+msgid "Reset to default"
+msgstr "恢复默认"
+
+#: includes/class-ats-moknah-admin.php:1347
+msgid ""
+"The plugin's default stylesheet has changed (plugin update) since this copy "
+"was edited. New fixes won't apply until you reset or merge them in."
+msgstr ""
+"自此副本被编辑以来，插件的默认样式表已更改（插件更新）。在您重置或合并之前，"
+"新的修复不会生效。"
+
+#: includes/class-ats-moknah-admin.php:1351
+msgid ""
+"While you use an edited copy, plugin updates to the player styles won't "
+"reach your site. Prefer \"Additional CSS\" for small changes."
+msgstr ""
+"使用已编辑的副本时，插件对播放器样式的更新不会应用到您的网站。小改动建议使"
+"用“额外 CSS”。"
+
+#: includes/class-ats-moknah-admin.php:1361
+msgid "Live Preview"
+msgstr "实时预览"
+
+#: includes/class-ats-moknah-admin.php:1364
+msgid "Preview Device"
+msgstr "预览设备"
+
+#: includes/class-ats-moknah-admin.php:1366
+#: includes/class-ats-moknah-feedback.php:853
+msgid "Desktop"
+msgstr "桌面端"
+
+#: includes/class-ats-moknah-admin.php:1368
+#: includes/class-ats-moknah-feedback.php:854
+msgid "Mobile"
+msgstr "移动端"
+
+#: includes/class-ats-moknah-admin.php:1371
+msgid "Width"
+msgstr "宽度"
+
+#: includes/class-ats-moknah-admin.php:1377
+#: includes/class-ats-moknah-admin.php:1586
+msgid "Fullscreen"
+msgstr "全屏"
+
+#: includes/class-ats-moknah-admin.php:1383
+msgid "Audio Player Preview Frame"
+msgstr "音频播放器预览框"
+
+#: includes/class-ats-moknah-admin.php:1387
+msgid "Player template not found."
+msgstr "未找到播放器模板。"
+
+#: includes/class-ats-moknah-admin.php:1430
+msgid "Using the plugin's default stylesheet (read-only)."
+msgstr "正在使用插件的默认样式表（只读）。"
+
+#: includes/class-ats-moknah-admin.php:1431
+msgid "Using your edited stylesheet."
+msgstr "正在使用您编辑过的样式表。"
+
+#: includes/class-ats-moknah-admin.php:1432
+msgid "Discard your edited stylesheet and go back to the plugin default?"
+msgstr "放弃您编辑过的样式表并恢复为插件默认样式表？"
+
+#: includes/class-ats-moknah-admin.php:1433
+msgid "Select preset"
+msgstr "选择预设"
+
+#: includes/class-ats-moknah-admin.php:1434
+msgid "(Built-in)"
+msgstr "（内置）"
+
+#: includes/class-ats-moknah-admin.php:1435
+#, php-format
+msgid "A preset named \"%s\" already exists. Do you want to overwrite it?"
+msgstr "名为“%s”的预设已存在。是否覆盖？"
+
+#: includes/class-ats-moknah-admin.php:1436
+#, php-format
+msgid "Delete preset \"%s\"? This action cannot be undone."
+msgstr "删除预设“%s”？此操作无法撤销。"
+
+#: includes/class-ats-moknah-admin.php:1437
+msgid "Preset overwritten."
+msgstr "预设已覆盖。"
+
+#: includes/class-ats-moknah-admin.php:1438
+msgid "Preset saved."
+msgstr "预设已保存。"
+
+#: includes/class-ats-moknah-admin.php:1439
+msgid "Preset not found."
+msgstr "未找到预设。"
+
+#: includes/class-ats-moknah-admin.php:1440
+msgid "Preset loaded."
+msgstr "预设已加载。"
+
+#: includes/class-ats-moknah-admin.php:1441
+msgid "Media library is not available."
+msgstr "媒体库不可用。"
+
+#: includes/class-ats-moknah-admin.php:1442
+msgid "Select background image"
+msgstr "选择背景图片"
+
+#: includes/class-ats-moknah-admin.php:1443
+msgid "Use this image"
+msgstr "使用此图片"
+
+#: includes/class-ats-moknah-admin.php:1444
+msgid "Please enter a preset name."
+msgstr "请输入预设名称。"
+
+#: includes/class-ats-moknah-admin.php:1445
+msgid "Built-in preset names are reserved."
+msgstr "内置预设名称已被保留。"
+
+#: includes/class-ats-moknah-admin.php:1446
+msgid "Preset deleted."
+msgstr "预设已删除。"
+
+#: includes/class-ats-moknah-admin.php:1447
+msgid "Please select a preset first."
+msgstr "请先选择一个预设。"
+
+#: includes/class-ats-moknah-admin.php:1448
+msgid "Built-in presets cannot be deleted."
+msgstr "内置预设无法删除。"
+
+#: includes/class-ats-moknah-admin.php:1449
+msgid "Published preset cannot be deleted. Publish another preset first."
+msgstr "已发布的预设无法删除。请先发布其他预设。"
+
+#: includes/class-ats-moknah-admin.php:1450
+msgid "Preset exported."
+msgstr "预设已导出。"
+
+#: includes/class-ats-moknah-admin.php:1451
+msgid "Preset imported."
+msgstr "预设已导入。"
+
+#: includes/class-ats-moknah-admin.php:1452
+msgid "Invalid preset file."
+msgstr "无效的预设文件。"
+
+#: includes/class-ats-moknah-admin.php:1453
+msgid ""
+"The published preset cannot be overwritten. Publish a different preset first."
+msgstr "已发布的预设无法覆盖。请先发布其他预设。"
+
+#: includes/class-ats-moknah-admin.php:1454
+msgid "Failed to publish preset."
+msgstr "发布预设失败。"
+
+#: includes/class-ats-moknah-admin.php:1455
+#: includes/class-ats-moknah-player-design-admin.php:480
+msgid "Preset published successfully."
+msgstr "预设发布成功。"
+
+#: includes/class-ats-moknah-admin.php:1456
+msgid "Aurora Mint"
+msgstr "极光薄荷"
+
+#: includes/class-ats-moknah-admin.php:1457
+msgid "Royal Amethyst"
+msgstr "皇家紫晶"
+
+#: includes/class-ats-moknah-admin.php:1458
+msgid "Ocean Teal"
+msgstr "海洋青"
+
+#: includes/class-ats-moknah-admin.php:1459
+msgid "Sunset Ember"
+msgstr "落日余烬"
+
+#: includes/class-ats-moknah-admin.php:1460
+msgid "Charcoal Lime"
+msgstr "炭灰青柠"
+
+#: includes/class-ats-moknah-admin.php:1585
+msgid "Exit Fullscreen"
+msgstr "退出全屏"
+
+#: includes/class-ats-moknah-admin.php:2660
+msgid "ATS Options"
+msgstr "ATS 选项"
+
+#: includes/class-ats-moknah-admin.php:2680 assets/js/admin.js:186
+msgid "Not enough credits"
+msgstr "额度不足"
+
+#: includes/class-ats-moknah-admin.php:2681 assets/js/admin.js:186
+msgid ""
+"Your Moknah balance is too low for this article. Top up, then try again."
+msgstr "您的 Moknah 余额不足以处理此文章。请充值后重试。"
+
+#: includes/class-ats-moknah-admin.php:2682
+msgid "Top up credits"
+msgstr "充值额度"
+
+#: includes/class-ats-moknah-admin.php:2684 assets/js/admin.js:187
+msgid "API key rejected"
+msgstr "API 密钥被拒绝"
+
+#: includes/class-ats-moknah-admin.php:2685 assets/js/admin.js:187
+msgid "Moknah did not accept your API key. Check it in settings."
+msgstr "Moknah 未接受您的 API 密钥。请在设置中检查。"
+
+#: includes/class-ats-moknah-admin.php:2686
+#: includes/class-ats-moknah-admin.php:2706
+#: includes/class-ats-moknah-admin.php:2800
+#: includes/class-ats-moknah-admin.php:2811
+#: includes/class-ats-moknah-feedback.php:665
+msgid "Open settings"
+msgstr "打开设置"
+
+#: includes/class-ats-moknah-admin.php:2688 assets/js/admin.js:189
+msgid "Generation timed out"
+msgstr "生成超时"
+
+#: includes/class-ats-moknah-admin.php:2689 assets/js/admin.js:189
+msgid ""
+"Moknah did not finish within 5 minutes. This is usually temporary — try "
+"again."
+msgstr "Moknah 未能在 5 分钟内完成。这通常是暂时的——请重试。"
+
+#: includes/class-ats-moknah-admin.php:2692 assets/js/admin.js:190
+msgid "Could not reach Moknah"
+msgstr "无法连接 Moknah"
+
+#: includes/class-ats-moknah-admin.php:2693
+msgid ""
+"Your server could not connect to the Moknah API. Check the site's internet "
+"access and try again."
+msgstr "您的服务器无法连接到 Moknah API。请检查网站的网络连接后重试。"
+
+#: includes/class-ats-moknah-admin.php:2696
+msgid "Nothing to convert"
+msgstr "没有可转换的内容"
+
+#: includes/class-ats-moknah-admin.php:2697
+msgid "The post has no readable text. Add content, save, then try again."
+msgstr "该文章没有可读文本。请添加内容并保存后重试。"
+
+#: includes/class-ats-moknah-admin.php:2700
+msgid "Article too long"
+msgstr "文章过长"
+
+#: includes/class-ats-moknah-admin.php:2701
+msgid ""
+"This post is longer than the API allows in one request. Shorten it or "
+"contact Moknah."
+msgstr "此文章超出了 API 单次请求允许的长度。请缩短内容或联系 Moknah。"
+
+#: includes/class-ats-moknah-admin.php:2704
+msgid "Callback failed"
+msgstr "回调失败"
+
+#: includes/class-ats-moknah-admin.php:2705
+msgid ""
+"The audio was made but your site could not receive it. Check the Callback "
+"URL in settings."
+msgstr "音频已生成，但您的网站无法接收。请在设置中检查回调 URL。"
+
+#: includes/class-ats-moknah-admin.php:2716 assets/js/admin.js:198
+msgid "Audio generation failed"
+msgstr "音频生成失败"
+
+#: includes/class-ats-moknah-admin.php:2717 assets/js/admin.js:199
+msgid ""
+"Try again. If it keeps failing, send the details below to sales@moknah.io."
+msgstr "请重试。如果仍然失败，请将以下详细信息发送至 sales@moknah.io。"
+
+#: includes/class-ats-moknah-admin.php:2739
+msgid "Regenerate Audio"
+msgstr "重新生成音频"
+
+#: includes/class-ats-moknah-admin.php:2739
+msgid "Generate Audio"
+msgstr "生成音频"
+
+#: includes/class-ats-moknah-admin.php:2742 assets/js/admin.js:415
+msgid "Try Again"
+msgstr "重试"
+
+#: includes/class-ats-moknah-admin.php:2747
+msgid "Processing..."
+msgstr "处理中..."
+
+#: includes/class-ats-moknah-admin.php:2763
+msgid "Processing"
+msgstr "处理中"
+
+#: includes/class-ats-moknah-admin.php:2765 assets/js/admin.js:222
+msgid "Failed"
+msgstr "失败"
+
+#: includes/class-ats-moknah-admin.php:2767
+msgid "Audio ready"
+msgstr "音频已就绪"
+
+#: includes/class-ats-moknah-admin.php:2769
+msgid "No audio yet"
+msgstr "暂无音频"
+
+#: includes/class-ats-moknah-admin.php:2776
+msgid "Before"
+msgstr "之前"
+
+#: includes/class-ats-moknah-admin.php:2777
+msgid "After"
+msgstr "之后"
+
+#: includes/class-ats-moknah-admin.php:2787
+msgid "Article to Speech"
+msgstr "文章转语音"
+
+#: includes/class-ats-moknah-admin.php:2797
+msgid "API key required"
+msgstr "需要 API 密钥"
+
+#: includes/class-ats-moknah-admin.php:2799
+msgid "Add your Moknah API key to start generating audio."
+msgstr "添加您的 Moknah API 密钥即可开始生成音频。"
+
+#: includes/class-ats-moknah-admin.php:2802
+#: includes/class-ats-moknah-notices.php:242
+msgid "Get an API key"
+msgstr "获取 API 密钥"
+
+#: includes/class-ats-moknah-admin.php:2804
+msgid ""
+"Register with an email on your website's domain — company access requires a "
+"matching email domain."
+msgstr "请使用您网站域名下的邮箱注册——企业访问权限要求邮箱域名与网站一致。"
+
+#: includes/class-ats-moknah-admin.php:2808
+#: includes/class-ats-moknah-admin.php:2900
+msgid "No voices available"
+msgstr "没有可用的语音"
+
+#: includes/class-ats-moknah-admin.php:2810
+msgid "Voices could not be loaded. Check your API key."
+msgstr "无法加载语音。请检查您的 API 密钥。"
+
+#: includes/class-ats-moknah-admin.php:2818
+msgid "No details were returned."
+msgstr "未返回任何详细信息。"
+
+#: includes/class-ats-moknah-admin.php:2833
+msgid "Your previous audio is still live on the post."
+msgstr "您之前的音频仍在该文章中有效。"
+
+#: includes/class-ats-moknah-admin.php:2838 assets/js/admin.js:213
+msgid "Technical details"
+msgstr "技术详情"
+
+#. translators: %s: human time difference, e.g. "5 mins"
+#: includes/class-ats-moknah-admin.php:2844
+#: includes/class-ats-moknah-feedback.php:888
+#, php-format
+msgid "%s ago"
+msgstr "%s前"
+
+#: includes/class-ats-moknah-admin.php:2866
+msgid "Enable Text-to-Speech"
+msgstr "启用文本转语音"
+
+#: includes/class-ats-moknah-admin.php:2867
+msgid "Generate audio and show the player on this post."
+msgstr "为此文章生成音频并显示播放器。"
+
+#: includes/class-ats-moknah-admin.php:2875
+msgid "AI preprocessing"
+msgstr "AI 预处理"
+
+#: includes/class-ats-moknah-admin.php:2876
+msgid "Clean and add tashkeel before speech (Arabic)."
+msgstr "在朗读前清理文本并添加元音符号（阿拉伯语）。"
+
+#: includes/class-ats-moknah-admin.php:2890
+#: includes/class-ats-moknah-admin.php:3137
+msgid "Select a voice"
+msgstr "选择语音"
+
+#: includes/class-ats-moknah-admin.php:2906
+msgid "Preview"
+msgstr "预览"
+
+#: includes/class-ats-moknah-admin.php:2916
+msgid "Generated audio"
+msgstr "已生成的音频"
+
+#: includes/class-ats-moknah-admin.php:2919
+msgid "AI preprocessed"
+msgstr "已经过 AI 预处理"
+
+#: includes/class-ats-moknah-admin.php:2920
+msgid "No preprocessing"
+msgstr "无预处理"
+
+#: includes/class-ats-moknah-admin.php:2926
+msgid "Listeners"
+msgstr "听众"
+
+#: includes/class-ats-moknah-admin.php:2939
+#: includes/class-ats-moknah-admin.php:3184
+msgid "Player position"
+msgstr "播放器位置"
+
+#: includes/class-ats-moknah-admin.php:2940
+msgid "Change"
+msgstr "更改"
+
+#: includes/class-ats-moknah-admin.php:2954
+msgid "Regenerate after editing the post so the audio matches."
+msgstr "编辑文章后请重新生成，以使音频与内容一致。"
+
+#: includes/class-ats-moknah-admin.php:2955
+msgid "Save your latest edits first — the saved content is converted."
+msgstr "请先保存最新修改——转换的是已保存的内容。"
+
+#: includes/class-ats-moknah-admin.php:3004
+msgid "Settings saved successfully."
+msgstr "设置已成功保存。"
+
+#: includes/class-ats-moknah-admin.php:3014
+msgid "Moknah Logo"
+msgstr "Moknah 标志"
+
+#: includes/class-ats-moknah-admin.php:3016
+msgid "ATS Moknah Settings"
+msgstr "ATS Moknah 设置"
+
+#: includes/class-ats-moknah-admin.php:3018
+msgid "Configure your Article to Speech settings and default preferences."
+msgstr "配置文章转语音设置和默认偏好。"
+
+#: includes/class-ats-moknah-admin.php:3024
+msgid "Warning:"
+msgstr "警告："
+
+#: includes/class-ats-moknah-admin.php:3025
+msgid ""
+"Unable to load voices from Moknah API. Please verify your API key is correct "
+"and has the necessary permissions."
+msgstr "无法从 Moknah API 加载语音。请确认您的 API 密钥正确且具有所需权限。"
+
+#: includes/class-ats-moknah-admin.php:3038
+msgid "API Configuration"
+msgstr "API 配置"
+
+#: includes/class-ats-moknah-admin.php:3043
+msgid "Moknah API Key"
+msgstr "Moknah API 密钥"
+
+#: includes/class-ats-moknah-admin.php:3044
+msgid "Enter your Moknah API key to enable text-to-speech conversion."
+msgstr "输入您的 Moknah API 密钥以启用文本转语音。"
+
+#: includes/class-ats-moknah-admin.php:3052
+msgid "Enter a new API key to replace current key"
+msgstr "输入新的 API 密钥以替换当前密钥"
+
+#. translators: %s: masked API key suffix
+#: includes/class-ats-moknah-admin.php:3058
+#, php-format
+msgid "Current key: %s"
+msgstr "当前密钥：%s"
+
+#: includes/class-ats-moknah-admin.php:3071
+msgid "Article Selector"
+msgstr "文章选择器"
+
+#: includes/class-ats-moknah-admin.php:3072
+msgid ""
+"Enter the innermost CSS selector that directly contains the post title and "
+"body."
+msgstr "输入直接包含文章标题和正文的最内层 CSS 选择器。"
+
+#: includes/class-ats-moknah-admin.php:3084
+msgid "Skipped Selectors"
+msgstr "跳过的选择器"
+
+#: includes/class-ats-moknah-admin.php:3085
+msgid ""
+"A list of CSS selectors inside \"Article Selector\" which you plan to ignore "
+"them from being highlighted"
+msgstr "“文章选择器”内需要排除高亮的 CSS 选择器列表"
+
+#: includes/class-ats-moknah-admin.php:3086
+msgid "'.highlighter-skip' Selector is included by default"
+msgstr "默认已包含“.highlighter-skip”选择器"
+
+#: includes/class-ats-moknah-admin.php:3098
+msgid "Callback url"
+msgstr "回调 URL"
+
+#: includes/class-ats-moknah-admin.php:3099
+msgid "( optional )"
+msgstr "（可选）"
+
+#: includes/class-ats-moknah-admin.php:3100
+msgid "Enter the callback URL to receive audio file notifications."
+msgstr "输入用于接收音频文件通知的回调 URL。"
+
+#. translators: %s: Default callback URL
+#: includes/class-ats-moknah-admin.php:3106
+#, php-format
+msgid "Default: %s"
+msgstr "默认：%s"
+
+#: includes/class-ats-moknah-admin.php:3124
+msgid "Voice Settings"
+msgstr "语音设置"
+
+#: includes/class-ats-moknah-admin.php:3129
+msgid "Default Voice"
+msgstr "默认语音"
+
+#: includes/class-ats-moknah-admin.php:3130
+msgid "Select the default voice for new articles."
+msgstr "为新文章选择默认语音。"
+
+#: includes/class-ats-moknah-admin.php:3159
+msgid "Please save your API key first to load available voices."
+msgstr "请先保存您的 API 密钥以加载可用语音。"
+
+#: includes/class-ats-moknah-admin.php:3169
+msgid "Display Settings"
+msgstr "显示设置"
+
+#: includes/class-ats-moknah-admin.php:3174
+msgid "Post Types & Player Position"
+msgstr "文章类型与播放器位置"
+
+#: includes/class-ats-moknah-admin.php:3175
+msgid "Enable ATS per content type and choose where its player appears."
+msgstr "按内容类型启用 ATS，并选择播放器的显示位置。"
+
+#: includes/class-ats-moknah-admin.php:3182
+msgid "Post type"
+msgstr "文章类型"
+
+#: includes/class-ats-moknah-admin.php:3183
+msgid "Enabled"
+msgstr "已启用"
+
+#: includes/class-ats-moknah-admin.php:3234
+msgid "e.g. .entry-meta  or  #post-title  or  .wp-block-post-featured-image"
+msgstr "例如 .entry-meta  或  #post-title  或  .wp-block-post-featured-image"
+
+#: includes/class-ats-moknah-admin.php:3236
+msgid ""
+"CSS selector of the element (class, ID…). The first match on the page is "
+"used; if nothing matches, the player shows at the top of the content."
+msgstr ""
+"元素的 CSS 选择器（类、ID…）。将使用页面上的第一个匹配项；如无匹配，播放器将"
+"显示在内容顶部。"
+
+#: includes/class-ats-moknah-admin.php:3249
+#: includes/class-ats-moknah-feedback.php:446
+#: includes/class-ats-moknah-feedback.php:447
+#: includes/class-ats-moknah-feedback.php:659
+msgid "Listener Feedback"
+msgstr "听众反馈"
+
+#: includes/class-ats-moknah-admin.php:3250
+msgid ""
+"Ask listeners \"How was this audio?\" in the player after they listen to "
+"half of an article. Results appear under ATS Moknah → Listener Feedback."
+msgstr ""
+"在听众收听文章一半后，于播放器中询问“这段音频怎么样？”。结果显示在 ATS "
+"Moknah → 听众反馈 中。"
+
+#: includes/class-ats-moknah-admin.php:3257
+msgid "Show the feedback question in the player"
+msgstr "在播放器中显示反馈问题"
+
+#: includes/class-ats-moknah-admin.php:3260
+msgid "Keep plain \"Good\" votes for"
+msgstr "普通“好”评保留时长"
+
+#: includes/class-ats-moknah-admin.php:3266
+msgid ""
+"Totals and charts are kept forever. \"Not good\" votes, reasons and comments "
+"are never removed automatically."
+msgstr "汇总数据和图表将永久保留。“不好”评价、原因和评论永远不会被自动删除。"
+
+#: includes/class-ats-moknah-admin.php:3268
+msgid "View listener feedback"
+msgstr "查看听众反馈"
+
+#: includes/class-ats-moknah-admin.php:3276
+msgid "Save Settings"
+msgstr "保存设置"
+
+#: includes/class-ats-moknah-admin.php:3422
+msgid "API authentication failed. Please check your API key in settings."
+msgstr "API 身份验证失败。请在设置中检查您的 API 密钥。"
+
+#: includes/class-ats-moknah-admin.php:3426
+msgid "Invalid request data. Please check your input and try again."
+msgstr "请求数据无效。请检查您的输入后重试。"
+
+#: includes/class-ats-moknah-admin.php:3430
+msgid ""
+"The selected voice ID is invalid. Please choose a valid voice and try again."
+msgstr "所选语音 ID 无效。请选择有效的语音后重试。"
+
+#: includes/class-ats-moknah-admin.php:3434
+msgid "Trial limit exceeded. Please contact api@moknah.io."
+msgstr "已超出试用限额。请联系 api@moknah.io。"
+
+#: includes/class-ats-moknah-admin.php:3438
+msgid "Your account is suspended or inactive. Please contact api@moknah.io."
+msgstr "您的账户已被暂停或未激活。请联系 api@moknah.io。"
+
+#: includes/class-ats-moknah-admin.php:3442
+msgid "This article is already being processed. Please wait until it finishes."
+msgstr "此文章已在处理中。请等待处理完成。"
+
+#: includes/class-ats-moknah-admin.php:3446
+msgid ""
+"An error occurred while processing your request. Please try again later."
+msgstr "处理您的请求时出错。请稍后重试。"
+
+#: includes/class-ats-moknah-admin.php:3450
+msgid ""
+"Unable to connect to Moknah API. Please check your internet connection and "
+"try again."
+msgstr "无法连接到 Moknah API。请检查您的网络连接后重试。"
+
+#: includes/class-ats-moknah-admin.php:3454
+msgid "Request timed out. Please try again later."
+msgstr "请求超时。请稍后重试。"
+
+#: includes/class-ats-moknah-admin.php:3458
+msgid "Too many requests. Please wait and try again."
+msgstr "请求过多。请稍候再试。"
+
+#: includes/class-ats-moknah-feedback.php:42
+msgid "Pronunciation"
+msgstr "发音"
+
+#: includes/class-ats-moknah-feedback.php:43
+msgid "Voice quality"
+msgstr "语音质量"
+
+#: includes/class-ats-moknah-feedback.php:44
+msgid "Too fast or too slow"
+msgstr "太快或太慢"
+
+#: includes/class-ats-moknah-feedback.php:45
+msgid "Wrong or missing text"
+msgstr "文本错误或缺失"
+
+#: includes/class-ats-moknah-feedback.php:46
+msgid "Player problem"
+msgstr "播放器问题"
+
+#: includes/class-ats-moknah-feedback.php:47
+msgid "Other"
+msgstr "其他"
+
+#: includes/class-ats-moknah-feedback.php:54
+#: includes/class-ats-moknah-feedback.php:655
+msgid "30 days"
+msgstr "30 天"
+
+#: includes/class-ats-moknah-feedback.php:55
+#: includes/class-ats-moknah-feedback.php:655
+msgid "90 days"
+msgstr "90 天"
+
+#: includes/class-ats-moknah-feedback.php:56
+msgid "180 days"
+msgstr "180 天"
+
+#: includes/class-ats-moknah-feedback.php:57
+msgid "1 year"
+msgstr "1 年"
+
+#: includes/class-ats-moknah-feedback.php:58
+msgid "Forever"
+msgstr "永久"
+
+#: includes/class-ats-moknah-feedback.php:428
+msgid "How was this audio?"
+msgstr "这段音频怎么样？"
+
+#: includes/class-ats-moknah-feedback.php:429
+#: includes/class-ats-moknah-feedback.php:711
+#: includes/class-ats-moknah-feedback.php:797
+msgid "Good"
+msgstr "好"
+
+#: includes/class-ats-moknah-feedback.php:430
+#: includes/class-ats-moknah-feedback.php:711
+#: includes/class-ats-moknah-feedback.php:798
+msgid "Not good"
+msgstr "不好"
+
+#: includes/class-ats-moknah-feedback.php:431
+msgid "Close"
+msgstr "关闭"
+
+#: includes/class-ats-moknah-feedback.php:432
+msgid "What could be better?"
+msgstr "哪些方面可以改进？"
+
+#: includes/class-ats-moknah-feedback.php:433
+msgid "Optional: tell us more…"
+msgstr "可选：告诉我们更多…"
+
+#: includes/class-ats-moknah-feedback.php:434
+msgid "Send"
+msgstr "发送"
+
+#: includes/class-ats-moknah-feedback.php:435
+msgid "Thanks for your feedback!"
+msgstr "感谢您的反馈！"
+
+#: includes/class-ats-moknah-feedback.php:629
+#: includes/class-ats-moknah-frontend.php:512
+#: includes/class-ats-moknah-player-design-admin.php:559
+msgid "Previous"
+msgstr "上一篇"
+
+#. translators: %d: page number
+#: includes/class-ats-moknah-feedback.php:632
+#, php-format
+msgid "Page %d"
+msgstr "第 %d 页"
+
+#: includes/class-ats-moknah-feedback.php:634
+#: includes/class-ats-moknah-frontend.php:513
+#: includes/class-ats-moknah-player-design-admin.php:560
+msgid "Next"
+msgstr "下一篇"
+
+#: includes/class-ats-moknah-feedback.php:655
+msgid "7 days"
+msgstr "7 天"
+
+#: includes/class-ats-moknah-feedback.php:655
+msgid "All time"
+msgstr "全部时间"
+
+#: includes/class-ats-moknah-feedback.php:660
+msgid ""
+"What your readers say about the audio, from the \"How was this audio?\" "
+"question in the player."
+msgstr "读者通过播放器中的“这段音频怎么样？”问题对音频给出的评价。"
+
+#: includes/class-ats-moknah-feedback.php:664
+msgid ""
+"Listener feedback is turned off. Turn it on in Settings → Display Settings."
+msgstr "听众反馈已关闭。请在 设置 → 显示设置 中开启。"
+
+#: includes/class-ats-moknah-feedback.php:679
+msgid "From"
+msgstr "从"
+
+#: includes/class-ats-moknah-feedback.php:682
+msgid "To"
+msgstr "至"
+
+#: includes/class-ats-moknah-feedback.php:684
+msgid "Apply"
+msgstr "应用"
+
+#: includes/class-ats-moknah-feedback.php:686
+#: views/views-ats-moknah-admin-analytics.php:38
+msgid "Export CSV"
+msgstr "导出 CSV"
+
+#: includes/class-ats-moknah-feedback.php:690
+#: includes/class-ats-moknah-feedback.php:796
+msgid "Responses"
+msgstr "回复数"
+
+#: includes/class-ats-moknah-feedback.php:692
+#: includes/class-ats-moknah-feedback.php:799
+msgid "Satisfaction"
+msgstr "满意度"
+
+#: includes/class-ats-moknah-feedback.php:696
+#: includes/class-ats-moknah-feedback.php:800
+msgid "Comments"
+msgstr "评论"
+
+#: includes/class-ats-moknah-feedback.php:702
+msgid "Responses by month"
+msgstr "按月统计的回复"
+
+#: includes/class-ats-moknah-feedback.php:702
+msgid "Responses by day"
+msgstr "按日统计的回复"
+
+#: includes/class-ats-moknah-feedback.php:704
+msgid "Responses over time"
+msgstr "回复趋势"
+
+#: includes/class-ats-moknah-feedback.php:714
+msgid "Top reasons for \"Not good\""
+msgstr "“不好”的主要原因"
+
+#: includes/class-ats-moknah-feedback.php:716
+msgid "No reasons selected yet."
+msgstr "尚未选择任何原因。"
+
+#: includes/class-ats-moknah-feedback.php:729
+msgid "Articles"
+msgstr "文章"
+
+#: includes/class-ats-moknah-feedback.php:730
+msgid "Comments & issues"
+msgstr "评论与问题"
+
+#: includes/class-ats-moknah-feedback.php:759
+msgid "Most \"Not good\""
+msgstr "“不好”最多"
+
+#: includes/class-ats-moknah-feedback.php:760
+msgid "Most responses"
+msgstr "回复最多"
+
+#: includes/class-ats-moknah-feedback.php:761
+msgid "Lowest satisfaction"
+msgstr "满意度最低"
+
+#: includes/class-ats-moknah-feedback.php:762
+msgid "Highest satisfaction"
+msgstr "满意度最高"
+
+#: includes/class-ats-moknah-feedback.php:763
+msgid "Most recent"
+msgstr "最新"
+
+#: includes/class-ats-moknah-feedback.php:770
+msgid "Search article title or ID…"
+msgstr "搜索文章标题或 ID…"
+
+#: includes/class-ats-moknah-feedback.php:771
+msgid "Sort by"
+msgstr "排序方式"
+
+#: includes/class-ats-moknah-feedback.php:778
+msgid "Min. responses"
+msgstr "最少回复数"
+
+#: includes/class-ats-moknah-feedback.php:781
+#: includes/class-ats-moknah-feedback.php:859
+msgid "Filter"
+msgstr "筛选"
+
+#: includes/class-ats-moknah-feedback.php:783
+#: includes/class-ats-moknah-feedback.php:861
+msgid "Clear filters"
+msgstr "清除筛选"
+
+#: includes/class-ats-moknah-feedback.php:789
+msgid ""
+"No articles match these filters. Readers see the question after listening to "
+"half of an article."
+msgstr "没有符合这些筛选条件的文章。读者在收听文章一半后才会看到该问题。"
+
+#: includes/class-ats-moknah-feedback.php:795
+#: views/views-ats-moknah-admin-heatmap.php:51
+msgid "Article"
+msgstr "文章"
+
+#: includes/class-ats-moknah-feedback.php:810
+msgid "Edit post"
+msgstr "编辑文章"
+
+#: includes/class-ats-moknah-feedback.php:817
+msgid "View feedback"
+msgstr "查看反馈"
+
+#: includes/class-ats-moknah-feedback.php:840
+msgid "Remove article filter"
+msgstr "移除文章筛选"
+
+#: includes/class-ats-moknah-feedback.php:843
+msgid "Article title or ID…"
+msgstr "文章标题或 ID…"
+
+#: includes/class-ats-moknah-feedback.php:845
+msgid "Reason"
+msgstr "原因"
+
+#: includes/class-ats-moknah-feedback.php:846
+msgid "All reasons"
+msgstr "所有原因"
+
+#: includes/class-ats-moknah-feedback.php:852
+msgid "All devices"
+msgstr "所有设备"
+
+#: includes/class-ats-moknah-feedback.php:855
+msgid "Tablet"
+msgstr "平板"
+
+#: includes/class-ats-moknah-feedback.php:857
+msgid "With comment"
+msgstr "有评论"
+
+#: includes/class-ats-moknah-feedback.php:858
+msgid "Search in comments…"
+msgstr "在评论中搜索…"
+
+#: includes/class-ats-moknah-feedback.php:867
+msgid "No feedback matches these filters."
+msgstr "没有符合这些筛选条件的反馈。"
+
+#: includes/class-ats-moknah-feedback.php:867
+msgid "Nothing to review — readers only left positive votes."
+msgstr "没有需要查看的内容 — 读者只留下了正面评价。"
+
+#: includes/class-ats-moknah-feedback.php:875
+msgid "Select all"
+msgstr "全选"
+
+#: includes/class-ats-moknah-feedback.php:876
+msgid "Delete selected"
+msgstr "删除所选"
+
+#: includes/class-ats-moknah-feedback.php:881
+msgid "Select"
+msgstr "选择"
+
+#: includes/class-ats-moknah-feedback.php:914
+msgid "Delete the selected feedback? This cannot be undone."
+msgstr "删除所选反馈？此操作无法撤销。"
+
+#: includes/class-ats-moknah-feedback.php:1001
+#: includes/class-ats-moknah-feedback.php:1032
+msgid "Not allowed."
+msgstr "不允许。"
+
+#: includes/class-ats-moknah-frontend.php:505
+#: includes/class-ats-moknah-player-design-admin.php:552
+msgid "Enable car mode"
+msgstr "启用驾驶模式"
+
+#: includes/class-ats-moknah-frontend.php:507
+#: includes/class-ats-moknah-player-design-admin.php:554
+msgid "Now Playing"
+msgstr "正在播放"
+
+#: includes/class-ats-moknah-frontend.php:508
+#: includes/class-ats-moknah-player-design-admin.php:555
+msgid "Play audio"
+msgstr "播放音频"
+
+#: includes/class-ats-moknah-frontend.php:509
+#: includes/class-ats-moknah-player-design-admin.php:556
+msgid "Pause audio"
+msgstr "暂停音频"
+
+#: includes/class-ats-moknah-frontend.php:510
+#: includes/class-ats-moknah-player-design-admin.php:557
+msgid "Go to previous post"
+msgstr "转到上一篇文章"
+
+#: includes/class-ats-moknah-frontend.php:511
+#: includes/class-ats-moknah-player-design-admin.php:558
+msgid "Go to next post"
+msgstr "转到下一篇文章"
+
+#: includes/class-ats-moknah-frontend.php:514
+#: includes/class-ats-moknah-player-design-admin.php:561
+msgid "Playback speed"
+msgstr "播放速度"
+
+#: includes/class-ats-moknah-frontend.php:515
+#: includes/class-ats-moknah-player-design-admin.php:562
+msgid "Autoplay"
+msgstr "自动播放"
+
+#: includes/class-ats-moknah-frontend.php:516
+#: includes/class-ats-moknah-player-design-admin.php:563
+msgid "Autoplay On"
+msgstr "自动播放：开"
+
+#: includes/class-ats-moknah-frontend.php:517
+#: includes/class-ats-moknah-player-design-admin.php:564
+msgid "Autoplay Off"
+msgstr "自动播放：关"
+
+#: includes/class-ats-moknah-frontend.php:519
+#: includes/class-ats-moknah-player-design-admin.php:565
+msgid "Exit car mode"
+msgstr "退出驾驶模式"
+
+#: includes/class-ats-moknah-frontend.php:520
+#: includes/class-ats-moknah-player-design-admin.php:566
+msgid "Exit"
+msgstr "退出"
+
+#: includes/class-ats-moknah-frontend.php:521
+#: includes/class-ats-moknah-player-design-admin.php:567
+msgid "AI Voice Generated by"
+msgstr "AI 语音技术支持："
+
+#. translators: %s: new version number
+#: includes/class-ats-moknah-notices.php:110
+#, php-format
+msgid "ATS Moknah %s is available"
+msgstr "ATS Moknah %s 已发布"
+
+#: includes/class-ats-moknah-notices.php:116
+msgid "Auto-updates are on — it will update automatically soon."
+msgstr "已开启自动更新——稍后将自动更新。"
+
+#. translators: %s: installed version number
+#: includes/class-ats-moknah-notices.php:119
+#, php-format
+msgid "You are using version %s. Update to get the latest features and fixes."
+msgstr "您正在使用 %s 版本。更新即可获得最新功能和修复。"
+
+#: includes/class-ats-moknah-notices.php:126
+msgid "Update now"
+msgstr "立即更新"
+
+#: includes/class-ats-moknah-notices.php:128
+msgid "What's new"
+msgstr "新功能"
+
+#: includes/class-ats-moknah-notices.php:142
+msgid ""
+"Get an API key in a few clicks: register on Moknah.io, request company "
+"access, and paste the key in Settings."
+msgstr ""
+"只需几步即可获取 API 密钥：在 Moknah.io 注册，申请企业访问权限，然后将密钥粘"
+"贴到设置中。"
+
+#: includes/class-ats-moknah-notices.php:143
+msgid ""
+"ATS works on pages and custom post types, with a player position per post "
+"type."
+msgstr "ATS 支持页面和自定义文章类型，并可为每种文章类型设置播放器位置。"
+
+#: includes/class-ats-moknah-notices.php:144
+msgid ""
+"Player Design: Custom CSS, editable player stylesheet and five new Pro "
+"presets."
+msgstr "播放器设计：自定义 CSS、可编辑的播放器样式表以及五个新的 Pro 预设。"
+
+#: includes/class-ats-moknah-notices.php:145
+msgid "Admin translated into more languages."
+msgstr "管理后台已翻译成更多语言。"
+
+#. translators: %s: version number
+#: includes/class-ats-moknah-notices.php:159
+#, php-format
+msgid "What's new in ATS Moknah %s"
+msgstr "ATS Moknah %s 新功能"
+
+#: includes/class-ats-moknah-notices.php:167
+msgid "Full changelog"
+msgstr "完整更新日志"
+
+#: includes/class-ats-moknah-notices.php:170
+msgid "Got it"
+msgstr "知道了"
+
+#: includes/class-ats-moknah-notices.php:224
+msgid "Get API key"
+msgstr "获取 API 密钥"
+
+#: includes/class-ats-moknah-notices.php:225
+msgid "Rate ATS Moknah on WordPress.org"
+msgstr "在 WordPress.org 上为 ATS Moknah 评分"
+
+#: includes/class-ats-moknah-notices.php:225
+msgid "Rate"
+msgstr "评分"
+
+#: includes/class-ats-moknah-notices.php:232
+msgid ""
+"Register with an email on your website's domain (e.g. you@yourcompany.com "
+"for yourcompany.com). Company access can only be requested when the email "
+"domain matches the website."
+msgstr ""
+"请使用您网站域名下的邮箱注册（例如 yourcompany.com 对应 you@yourcompany."
+"com）。只有当邮箱域名与网站一致时，才能申请企业访问权限。"
+
+#: includes/class-ats-moknah-notices.php:234
+msgid "Important:"
+msgstr "重要："
+
+#: includes/class-ats-moknah-notices.php:237
+msgid "Create a Moknah account"
+msgstr "创建 Moknah 账户"
+
+#: includes/class-ats-moknah-notices.php:238
+msgid "Request company access"
+msgstr "申请企业访问权限"
+
+#: includes/class-ats-moknah-notices.php:239
+msgid ""
+"After approval, copy your API key from your Moknah account and paste it here."
+msgstr "获批后，从您的 Moknah 账户复制 API 密钥并粘贴到此处。"
+
+#: includes/class-ats-moknah-player-design-admin.php:63
+msgid "Pro: Aurora Card"
+msgstr "Pro：极光卡片"
+
+#: includes/class-ats-moknah-player-design-admin.php:120
+msgid "Pro: Waveform"
+msgstr "Pro：波形"
+
+#: includes/class-ats-moknah-player-design-admin.php:175
+msgid "Pro: Editorial"
+msgstr "Pro：编辑风格"
+
+#: includes/class-ats-moknah-player-design-admin.php:233
+msgid "Pro: Vinyl"
+msgstr "Pro：黑胶唱片"
+
+#: includes/class-ats-moknah-player-design-admin.php:302
+msgid "Pro: Island"
+msgstr "Pro：灵动岛"
+
+#: includes/class-ats-moknah-player-design-admin.php:462
+msgid "Security check failed."
+msgstr "安全检查失败。"
+
+#: includes/class-ats-moknah-player-design-admin.php:466
+msgid "You are not allowed to publish player design."
+msgstr "您无权发布播放器设计。"
+
+#: includes/class-ats-moknah-player-design-admin.php:473
+msgid "Invalid preset payload."
+msgstr "无效的预设数据。"
+
+#: includes/class-ats-moknah-player-design-admin.php:504
+msgid "You are not allowed to access this preview."
+msgstr "您无权访问此预览。"
+
+#: includes/class-ats-moknah-player-design-admin.php:613
+msgid ""
+"This extended preview article helps you test how the pinned player behaves "
+"during long reading sessions."
+msgstr "这篇加长的预览文章可帮助您测试固定播放器在长时间阅读过程中的表现。"
+
+#: includes/class-ats-moknah-player-design-admin.php:614
+msgid ""
+"Scroll down until the player leaves the viewport, then verify the floating "
+"play/pause rescue button appears in the configured screen position."
+msgstr ""
+"向下滚动直到播放器离开可视区域，然后确认浮动播放/暂停按钮出现在设定的屏幕位"
+"置。"
+
+#: includes/class-ats-moknah-player-design-admin.php:615
+msgid ""
+"Use this area to validate spacing, contrast, and readability across dark and "
+"light theme modes with your current design preset."
+msgstr ""
+"使用此区域，结合当前设计预设，检查深色和浅色主题下的间距、对比度和可读性。"
+
+#: includes/class-ats-moknah-player-design-admin.php:616
+msgid ""
+"The preview runs inside your active WordPress setup so theme styles, "
+"typography, and global CSS can affect the player as they do on real pages."
+msgstr ""
+"预览在您当前的 WordPress 环境中运行，因此主题样式、排版和全局 CSS 会像在真实"
+"页面上一样影响播放器。"
+
+#: includes/class-ats-moknah-player-design-admin.php:617
+msgid ""
+"Try different device widths from the toolbar to confirm controls remain "
+"reachable and do not overlap article text on mobile breakpoints."
+msgstr ""
+"在工具栏中尝试不同的设备宽度，确认在移动端断点下控件仍易于操作且不会遮挡文章"
+"文字。"
+
+#: includes/class-ats-moknah-player-design-admin.php:618
+msgid ""
+"If your site uses aggressive sticky headers or custom animations, this "
+"longer content makes those interactions easier to catch before publishing."
+msgstr ""
+"如果您的网站使用了较激进的粘性页眉或自定义动画，这段较长的内容可帮助您在发布"
+"前更容易发现这些交互问题。"
+
+#: includes/class-ats-moknah-player-design-admin.php:619
+msgid ""
+"Keep scrolling to reach the footer section and validate that the floating "
+"rescue button remains visible while the main player is out of view."
+msgstr "继续滚动至页脚部分，确认在主播放器不可见时浮动按钮仍保持可见。"
+
+#: includes/class-ats-moknah-player-design-admin.php:620
+msgid ""
+"After testing, return to Design Controls to adjust visibility options and "
+"preferred corner position for the floating button."
+msgstr "测试完成后，返回设计控件调整浮动按钮的可见性选项和首选角落位置。"
+
+#: includes/class-ats-moknah-player-design-admin.php:662
+msgid "Theme Preview Header"
+msgstr "主题预览页眉"
+
+#: includes/class-ats-moknah-player-design-admin.php:663
+msgid ""
+"This generic header helps simulate common theme structure while still using "
+"your active site styles."
+msgstr "此通用页眉用于模拟常见的主题结构，同时使用您网站当前的样式。"
+
+#: includes/class-ats-moknah-player-design-admin.php:669
+msgid "Dummy Preview Article"
+msgstr "示例预览文章"
+
+#: includes/class-ats-moknah-player-design-admin.php:670
+msgid "By ATS Moknah"
+msgstr "作者：ATS Moknah"
+
+#: includes/class-ats-moknah-player-design-admin.php:689
+msgid "Footer Area"
+msgstr "页脚区域"
+
+#: includes/class-ats-moknah-player-design-admin.php:690
+msgid ""
+"Use this section to test long-scroll behavior and confirm floating controls "
+"remain easy to reach."
+msgstr "使用此部分测试长页面滚动效果，并确认浮动控件仍易于操作。"
+
+#: includes/class-ats-moknah-player-design-admin.php:693
+msgid "Preview Tips"
+msgstr "预览提示"
+
+#: includes/class-ats-moknah-player-design-admin.php:694
+msgid ""
+"Pin the player, scroll down, and verify the floating play/pause button "
+"appears only when the player is out of view."
+msgstr "固定播放器后向下滚动，确认浮动播放/暂停按钮仅在播放器不可见时出现。"
+
+#: includes/class-ats-moknah-rating.php:65
+msgid "How does this audio sound?"
+msgstr "这段音频听起来怎么样？"
+
+#: includes/class-ats-moknah-rating.php:66
+msgid "How would you rate ATS Moknah?"
+msgstr "您会给 ATS Moknah 打几分？"
+
+#: includes/class-ats-moknah-rating.php:74
+msgid "Tap a star — it takes one second and helps us a lot."
+msgstr "点击一颗星——只需一秒钟，却对我们帮助很大。"
+
+#: includes/class-ats-moknah-rating.php:77
+msgid "Rating"
+msgstr "评分"
+
+#. translators: %d: number of stars
+#: includes/class-ats-moknah-rating.php:80
+#, php-format
+msgid "%d star"
+msgid_plural "%d stars"
+msgstr[0] "%d 星"
+
+#: includes/class-ats-moknah-rating.php:83
+msgid "Not now"
+msgstr "暂不"
+
+#: includes/class-ats-moknah-rating.php:88
+msgid "Thank you! Would you share that on WordPress.org?"
+msgstr "谢谢！愿意在 WordPress.org 上分享吗？"
+
+#: includes/class-ats-moknah-rating.php:89
+msgid ""
+"It takes about 30 seconds. Sign in to WordPress.org and you land right on "
+"the review form."
+msgstr "大约需要 30 秒。登录 WordPress.org 后将直接进入评价表单。"
+
+#: includes/class-ats-moknah-rating.php:93
+msgid "Share on WordPress.org"
+msgstr "在 WordPress.org 上分享"
+
+#: includes/class-ats-moknah-rating.php:95
+msgid "Maybe later"
+msgstr "以后再说"
+
+#: includes/class-ats-moknah-rating.php:101
+msgid "Sorry to hear that. What should we improve?"
+msgstr "很抱歉听到这个消息。我们应该改进什么？"
+
+#: includes/class-ats-moknah-rating.php:102
+msgid "Your message goes privately to the Moknah team — no account needed."
+msgstr "您的消息将私下发送给 Moknah 团队——无需账户。"
+
+#: includes/class-ats-moknah-rating.php:104
+msgid "Tell us what went wrong or what is missing…"
+msgstr "告诉我们哪里出了问题或缺少什么…"
+
+#. translators: %s: the current user's email address
+#: includes/class-ats-moknah-rating.php:109
+#, php-format
+msgid "Moknah may reply to %s"
+msgstr "Moknah 可以回复到 %s"
+
+#: includes/class-ats-moknah-rating.php:113
+msgid "Send feedback"
+msgstr "发送反馈"
+
+#: includes/class-ats-moknah-rating.php:114
+msgid "Or post a public review on WordPress.org"
+msgstr "或在 WordPress.org 上发布公开评价"
+
+#: includes/class-ats-moknah-rating.php:120
+msgid "Thank you — we read every message."
+msgstr "谢谢——我们会阅读每一条消息。"
+
+#: includes/class-ats-moknah-rating.php:170
+msgid "Please write a short message."
+msgstr "请写一条简短的消息。"
+
+#: views/views-ats-moknah-admin-analytics.php:16
+msgid "Audio Analytics"
+msgstr "音频分析"
+
+#: views/views-ats-moknah-admin-analytics.php:17
+msgid "Analyze listening by post, voice, country, and device."
+msgstr "按文章、语音、国家/地区和设备分析收听情况。"
+
+#: views/views-ats-moknah-admin-analytics.php:32
+msgid "Export scope"
+msgstr "导出范围"
+
+#: views/views-ats-moknah-admin-analytics.php:33
+msgid "Export Current Page"
+msgstr "导出当前页"
+
+#: views/views-ats-moknah-admin-analytics.php:34
+msgid "Export All Pages"
+msgstr "导出所有页"
+
+#: views/views-ats-moknah-admin-analytics.php:47
+#: views/views-ats-moknah-admin-heatmap.php:36
+msgid "Overview"
+msgstr "概览"
+
+#: views/views-ats-moknah-admin-analytics.php:50
+#: views/views-ats-moknah-admin-heatmap.php:37
+msgid "Listen Heatmap"
+msgstr "收听热力图"
+
+#: views/views-ats-moknah-admin-analytics.php:55
+msgid "Key performance indicators"
+msgstr "关键绩效指标"
+
+#: views/views-ats-moknah-admin-analytics.php:57
+#: views/views-ats-moknah-admin-analytics.php:180
+msgid "Unique Visitors"
+msgstr "独立访客"
+
+#: views/views-ats-moknah-admin-analytics.php:61
+#: views/views-ats-moknah-admin-analytics.php:183
+msgid "Impressions"
+msgstr "展示次数"
+
+#: views/views-ats-moknah-admin-analytics.php:65
+#: views/views-ats-moknah-admin-analytics.php:185
+msgid "Plays"
+msgstr "播放次数"
+
+#: views/views-ats-moknah-admin-analytics.php:69
+#: views/views-ats-moknah-admin-analytics.php:187
+msgid "Play Rate"
+msgstr "播放率"
+
+#: views/views-ats-moknah-admin-analytics.php:74
+#: views/views-ats-moknah-admin-analytics.php:191
+msgid "Completion Rate"
+msgstr "完播率"
+
+#: views/views-ats-moknah-admin-analytics.php:79
+msgid "Total Listen Time"
+msgstr "总收听时长"
+
+#: views/views-ats-moknah-admin-analytics.php:93
+msgid "Group By"
+msgstr "分组依据"
+
+#: views/views-ats-moknah-admin-analytics.php:95
+msgid "Group analytics by"
+msgstr "分析数据分组依据"
+
+#: views/views-ats-moknah-admin-analytics.php:97
+msgid "Post"
+msgstr "文章"
+
+#: views/views-ats-moknah-admin-analytics.php:106
+msgid "Date Preset"
+msgstr "日期预设"
+
+#: views/views-ats-moknah-admin-analytics.php:108
+msgid "Date range quick filters"
+msgstr "日期范围快速筛选"
+
+#: views/views-ats-moknah-admin-analytics.php:110
+#: views/views-ats-moknah-admin-heatmap.php:84
+#: views/views-ats-moknah-admin-heatmap.php:206
+msgid "All Time"
+msgstr "全部时间"
+
+#: views/views-ats-moknah-admin-analytics.php:111
+msgid "Day"
+msgstr "日"
+
+#: views/views-ats-moknah-admin-analytics.php:112
+#: views/views-ats-moknah-admin-heatmap.php:85
+msgid "Today"
+msgstr "今天"
+
+#: views/views-ats-moknah-admin-analytics.php:113
+#: views/views-ats-moknah-admin-heatmap.php:86
+msgid "Yesterday"
+msgstr "昨天"
+
+#: views/views-ats-moknah-admin-analytics.php:115
+msgid "Week"
+msgstr "周"
+
+#: views/views-ats-moknah-admin-analytics.php:116
+#: views/views-ats-moknah-admin-heatmap.php:87
+msgid "This Week"
+msgstr "本周"
+
+#: views/views-ats-moknah-admin-analytics.php:117
+#: views/views-ats-moknah-admin-heatmap.php:88
+msgid "Last Week"
+msgstr "上周"
+
+#: views/views-ats-moknah-admin-analytics.php:119
+msgid "Month"
+msgstr "月"
+
+#: views/views-ats-moknah-admin-analytics.php:120
+#: views/views-ats-moknah-admin-heatmap.php:89
+msgid "This Month"
+msgstr "本月"
+
+#: views/views-ats-moknah-admin-analytics.php:121
+#: views/views-ats-moknah-admin-heatmap.php:90
+msgid "Last Month"
+msgstr "上月"
+
+#: views/views-ats-moknah-admin-analytics.php:123
+msgid "Year"
+msgstr "年"
+
+#: views/views-ats-moknah-admin-analytics.php:124
+msgid "This Year"
+msgstr "今年"
+
+#: views/views-ats-moknah-admin-analytics.php:125
+msgid "Last Year"
+msgstr "去年"
+
+#: views/views-ats-moknah-admin-analytics.php:127
+#: views/views-ats-moknah-admin-analytics.php:148
+#: views/views-ats-moknah-admin-heatmap.php:91
+msgid "Custom Range"
+msgstr "自定义范围"
+
+#: views/views-ats-moknah-admin-analytics.php:133
+msgid "Search"
+msgstr "搜索"
+
+#: views/views-ats-moknah-admin-analytics.php:136
+msgid "Search analytics"
+msgstr "搜索分析数据"
+
+#: views/views-ats-moknah-admin-analytics.php:140
+msgid "Search current view…"
+msgstr "搜索当前视图…"
+
+#: views/views-ats-moknah-admin-analytics.php:149
+msgid "Choose a start and end date to drill down"
+msgstr "选择开始和结束日期以深入查看"
+
+#: views/views-ats-moknah-admin-analytics.php:155
+msgid "Select date range"
+msgstr "选择日期范围"
+
+#: views/views-ats-moknah-admin-analytics.php:156
+msgid "Select Date Range"
+msgstr "选择日期范围"
+
+#: views/views-ats-moknah-admin-analytics.php:159
+msgid "Open date range calendar"
+msgstr "打开日期范围日历"
+
+#: views/views-ats-moknah-admin-analytics.php:189
+msgid "Completions"
+msgstr "完播次数"
+
+#: views/views-ats-moknah-admin-analytics.php:193
+msgid "Listen Time"
+msgstr "收听时长"
+
+#: views/views-ats-moknah-admin-analytics.php:230
+msgid "No analytics data found for this period."
+msgstr "此期间没有分析数据。"
+
+#: views/views-ats-moknah-admin-analytics.php:237
+msgid "Totals"
+msgstr "总计"
+
+#: views/views-ats-moknah-admin-analytics.php:270
+#, php-format
+msgid "%s items"
+msgstr "%s 项"
+
+#: views/views-ats-moknah-admin-analytics.php:276
+#, php-format
+msgid "%1$s of %2$s"
+msgstr "%1$s / %2$s"
+
+#: views/views-ats-moknah-admin-heatmap.php:30
+msgid "Audio Listen Heatmap"
+msgstr "音频收听热力图"
+
+#: views/views-ats-moknah-admin-heatmap.php:31
+msgid "See exactly where listeners drop off across your audio articles."
+msgstr "准确查看听众在音频文章中的流失位置。"
+
+#: views/views-ats-moknah-admin-heatmap.php:58
+msgid "Search by title…"
+msgstr "按标题搜索…"
+
+#: views/views-ats-moknah-admin-heatmap.php:67
+msgid "Type at least 2 characters to search posts."
+msgstr "输入至少 2 个字符以搜索文章。"
+
+#: views/views-ats-moknah-admin-heatmap.php:81
+#: views/views-ats-moknah-admin-heatmap.php:200
+msgid "Date Range"
+msgstr "日期范围"
+
+#: views/views-ats-moknah-admin-heatmap.php:98
+msgid "Custom Period"
+msgstr "自定义时段"
+
+#: views/views-ats-moknah-admin-heatmap.php:105
+msgid "From — To"
+msgstr "从 — 至"
+
+#: views/views-ats-moknah-admin-heatmap.php:122
+msgid "Load Heatmap"
+msgstr "加载热力图"
+
+#: views/views-ats-moknah-admin-heatmap.php:139
+#, php-format
+msgid "Peak listeners: %1$d · Duration: %2$d:%3$02d"
+msgstr "听众峰值：%1$d · 时长：%2$d:%3$02d"
+
+#: views/views-ats-moknah-admin-heatmap.php:146
+#, php-format
+msgid " · Aggregated into %d-second segments"
+msgstr " · 已按 %d 秒分段汇总"
+
+#: views/views-ats-moknah-admin-heatmap.php:153
+msgid "Chart legend"
+msgstr "图例"
+
+#: views/views-ats-moknah-admin-heatmap.php:156
+msgid "High retention"
+msgstr "高留存"
+
+#: views/views-ats-moknah-admin-heatmap.php:160
+msgid "Medium"
+msgstr "中等"
+
+#: views/views-ats-moknah-admin-heatmap.php:164
+msgid "Low retention"
+msgstr "低留存"
+
+#: views/views-ats-moknah-admin-heatmap.php:168
+msgid "Retention curve"
+msgstr "留存曲线"
+
+#: views/views-ats-moknah-admin-heatmap.php:176
+msgid "Listen heatmap chart"
+msgstr "收听热力图图表"
+
+#: views/views-ats-moknah-admin-heatmap.php:186
+msgid "Peak Listeners"
+msgstr "听众峰值"
+
+#: views/views-ats-moknah-admin-heatmap.php:190
+msgid "Data Points"
+msgstr "数据点"
+
+#: views/views-ats-moknah-admin-heatmap.php:194
+msgid "Duration"
+msgstr "时长"
+
+#: views/views-ats-moknah-admin-heatmap.php:222
+msgid ""
+"No listen data found for this post in the selected period. Data is recorded "
+"as visitors listen to the audio."
+msgstr "所选期间内此文章没有收听数据。访客收听音频时会记录数据。"
+
+#: views/views-ats-moknah-admin-heatmap.php:229
+msgid "Select an article to view its heatmap"
+msgstr "选择一篇文章以查看其热力图"
+
+#: views/views-ats-moknah-admin-heatmap.php:230
+msgid ""
+"The heatmap shows where listeners stop listening, helping you identify "
+"engagement patterns and optimise your audio content."
+msgstr "热力图显示听众在何处停止收听，帮助您发现互动规律并优化音频内容。"
+
+#: assets/js/admin.js:188
+msgid "Session expired"
+msgstr "会话已过期"
+
+#: assets/js/admin.js:188
+msgid "Refresh the page and try again."
+msgstr "请刷新页面后重试。"
+
+#: assets/js/admin.js:190
+msgid "Check your internet connection and try again."
+msgstr "请检查您的网络连接后重试。"
+
+#: assets/js/admin.js:191
+msgid "Server error"
+msgstr "服务器错误"
+
+#: assets/js/admin.js:191
+msgid "Your site returned an error. Try again in a moment."
+msgstr "您的网站返回了错误。请稍后重试。"
+
+#: assets/js/admin.js:192
+msgid "Already generating"
+msgstr "正在生成中"
+
+#: assets/js/admin.js:192
+msgid "A generation is already running for this post. Wait for it to finish."
+msgstr "此文章已有生成任务正在运行。请等待其完成。"
+
+#: assets/js/admin.js:360
+msgid "Confirm Audio Generation"
+msgstr "确认生成音频"

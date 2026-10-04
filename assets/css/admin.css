@@ -757,3 +757,17 @@
 }
 .ats-pt-selector-help { display: block; margin-top: 4px; font-size: 11px; color: #646970; line-height: 1.4; }
 .ats-pt-table td { vertical-align: top; }
+
+/* 1.4.1: settings footer rate link + meta box note */
+.ats-settings-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+
+
+.ats-mb-alert-note{display:block;margin-top:4px;font-size:11.5px;color:#6b4b00}
+
+/* listener feedback summary in ATS Options */
+.ats-mb-listeners{display:flex;align-items:center;gap:10px;margin-top:8px;padding:6px 10px;border-radius:6px;background:#f6f7f7;font-size:12px;color:#50575e;text-decoration:none}
+.ats-mb-listeners:hover{background:#f0f0f1}
+.ats-mb-listeners b{display:inline-flex;align-items:center;gap:3px}
+.ats-mb-listeners .dashicons{width:15px;height:15px;font-size:15px}
+.ats-mb-listeners .is-up{color:#00813d}.ats-mb-listeners .is-down{color:#b32d2e}

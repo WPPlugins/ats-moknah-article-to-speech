@@ -1,0 +1,2525 @@
+# Copyright (C) 2026 Moknah.io
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: ATS Moknah 1.4.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ats-moknah-"
+"article-to-speech\n"
+"POT-Creation-Date: 2026-10-04T17:19:10+00:00\n"
+"PO-Revision-Date: 2026-10-04 16:10+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Urdu\n"
+"Language: ur\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: ats-moknah-article-to-speech\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: ats-moknah.php
+msgid "ATS Moknah – Text to Speech, AI Voice & Audio Player"
+msgstr "ATS Moknah – ٹیکسٹ ٹو اسپیچ، اے آئی آواز اور آڈیو پلیئر"
+
+#. Plugin URI of the plugin
+#: ats-moknah.php
+msgid "https://github.com/Moknahio/Moknah-ATS"
+msgstr "https://github.com/Moknahio/Moknah-ATS"
+
+#. Description of the plugin
+#: ats-moknah.php
+msgid ""
+"Turn posts into natural AI voice audio. Text to speech in Arabic, English "
+"and more, with an audio player, word highlighting and listener analytics."
+msgstr ""
+"پوسٹس کو قدرتی اے آئی آواز میں تبدیل کریں۔ عربی، انگریزی اور دیگر زبانوں میں "
+"ٹیکسٹ ٹو اسپیچ، آڈیو پلیئر، الفاظ کی ہائی لائٹنگ اور سامعین کے تجزیات کے "
+"ساتھ۔"
+
+#. Author of the plugin
+#: ats-moknah.php includes/class-ats-moknah-frontend.php:522
+#: includes/class-ats-moknah-player-design-admin.php:568
+msgid "Moknah.io"
+msgstr "Moknah.io"
+
+#. Author URI of the plugin
+#: ats-moknah.php
+msgid "https://moknah.io/"
+msgstr "https://moknah.io/"
+
+#: ats-moknah.php:60
+msgid ""
+"ATS Moknah sends post content to the Moknah TTS API to generate audio files."
+msgstr ""
+"ATS Moknah آڈیو فائلیں بنانے کے لیے پوسٹ کا مواد Moknah TTS API کو بھیجتا ہے۔"
+
+#: ats-moknah.php:61
+msgid ""
+"The analytics module stores playback events and aggregated totals in your "
+"WordPress database."
+msgstr ""
+"تجزیاتی ماڈیول پلے بیک ایونٹس اور مجموعی اعداد آپ کے WordPress ڈیٹابیس میں "
+"محفوظ کرتا ہے۔"
+
+#: ats-moknah.php:62
+msgid ""
+"For abuse prevention and deduplication, ATS Moknah stores a salted visitor "
+"hash, a salted IP hash, an anonymized IP value, and a truncated user-agent "
+"string. An anonymous first-party cookie (ats_vid) may be set for visitor "
+"deduplication."
+msgstr ""
+"غلط استعمال کی روک تھام اور تکرار ختم کرنے کے لیے، ATS Moknah وزیٹر کا ایک "
+"سالٹڈ ہیش، IP کا ایک سالٹڈ ہیش، ایک گمنام IP ویلیو اور مختصر کردہ user-agent "
+"اسٹرنگ محفوظ کرتا ہے۔ وزیٹرز کی تکرار ختم کرنے کے لیے ایک گمنام فرسٹ پارٹی "
+"کوکی (ats_vid) سیٹ کی جا سکتی ہے۔"
+
+#: ats-moknah.php:63
+msgid ""
+"Analytics data retention is controlled by your site policy; a common "
+"retention window is 30 to 90 days for raw event data."
+msgstr ""
+"تجزیاتی ڈیٹا کتنی دیر رکھا جائے، یہ آپ کی سائٹ کی پالیسی طے کرتی ہے؛ خام "
+"ایونٹ ڈیٹا کے لیے عام مدت 30 سے 90 دن ہے۔"
+
+#: ats-moknah.php:64
+msgid ""
+"When GeoIP headers are unavailable, ATS Moknah may send the visitor IP to "
+"ipapi.co (third-party geolocation service) to resolve a 2-letter country "
+"code and cache it locally."
+msgstr ""
+"جب GeoIP ہیڈرز دستیاب نہ ہوں تو ATS Moknah دو حرفی ملکی کوڈ معلوم کرنے کے "
+"لیے وزیٹر کا IP ipapi.co (تیسرے فریق کی جغرافیائی محل وقوع سروس) کو بھیج "
+"سکتا ہے اور اسے مقامی طور پر محفوظ کر لیتا ہے۔"
+
+#: ats-moknah.php:65
+msgid ""
+"If an administrator chooses to send feedback from the plugin, the message, "
+"star rating, site URL, plugin/WordPress/PHP versions and (only if allowed) "
+"the administrator's email are emailed to Moknah."
+msgstr ""
+"اگر کوئی منتظم پلگ ان سے رائے بھیجنے کا انتخاب کرے تو پیغام، اسٹار ریٹنگ، "
+"سائٹ URL، پلگ ان/WordPress/PHP ورژنز اور (صرف اجازت ہونے پر) منتظم کا ای میل "
+"Moknah کو ای میل کیے جاتے ہیں۔"
+
+#: ats-moknah.php:66
+msgid ""
+"If listener feedback is enabled, visitors can rate the audio in the player. "
+"Their vote, chosen reasons, optional comment, the voice and device type are "
+"stored in this site's database with a salted visitor hash (no IP address). "
+"Nothing is sent to Moknah."
+msgstr ""
+"اگر سامعین کی رائے فعال ہو تو وزیٹرز پلیئر میں آڈیو کی درجہ بندی کر سکتے "
+"ہیں۔ ان کا ووٹ، منتخب کردہ وجوہات، اختیاری تبصرہ، آواز اور ڈیوائس کی قسم اس "
+"سائٹ کے ڈیٹا بیس میں سالٹ شدہ وزیٹر ہیش کے ساتھ محفوظ کیے جاتے ہیں (کوئی IP "
+"ایڈریس نہیں)۔ Moknah کو کچھ نہیں بھیجا جاتا۔"
+
+#: ats-moknah.php:69 includes/class-ats-moknah-admin.php:46
+#: includes/class-ats-moknah-admin.php:47
+msgid "ATS Moknah"
+msgstr "ATS Moknah"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:21
+#: includes/analytics/class-ats-moknah-analytics-admin.php:22
+msgid "Analytics"
+msgstr "تجزیات"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:68
+msgid "Search posts by title…"
+msgstr "عنوان کے ذریعے پوسٹس تلاش کریں…"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:69
+msgid "Type at least 2 characters to search any post."
+msgstr "کوئی بھی پوسٹ تلاش کرنے کے لیے کم از کم 2 حروف لکھیں۔"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:70
+msgid "Searching…"
+msgstr "تلاش جاری ہے…"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:71
+msgid "No posts found."
+msgstr "کوئی پوسٹ نہیں ملی۔"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:72
+msgid "Load more results"
+msgstr "مزید نتائج لوڈ کریں"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:86
+#: includes/class-ats-moknah-admin.php:2885
+#: views/views-ats-moknah-admin-analytics.php:98
+msgid "Voice"
+msgstr "آواز"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:89
+#: views/views-ats-moknah-admin-analytics.php:99
+msgid "Country"
+msgstr "ملک"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:92
+#: includes/class-ats-moknah-feedback.php:851
+#: views/views-ats-moknah-admin-analytics.php:100
+msgid "Device"
+msgstr "ڈیوائس"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:94
+msgid "Post Title"
+msgstr "پوسٹ کا عنوان"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:100
+msgid ""
+"Voice view counts unique visitors per voice preference: one visitor can be "
+"counted once in each voice they used."
+msgstr ""
+"آواز کا منظر ہر آواز کی ترجیح کے مطابق منفرد وزیٹرز گنتا ہے: ایک وزیٹر اپنی "
+"استعمال کردہ ہر آواز میں ایک بار گنا جا سکتا ہے۔"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:103
+msgid ""
+"Country and device views use website-wide unique visitors: each visitor is "
+"counted once in totals for the selected filters."
+msgstr ""
+"ملک اور ڈیوائس کے مناظر پوری ویب سائٹ کے منفرد وزیٹرز استعمال کرتے ہیں: "
+"منتخب فلٹرز کے مجموعے میں ہر وزیٹر ایک بار گنا جاتا ہے۔"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:106
+msgid ""
+"Post view counts unique visitors per post: one visitor is counted once per "
+"post they visited."
+msgstr ""
+"پوسٹ کا منظر ہر پوسٹ کے منفرد وزیٹرز گنتا ہے: ایک وزیٹر ہر اس پوسٹ کے لیے "
+"ایک بار گنا جاتا ہے جو اس نے دیکھی۔"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:129
+#: includes/analytics/class-ats-moknah-analytics-admin.php:132
+#: includes/analytics/class-ats-moknah-analytics-admin.php:168
+msgid "Unknown"
+msgstr "نامعلوم"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:575
+#: includes/analytics/class-ats-moknah-analytics-admin.php:648
+#, php-format
+msgid "(no title) #%d"
+msgstr "(کوئی عنوان نہیں) #%d"
+
+#: includes/analytics/class-ats-moknah-analytics-admin.php:608
+#: includes/analytics/class-ats-moknah-analytics-admin.php:666
+msgid "You do not have permission."
+msgstr "آپ کو اس کی اجازت نہیں ہے۔"
+
+#: includes/analytics/class-ats-moknah-analytics-db.php:224
+msgid "Invalid table name."
+msgstr "ٹیبل کا نام غلط ہے۔"
+
+#: includes/class-ats-moknah-admin.php:35
+msgid "Failed to load voices. Please check your API key and try again."
+msgstr ""
+"آوازیں لوڈ نہیں ہو سکیں۔ براہ کرم اپنی API کلید چیک کریں اور دوبارہ کوشش "
+"کریں۔"
+
+#: includes/class-ats-moknah-admin.php:56
+#: includes/class-ats-moknah-admin.php:57
+msgid "Settings"
+msgstr "ترتیبات"
+
+#: includes/class-ats-moknah-admin.php:167
+msgid "Top of content (default)"
+msgstr "مواد کے اوپر (طے شدہ)"
+
+#: includes/class-ats-moknah-admin.php:168
+msgid "Bottom of content"
+msgstr "مواد کے نیچے"
+
+#: includes/class-ats-moknah-admin.php:169
+msgid "Before a custom element"
+msgstr "کسی حسب ضرورت عنصر سے پہلے"
+
+#: includes/class-ats-moknah-admin.php:170
+msgid "After a custom element"
+msgstr "کسی حسب ضرورت عنصر کے بعد"
+
+#: includes/class-ats-moknah-admin.php:278
+#: includes/class-ats-moknah-admin.php:282
+msgid "ATS Moknah:"
+msgstr "ATS Moknah:"
+
+#: includes/class-ats-moknah-admin.php:300
+msgid "Security verification failed. Please refresh the page and try again."
+msgstr ""
+"سیکیورٹی تصدیق ناکام ہو گئی۔ براہ کرم صفحہ ریفریش کریں اور دوبارہ کوشش کریں۔"
+
+#: includes/class-ats-moknah-admin.php:305
+msgid "Invalid post ID provided."
+msgstr "فراہم کردہ پوسٹ ID غلط ہے۔"
+
+#: includes/class-ats-moknah-admin.php:310
+msgid "Post not found. It may have been deleted."
+msgstr "پوسٹ نہیں ملی۔ ہو سکتا ہے اسے حذف کر دیا گیا ہو۔"
+
+#: includes/class-ats-moknah-admin.php:314
+msgid "You do not have permission to generate audio for this post."
+msgstr "آپ کو اس پوسٹ کے لیے آڈیو بنانے کی اجازت نہیں ہے۔"
+
+#: includes/class-ats-moknah-admin.php:327
+msgid "Audio generation is currently in progress or queued. Please wait."
+msgstr "آڈیو بنانے کا عمل جاری ہے یا قطار میں ہے۔ براہ کرم انتظار کریں۔"
+
+#: includes/class-ats-moknah-admin.php:351
+msgid "Unable to load available voices. Please check your API key in settings."
+msgstr ""
+"دستیاب آوازیں لوڈ نہیں ہو سکیں۔ براہ کرم ترتیبات میں اپنی API کلید چیک کریں۔"
+
+#: includes/class-ats-moknah-admin.php:355
+msgid "Selected voice is not available. Please choose a different voice."
+msgstr "منتخب آواز دستیاب نہیں ہے۔ براہ کرم کوئی دوسری آواز منتخب کریں۔"
+
+#: includes/class-ats-moknah-admin.php:362
+msgid "Please enable Text-to-Speech before generating audio."
+msgstr "براہ کرم آڈیو بنانے سے پہلے ٹیکسٹ ٹو اسپیچ فعال کریں۔"
+
+#: includes/class-ats-moknah-admin.php:367
+msgid "API key not configured. Please add your Moknah API key in settings."
+msgstr ""
+"API کلید ترتیب نہیں دی گئی۔ براہ کرم ترتیبات میں اپنی Moknah API کلید شامل "
+"کریں۔"
+
+#: includes/class-ats-moknah-admin.php:372
+msgid "Post content is empty. Please add content before generating audio."
+msgstr "پوسٹ کا مواد خالی ہے۔ براہ کرم آڈیو بنانے سے پہلے مواد شامل کریں۔"
+
+#: includes/class-ats-moknah-admin.php:376
+msgid ""
+"Post content is too short. Please add at least 50 characters of content."
+msgstr ""
+"پوسٹ کا مواد بہت مختصر ہے۔ براہ کرم کم از کم 50 حروف کا مواد شامل کریں۔"
+
+#: includes/class-ats-moknah-admin.php:380
+msgid "Audio generation started. Notifications to post author are disabled."
+msgstr "آڈیو بنانا شروع ہو گیا۔ پوسٹ کے مصنف کو اطلاعات غیر فعال ہیں۔"
+
+#: includes/class-ats-moknah-admin.php:382
+msgid ""
+"Audio generation started successfully. Notifications to post author are "
+"disabled."
+msgstr ""
+"آڈیو بنانا کامیابی سے شروع ہو گیا۔ پوسٹ کے مصنف کو اطلاعات غیر فعال ہیں۔"
+
+#: includes/class-ats-moknah-admin.php:470
+#: includes/class-ats-moknah-admin.php:1129
+#: includes/class-ats-moknah-admin.php:1429
+#: includes/class-ats-moknah-frontend.php:11
+#: includes/class-ats-moknah-player-design-admin.php:549
+msgid "Listen to the article"
+msgstr "مضمون سنیں"
+
+#: includes/class-ats-moknah-admin.php:485
+#: includes/class-ats-moknah-player-design-admin.php:41
+#: includes/class-ats-moknah-player-design-admin.php:42
+msgid "Player Design"
+msgstr "پلیئر ڈیزائن"
+
+#: includes/class-ats-moknah-admin.php:486
+msgid "Customize player text, colors, states, and icons with a live preview."
+msgstr ""
+"لائیو پیش منظر کے ساتھ پلیئر کا متن، رنگ، حالتیں اور آئیکنز حسب ضرورت بنائیں۔"
+
+#: includes/class-ats-moknah-admin.php:490
+msgid "Overwrite preset?"
+msgstr "پری سیٹ اوور رائٹ کریں؟"
+
+#: includes/class-ats-moknah-admin.php:494
+#: includes/class-ats-moknah-admin.php:506
+msgid "Cancel"
+msgstr "منسوخ کریں"
+
+#: includes/class-ats-moknah-admin.php:496
+msgid "Overwrite"
+msgstr "اوور رائٹ کریں"
+
+#: includes/class-ats-moknah-admin.php:502
+msgid "Delete preset?"
+msgstr "پری سیٹ حذف کریں؟"
+
+#: includes/class-ats-moknah-admin.php:508
+#: includes/class-ats-moknah-admin.php:1021
+msgid "Delete"
+msgstr "حذف کریں"
+
+#: includes/class-ats-moknah-admin.php:998
+msgid "Design Controls"
+msgstr "ڈیزائن کنٹرولز"
+
+#: includes/class-ats-moknah-admin.php:1003
+msgid "Presets"
+msgstr "پری سیٹس"
+
+#: includes/class-ats-moknah-admin.php:1008
+msgid "Preset name…"
+msgstr "پری سیٹ کا نام…"
+
+#: includes/class-ats-moknah-admin.php:1010
+msgid "Save"
+msgstr "محفوظ کریں"
+
+#: includes/class-ats-moknah-admin.php:1014
+msgid "Select a preset…"
+msgstr "کوئی پری سیٹ منتخب کریں…"
+
+#: includes/class-ats-moknah-admin.php:1017
+#: includes/class-ats-moknah-admin.php:1427
+msgid "Published"
+msgstr "شائع شدہ"
+
+#: includes/class-ats-moknah-admin.php:1019
+msgid "Publish"
+msgstr "شائع کریں"
+
+#: includes/class-ats-moknah-admin.php:1023
+msgid "Export"
+msgstr "ایکسپورٹ"
+
+#: includes/class-ats-moknah-admin.php:1025
+msgid "Import"
+msgstr "امپورٹ"
+
+#: includes/class-ats-moknah-admin.php:1035
+msgid "Appearance"
+msgstr "ظاہری شکل"
+
+#: includes/class-ats-moknah-admin.php:1040
+msgid "Player Colors"
+msgstr "پلیئر کے رنگ"
+
+#: includes/class-ats-moknah-admin.php:1043
+msgid "Dark Theme"
+msgstr "ڈارک تھیم"
+
+#: includes/class-ats-moknah-admin.php:1045
+#: includes/class-ats-moknah-admin.php:1057
+msgid "Background"
+msgstr "پس منظر"
+
+#: includes/class-ats-moknah-admin.php:1047
+#: includes/class-ats-moknah-admin.php:1059
+msgid "Accent"
+msgstr "نمایاں رنگ"
+
+#: includes/class-ats-moknah-admin.php:1050
+#: includes/class-ats-moknah-admin.php:1062
+msgid "Text"
+msgstr "متن"
+
+#: includes/class-ats-moknah-admin.php:1055
+msgid "Light Theme"
+msgstr "لائٹ تھیم"
+
+#: includes/class-ats-moknah-admin.php:1070
+msgid "Background Image"
+msgstr "پس منظر کی تصویر"
+
+#: includes/class-ats-moknah-admin.php:1072
+msgid "Enable Background Image"
+msgstr "پس منظر کی تصویر فعال کریں"
+
+#: includes/class-ats-moknah-admin.php:1074
+msgid "Yes"
+msgstr "ہاں"
+
+#: includes/class-ats-moknah-admin.php:1075
+msgid "No"
+msgstr "نہیں"
+
+#: includes/class-ats-moknah-admin.php:1077
+msgid "Image Mode"
+msgstr "تصویر موڈ"
+
+#: includes/class-ats-moknah-admin.php:1079
+msgid "Same for both themes"
+msgstr "دونوں تھیمز کے لیے ایک جیسی"
+
+#: includes/class-ats-moknah-admin.php:1080
+msgid "Separate per theme"
+msgstr "ہر تھیم کے لیے الگ"
+
+#: includes/class-ats-moknah-admin.php:1082
+msgid "Show Above Width (px)"
+msgstr "اس چوڑائی سے زیادہ پر دکھائیں (px)"
+
+#: includes/class-ats-moknah-admin.php:1087
+msgid "Dark Theme Image"
+msgstr "ڈارک تھیم کی تصویر"
+
+#: includes/class-ats-moknah-admin.php:1090
+#: includes/class-ats-moknah-admin.php:1103
+msgid "No image set"
+msgstr "کوئی تصویر سیٹ نہیں"
+
+#: includes/class-ats-moknah-admin.php:1093
+#: includes/class-ats-moknah-admin.php:1106
+msgid "Pick"
+msgstr "منتخب کریں"
+
+#: includes/class-ats-moknah-admin.php:1095
+#: includes/class-ats-moknah-admin.php:1108
+#: views/views-ats-moknah-admin-analytics.php:164
+msgid "Clear"
+msgstr "صاف کریں"
+
+#: includes/class-ats-moknah-admin.php:1100
+msgid "Light Theme Image"
+msgstr "لائٹ تھیم کی تصویر"
+
+#: includes/class-ats-moknah-admin.php:1120
+msgid "Player Settings"
+msgstr "پلیئر کی ترتیبات"
+
+#: includes/class-ats-moknah-admin.php:1125
+msgid "Defaults"
+msgstr "طے شدہ اقدار"
+
+#: includes/class-ats-moknah-admin.php:1127
+msgid "Audio Message"
+msgstr "آڈیو پیغام"
+
+#: includes/class-ats-moknah-admin.php:1130
+msgid "Default Theme"
+msgstr "طے شدہ تھیم"
+
+#: includes/class-ats-moknah-admin.php:1132
+msgid "Dark"
+msgstr "ڈارک"
+
+#: includes/class-ats-moknah-admin.php:1133
+msgid "Light"
+msgstr "لائٹ"
+
+#: includes/class-ats-moknah-admin.php:1135
+msgid "Default Speed"
+msgstr "طے شدہ رفتار"
+
+#: includes/class-ats-moknah-admin.php:1145
+msgid "Default Pin"
+msgstr "طے شدہ پن"
+
+#: includes/class-ats-moknah-admin.php:1147
+msgid "Unpinned"
+msgstr "غیر پن شدہ"
+
+#: includes/class-ats-moknah-admin.php:1148
+msgid "Pinned"
+msgstr "پن شدہ"
+
+#: includes/class-ats-moknah-admin.php:1150
+msgid "Default Follow"
+msgstr "طے شدہ فالو"
+
+#: includes/class-ats-moknah-admin.php:1152
+#: includes/class-ats-moknah-admin.php:1222
+msgid "On"
+msgstr "آن"
+
+#: includes/class-ats-moknah-admin.php:1153
+#: includes/class-ats-moknah-admin.php:1221
+msgid "Off"
+msgstr "آف"
+
+#: includes/class-ats-moknah-admin.php:1159
+msgid "Visible Controls"
+msgstr "نظر آنے والے کنٹرولز"
+
+#: includes/class-ats-moknah-admin.php:1161
+msgid "Pin Button"
+msgstr "پن بٹن"
+
+#: includes/class-ats-moknah-admin.php:1163
+#: includes/class-ats-moknah-admin.php:1168
+#: includes/class-ats-moknah-admin.php:1173
+#: includes/class-ats-moknah-admin.php:1178
+#: includes/class-ats-moknah-admin.php:1183
+#: includes/class-ats-moknah-admin.php:1188
+#: includes/class-ats-moknah-admin.php:1193
+#: includes/class-ats-moknah-admin.php:1226
+#: includes/class-ats-moknah-admin.php:1231
+#: includes/class-ats-moknah-admin.php:1236
+#: includes/class-ats-moknah-admin.php:1241
+msgid "Show"
+msgstr "دکھائیں"
+
+#: includes/class-ats-moknah-admin.php:1164
+#: includes/class-ats-moknah-admin.php:1169
+#: includes/class-ats-moknah-admin.php:1174
+#: includes/class-ats-moknah-admin.php:1179
+#: includes/class-ats-moknah-admin.php:1184
+#: includes/class-ats-moknah-admin.php:1189
+#: includes/class-ats-moknah-admin.php:1194
+#: includes/class-ats-moknah-admin.php:1227
+#: includes/class-ats-moknah-admin.php:1232
+#: includes/class-ats-moknah-admin.php:1237
+#: includes/class-ats-moknah-admin.php:1242
+msgid "Hide"
+msgstr "چھپائیں"
+
+#: includes/class-ats-moknah-admin.php:1166
+msgid "Follow Button"
+msgstr "فالو بٹن"
+
+#: includes/class-ats-moknah-admin.php:1171
+msgid "Theme Toggle"
+msgstr "تھیم سوئچ"
+
+#: includes/class-ats-moknah-admin.php:1176
+#: includes/class-ats-moknah-admin.php:1229
+msgid "Speed Control"
+msgstr "رفتار کنٹرول"
+
+#: includes/class-ats-moknah-admin.php:1181
+#: includes/class-ats-moknah-admin.php:1321
+msgid "Visualizer"
+msgstr "ویژولائزر"
+
+#: includes/class-ats-moknah-admin.php:1186
+msgid "Car Mode Button"
+msgstr "ڈرائیونگ موڈ بٹن"
+
+#: includes/class-ats-moknah-admin.php:1191
+msgid "Floating Button"
+msgstr "فلوٹنگ بٹن"
+
+#: includes/class-ats-moknah-admin.php:1196
+msgid "Floating Button Position"
+msgstr "فلوٹنگ بٹن کی جگہ"
+
+#: includes/class-ats-moknah-admin.php:1198
+msgid "Bottom Left"
+msgstr "نیچے بائیں"
+
+#: includes/class-ats-moknah-admin.php:1199
+msgid "Bottom Right"
+msgstr "نیچے دائیں"
+
+#: includes/class-ats-moknah-admin.php:1200
+msgid "Top Left"
+msgstr "اوپر بائیں"
+
+#: includes/class-ats-moknah-admin.php:1201
+msgid "Top Right"
+msgstr "اوپر دائیں"
+
+#: includes/class-ats-moknah-admin.php:1212
+#: includes/class-ats-moknah-frontend.php:506
+#: includes/class-ats-moknah-player-design-admin.php:553
+msgid "Car Mode"
+msgstr "ڈرائیونگ موڈ"
+
+#: includes/class-ats-moknah-admin.php:1217
+msgid "Behavior"
+msgstr "رویہ"
+
+#: includes/class-ats-moknah-admin.php:1219
+msgid "Default Autoplay"
+msgstr "طے شدہ آٹو پلے"
+
+#: includes/class-ats-moknah-admin.php:1224
+msgid "Previous / Next"
+msgstr "پچھلا / اگلا"
+
+#: includes/class-ats-moknah-admin.php:1234
+msgid "Autoplay Toggle"
+msgstr "آٹو پلے سوئچ"
+
+#: includes/class-ats-moknah-admin.php:1239
+msgid "Exit Button"
+msgstr "باہر نکلنے کا بٹن"
+
+#: includes/class-ats-moknah-admin.php:1248
+msgid "Colors"
+msgstr "رنگ"
+
+#: includes/class-ats-moknah-admin.php:1250
+msgid "Overlay"
+msgstr "اوورلے"
+
+#: includes/class-ats-moknah-admin.php:1252
+msgid "Button Background"
+msgstr "بٹن کا پس منظر"
+
+#: includes/class-ats-moknah-admin.php:1254
+msgid "Button Text"
+msgstr "بٹن کا متن"
+
+#: includes/class-ats-moknah-admin.php:1256
+msgid "Button Border"
+msgstr "بٹن کا بارڈر"
+
+#: includes/class-ats-moknah-admin.php:1258
+msgid "Play Button Background"
+msgstr "پلے بٹن کا پس منظر"
+
+#: includes/class-ats-moknah-admin.php:1260
+msgid "Play Button Text"
+msgstr "پلے بٹن کا متن"
+
+#: includes/class-ats-moknah-admin.php:1271
+msgid "Icons"
+msgstr "آئیکنز"
+
+#: includes/class-ats-moknah-admin.php:1274
+msgid "Font Awesome class names for each player icon (e.g. fas fa-play)."
+msgstr "ہر پلیئر آئیکن کے لیے Font Awesome کلاس نام (مثلاً fas fa-play)۔"
+
+#: includes/class-ats-moknah-admin.php:1276
+msgid "Play"
+msgstr "چلائیں"
+
+#: includes/class-ats-moknah-admin.php:1279
+msgid "Pause"
+msgstr "روکیں"
+
+#: includes/class-ats-moknah-admin.php:1282
+msgid "Volume"
+msgstr "والیوم"
+
+#: includes/class-ats-moknah-admin.php:1285
+msgid "Pin"
+msgstr "پن"
+
+#: includes/class-ats-moknah-admin.php:1288
+msgid "Follow"
+msgstr "فالو"
+
+#: includes/class-ats-moknah-admin.php:1291
+msgid "Theme"
+msgstr "تھیم"
+
+#: includes/class-ats-moknah-admin.php:1299
+msgid "Custom CSS"
+msgstr "حسب ضرورت CSS"
+
+#: includes/class-ats-moknah-admin.php:1303
+msgid "Additional CSS"
+msgstr "اضافی CSS"
+
+#: includes/class-ats-moknah-admin.php:1305
+msgid "Player stylesheet"
+msgstr "پلیئر اسٹائل شیٹ"
+
+#: includes/class-ats-moknah-admin.php:1306
+msgid "Edited"
+msgstr "ترمیم شدہ"
+
+#: includes/class-ats-moknah-admin.php:1311
+msgid ""
+"Add your own CSS on top of the player styles. It previews live and is saved "
+"with the preset; Publish to apply it on your site."
+msgstr ""
+"پلیئر کے اسٹائلز کے اوپر اپنی CSS شامل کریں۔ اس کا لائیو پیش منظر ہوتا ہے "
+"اور یہ پری سیٹ کے ساتھ محفوظ ہوتی ہے؛ اپنی سائٹ پر لاگو کرنے کے لیے شائع "
+"کریں۔"
+
+#: includes/class-ats-moknah-admin.php:1312
+msgid "Insert a selector"
+msgstr "سلیکٹر داخل کریں"
+
+#: includes/class-ats-moknah-admin.php:1313
+msgid "Insert:"
+msgstr "داخل کریں:"
+
+#: includes/class-ats-moknah-admin.php:1314
+msgid "Player"
+msgstr "پلیئر"
+
+#: includes/class-ats-moknah-admin.php:1315
+msgid "Dark theme"
+msgstr "ڈارک تھیم"
+
+#: includes/class-ats-moknah-admin.php:1316
+msgid "Light theme"
+msgstr "لائٹ تھیم"
+
+#: includes/class-ats-moknah-admin.php:1317
+msgid "Pinned (sticky)"
+msgstr "پن شدہ (اسٹکی)"
+
+#: includes/class-ats-moknah-admin.php:1318
+msgid "Play button"
+msgstr "پلے بٹن"
+
+#: includes/class-ats-moknah-admin.php:1319
+msgid "Title"
+msgstr "عنوان"
+
+#: includes/class-ats-moknah-admin.php:1320
+msgid "Progress bar"
+msgstr "پروگریس بار"
+
+#: includes/class-ats-moknah-admin.php:1322
+msgid "Icon buttons"
+msgstr "آئیکن بٹنز"
+
+#: includes/class-ats-moknah-admin.php:1323
+msgid "Signature"
+msgstr "دستخط"
+
+#: includes/class-ats-moknah-admin.php:1324
+msgid "Floating button"
+msgstr "فلوٹنگ بٹن"
+
+#: includes/class-ats-moknah-admin.php:1325
+msgid "Car mode"
+msgstr "ڈرائیونگ موڈ"
+
+#: includes/class-ats-moknah-admin.php:1326
+msgid "Highlighted word"
+msgstr "نمایاں کردہ لفظ"
+
+#: includes/class-ats-moknah-admin.php:1327
+msgid "Mobile only"
+msgstr "صرف موبائل"
+
+#: includes/class-ats-moknah-admin.php:1332
+msgid ""
+"Tip: start rules with #mk-mp-d1 so they only affect the player. Use !"
+"important if a built-in style wins."
+msgstr ""
+"مشورہ: قواعد #mk-mp-d1 سے شروع کریں تاکہ وہ صرف پلیئر پر اثر انداز ہوں۔ اگر "
+"کوئی بلٹ ان اسٹائل غالب آئے تو !important استعمال کریں۔"
+
+#: includes/class-ats-moknah-admin.php:1338
+msgid ""
+"The player's full built-in stylesheet. Customize it to change or remove any "
+"existing rule; your copy replaces the plugin's file on the site after you "
+"Publish."
+msgstr ""
+"پلیئر کی مکمل بلٹ ان اسٹائل شیٹ۔ کسی بھی موجودہ اصول کو بدلنے یا ہٹانے کے "
+"لیے اسے حسب ضرورت بنائیں؛ شائع کرنے کے بعد آپ کی کاپی سائٹ پر پلگ ان کی فائل "
+"کی جگہ لے لیتی ہے۔"
+
+#: includes/class-ats-moknah-admin.php:1342
+msgid "Customize stylesheet"
+msgstr "اسٹائل شیٹ حسب ضرورت بنائیں"
+
+#: includes/class-ats-moknah-admin.php:1343
+msgid "Reset to default"
+msgstr "طے شدہ پر ری سیٹ کریں"
+
+#: includes/class-ats-moknah-admin.php:1347
+msgid ""
+"The plugin's default stylesheet has changed (plugin update) since this copy "
+"was edited. New fixes won't apply until you reset or merge them in."
+msgstr ""
+"اس کاپی میں ترمیم کے بعد سے پلگ ان کی طے شدہ اسٹائل شیٹ بدل چکی ہے (پلگ ان "
+"اپ ڈیٹ)۔ نئی اصلاحات تب تک لاگو نہیں ہوں گی جب تک آپ ری سیٹ نہ کریں یا انہیں "
+"ضم نہ کریں۔"
+
+#: includes/class-ats-moknah-admin.php:1351
+msgid ""
+"While you use an edited copy, plugin updates to the player styles won't "
+"reach your site. Prefer \"Additional CSS\" for small changes."
+msgstr ""
+"جب تک آپ ترمیم شدہ کاپی استعمال کر رہے ہیں، پلیئر اسٹائلز کی پلگ ان اپ ڈیٹس "
+"آپ کی سائٹ تک نہیں پہنچیں گی۔ چھوٹی تبدیلیوں کے لیے \"اضافی CSS\" کو ترجیح "
+"دیں۔"
+
+#: includes/class-ats-moknah-admin.php:1361
+msgid "Live Preview"
+msgstr "لائیو پیش منظر"
+
+#: includes/class-ats-moknah-admin.php:1364
+msgid "Preview Device"
+msgstr "پیش منظر ڈیوائس"
+
+#: includes/class-ats-moknah-admin.php:1366
+#: includes/class-ats-moknah-feedback.php:853
+msgid "Desktop"
+msgstr "ڈیسک ٹاپ"
+
+#: includes/class-ats-moknah-admin.php:1368
+#: includes/class-ats-moknah-feedback.php:854
+msgid "Mobile"
+msgstr "موبائل"
+
+#: includes/class-ats-moknah-admin.php:1371
+msgid "Width"
+msgstr "چوڑائی"
+
+#: includes/class-ats-moknah-admin.php:1377
+#: includes/class-ats-moknah-admin.php:1586
+msgid "Fullscreen"
+msgstr "فل اسکرین"
+
+#: includes/class-ats-moknah-admin.php:1383
+msgid "Audio Player Preview Frame"
+msgstr "آڈیو پلیئر پیش منظر فریم"
+
+#: includes/class-ats-moknah-admin.php:1387
+msgid "Player template not found."
+msgstr "پلیئر ٹیمپلیٹ نہیں ملا۔"
+
+#: includes/class-ats-moknah-admin.php:1430
+msgid "Using the plugin's default stylesheet (read-only)."
+msgstr "پلگ ان کی طے شدہ اسٹائل شیٹ استعمال ہو رہی ہے (صرف پڑھنے کے لیے)۔"
+
+#: includes/class-ats-moknah-admin.php:1431
+msgid "Using your edited stylesheet."
+msgstr "آپ کی ترمیم شدہ اسٹائل شیٹ استعمال ہو رہی ہے۔"
+
+#: includes/class-ats-moknah-admin.php:1432
+msgid "Discard your edited stylesheet and go back to the plugin default?"
+msgstr "اپنی ترمیم شدہ اسٹائل شیٹ ترک کر کے پلگ ان کی طے شدہ پر واپس جائیں؟"
+
+#: includes/class-ats-moknah-admin.php:1433
+msgid "Select preset"
+msgstr "پری سیٹ منتخب کریں"
+
+#: includes/class-ats-moknah-admin.php:1434
+msgid "(Built-in)"
+msgstr "(بلٹ ان)"
+
+#: includes/class-ats-moknah-admin.php:1435
+#, php-format
+msgid "A preset named \"%s\" already exists. Do you want to overwrite it?"
+msgstr ""
+"\"%s\" نام کا پری سیٹ پہلے سے موجود ہے۔ کیا آپ اسے اوور رائٹ کرنا چاہتے ہیں؟"
+
+#: includes/class-ats-moknah-admin.php:1436
+#, php-format
+msgid "Delete preset \"%s\"? This action cannot be undone."
+msgstr "پری سیٹ \"%s\" حذف کریں؟ یہ عمل واپس نہیں لیا جا سکتا۔"
+
+#: includes/class-ats-moknah-admin.php:1437
+msgid "Preset overwritten."
+msgstr "پری سیٹ اوور رائٹ ہو گیا۔"
+
+#: includes/class-ats-moknah-admin.php:1438
+msgid "Preset saved."
+msgstr "پری سیٹ محفوظ ہو گیا۔"
+
+#: includes/class-ats-moknah-admin.php:1439
+msgid "Preset not found."
+msgstr "پری سیٹ نہیں ملا۔"
+
+#: includes/class-ats-moknah-admin.php:1440
+msgid "Preset loaded."
+msgstr "پری سیٹ لوڈ ہو گیا۔"
+
+#: includes/class-ats-moknah-admin.php:1441
+msgid "Media library is not available."
+msgstr "میڈیا لائبریری دستیاب نہیں ہے۔"
+
+#: includes/class-ats-moknah-admin.php:1442
+msgid "Select background image"
+msgstr "پس منظر کی تصویر منتخب کریں"
+
+#: includes/class-ats-moknah-admin.php:1443
+msgid "Use this image"
+msgstr "یہ تصویر استعمال کریں"
+
+#: includes/class-ats-moknah-admin.php:1444
+msgid "Please enter a preset name."
+msgstr "براہ کرم پری سیٹ کا نام درج کریں۔"
+
+#: includes/class-ats-moknah-admin.php:1445
+msgid "Built-in preset names are reserved."
+msgstr "بلٹ ان پری سیٹس کے نام مخصوص ہیں۔"
+
+#: includes/class-ats-moknah-admin.php:1446
+msgid "Preset deleted."
+msgstr "پری سیٹ حذف ہو گیا۔"
+
+#: includes/class-ats-moknah-admin.php:1447
+msgid "Please select a preset first."
+msgstr "براہ کرم پہلے کوئی پری سیٹ منتخب کریں۔"
+
+#: includes/class-ats-moknah-admin.php:1448
+msgid "Built-in presets cannot be deleted."
+msgstr "بلٹ ان پری سیٹس حذف نہیں کیے جا سکتے۔"
+
+#: includes/class-ats-moknah-admin.php:1449
+msgid "Published preset cannot be deleted. Publish another preset first."
+msgstr ""
+"شائع شدہ پری سیٹ حذف نہیں کیا جا سکتا۔ پہلے کوئی دوسرا پری سیٹ شائع کریں۔"
+
+#: includes/class-ats-moknah-admin.php:1450
+msgid "Preset exported."
+msgstr "پری سیٹ ایکسپورٹ ہو گیا۔"
+
+#: includes/class-ats-moknah-admin.php:1451
+msgid "Preset imported."
+msgstr "پری سیٹ امپورٹ ہو گیا۔"
+
+#: includes/class-ats-moknah-admin.php:1452
+msgid "Invalid preset file."
+msgstr "پری سیٹ فائل غلط ہے۔"
+
+#: includes/class-ats-moknah-admin.php:1453
+msgid ""
+"The published preset cannot be overwritten. Publish a different preset first."
+msgstr ""
+"شائع شدہ پری سیٹ اوور رائٹ نہیں کیا جا سکتا۔ پہلے کوئی دوسرا پری سیٹ شائع "
+"کریں۔"
+
+#: includes/class-ats-moknah-admin.php:1454
+msgid "Failed to publish preset."
+msgstr "پری سیٹ شائع نہیں ہو سکا۔"
+
+#: includes/class-ats-moknah-admin.php:1455
+#: includes/class-ats-moknah-player-design-admin.php:480
+msgid "Preset published successfully."
+msgstr "پری سیٹ کامیابی سے شائع ہو گیا۔"
+
+#: includes/class-ats-moknah-admin.php:1456
+msgid "Aurora Mint"
+msgstr "اورورا منٹ"
+
+#: includes/class-ats-moknah-admin.php:1457
+msgid "Royal Amethyst"
+msgstr "شاہی جامنی"
+
+#: includes/class-ats-moknah-admin.php:1458
+msgid "Ocean Teal"
+msgstr "سمندری فیروزی"
+
+#: includes/class-ats-moknah-admin.php:1459
+msgid "Sunset Ember"
+msgstr "شامِ انگارہ"
+
+#: includes/class-ats-moknah-admin.php:1460
+msgid "Charcoal Lime"
+msgstr "چارکول لائم"
+
+#: includes/class-ats-moknah-admin.php:1585
+msgid "Exit Fullscreen"
+msgstr "فل اسکرین سے باہر نکلیں"
+
+#: includes/class-ats-moknah-admin.php:2660
+msgid "ATS Options"
+msgstr "ATS اختیارات"
+
+#: includes/class-ats-moknah-admin.php:2680 assets/js/admin.js:186
+msgid "Not enough credits"
+msgstr "کریڈٹس ناکافی ہیں"
+
+#: includes/class-ats-moknah-admin.php:2681 assets/js/admin.js:186
+msgid ""
+"Your Moknah balance is too low for this article. Top up, then try again."
+msgstr ""
+"آپ کا Moknah بیلنس اس مضمون کے لیے بہت کم ہے۔ ری چارج کریں، پھر دوبارہ کوشش "
+"کریں۔"
+
+#: includes/class-ats-moknah-admin.php:2682
+msgid "Top up credits"
+msgstr "کریڈٹس ری چارج کریں"
+
+#: includes/class-ats-moknah-admin.php:2684 assets/js/admin.js:187
+msgid "API key rejected"
+msgstr "API کلید مسترد ہو گئی"
+
+#: includes/class-ats-moknah-admin.php:2685 assets/js/admin.js:187
+msgid "Moknah did not accept your API key. Check it in settings."
+msgstr "Moknah نے آپ کی API کلید قبول نہیں کی۔ ترتیبات میں اسے چیک کریں۔"
+
+#: includes/class-ats-moknah-admin.php:2686
+#: includes/class-ats-moknah-admin.php:2706
+#: includes/class-ats-moknah-admin.php:2800
+#: includes/class-ats-moknah-admin.php:2811
+#: includes/class-ats-moknah-feedback.php:665
+msgid "Open settings"
+msgstr "ترتیبات کھولیں"
+
+#: includes/class-ats-moknah-admin.php:2688 assets/js/admin.js:189
+msgid "Generation timed out"
+msgstr "آڈیو بنانے کا وقت ختم ہو گیا"
+
+#: includes/class-ats-moknah-admin.php:2689 assets/js/admin.js:189
+msgid ""
+"Moknah did not finish within 5 minutes. This is usually temporary — try "
+"again."
+msgstr ""
+"Moknah نے 5 منٹ میں کام مکمل نہیں کیا۔ یہ عموماً عارضی ہوتا ہے — دوبارہ کوشش "
+"کریں۔"
+
+#: includes/class-ats-moknah-admin.php:2692 assets/js/admin.js:190
+msgid "Could not reach Moknah"
+msgstr "Moknah سے رابطہ نہیں ہو سکا"
+
+#: includes/class-ats-moknah-admin.php:2693
+msgid ""
+"Your server could not connect to the Moknah API. Check the site's internet "
+"access and try again."
+msgstr ""
+"آپ کا سرور Moknah API سے منسلک نہیں ہو سکا۔ سائٹ کی انٹرنیٹ رسائی چیک کریں "
+"اور دوبارہ کوشش کریں۔"
+
+#: includes/class-ats-moknah-admin.php:2696
+msgid "Nothing to convert"
+msgstr "تبدیل کرنے کے لیے کچھ نہیں"
+
+#: includes/class-ats-moknah-admin.php:2697
+msgid "The post has no readable text. Add content, save, then try again."
+msgstr ""
+"پوسٹ میں پڑھنے کے قابل کوئی متن نہیں ہے۔ مواد شامل کریں، محفوظ کریں، پھر "
+"دوبارہ کوشش کریں۔"
+
+#: includes/class-ats-moknah-admin.php:2700
+msgid "Article too long"
+msgstr "مضمون بہت طویل ہے"
+
+#: includes/class-ats-moknah-admin.php:2701
+msgid ""
+"This post is longer than the API allows in one request. Shorten it or "
+"contact Moknah."
+msgstr ""
+"یہ پوسٹ ایک درخواست میں API کی اجازت سے زیادہ طویل ہے۔ اسے مختصر کریں یا "
+"Moknah سے رابطہ کریں۔"
+
+#: includes/class-ats-moknah-admin.php:2704
+msgid "Callback failed"
+msgstr "Callback ناکام ہو گیا"
+
+#: includes/class-ats-moknah-admin.php:2705
+msgid ""
+"The audio was made but your site could not receive it. Check the Callback "
+"URL in settings."
+msgstr ""
+"آڈیو بن گئی لیکن آپ کی سائٹ اسے وصول نہیں کر سکی۔ ترتیبات میں Callback URL "
+"چیک کریں۔"
+
+#: includes/class-ats-moknah-admin.php:2716 assets/js/admin.js:198
+msgid "Audio generation failed"
+msgstr "آڈیو بنانا ناکام ہو گیا"
+
+#: includes/class-ats-moknah-admin.php:2717 assets/js/admin.js:199
+msgid ""
+"Try again. If it keeps failing, send the details below to sales@moknah.io."
+msgstr ""
+"دوبارہ کوشش کریں۔ اگر مسلسل ناکام ہو تو نیچے دی گئی تفصیلات sales@moknah.io "
+"پر بھیجیں۔"
+
+#: includes/class-ats-moknah-admin.php:2739
+msgid "Regenerate Audio"
+msgstr "آڈیو دوبارہ بنائیں"
+
+#: includes/class-ats-moknah-admin.php:2739
+msgid "Generate Audio"
+msgstr "آڈیو بنائیں"
+
+#: includes/class-ats-moknah-admin.php:2742 assets/js/admin.js:415
+msgid "Try Again"
+msgstr "دوبارہ کوشش کریں"
+
+#: includes/class-ats-moknah-admin.php:2747
+msgid "Processing..."
+msgstr "پراسیسنگ جاری ہے..."
+
+#: includes/class-ats-moknah-admin.php:2763
+msgid "Processing"
+msgstr "پراسیسنگ"
+
+#: includes/class-ats-moknah-admin.php:2765 assets/js/admin.js:222
+msgid "Failed"
+msgstr "ناکام"
+
+#: includes/class-ats-moknah-admin.php:2767
+msgid "Audio ready"
+msgstr "آڈیو تیار ہے"
+
+#: includes/class-ats-moknah-admin.php:2769
+msgid "No audio yet"
+msgstr "ابھی کوئی آڈیو نہیں"
+
+#: includes/class-ats-moknah-admin.php:2776
+msgid "Before"
+msgstr "پہلے"
+
+#: includes/class-ats-moknah-admin.php:2777
+msgid "After"
+msgstr "بعد"
+
+#: includes/class-ats-moknah-admin.php:2787
+msgid "Article to Speech"
+msgstr "مضمون سے آواز"
+
+#: includes/class-ats-moknah-admin.php:2797
+msgid "API key required"
+msgstr "API کلید درکار ہے"
+
+#: includes/class-ats-moknah-admin.php:2799
+msgid "Add your Moknah API key to start generating audio."
+msgstr "آڈیو بنانا شروع کرنے کے لیے اپنی Moknah API کلید شامل کریں۔"
+
+#: includes/class-ats-moknah-admin.php:2802
+#: includes/class-ats-moknah-notices.php:242
+msgid "Get an API key"
+msgstr "API کلید حاصل کریں"
+
+#: includes/class-ats-moknah-admin.php:2804
+msgid ""
+"Register with an email on your website's domain — company access requires a "
+"matching email domain."
+msgstr ""
+"اپنی ویب سائٹ کے ڈومین والی ای میل سے رجسٹر کریں — کمپنی رسائی کے لیے مماثل "
+"ای میل ڈومین ضروری ہے۔"
+
+#: includes/class-ats-moknah-admin.php:2808
+#: includes/class-ats-moknah-admin.php:2900
+msgid "No voices available"
+msgstr "کوئی آواز دستیاب نہیں"
+
+#: includes/class-ats-moknah-admin.php:2810
+msgid "Voices could not be loaded. Check your API key."
+msgstr "آوازیں لوڈ نہیں ہو سکیں۔ اپنی API کلید چیک کریں۔"
+
+#: includes/class-ats-moknah-admin.php:2818
+msgid "No details were returned."
+msgstr "کوئی تفصیلات واپس نہیں آئیں۔"
+
+#: includes/class-ats-moknah-admin.php:2833
+msgid "Your previous audio is still live on the post."
+msgstr "آپ کی پچھلی آڈیو ابھی بھی پوسٹ پر فعال ہے۔"
+
+#: includes/class-ats-moknah-admin.php:2838 assets/js/admin.js:213
+msgid "Technical details"
+msgstr "تکنیکی تفصیلات"
+
+#. translators: %s: human time difference, e.g. "5 mins"
+#: includes/class-ats-moknah-admin.php:2844
+#: includes/class-ats-moknah-feedback.php:888
+#, php-format
+msgid "%s ago"
+msgstr "%s پہلے"
+
+#: includes/class-ats-moknah-admin.php:2866
+msgid "Enable Text-to-Speech"
+msgstr "ٹیکسٹ ٹو اسپیچ فعال کریں"
+
+#: includes/class-ats-moknah-admin.php:2867
+msgid "Generate audio and show the player on this post."
+msgstr "آڈیو بنائیں اور اس پوسٹ پر پلیئر دکھائیں۔"
+
+#: includes/class-ats-moknah-admin.php:2875
+msgid "AI preprocessing"
+msgstr "اے آئی پری پراسیسنگ"
+
+#: includes/class-ats-moknah-admin.php:2876
+msgid "Clean and add tashkeel before speech (Arabic)."
+msgstr "آواز بنانے سے پہلے متن صاف کریں اور اعراب لگائیں (عربی)۔"
+
+#: includes/class-ats-moknah-admin.php:2890
+#: includes/class-ats-moknah-admin.php:3137
+msgid "Select a voice"
+msgstr "کوئی آواز منتخب کریں"
+
+#: includes/class-ats-moknah-admin.php:2906
+msgid "Preview"
+msgstr "پیش منظر"
+
+#: includes/class-ats-moknah-admin.php:2916
+msgid "Generated audio"
+msgstr "بنائی گئی آڈیو"
+
+#: includes/class-ats-moknah-admin.php:2919
+msgid "AI preprocessed"
+msgstr "اے آئی سے پری پراسیس شدہ"
+
+#: includes/class-ats-moknah-admin.php:2920
+msgid "No preprocessing"
+msgstr "پری پراسیسنگ کے بغیر"
+
+#: includes/class-ats-moknah-admin.php:2926
+msgid "Listeners"
+msgstr "سامعین"
+
+#: includes/class-ats-moknah-admin.php:2939
+#: includes/class-ats-moknah-admin.php:3184
+msgid "Player position"
+msgstr "پلیئر کی جگہ"
+
+#: includes/class-ats-moknah-admin.php:2940
+msgid "Change"
+msgstr "تبدیل کریں"
+
+#: includes/class-ats-moknah-admin.php:2954
+msgid "Regenerate after editing the post so the audio matches."
+msgstr "پوسٹ میں ترمیم کے بعد آڈیو دوبارہ بنائیں تاکہ آڈیو مطابقت رکھے۔"
+
+#: includes/class-ats-moknah-admin.php:2955
+msgid "Save your latest edits first — the saved content is converted."
+msgstr ""
+"پہلے اپنی تازہ ترین ترامیم محفوظ کریں — محفوظ شدہ مواد ہی تبدیل کیا جاتا ہے۔"
+
+#: includes/class-ats-moknah-admin.php:3004
+msgid "Settings saved successfully."
+msgstr "ترتیبات کامیابی سے محفوظ ہو گئیں۔"
+
+#: includes/class-ats-moknah-admin.php:3014
+msgid "Moknah Logo"
+msgstr "Moknah لوگو"
+
+#: includes/class-ats-moknah-admin.php:3016
+msgid "ATS Moknah Settings"
+msgstr "ATS Moknah ترتیبات"
+
+#: includes/class-ats-moknah-admin.php:3018
+msgid "Configure your Article to Speech settings and default preferences."
+msgstr "اپنی مضمون سے آواز کی ترتیبات اور طے شدہ ترجیحات ترتیب دیں۔"
+
+#: includes/class-ats-moknah-admin.php:3024
+msgid "Warning:"
+msgstr "انتباہ:"
+
+#: includes/class-ats-moknah-admin.php:3025
+msgid ""
+"Unable to load voices from Moknah API. Please verify your API key is correct "
+"and has the necessary permissions."
+msgstr ""
+"Moknah API سے آوازیں لوڈ نہیں ہو سکیں۔ براہ کرم تصدیق کریں کہ آپ کی API کلید "
+"درست ہے اور اس کے پاس ضروری اجازتیں ہیں۔"
+
+#: includes/class-ats-moknah-admin.php:3038
+msgid "API Configuration"
+msgstr "API ترتیب"
+
+#: includes/class-ats-moknah-admin.php:3043
+msgid "Moknah API Key"
+msgstr "Moknah API کلید"
+
+#: includes/class-ats-moknah-admin.php:3044
+msgid "Enter your Moknah API key to enable text-to-speech conversion."
+msgstr "ٹیکسٹ ٹو اسپیچ تبدیلی فعال کرنے کے لیے اپنی Moknah API کلید درج کریں۔"
+
+#: includes/class-ats-moknah-admin.php:3052
+msgid "Enter a new API key to replace current key"
+msgstr "موجودہ کلید بدلنے کے لیے نئی API کلید درج کریں"
+
+#. translators: %s: masked API key suffix
+#: includes/class-ats-moknah-admin.php:3058
+#, php-format
+msgid "Current key: %s"
+msgstr "موجودہ کلید: %s"
+
+#: includes/class-ats-moknah-admin.php:3071
+msgid "Article Selector"
+msgstr "مضمون سلیکٹر"
+
+#: includes/class-ats-moknah-admin.php:3072
+msgid ""
+"Enter the innermost CSS selector that directly contains the post title and "
+"body."
+msgstr ""
+"وہ اندرونی ترین CSS سلیکٹر درج کریں جو براہ راست پوسٹ کا عنوان اور متن رکھتا "
+"ہو۔"
+
+#: includes/class-ats-moknah-admin.php:3084
+msgid "Skipped Selectors"
+msgstr "نظر انداز کیے گئے سلیکٹرز"
+
+#: includes/class-ats-moknah-admin.php:3085
+msgid ""
+"A list of CSS selectors inside \"Article Selector\" which you plan to ignore "
+"them from being highlighted"
+msgstr ""
+"\"مضمون سلیکٹر\" کے اندر CSS سلیکٹرز کی فہرست جنہیں آپ ہائی لائٹنگ سے خارج "
+"رکھنا چاہتے ہیں"
+
+#: includes/class-ats-moknah-admin.php:3086
+msgid "'.highlighter-skip' Selector is included by default"
+msgstr "'.highlighter-skip' سلیکٹر بطور طے شدہ شامل ہے"
+
+#: includes/class-ats-moknah-admin.php:3098
+msgid "Callback url"
+msgstr "Callback URL"
+
+#: includes/class-ats-moknah-admin.php:3099
+msgid "( optional )"
+msgstr "( اختیاری )"
+
+#: includes/class-ats-moknah-admin.php:3100
+msgid "Enter the callback URL to receive audio file notifications."
+msgstr "آڈیو فائل کی اطلاعات وصول کرنے کے لیے Callback URL درج کریں۔"
+
+#. translators: %s: Default callback URL
+#: includes/class-ats-moknah-admin.php:3106
+#, php-format
+msgid "Default: %s"
+msgstr "طے شدہ: %s"
+
+#: includes/class-ats-moknah-admin.php:3124
+msgid "Voice Settings"
+msgstr "آواز کی ترتیبات"
+
+#: includes/class-ats-moknah-admin.php:3129
+msgid "Default Voice"
+msgstr "طے شدہ آواز"
+
+#: includes/class-ats-moknah-admin.php:3130
+msgid "Select the default voice for new articles."
+msgstr "نئے مضامین کے لیے طے شدہ آواز منتخب کریں۔"
+
+#: includes/class-ats-moknah-admin.php:3159
+msgid "Please save your API key first to load available voices."
+msgstr "دستیاب آوازیں لوڈ کرنے کے لیے براہ کرم پہلے اپنی API کلید محفوظ کریں۔"
+
+#: includes/class-ats-moknah-admin.php:3169
+msgid "Display Settings"
+msgstr "ڈسپلے کی ترتیبات"
+
+#: includes/class-ats-moknah-admin.php:3174
+msgid "Post Types & Player Position"
+msgstr "پوسٹ کی اقسام اور پلیئر کی جگہ"
+
+#: includes/class-ats-moknah-admin.php:3175
+msgid "Enable ATS per content type and choose where its player appears."
+msgstr ""
+"ہر مواد کی قسم کے لیے ATS فعال کریں اور منتخب کریں کہ اس کا پلیئر کہاں ظاہر "
+"ہو۔"
+
+#: includes/class-ats-moknah-admin.php:3182
+msgid "Post type"
+msgstr "پوسٹ کی قسم"
+
+#: includes/class-ats-moknah-admin.php:3183
+msgid "Enabled"
+msgstr "فعال"
+
+#: includes/class-ats-moknah-admin.php:3234
+msgid "e.g. .entry-meta  or  #post-title  or  .wp-block-post-featured-image"
+msgstr "مثلاً .entry-meta  یا  #post-title  یا  .wp-block-post-featured-image"
+
+#: includes/class-ats-moknah-admin.php:3236
+msgid ""
+"CSS selector of the element (class, ID…). The first match on the page is "
+"used; if nothing matches, the player shows at the top of the content."
+msgstr ""
+"عنصر کا CSS سلیکٹر (کلاس، ID…)۔ صفحے پر پہلا مماثل عنصر استعمال ہوتا ہے؛ اگر "
+"کچھ مماثل نہ ہو تو پلیئر مواد کے اوپر دکھایا جاتا ہے۔"
+
+#: includes/class-ats-moknah-admin.php:3249
+#: includes/class-ats-moknah-feedback.php:446
+#: includes/class-ats-moknah-feedback.php:447
+#: includes/class-ats-moknah-feedback.php:659
+msgid "Listener Feedback"
+msgstr "سامعین کی رائے"
+
+#: includes/class-ats-moknah-admin.php:3250
+msgid ""
+"Ask listeners \"How was this audio?\" in the player after they listen to "
+"half of an article. Results appear under ATS Moknah → Listener Feedback."
+msgstr ""
+"مضمون کا نصف حصہ سننے کے بعد پلیئر میں سامعین سے پوچھیں: “یہ آڈیو کیسی تھی؟” "
+"نتائج ATS Moknah → سامعین کی رائے میں ظاہر ہوتے ہیں۔"
+
+#: includes/class-ats-moknah-admin.php:3257
+msgid "Show the feedback question in the player"
+msgstr "پلیئر میں رائے کا سوال دکھائیں"
+
+#: includes/class-ats-moknah-admin.php:3260
+msgid "Keep plain \"Good\" votes for"
+msgstr "عام \"اچھا\" ووٹ اتنی مدت تک رکھیں"
+
+#: includes/class-ats-moknah-admin.php:3266
+msgid ""
+"Totals and charts are kept forever. \"Not good\" votes, reasons and comments "
+"are never removed automatically."
+msgstr ""
+"مجموعے اور چارٹ ہمیشہ کے لیے رکھے جاتے ہیں۔ \"اچھا نہیں\" ووٹ، وجوہات اور "
+"تبصرے کبھی خود بخود حذف نہیں ہوتے۔"
+
+#: includes/class-ats-moknah-admin.php:3268
+msgid "View listener feedback"
+msgstr "سامعین کی رائے دیکھیں"
+
+#: includes/class-ats-moknah-admin.php:3276
+msgid "Save Settings"
+msgstr "ترتیبات محفوظ کریں"
+
+#: includes/class-ats-moknah-admin.php:3422
+msgid "API authentication failed. Please check your API key in settings."
+msgstr "API تصدیق ناکام ہو گئی۔ براہ کرم ترتیبات میں اپنی API کلید چیک کریں۔"
+
+#: includes/class-ats-moknah-admin.php:3426
+msgid "Invalid request data. Please check your input and try again."
+msgstr ""
+"درخواست کا ڈیٹا غلط ہے۔ براہ کرم اپنا اندراج چیک کریں اور دوبارہ کوشش کریں۔"
+
+#: includes/class-ats-moknah-admin.php:3430
+msgid ""
+"The selected voice ID is invalid. Please choose a valid voice and try again."
+msgstr ""
+"منتخب آواز کی ID غلط ہے۔ براہ کرم درست آواز منتخب کریں اور دوبارہ کوشش کریں۔"
+
+#: includes/class-ats-moknah-admin.php:3434
+msgid "Trial limit exceeded. Please contact api@moknah.io."
+msgstr "آزمائشی حد ختم ہو گئی۔ براہ کرم api@moknah.io سے رابطہ کریں۔"
+
+#: includes/class-ats-moknah-admin.php:3438
+msgid "Your account is suspended or inactive. Please contact api@moknah.io."
+msgstr ""
+"آپ کا اکاؤنٹ معطل یا غیر فعال ہے۔ براہ کرم api@moknah.io سے رابطہ کریں۔"
+
+#: includes/class-ats-moknah-admin.php:3442
+msgid "This article is already being processed. Please wait until it finishes."
+msgstr ""
+"یہ مضمون پہلے ہی پراسیس ہو رہا ہے۔ براہ کرم اس کے مکمل ہونے تک انتظار کریں۔"
+
+#: includes/class-ats-moknah-admin.php:3446
+msgid ""
+"An error occurred while processing your request. Please try again later."
+msgstr ""
+"آپ کی درخواست پر کارروائی کے دوران ایک خرابی پیش آئی۔ براہ کرم بعد میں "
+"دوبارہ کوشش کریں۔"
+
+#: includes/class-ats-moknah-admin.php:3450
+msgid ""
+"Unable to connect to Moknah API. Please check your internet connection and "
+"try again."
+msgstr ""
+"Moknah API سے منسلک نہیں ہو سکا۔ براہ کرم اپنا انٹرنیٹ کنکشن چیک کریں اور "
+"دوبارہ کوشش کریں۔"
+
+#: includes/class-ats-moknah-admin.php:3454
+msgid "Request timed out. Please try again later."
+msgstr "درخواست کا وقت ختم ہو گیا۔ براہ کرم بعد میں دوبارہ کوشش کریں۔"
+
+#: includes/class-ats-moknah-admin.php:3458
+msgid "Too many requests. Please wait and try again."
+msgstr "بہت زیادہ درخواستیں۔ براہ کرم انتظار کریں اور دوبارہ کوشش کریں۔"
+
+#: includes/class-ats-moknah-feedback.php:42
+msgid "Pronunciation"
+msgstr "تلفظ"
+
+#: includes/class-ats-moknah-feedback.php:43
+msgid "Voice quality"
+msgstr "آواز کا معیار"
+
+#: includes/class-ats-moknah-feedback.php:44
+msgid "Too fast or too slow"
+msgstr "بہت تیز یا بہت سست"
+
+#: includes/class-ats-moknah-feedback.php:45
+msgid "Wrong or missing text"
+msgstr "غلط یا غائب متن"
+
+#: includes/class-ats-moknah-feedback.php:46
+msgid "Player problem"
+msgstr "پلیئر کا مسئلہ"
+
+#: includes/class-ats-moknah-feedback.php:47
+msgid "Other"
+msgstr "دیگر"
+
+#: includes/class-ats-moknah-feedback.php:54
+#: includes/class-ats-moknah-feedback.php:655
+msgid "30 days"
+msgstr "30 دن"
+
+#: includes/class-ats-moknah-feedback.php:55
+#: includes/class-ats-moknah-feedback.php:655
+msgid "90 days"
+msgstr "90 دن"
+
+#: includes/class-ats-moknah-feedback.php:56
+msgid "180 days"
+msgstr "180 دن"
+
+#: includes/class-ats-moknah-feedback.php:57
+msgid "1 year"
+msgstr "1 سال"
+
+#: includes/class-ats-moknah-feedback.php:58
+msgid "Forever"
+msgstr "ہمیشہ"
+
+#: includes/class-ats-moknah-feedback.php:428
+msgid "How was this audio?"
+msgstr "یہ آڈیو کیسی تھی؟"
+
+#: includes/class-ats-moknah-feedback.php:429
+#: includes/class-ats-moknah-feedback.php:711
+#: includes/class-ats-moknah-feedback.php:797
+msgid "Good"
+msgstr "اچھی"
+
+#: includes/class-ats-moknah-feedback.php:430
+#: includes/class-ats-moknah-feedback.php:711
+#: includes/class-ats-moknah-feedback.php:798
+msgid "Not good"
+msgstr "اچھی نہیں"
+
+#: includes/class-ats-moknah-feedback.php:431
+msgid "Close"
+msgstr "بند کریں"
+
+#: includes/class-ats-moknah-feedback.php:432
+msgid "What could be better?"
+msgstr "کیا بہتر ہو سکتا ہے؟"
+
+#: includes/class-ats-moknah-feedback.php:433
+msgid "Optional: tell us more…"
+msgstr "اختیاری: ہمیں مزید بتائیں…"
+
+#: includes/class-ats-moknah-feedback.php:434
+msgid "Send"
+msgstr "بھیجیں"
+
+#: includes/class-ats-moknah-feedback.php:435
+msgid "Thanks for your feedback!"
+msgstr "آپ کی رائے کا شکریہ!"
+
+#: includes/class-ats-moknah-feedback.php:629
+#: includes/class-ats-moknah-frontend.php:512
+#: includes/class-ats-moknah-player-design-admin.php:559
+msgid "Previous"
+msgstr "پچھلا"
+
+#. translators: %d: page number
+#: includes/class-ats-moknah-feedback.php:632
+#, php-format
+msgid "Page %d"
+msgstr "صفحہ %d"
+
+#: includes/class-ats-moknah-feedback.php:634
+#: includes/class-ats-moknah-frontend.php:513
+#: includes/class-ats-moknah-player-design-admin.php:560
+msgid "Next"
+msgstr "اگلا"
+
+#: includes/class-ats-moknah-feedback.php:655
+msgid "7 days"
+msgstr "7 دن"
+
+#: includes/class-ats-moknah-feedback.php:655
+msgid "All time"
+msgstr "تمام وقت"
+
+#: includes/class-ats-moknah-feedback.php:660
+msgid ""
+"What your readers say about the audio, from the \"How was this audio?\" "
+"question in the player."
+msgstr ""
+"پلیئر میں “یہ آڈیو کیسی تھی؟” کے سوال سے، آڈیو کے بارے میں آپ کے قارئین کی "
+"رائے۔"
+
+#: includes/class-ats-moknah-feedback.php:664
+msgid ""
+"Listener feedback is turned off. Turn it on in Settings → Display Settings."
+msgstr "سامعین کی رائے بند ہے۔ اسے ترتیبات → ڈسپلے کی ترتیبات میں آن کریں۔"
+
+#: includes/class-ats-moknah-feedback.php:679
+msgid "From"
+msgstr "سے"
+
+#: includes/class-ats-moknah-feedback.php:682
+msgid "To"
+msgstr "تک"
+
+#: includes/class-ats-moknah-feedback.php:684
+msgid "Apply"
+msgstr "لاگو کریں"
+
+#: includes/class-ats-moknah-feedback.php:686
+#: views/views-ats-moknah-admin-analytics.php:38
+msgid "Export CSV"
+msgstr "CSV ایکسپورٹ کریں"
+
+#: includes/class-ats-moknah-feedback.php:690
+#: includes/class-ats-moknah-feedback.php:796
+msgid "Responses"
+msgstr "جوابات"
+
+#: includes/class-ats-moknah-feedback.php:692
+#: includes/class-ats-moknah-feedback.php:799
+msgid "Satisfaction"
+msgstr "اطمینان"
+
+#: includes/class-ats-moknah-feedback.php:696
+#: includes/class-ats-moknah-feedback.php:800
+msgid "Comments"
+msgstr "تبصرے"
+
+#: includes/class-ats-moknah-feedback.php:702
+msgid "Responses by month"
+msgstr "مہینے کے لحاظ سے جوابات"
+
+#: includes/class-ats-moknah-feedback.php:702
+msgid "Responses by day"
+msgstr "دن کے لحاظ سے جوابات"
+
+#: includes/class-ats-moknah-feedback.php:704
+msgid "Responses over time"
+msgstr "وقت کے ساتھ جوابات"
+
+#: includes/class-ats-moknah-feedback.php:714
+msgid "Top reasons for \"Not good\""
+msgstr "“اچھی نہیں” کی اہم وجوہات"
+
+#: includes/class-ats-moknah-feedback.php:716
+msgid "No reasons selected yet."
+msgstr "ابھی تک کوئی وجہ منتخب نہیں کی گئی۔"
+
+#: includes/class-ats-moknah-feedback.php:729
+msgid "Articles"
+msgstr "مضامین"
+
+#: includes/class-ats-moknah-feedback.php:730
+msgid "Comments & issues"
+msgstr "تبصرے اور مسائل"
+
+#: includes/class-ats-moknah-feedback.php:759
+msgid "Most \"Not good\""
+msgstr "سب سے زیادہ \"اچھا نہیں\""
+
+#: includes/class-ats-moknah-feedback.php:760
+msgid "Most responses"
+msgstr "سب سے زیادہ جوابات"
+
+#: includes/class-ats-moknah-feedback.php:761
+msgid "Lowest satisfaction"
+msgstr "سب سے کم اطمینان"
+
+#: includes/class-ats-moknah-feedback.php:762
+msgid "Highest satisfaction"
+msgstr "سب سے زیادہ اطمینان"
+
+#: includes/class-ats-moknah-feedback.php:763
+msgid "Most recent"
+msgstr "تازہ ترین"
+
+#: includes/class-ats-moknah-feedback.php:770
+msgid "Search article title or ID…"
+msgstr "مضمون کا عنوان یا ID تلاش کریں…"
+
+#: includes/class-ats-moknah-feedback.php:771
+msgid "Sort by"
+msgstr "ترتیب"
+
+#: includes/class-ats-moknah-feedback.php:778
+msgid "Min. responses"
+msgstr "کم از کم جوابات"
+
+#: includes/class-ats-moknah-feedback.php:781
+#: includes/class-ats-moknah-feedback.php:859
+msgid "Filter"
+msgstr "فلٹر"
+
+#: includes/class-ats-moknah-feedback.php:783
+#: includes/class-ats-moknah-feedback.php:861
+msgid "Clear filters"
+msgstr "فلٹر صاف کریں"
+
+#: includes/class-ats-moknah-feedback.php:789
+msgid ""
+"No articles match these filters. Readers see the question after listening to "
+"half of an article."
+msgstr ""
+"ان فلٹرز سے کوئی مضمون مطابقت نہیں رکھتا۔ قارئین کو مضمون کا آدھا حصہ سننے "
+"کے بعد سوال دکھائی دیتا ہے۔"
+
+#: includes/class-ats-moknah-feedback.php:795
+#: views/views-ats-moknah-admin-heatmap.php:51
+msgid "Article"
+msgstr "مضمون"
+
+#: includes/class-ats-moknah-feedback.php:810
+msgid "Edit post"
+msgstr "پوسٹ میں ترمیم کریں"
+
+#: includes/class-ats-moknah-feedback.php:817
+msgid "View feedback"
+msgstr "رائے دیکھیں"
+
+#: includes/class-ats-moknah-feedback.php:840
+msgid "Remove article filter"
+msgstr "مضمون کا فلٹر ہٹائیں"
+
+#: includes/class-ats-moknah-feedback.php:843
+msgid "Article title or ID…"
+msgstr "مضمون کا عنوان یا ID…"
+
+#: includes/class-ats-moknah-feedback.php:845
+msgid "Reason"
+msgstr "وجہ"
+
+#: includes/class-ats-moknah-feedback.php:846
+msgid "All reasons"
+msgstr "تمام وجوہات"
+
+#: includes/class-ats-moknah-feedback.php:852
+msgid "All devices"
+msgstr "تمام آلات"
+
+#: includes/class-ats-moknah-feedback.php:855
+msgid "Tablet"
+msgstr "ٹیبلٹ"
+
+#: includes/class-ats-moknah-feedback.php:857
+msgid "With comment"
+msgstr "تبصرے کے ساتھ"
+
+#: includes/class-ats-moknah-feedback.php:858
+msgid "Search in comments…"
+msgstr "تبصروں میں تلاش کریں…"
+
+#: includes/class-ats-moknah-feedback.php:867
+msgid "No feedback matches these filters."
+msgstr "ان فلٹرز سے کوئی رائے مطابقت نہیں رکھتی۔"
+
+#: includes/class-ats-moknah-feedback.php:867
+msgid "Nothing to review — readers only left positive votes."
+msgstr "جائزے کے لیے کچھ نہیں — قارئین نے صرف مثبت ووٹ دیے۔"
+
+#: includes/class-ats-moknah-feedback.php:875
+msgid "Select all"
+msgstr "سب منتخب کریں"
+
+#: includes/class-ats-moknah-feedback.php:876
+msgid "Delete selected"
+msgstr "منتخب حذف کریں"
+
+#: includes/class-ats-moknah-feedback.php:881
+msgid "Select"
+msgstr "منتخب کریں"
+
+#: includes/class-ats-moknah-feedback.php:914
+msgid "Delete the selected feedback? This cannot be undone."
+msgstr "منتخب رائے حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔"
+
+#: includes/class-ats-moknah-feedback.php:1001
+#: includes/class-ats-moknah-feedback.php:1032
+msgid "Not allowed."
+msgstr "اجازت نہیں ہے۔"
+
+#: includes/class-ats-moknah-frontend.php:505
+#: includes/class-ats-moknah-player-design-admin.php:552
+msgid "Enable car mode"
+msgstr "ڈرائیونگ موڈ فعال کریں"
+
+#: includes/class-ats-moknah-frontend.php:507
+#: includes/class-ats-moknah-player-design-admin.php:554
+msgid "Now Playing"
+msgstr "اب چل رہا ہے"
+
+#: includes/class-ats-moknah-frontend.php:508
+#: includes/class-ats-moknah-player-design-admin.php:555
+msgid "Play audio"
+msgstr "آڈیو چلائیں"
+
+#: includes/class-ats-moknah-frontend.php:509
+#: includes/class-ats-moknah-player-design-admin.php:556
+msgid "Pause audio"
+msgstr "آڈیو روکیں"
+
+#: includes/class-ats-moknah-frontend.php:510
+#: includes/class-ats-moknah-player-design-admin.php:557
+msgid "Go to previous post"
+msgstr "پچھلی پوسٹ پر جائیں"
+
+#: includes/class-ats-moknah-frontend.php:511
+#: includes/class-ats-moknah-player-design-admin.php:558
+msgid "Go to next post"
+msgstr "اگلی پوسٹ پر جائیں"
+
+#: includes/class-ats-moknah-frontend.php:514
+#: includes/class-ats-moknah-player-design-admin.php:561
+msgid "Playback speed"
+msgstr "پلے بیک کی رفتار"
+
+#: includes/class-ats-moknah-frontend.php:515
+#: includes/class-ats-moknah-player-design-admin.php:562
+msgid "Autoplay"
+msgstr "آٹو پلے"
+
+#: includes/class-ats-moknah-frontend.php:516
+#: includes/class-ats-moknah-player-design-admin.php:563
+msgid "Autoplay On"
+msgstr "آٹو پلے آن"
+
+#: includes/class-ats-moknah-frontend.php:517
+#: includes/class-ats-moknah-player-design-admin.php:564
+msgid "Autoplay Off"
+msgstr "آٹو پلے آف"
+
+#: includes/class-ats-moknah-frontend.php:519
+#: includes/class-ats-moknah-player-design-admin.php:565
+msgid "Exit car mode"
+msgstr "ڈرائیونگ موڈ سے باہر نکلیں"
+
+#: includes/class-ats-moknah-frontend.php:520
+#: includes/class-ats-moknah-player-design-admin.php:566
+msgid "Exit"
+msgstr "باہر نکلیں"
+
+#: includes/class-ats-moknah-frontend.php:521
+#: includes/class-ats-moknah-player-design-admin.php:567
+msgid "AI Voice Generated by"
+msgstr "اے آئی آواز تیار کردہ از"
+
+#. translators: %s: new version number
+#: includes/class-ats-moknah-notices.php:110
+#, php-format
+msgid "ATS Moknah %s is available"
+msgstr "ATS Moknah %s دستیاب ہے"
+
+#: includes/class-ats-moknah-notices.php:116
+msgid "Auto-updates are on — it will update automatically soon."
+msgstr "خودکار اپ ڈیٹس آن ہیں — یہ جلد ہی خود بخود اپ ڈیٹ ہو جائے گا۔"
+
+#. translators: %s: installed version number
+#: includes/class-ats-moknah-notices.php:119
+#, php-format
+msgid "You are using version %s. Update to get the latest features and fixes."
+msgstr ""
+"آپ ورژن %s استعمال کر رہے ہیں۔ تازہ ترین خصوصیات اور اصلاحات کے لیے اپ ڈیٹ "
+"کریں۔"
+
+#: includes/class-ats-moknah-notices.php:126
+msgid "Update now"
+msgstr "ابھی اپ ڈیٹ کریں"
+
+#: includes/class-ats-moknah-notices.php:128
+msgid "What's new"
+msgstr "نیا کیا ہے"
+
+#: includes/class-ats-moknah-notices.php:142
+msgid ""
+"Get an API key in a few clicks: register on Moknah.io, request company "
+"access, and paste the key in Settings."
+msgstr ""
+"چند کلکس میں API کلید حاصل کریں: Moknah.io پر رجسٹر کریں، کمپنی رسائی کی "
+"درخواست دیں، اور کلید ترتیبات میں پیسٹ کریں۔"
+
+#: includes/class-ats-moknah-notices.php:143
+msgid ""
+"ATS works on pages and custom post types, with a player position per post "
+"type."
+msgstr ""
+"ATS صفحات اور حسب ضرورت پوسٹ اقسام پر کام کرتا ہے، ہر پوسٹ قسم کے لیے الگ "
+"پلیئر کی جگہ کے ساتھ۔"
+
+#: includes/class-ats-moknah-notices.php:144
+msgid ""
+"Player Design: Custom CSS, editable player stylesheet and five new Pro "
+"presets."
+msgstr ""
+"پلیئر ڈیزائن: حسب ضرورت CSS، قابل ترمیم پلیئر اسٹائل شیٹ اور پانچ نئے پرو "
+"پری سیٹس۔"
+
+#: includes/class-ats-moknah-notices.php:145
+msgid "Admin translated into more languages."
+msgstr "ایڈمن کا مزید زبانوں میں ترجمہ کیا گیا۔"
+
+#. translators: %s: version number
+#: includes/class-ats-moknah-notices.php:159
+#, php-format
+msgid "What's new in ATS Moknah %s"
+msgstr "ATS Moknah %s میں نیا کیا ہے"
+
+#: includes/class-ats-moknah-notices.php:167
+msgid "Full changelog"
+msgstr "مکمل تبدیلیوں کی فہرست"
+
+#: includes/class-ats-moknah-notices.php:170
+msgid "Got it"
+msgstr "سمجھ گیا"
+
+#: includes/class-ats-moknah-notices.php:224
+msgid "Get API key"
+msgstr "API کلید حاصل کریں"
+
+#: includes/class-ats-moknah-notices.php:225
+msgid "Rate ATS Moknah on WordPress.org"
+msgstr "WordPress.org پر ATS Moknah کو ریٹ کریں"
+
+#: includes/class-ats-moknah-notices.php:225
+msgid "Rate"
+msgstr "ریٹ کریں"
+
+#: includes/class-ats-moknah-notices.php:232
+msgid ""
+"Register with an email on your website's domain (e.g. you@yourcompany.com "
+"for yourcompany.com). Company access can only be requested when the email "
+"domain matches the website."
+msgstr ""
+"اپنی ویب سائٹ کے ڈومین والی ای میل سے رجسٹر کریں (مثلاً yourcompany.com کے "
+"لیے you@yourcompany.com)۔ کمپنی رسائی کی درخواست صرف اسی وقت دی جا سکتی ہے "
+"جب ای میل ڈومین ویب سائٹ سے مماثل ہو۔"
+
+#: includes/class-ats-moknah-notices.php:234
+msgid "Important:"
+msgstr "اہم:"
+
+#: includes/class-ats-moknah-notices.php:237
+msgid "Create a Moknah account"
+msgstr "Moknah اکاؤنٹ بنائیں"
+
+#: includes/class-ats-moknah-notices.php:238
+msgid "Request company access"
+msgstr "کمپنی رسائی کی درخواست دیں"
+
+#: includes/class-ats-moknah-notices.php:239
+msgid ""
+"After approval, copy your API key from your Moknah account and paste it here."
+msgstr ""
+"منظوری کے بعد اپنے Moknah اکاؤنٹ سے API کلید کاپی کریں اور یہاں پیسٹ کریں۔"
+
+#: includes/class-ats-moknah-player-design-admin.php:63
+msgid "Pro: Aurora Card"
+msgstr "پرو: اورورا کارڈ"
+
+#: includes/class-ats-moknah-player-design-admin.php:120
+msgid "Pro: Waveform"
+msgstr "پرو: ویوفارم"
+
+#: includes/class-ats-moknah-player-design-admin.php:175
+msgid "Pro: Editorial"
+msgstr "پرو: اداریہ"
+
+#: includes/class-ats-moknah-player-design-admin.php:233
+msgid "Pro: Vinyl"
+msgstr "پرو: وینائل"
+
+#: includes/class-ats-moknah-player-design-admin.php:302
+msgid "Pro: Island"
+msgstr "پرو: جزیرہ"
+
+#: includes/class-ats-moknah-player-design-admin.php:462
+msgid "Security check failed."
+msgstr "سیکیورٹی چیک ناکام ہو گیا۔"
+
+#: includes/class-ats-moknah-player-design-admin.php:466
+msgid "You are not allowed to publish player design."
+msgstr "آپ کو پلیئر ڈیزائن شائع کرنے کی اجازت نہیں ہے۔"
+
+#: includes/class-ats-moknah-player-design-admin.php:473
+msgid "Invalid preset payload."
+msgstr "پری سیٹ کا ڈیٹا غلط ہے۔"
+
+#: includes/class-ats-moknah-player-design-admin.php:504
+msgid "You are not allowed to access this preview."
+msgstr "آپ کو اس پیش منظر تک رسائی کی اجازت نہیں ہے۔"
+
+#: includes/class-ats-moknah-player-design-admin.php:613
+msgid ""
+"This extended preview article helps you test how the pinned player behaves "
+"during long reading sessions."
+msgstr ""
+"یہ طویل پیش منظر مضمون آپ کو جانچنے میں مدد دیتا ہے کہ طویل مطالعے کے دوران "
+"پن شدہ پلیئر کیسا رویہ رکھتا ہے۔"
+
+#: includes/class-ats-moknah-player-design-admin.php:614
+msgid ""
+"Scroll down until the player leaves the viewport, then verify the floating "
+"play/pause rescue button appears in the configured screen position."
+msgstr ""
+"نیچے اسکرول کریں یہاں تک کہ پلیئر نظر سے باہر ہو جائے، پھر تصدیق کریں کہ "
+"فلوٹنگ پلے/پاز بٹن اسکرین پر ترتیب دی گئی جگہ پر ظاہر ہوتا ہے۔"
+
+#: includes/class-ats-moknah-player-design-admin.php:615
+msgid ""
+"Use this area to validate spacing, contrast, and readability across dark and "
+"light theme modes with your current design preset."
+msgstr ""
+"اس حصے کو اپنے موجودہ ڈیزائن پری سیٹ کے ساتھ ڈارک اور لائٹ تھیم میں فاصلہ، "
+"کنٹراسٹ اور پڑھنے کی آسانی جانچنے کے لیے استعمال کریں۔"
+
+#: includes/class-ats-moknah-player-design-admin.php:616
+msgid ""
+"The preview runs inside your active WordPress setup so theme styles, "
+"typography, and global CSS can affect the player as they do on real pages."
+msgstr ""
+"پیش منظر آپ کے فعال WordPress سیٹ اپ کے اندر چلتا ہے، اس لیے تھیم اسٹائلز، "
+"ٹائپوگرافی اور گلوبل CSS پلیئر پر ویسے ہی اثر ڈال سکتے ہیں جیسے حقیقی صفحات "
+"پر۔"
+
+#: includes/class-ats-moknah-player-design-admin.php:617
+msgid ""
+"Try different device widths from the toolbar to confirm controls remain "
+"reachable and do not overlap article text on mobile breakpoints."
+msgstr ""
+"ٹول بار سے مختلف ڈیوائس چوڑائیاں آزمائیں تاکہ تصدیق ہو سکے کہ موبائل بریک "
+"پوائنٹس پر کنٹرولز قابل رسائی رہتے ہیں اور مضمون کے متن پر نہیں چڑھتے۔"
+
+#: includes/class-ats-moknah-player-design-admin.php:618
+msgid ""
+"If your site uses aggressive sticky headers or custom animations, this "
+"longer content makes those interactions easier to catch before publishing."
+msgstr ""
+"اگر آپ کی سائٹ نمایاں اسٹکی ہیڈرز یا حسب ضرورت اینیمیشنز استعمال کرتی ہے تو "
+"یہ طویل مواد شائع کرنے سے پہلے ان تعاملات کو پکڑنا آسان بناتا ہے۔"
+
+#: includes/class-ats-moknah-player-design-admin.php:619
+msgid ""
+"Keep scrolling to reach the footer section and validate that the floating "
+"rescue button remains visible while the main player is out of view."
+msgstr ""
+"فوٹر حصے تک پہنچنے کے لیے اسکرول کرتے رہیں اور تصدیق کریں کہ مرکزی پلیئر نظر "
+"سے باہر ہونے پر فلوٹنگ بٹن نظر آتا رہتا ہے۔"
+
+#: includes/class-ats-moknah-player-design-admin.php:620
+msgid ""
+"After testing, return to Design Controls to adjust visibility options and "
+"preferred corner position for the floating button."
+msgstr ""
+"جانچ کے بعد، فلوٹنگ بٹن کے لیے نظر آنے کے اختیارات اور پسندیدہ کونا ترتیب "
+"دینے کے لیے ڈیزائن کنٹرولز پر واپس جائیں۔"
+
+#: includes/class-ats-moknah-player-design-admin.php:662
+msgid "Theme Preview Header"
+msgstr "تھیم پیش منظر ہیڈر"
+
+#: includes/class-ats-moknah-player-design-admin.php:663
+msgid ""
+"This generic header helps simulate common theme structure while still using "
+"your active site styles."
+msgstr ""
+"یہ عمومی ہیڈر عام تھیم ساخت کی نقل کرتا ہے جبکہ آپ کی سائٹ کے فعال اسٹائلز "
+"بھی استعمال کرتا ہے۔"
+
+#: includes/class-ats-moknah-player-design-admin.php:669
+msgid "Dummy Preview Article"
+msgstr "نمونہ پیش منظر مضمون"
+
+#: includes/class-ats-moknah-player-design-admin.php:670
+msgid "By ATS Moknah"
+msgstr "از ATS Moknah"
+
+#: includes/class-ats-moknah-player-design-admin.php:689
+msgid "Footer Area"
+msgstr "فوٹر کا حصہ"
+
+#: includes/class-ats-moknah-player-design-admin.php:690
+msgid ""
+"Use this section to test long-scroll behavior and confirm floating controls "
+"remain easy to reach."
+msgstr ""
+"اس حصے کو طویل اسکرول کے رویے کی جانچ اور فلوٹنگ کنٹرولز تک آسان رسائی کی "
+"تصدیق کے لیے استعمال کریں۔"
+
+#: includes/class-ats-moknah-player-design-admin.php:693
+msgid "Preview Tips"
+msgstr "پیش منظر کے مشورے"
+
+#: includes/class-ats-moknah-player-design-admin.php:694
+msgid ""
+"Pin the player, scroll down, and verify the floating play/pause button "
+"appears only when the player is out of view."
+msgstr ""
+"پلیئر کو پن کریں، نیچے اسکرول کریں، اور تصدیق کریں کہ فلوٹنگ پلے/پاز بٹن صرف "
+"اس وقت ظاہر ہوتا ہے جب پلیئر نظر سے باہر ہو۔"
+
+#: includes/class-ats-moknah-rating.php:65
+msgid "How does this audio sound?"
+msgstr "یہ آڈیو کیسا لگا؟"
+
+#: includes/class-ats-moknah-rating.php:66
+msgid "How would you rate ATS Moknah?"
+msgstr "آپ ATS Moknah کو کیا ریٹنگ دیں گے؟"
+
+#: includes/class-ats-moknah-rating.php:74
+msgid "Tap a star — it takes one second and helps us a lot."
+msgstr ""
+"کسی ستارے پر ٹیپ کریں — اس میں ایک سیکنڈ لگتا ہے اور ہماری بہت مدد ہوتی ہے۔"
+
+#: includes/class-ats-moknah-rating.php:77
+msgid "Rating"
+msgstr "ریٹنگ"
+
+#. translators: %d: number of stars
+#: includes/class-ats-moknah-rating.php:80
+#, php-format
+msgid "%d star"
+msgid_plural "%d stars"
+msgstr[0] "%d ستارہ"
+msgstr[1] "%d ستارے"
+
+#: includes/class-ats-moknah-rating.php:83
+msgid "Not now"
+msgstr "ابھی نہیں"
+
+#: includes/class-ats-moknah-rating.php:88
+msgid "Thank you! Would you share that on WordPress.org?"
+msgstr "شکریہ! کیا آپ اسے WordPress.org پر شیئر کریں گے؟"
+
+#: includes/class-ats-moknah-rating.php:89
+msgid ""
+"It takes about 30 seconds. Sign in to WordPress.org and you land right on "
+"the review form."
+msgstr ""
+"اس میں تقریباً 30 سیکنڈ لگتے ہیں۔ WordPress.org میں سائن ان کریں اور آپ سیدھے "
+"جائزہ فارم پر پہنچیں گے۔"
+
+#: includes/class-ats-moknah-rating.php:93
+msgid "Share on WordPress.org"
+msgstr "WordPress.org پر شیئر کریں"
+
+#: includes/class-ats-moknah-rating.php:95
+msgid "Maybe later"
+msgstr "شاید بعد میں"
+
+#: includes/class-ats-moknah-rating.php:101
+msgid "Sorry to hear that. What should we improve?"
+msgstr "یہ سن کر افسوس ہوا۔ ہمیں کیا بہتر کرنا چاہیے؟"
+
+#: includes/class-ats-moknah-rating.php:102
+msgid "Your message goes privately to the Moknah team — no account needed."
+msgstr ""
+"آپ کا پیغام نجی طور پر Moknah ٹیم کو جاتا ہے — کسی اکاؤنٹ کی ضرورت نہیں۔"
+
+#: includes/class-ats-moknah-rating.php:104
+msgid "Tell us what went wrong or what is missing…"
+msgstr "ہمیں بتائیں کہ کیا غلط ہوا یا کیا کمی ہے…"
+
+#. translators: %s: the current user's email address
+#: includes/class-ats-moknah-rating.php:109
+#, php-format
+msgid "Moknah may reply to %s"
+msgstr "Moknah %s پر جواب دے سکتا ہے"
+
+#: includes/class-ats-moknah-rating.php:113
+msgid "Send feedback"
+msgstr "رائے بھیجیں"
+
+#: includes/class-ats-moknah-rating.php:114
+msgid "Or post a public review on WordPress.org"
+msgstr "یا WordPress.org پر عوامی جائزہ لکھیں"
+
+#: includes/class-ats-moknah-rating.php:120
+msgid "Thank you — we read every message."
+msgstr "شکریہ — ہم ہر پیغام پڑھتے ہیں۔"
+
+#: includes/class-ats-moknah-rating.php:170
+msgid "Please write a short message."
+msgstr "براہ کرم ایک مختصر پیغام لکھیں۔"
+
+#: views/views-ats-moknah-admin-analytics.php:16
+msgid "Audio Analytics"
+msgstr "آڈیو تجزیات"
+
+#: views/views-ats-moknah-admin-analytics.php:17
+msgid "Analyze listening by post, voice, country, and device."
+msgstr "پوسٹ، آواز، ملک اور ڈیوائس کے لحاظ سے سننے کا تجزیہ کریں۔"
+
+#: views/views-ats-moknah-admin-analytics.php:32
+msgid "Export scope"
+msgstr "ایکسپورٹ کا دائرہ"
+
+#: views/views-ats-moknah-admin-analytics.php:33
+msgid "Export Current Page"
+msgstr "موجودہ صفحہ ایکسپورٹ کریں"
+
+#: views/views-ats-moknah-admin-analytics.php:34
+msgid "Export All Pages"
+msgstr "تمام صفحات ایکسپورٹ کریں"
+
+#: views/views-ats-moknah-admin-analytics.php:47
+#: views/views-ats-moknah-admin-heatmap.php:36
+msgid "Overview"
+msgstr "جائزہ"
+
+#: views/views-ats-moknah-admin-analytics.php:50
+#: views/views-ats-moknah-admin-heatmap.php:37
+msgid "Listen Heatmap"
+msgstr "سننے کا ہیٹ میپ"
+
+#: views/views-ats-moknah-admin-analytics.php:55
+msgid "Key performance indicators"
+msgstr "کارکردگی کے کلیدی اشاریے"
+
+#: views/views-ats-moknah-admin-analytics.php:57
+#: views/views-ats-moknah-admin-analytics.php:180
+msgid "Unique Visitors"
+msgstr "منفرد وزیٹرز"
+
+#: views/views-ats-moknah-admin-analytics.php:61
+#: views/views-ats-moknah-admin-analytics.php:183
+msgid "Impressions"
+msgstr "امپریشنز"
+
+#: views/views-ats-moknah-admin-analytics.php:65
+#: views/views-ats-moknah-admin-analytics.php:185
+msgid "Plays"
+msgstr "پلےز"
+
+#: views/views-ats-moknah-admin-analytics.php:69
+#: views/views-ats-moknah-admin-analytics.php:187
+msgid "Play Rate"
+msgstr "پلے کی شرح"
+
+#: views/views-ats-moknah-admin-analytics.php:74
+#: views/views-ats-moknah-admin-analytics.php:191
+msgid "Completion Rate"
+msgstr "تکمیل کی شرح"
+
+#: views/views-ats-moknah-admin-analytics.php:79
+msgid "Total Listen Time"
+msgstr "سننے کا کل وقت"
+
+#: views/views-ats-moknah-admin-analytics.php:93
+msgid "Group By"
+msgstr "گروپ بندی بلحاظ"
+
+#: views/views-ats-moknah-admin-analytics.php:95
+msgid "Group analytics by"
+msgstr "تجزیات کی گروپ بندی بلحاظ"
+
+#: views/views-ats-moknah-admin-analytics.php:97
+msgid "Post"
+msgstr "پوسٹ"
+
+#: views/views-ats-moknah-admin-analytics.php:106
+msgid "Date Preset"
+msgstr "تاریخ کا پری سیٹ"
+
+#: views/views-ats-moknah-admin-analytics.php:108
+msgid "Date range quick filters"
+msgstr "تاریخ کی حد کے فوری فلٹرز"
+
+#: views/views-ats-moknah-admin-analytics.php:110
+#: views/views-ats-moknah-admin-heatmap.php:84
+#: views/views-ats-moknah-admin-heatmap.php:206
+msgid "All Time"
+msgstr "تمام وقت"
+
+#: views/views-ats-moknah-admin-analytics.php:111
+msgid "Day"
+msgstr "دن"
+
+#: views/views-ats-moknah-admin-analytics.php:112
+#: views/views-ats-moknah-admin-heatmap.php:85
+msgid "Today"
+msgstr "آج"
+
+#: views/views-ats-moknah-admin-analytics.php:113
+#: views/views-ats-moknah-admin-heatmap.php:86
+msgid "Yesterday"
+msgstr "کل"
+
+#: views/views-ats-moknah-admin-analytics.php:115
+msgid "Week"
+msgstr "ہفتہ"
+
+#: views/views-ats-moknah-admin-analytics.php:116
+#: views/views-ats-moknah-admin-heatmap.php:87
+msgid "This Week"
+msgstr "اس ہفتے"
+
+#: views/views-ats-moknah-admin-analytics.php:117
+#: views/views-ats-moknah-admin-heatmap.php:88
+msgid "Last Week"
+msgstr "پچھلا ہفتہ"
+
+#: views/views-ats-moknah-admin-analytics.php:119
+msgid "Month"
+msgstr "مہینہ"
+
+#: views/views-ats-moknah-admin-analytics.php:120
+#: views/views-ats-moknah-admin-heatmap.php:89
+msgid "This Month"
+msgstr "اس مہینے"
+
+#: views/views-ats-moknah-admin-analytics.php:121
+#: views/views-ats-moknah-admin-heatmap.php:90
+msgid "Last Month"
+msgstr "پچھلا مہینہ"
+
+#: views/views-ats-moknah-admin-analytics.php:123
+msgid "Year"
+msgstr "سال"
+
+#: views/views-ats-moknah-admin-analytics.php:124
+msgid "This Year"
+msgstr "اس سال"
+
+#: views/views-ats-moknah-admin-analytics.php:125
+msgid "Last Year"
+msgstr "پچھلا سال"
+
+#: views/views-ats-moknah-admin-analytics.php:127
+#: views/views-ats-moknah-admin-analytics.php:148
+#: views/views-ats-moknah-admin-heatmap.php:91
+msgid "Custom Range"
+msgstr "حسب ضرورت حد"
+
+#: views/views-ats-moknah-admin-analytics.php:133
+msgid "Search"
+msgstr "تلاش کریں"
+
+#: views/views-ats-moknah-admin-analytics.php:136
+msgid "Search analytics"
+msgstr "تجزیات تلاش کریں"
+
+#: views/views-ats-moknah-admin-analytics.php:140
+msgid "Search current view…"
+msgstr "موجودہ منظر میں تلاش کریں…"
+
+#: views/views-ats-moknah-admin-analytics.php:149
+msgid "Choose a start and end date to drill down"
+msgstr "تفصیل میں جانے کے لیے آغاز اور اختتام کی تاریخ منتخب کریں"
+
+#: views/views-ats-moknah-admin-analytics.php:155
+msgid "Select date range"
+msgstr "تاریخ کی حد منتخب کریں"
+
+#: views/views-ats-moknah-admin-analytics.php:156
+msgid "Select Date Range"
+msgstr "تاریخ کی حد منتخب کریں"
+
+#: views/views-ats-moknah-admin-analytics.php:159
+msgid "Open date range calendar"
+msgstr "تاریخ کی حد کا کیلنڈر کھولیں"
+
+#: views/views-ats-moknah-admin-analytics.php:189
+msgid "Completions"
+msgstr "تکمیلات"
+
+#: views/views-ats-moknah-admin-analytics.php:193
+msgid "Listen Time"
+msgstr "سننے کا وقت"
+
+#: views/views-ats-moknah-admin-analytics.php:230
+msgid "No analytics data found for this period."
+msgstr "اس مدت کے لیے کوئی تجزیاتی ڈیٹا نہیں ملا۔"
+
+#: views/views-ats-moknah-admin-analytics.php:237
+msgid "Totals"
+msgstr "مجموعی"
+
+#: views/views-ats-moknah-admin-analytics.php:270
+#, php-format
+msgid "%s items"
+msgstr "%s آئٹمز"
+
+#: views/views-ats-moknah-admin-analytics.php:276
+#, php-format
+msgid "%1$s of %2$s"
+msgstr "%2$s میں سے %1$s"
+
+#: views/views-ats-moknah-admin-heatmap.php:30
+msgid "Audio Listen Heatmap"
+msgstr "آڈیو سننے کا ہیٹ میپ"
+
+#: views/views-ats-moknah-admin-heatmap.php:31
+msgid "See exactly where listeners drop off across your audio articles."
+msgstr "بالکل دیکھیں کہ سامعین آپ کے آڈیو مضامین میں کہاں سننا چھوڑ دیتے ہیں۔"
+
+#: views/views-ats-moknah-admin-heatmap.php:58
+msgid "Search by title…"
+msgstr "عنوان کے ذریعے تلاش کریں…"
+
+#: views/views-ats-moknah-admin-heatmap.php:67
+msgid "Type at least 2 characters to search posts."
+msgstr "پوسٹس تلاش کرنے کے لیے کم از کم 2 حروف لکھیں۔"
+
+#: views/views-ats-moknah-admin-heatmap.php:81
+#: views/views-ats-moknah-admin-heatmap.php:200
+msgid "Date Range"
+msgstr "تاریخ کی حد"
+
+#: views/views-ats-moknah-admin-heatmap.php:98
+msgid "Custom Period"
+msgstr "حسب ضرورت مدت"
+
+#: views/views-ats-moknah-admin-heatmap.php:105
+msgid "From — To"
+msgstr "از — تا"
+
+#: views/views-ats-moknah-admin-heatmap.php:122
+msgid "Load Heatmap"
+msgstr "ہیٹ میپ لوڈ کریں"
+
+#: views/views-ats-moknah-admin-heatmap.php:139
+#, php-format
+msgid "Peak listeners: %1$d · Duration: %2$d:%3$02d"
+msgstr "زیادہ سے زیادہ سامعین: %1$d · دورانیہ: %2$d:%3$02d"
+
+#: views/views-ats-moknah-admin-heatmap.php:146
+#, php-format
+msgid " · Aggregated into %d-second segments"
+msgstr " · %d سیکنڈ کے حصوں میں یکجا"
+
+#: views/views-ats-moknah-admin-heatmap.php:153
+msgid "Chart legend"
+msgstr "چارٹ کی وضاحت"
+
+#: views/views-ats-moknah-admin-heatmap.php:156
+msgid "High retention"
+msgstr "زیادہ برقراری"
+
+#: views/views-ats-moknah-admin-heatmap.php:160
+msgid "Medium"
+msgstr "درمیانی"
+
+#: views/views-ats-moknah-admin-heatmap.php:164
+msgid "Low retention"
+msgstr "کم برقراری"
+
+#: views/views-ats-moknah-admin-heatmap.php:168
+msgid "Retention curve"
+msgstr "برقراری کا خم"
+
+#: views/views-ats-moknah-admin-heatmap.php:176
+msgid "Listen heatmap chart"
+msgstr "سننے کا ہیٹ میپ چارٹ"
+
+#: views/views-ats-moknah-admin-heatmap.php:186
+msgid "Peak Listeners"
+msgstr "زیادہ سے زیادہ سامعین"
+
+#: views/views-ats-moknah-admin-heatmap.php:190
+msgid "Data Points"
+msgstr "ڈیٹا پوائنٹس"
+
+#: views/views-ats-moknah-admin-heatmap.php:194
+msgid "Duration"
+msgstr "دورانیہ"
+
+#: views/views-ats-moknah-admin-heatmap.php:222
+msgid ""
+"No listen data found for this post in the selected period. Data is recorded "
+"as visitors listen to the audio."
+msgstr ""
+"منتخب مدت میں اس پوسٹ کے لیے سننے کا کوئی ڈیٹا نہیں ملا۔ ڈیٹا اس وقت ریکارڈ "
+"ہوتا ہے جب وزیٹرز آڈیو سنتے ہیں۔"
+
+#: views/views-ats-moknah-admin-heatmap.php:229
+msgid "Select an article to view its heatmap"
+msgstr "اس کا ہیٹ میپ دیکھنے کے لیے کوئی مضمون منتخب کریں"
+
+#: views/views-ats-moknah-admin-heatmap.php:230
+msgid ""
+"The heatmap shows where listeners stop listening, helping you identify "
+"engagement patterns and optimise your audio content."
+msgstr ""
+"ہیٹ میپ دکھاتا ہے کہ سامعین کہاں سننا بند کرتے ہیں، جس سے آپ کو مشغولیت کے "
+"رجحانات پہچاننے اور اپنے آڈیو مواد کو بہتر بنانے میں مدد ملتی ہے۔"
+
+#: assets/js/admin.js:188
+msgid "Session expired"
+msgstr "سیشن ختم ہو گیا"
+
+#: assets/js/admin.js:188
+msgid "Refresh the page and try again."
+msgstr "صفحہ ریفریش کریں اور دوبارہ کوشش کریں۔"
+
+#: assets/js/admin.js:190
+msgid "Check your internet connection and try again."
+msgstr "اپنا انٹرنیٹ کنکشن چیک کریں اور دوبارہ کوشش کریں۔"
+
+#: assets/js/admin.js:191
+msgid "Server error"
+msgstr "سرور کی خرابی"
+
+#: assets/js/admin.js:191
+msgid "Your site returned an error. Try again in a moment."
+msgstr "آپ کی سائٹ نے خرابی واپس کی۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔"
+
+#: assets/js/admin.js:192
+msgid "Already generating"
+msgstr "پہلے سے بن رہی ہے"
+
+#: assets/js/admin.js:192
+msgid "A generation is already running for this post. Wait for it to finish."
+msgstr "اس پوسٹ کے لیے آڈیو پہلے ہی بن رہی ہے۔ اس کے مکمل ہونے کا انتظار کریں۔"
+
+#: assets/js/admin.js:360
+msgid "Confirm Audio Generation"
+msgstr "آڈیو بنانے کی تصدیق کریں"

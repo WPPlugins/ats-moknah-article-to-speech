@@ -1,25 +1,27 @@
-#
+# Copyright (C) 2026 Moknah.io
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ATS Moknah 1.4.0\n"
-"Report-Msgid-Bugs-To: sales@moknah.io\n"
-"POT-Creation-Date: 2026-09-28T17:02:00+00:00\n"
-"PO-Revision-Date: 2026-09-28 17:02+0000\n"
+"Project-Id-Version: ATS Moknah 1.4.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ats-moknah-"
+"article-to-speech\n"
+"POT-Creation-Date: 2026-10-04T17:19:10+00:00\n"
+"PO-Revision-Date: 2026-10-04 16:10+0000\n"
 "Last-Translator: <EMAIL@ADDRESS>\n"
 "Language-Team: Arabic\n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
 "X-Domain: ats-moknah-article-to-speech\n"
 "X-Generator: Loco https://localise.biz/\n"
 
 #. Plugin Name of the plugin
-#: ats-moknah.php ats-moknah.php:66 includes/class-ats-moknah-admin.php:46
-#: includes/class-ats-moknah-admin.php:47
-msgid "ATS Moknah"
-msgstr "ATS Moknah"
+#: ats-moknah.php
+msgid "ATS Moknah – Text to Speech, AI Voice & Audio Player"
+msgstr "ATS Moknah – تحويل النص إلى كلام وصوت بالذكاء الاصطناعي ومشغل صوتي"
 
 #. Plugin URI of the plugin
 #: ats-moknah.php
@@ -28,9 +30,12 @@ msgstr "https://github.com/Moknahio/Moknah-ATS"
 
 #. Description of the plugin
 #: ats-moknah.php
-msgid "Convert WordPress articles to speech using Moknah TTS API."
+msgid ""
+"Turn posts into natural AI voice audio. Text to speech in Arabic, English "
+"and more, with an audio player, word highlighting and listener analytics."
 msgstr ""
-"حوّل مقالات ووردبريس إلى كلام مسموع باستخدام واجهة Moknah TTS البرمجية."
+"حوّل مقالاتك إلى صوت طبيعي بالذكاء الاصطناعي. تحويل النص إلى كلام بالعربية "
+"والإنجليزية وغيرهما، مع مشغل صوتي وتظليل الكلمات وتحليلات المستمعين."
 
 #. Author of the plugin
 #: ats-moknah.php includes/class-ats-moknah-frontend.php:522
@@ -43,22 +48,22 @@ msgstr "مكنة"
 msgid "https://moknah.io/"
 msgstr "https://moknah.io/"
 
-#: ats-moknah.php:59
+#: ats-moknah.php:60
 msgid ""
 "ATS Moknah sends post content to the Moknah TTS API to generate audio files."
 msgstr ""
-"يرسل ATS Moknah محتوى المقال إلى واجهة برمجة تطبيقات Moknah TTS لإنشاء ملفات"
-" صوتية."
+"يرسل ATS Moknah محتوى المقال إلى واجهة برمجة تطبيقات Moknah TTS لإنشاء ملفات "
+"صوتية."
 
-#: ats-moknah.php:60
+#: ats-moknah.php:61
 msgid ""
 "The analytics module stores playback events and aggregated totals in your "
 "WordPress database."
 msgstr ""
-"تقوم وحدة التحليلات بتخزين أحداث التشغيل والمجاميع الإجمالية في قاعدة بيانات"
-" ووردبريس الخاصة بك."
+"تقوم وحدة التحليلات بتخزين أحداث التشغيل والمجاميع الإجمالية في قاعدة بيانات "
+"ووردبريس الخاصة بك."
 
-#: ats-moknah.php:61
+#: ats-moknah.php:62
 msgid ""
 "For abuse prevention and deduplication, ATS Moknah stores a salted visitor "
 "hash, a salted IP hash, an anonymized IP value, and a truncated user-agent "
@@ -70,7 +75,7 @@ msgstr ""
 "(User-Agent) مختصرة. قد يتم تعيين ملف تعريف ارتباط (Cookie) مجهول من الطرف "
 "الأول (ats_vid) لمنع تكرار الزوار."
 
-#: ats-moknah.php:62
+#: ats-moknah.php:63
 msgid ""
 "Analytics data retention is controlled by your site policy; a common "
 "retention window is 30 to 90 days for raw event data."
@@ -78,15 +83,42 @@ msgstr ""
 "تخضع مدة الاحتفاظ ببيانات التحليلات لسياسة موقعك؛ المدة الشائعة للاحتفاظ "
 "بالبيانات الأولية للأحداث تتراوح بين 30 إلى 90 يومًا."
 
-#: ats-moknah.php:63
+#: ats-moknah.php:64
 msgid ""
 "When GeoIP headers are unavailable, ATS Moknah may send the visitor IP to "
 "ipapi.co (third-party geolocation service) to resolve a 2-letter country "
 "code and cache it locally."
 msgstr ""
-"عندما تكون ترويسات GeoIP غير متاحة، قد يقوم ATS Moknah بإرسال عنوان IP الخاص"
-" بالزائر إلى ipapi.co (خدمة تحديد الموقع الجغرافي لطرف ثالث) لتحديد رمز "
-"البلد المكون من حرفين وتخزينه محليًا."
+"عندما تكون ترويسات GeoIP غير متاحة، قد يقوم ATS Moknah بإرسال عنوان IP الخاص "
+"بالزائر إلى ipapi.co (خدمة تحديد الموقع الجغرافي لطرف ثالث) لتحديد رمز البلد "
+"المكون من حرفين وتخزينه محليًا."
+
+#: ats-moknah.php:65
+msgid ""
+"If an administrator chooses to send feedback from the plugin, the message, "
+"star rating, site URL, plugin/WordPress/PHP versions and (only if allowed) "
+"the administrator's email are emailed to Moknah."
+msgstr ""
+"إذا اختار أحد المسؤولين إرسال ملاحظات من الإضافة، تُرسل الرسالة والتقييم "
+"بالنجوم ورابط الموقع وإصدارات الإضافة وووردبريس وPHP و(فقط عند السماح) "
+"البريد الإلكتروني للمسؤول إلى مُكنة عبر البريد الإلكتروني."
+
+#: ats-moknah.php:66
+msgid ""
+"If listener feedback is enabled, visitors can rate the audio in the player. "
+"Their vote, chosen reasons, optional comment, the voice and device type are "
+"stored in this site's database with a salted visitor hash (no IP address). "
+"Nothing is sent to Moknah."
+msgstr ""
+"عند تفعيل آراء المستمعين، يمكن للزوار تقييم الصوت في المشغل. يُخزَّن تصويتهم "
+"والأسباب التي اختاروها والتعليق الاختياري والصوت المستخدم ونوع الجهاز في "
+"قاعدة بيانات هذا الموقع مع بصمة زائر مُشفّرة بملح (دون عنوان IP). لا يُرسَل أي "
+"شيء إلى مُكنة."
+
+#: ats-moknah.php:69 includes/class-ats-moknah-admin.php:46
+#: includes/class-ats-moknah-admin.php:47
+msgid "ATS Moknah"
+msgstr "ATS Moknah"
 
 #: includes/analytics/class-ats-moknah-analytics-admin.php:21
 #: includes/analytics/class-ats-moknah-analytics-admin.php:22
@@ -114,7 +146,7 @@ msgid "Load more results"
 msgstr "تحميل المزيد من النتائج"
 
 #: includes/analytics/class-ats-moknah-analytics-admin.php:86
-#: includes/class-ats-moknah-admin.php:2882
+#: includes/class-ats-moknah-admin.php:2885
 #: views/views-ats-moknah-admin-analytics.php:98
 msgid "Voice"
 msgstr "الصوت"
@@ -125,6 +157,7 @@ msgid "Country"
 msgstr "البلد"
 
 #: includes/analytics/class-ats-moknah-analytics-admin.php:92
+#: includes/class-ats-moknah-feedback.php:851
 #: views/views-ats-moknah-admin-analytics.php:100
 msgid "Device"
 msgstr "الجهاز"
@@ -146,16 +179,16 @@ msgid ""
 "Country and device views use website-wide unique visitors: each visitor is "
 "counted once in totals for the selected filters."
 msgstr ""
-"تَستخدم إحصاءات البلد والجهاز الزوار الفريدين على مستوى الموقع: يتم احتساب "
-"كل زائر مرة واحدة في المجاميع للفلاتر المحددة."
+"تَستخدم إحصاءات البلد والجهاز الزوار الفريدين على مستوى الموقع: يتم احتساب كل "
+"زائر مرة واحدة في المجاميع للفلاتر المحددة."
 
 #: includes/analytics/class-ats-moknah-analytics-admin.php:106
 msgid ""
 "Post view counts unique visitors per post: one visitor is counted once per "
 "post they visited."
 msgstr ""
-"تَحسب إحصاءات المقالات الزوار الفريدين لكل مقال: يتم احتساب الزائر مرة واحدة"
-" لكل مقال قام بزيارته."
+"تَحسب إحصاءات المقالات الزوار الفريدين لكل مقال: يتم احتساب الزائر مرة واحدة "
+"لكل مقال قام بزيارته."
 
 #: includes/analytics/class-ats-moknah-analytics-admin.php:129
 #: includes/analytics/class-ats-moknah-analytics-admin.php:132
@@ -229,8 +262,7 @@ msgid "Audio generation is currently in progress or queued. Please wait."
 msgstr "جاري إنشاء الصوت حاليًا أو أنه في قائمة الانتظار. يرجى الانتظار."
 
 #: includes/class-ats-moknah-admin.php:351
-msgid ""
-"Unable to load available voices. Please check your API key in settings."
+msgid "Unable to load available voices. Please check your API key in settings."
 msgstr "تعذر تحميل الأصوات المتاحة. يرجى التحقق من مفتاح API في الإعدادات."
 
 #: includes/class-ats-moknah-admin.php:355
@@ -736,11 +768,11 @@ msgstr "للجوال فقط"
 
 #: includes/class-ats-moknah-admin.php:1332
 msgid ""
-"Tip: start rules with #mk-mp-d1 so they only affect the player. Use "
-"!important if a built-in style wins."
+"Tip: start rules with #mk-mp-d1 so they only affect the player. Use !"
+"important if a built-in style wins."
 msgstr ""
-"تلميح: ابدأ القواعد بـ #mk-mp-d1 حتى تؤثر على المشغل فقط. استخدم ‎!important"
-" إذا تغلّب عليها نمط مدمج."
+"تلميح: ابدأ القواعد بـ #mk-mp-d1 حتى تؤثر على المشغل فقط. استخدم ‎!important "
+"إذا تغلّب عليها نمط مدمج."
 
 #: includes/class-ats-moknah-admin.php:1338
 msgid ""
@@ -784,10 +816,12 @@ msgid "Preview Device"
 msgstr "جهاز المعاينة"
 
 #: includes/class-ats-moknah-admin.php:1366
+#: includes/class-ats-moknah-feedback.php:853
 msgid "Desktop"
 msgstr "سطح المكتب"
 
 #: includes/class-ats-moknah-admin.php:1368
+#: includes/class-ats-moknah-feedback.php:854
 msgid "Mobile"
 msgstr "الجوال"
 
@@ -818,8 +852,7 @@ msgstr "يُستخدم ملف الأنماط المعدّل الخاص بك."
 
 #: includes/class-ats-moknah-admin.php:1432
 msgid "Discard your edited stylesheet and go back to the plugin default?"
-msgstr ""
-"هل تريد تجاهل ملف الأنماط المعدّل والعودة إلى الملف الافتراضي للإضافة؟"
+msgstr "هل تريد تجاهل ملف الأنماط المعدّل والعودة إلى الملف الافتراضي للإضافة؟"
 
 #: includes/class-ats-moknah-admin.php:1433
 msgid "Select preset"
@@ -905,8 +938,7 @@ msgstr "ملف النمط المسبق غير صالح."
 
 #: includes/class-ats-moknah-admin.php:1453
 msgid ""
-"The published preset cannot be overwritten. Publish a different preset "
-"first."
+"The published preset cannot be overwritten. Publish a different preset first."
 msgstr "لا يمكن استبدال النمط المسبق المنشور. انشر نمطًا مسبقًا آخر أولًا."
 
 #: includes/class-ats-moknah-admin.php:1454
@@ -970,7 +1002,8 @@ msgstr "لم تقبل مُكنة مفتاح API الخاص بك. تحقق منه
 #: includes/class-ats-moknah-admin.php:2686
 #: includes/class-ats-moknah-admin.php:2706
 #: includes/class-ats-moknah-admin.php:2800
-#: includes/class-ats-moknah-admin.php:2808
+#: includes/class-ats-moknah-admin.php:2811
+#: includes/class-ats-moknah-feedback.php:665
 msgid "Open settings"
 msgstr "فتح الإعدادات"
 
@@ -983,8 +1016,7 @@ msgid ""
 "Moknah did not finish within 5 minutes. This is usually temporary — try "
 "again."
 msgstr ""
-"لم تُنهِ مُكنة المعالجة خلال 5 دقائق. غالبًا ما يكون هذا مؤقتًا — حاول مرة "
-"أخرى."
+"لم تُنهِ مُكنة المعالجة خلال 5 دقائق. غالبًا ما يكون هذا مؤقتًا — حاول مرة أخرى."
 
 #: includes/class-ats-moknah-admin.php:2692 assets/js/admin.js:190
 msgid "Could not reach Moknah"
@@ -1016,8 +1048,8 @@ msgid ""
 "This post is longer than the API allows in one request. Shorten it or "
 "contact Moknah."
 msgstr ""
-"هذا المقال أطول مما تسمح به الواجهة البرمجية في طلب واحد. اختصره أو تواصل مع"
-" مُكنة."
+"هذا المقال أطول مما تسمح به الواجهة البرمجية في طلب واحد. اختصره أو تواصل مع "
+"مُكنة."
 
 #: includes/class-ats-moknah-admin.php:2704
 msgid "Callback failed"
@@ -1093,267 +1125,318 @@ msgstr "مفتاح API مطلوب"
 msgid "Add your Moknah API key to start generating audio."
 msgstr "أضف مفتاح API الخاص بمُكنة لبدء إنشاء الصوت."
 
-#: includes/class-ats-moknah-admin.php:2805
-#: includes/class-ats-moknah-admin.php:2897
+#: includes/class-ats-moknah-admin.php:2802
+#: includes/class-ats-moknah-notices.php:242
+msgid "Get an API key"
+msgstr "احصل على مفتاح API"
+
+#: includes/class-ats-moknah-admin.php:2804
+msgid ""
+"Register with an email on your website's domain — company access requires a "
+"matching email domain."
+msgstr ""
+"سجّل ببريد إلكتروني على نطاق موقعك — يتطلب وصول الشركة تطابق نطاق البريد مع "
+"الموقع."
+
+#: includes/class-ats-moknah-admin.php:2808
+#: includes/class-ats-moknah-admin.php:2900
 msgid "No voices available"
 msgstr "لا توجد أصوات متاحة"
 
-#: includes/class-ats-moknah-admin.php:2807
+#: includes/class-ats-moknah-admin.php:2810
 msgid "Voices could not be loaded. Check your API key."
 msgstr "تعذّر تحميل الأصوات. تحقق من مفتاح API."
 
-#: includes/class-ats-moknah-admin.php:2815
+#: includes/class-ats-moknah-admin.php:2818
 msgid "No details were returned."
 msgstr "لم تُرجَع أي تفاصيل."
 
-#: includes/class-ats-moknah-admin.php:2830
+#: includes/class-ats-moknah-admin.php:2833
 msgid "Your previous audio is still live on the post."
 msgstr "لا يزال الصوت السابق منشورًا على المقال."
 
-#: includes/class-ats-moknah-admin.php:2835 assets/js/admin.js:213
+#: includes/class-ats-moknah-admin.php:2838 assets/js/admin.js:213
 msgid "Technical details"
 msgstr "التفاصيل التقنية"
 
 #. translators: %s: human time difference, e.g. "5 mins"
-#: includes/class-ats-moknah-admin.php:2841
+#: includes/class-ats-moknah-admin.php:2844
+#: includes/class-ats-moknah-feedback.php:888
 #, php-format
 msgid "%s ago"
 msgstr "منذ %s"
 
-#: includes/class-ats-moknah-admin.php:2863
+#: includes/class-ats-moknah-admin.php:2866
 msgid "Enable Text-to-Speech"
 msgstr "تفعيل تحويل النص إلى كلام"
 
-#: includes/class-ats-moknah-admin.php:2864
+#: includes/class-ats-moknah-admin.php:2867
 msgid "Generate audio and show the player on this post."
 msgstr "إنشاء الصوت وإظهار المشغل في هذا المقال."
 
-#: includes/class-ats-moknah-admin.php:2872
+#: includes/class-ats-moknah-admin.php:2875
 msgid "AI preprocessing"
 msgstr "المعالجة المسبقة بالذكاء الاصطناعي"
 
-#: includes/class-ats-moknah-admin.php:2873
+#: includes/class-ats-moknah-admin.php:2876
 msgid "Clean and add tashkeel before speech (Arabic)."
 msgstr "تنظيف النص وإضافة التشكيل قبل التحويل إلى كلام (للعربية)."
 
-#: includes/class-ats-moknah-admin.php:2887
-#: includes/class-ats-moknah-admin.php:3121
+#: includes/class-ats-moknah-admin.php:2890
+#: includes/class-ats-moknah-admin.php:3137
 msgid "Select a voice"
 msgstr "اختر صوتًا"
 
-#: includes/class-ats-moknah-admin.php:2903
+#: includes/class-ats-moknah-admin.php:2906
 msgid "Preview"
 msgstr "معاينة"
 
-#: includes/class-ats-moknah-admin.php:2913
+#: includes/class-ats-moknah-admin.php:2916
 msgid "Generated audio"
 msgstr "الصوت المُنشأ"
 
-#: includes/class-ats-moknah-admin.php:2916
+#: includes/class-ats-moknah-admin.php:2919
 msgid "AI preprocessed"
 msgstr "تمت المعالجة بالذكاء الاصطناعي"
 
-#: includes/class-ats-moknah-admin.php:2917
+#: includes/class-ats-moknah-admin.php:2920
 msgid "No preprocessing"
 msgstr "بدون معالجة مسبقة"
 
 #: includes/class-ats-moknah-admin.php:2926
-#: includes/class-ats-moknah-admin.php:3168
+msgid "Listeners"
+msgstr "المستمعون"
+
+#: includes/class-ats-moknah-admin.php:2939
+#: includes/class-ats-moknah-admin.php:3184
 msgid "Player position"
 msgstr "موضع المشغل"
 
-#: includes/class-ats-moknah-admin.php:2927
+#: includes/class-ats-moknah-admin.php:2940
 msgid "Change"
 msgstr "تغيير"
 
-#: includes/class-ats-moknah-admin.php:2941
+#: includes/class-ats-moknah-admin.php:2954
 msgid "Regenerate after editing the post so the audio matches."
 msgstr "أعد الإنشاء بعد تعديل المقال ليتطابق الصوت مع النص."
 
-#: includes/class-ats-moknah-admin.php:2942
+#: includes/class-ats-moknah-admin.php:2955
 msgid "Save your latest edits first — the saved content is converted."
 msgstr "احفظ آخر تعديلاتك أولًا — يُحوَّل المحتوى المحفوظ فقط."
 
-#: includes/class-ats-moknah-admin.php:2991
+#: includes/class-ats-moknah-admin.php:3004
 msgid "Settings saved successfully."
 msgstr "تم حفظ الإعدادات بنجاح."
 
-#: includes/class-ats-moknah-admin.php:3001
+#: includes/class-ats-moknah-admin.php:3014
 msgid "Moknah Logo"
 msgstr "شعار Moknah"
 
-#: includes/class-ats-moknah-admin.php:3003
+#: includes/class-ats-moknah-admin.php:3016
 msgid "ATS Moknah Settings"
 msgstr "إعدادات ATS Moknah"
 
-#: includes/class-ats-moknah-admin.php:3005
+#: includes/class-ats-moknah-admin.php:3018
 msgid "Configure your Article to Speech settings and default preferences."
 msgstr "قم بضبط إعدادات تحويل المقال إلى صوت وتفضيلاتك الافتراضية."
 
-#: includes/class-ats-moknah-admin.php:3011
+#: includes/class-ats-moknah-admin.php:3024
 msgid "Warning:"
 msgstr "تحذير:"
 
-#: includes/class-ats-moknah-admin.php:3012
+#: includes/class-ats-moknah-admin.php:3025
 msgid ""
-"Unable to load voices from Moknah API. Please verify your API key is correct"
-" and has the necessary permissions."
+"Unable to load voices from Moknah API. Please verify your API key is correct "
+"and has the necessary permissions."
 msgstr ""
 "تعذر تحميل الأصوات من واجهة Moknah API. يرجى التأكد من صحة مفتاح API وأنه "
 "يمتلك الصلاحيات اللازمة."
 
-#: includes/class-ats-moknah-admin.php:3025
+#: includes/class-ats-moknah-admin.php:3038
 msgid "API Configuration"
 msgstr "إعدادات واجهة برمجة التطبيقات (API)"
 
-#: includes/class-ats-moknah-admin.php:3030
+#: includes/class-ats-moknah-admin.php:3043
 msgid "Moknah API Key"
 msgstr "مفتاح Moknah API"
 
-#: includes/class-ats-moknah-admin.php:3031
+#: includes/class-ats-moknah-admin.php:3044
 msgid "Enter your Moknah API key to enable text-to-speech conversion."
 msgstr "أدخل مفتاح Moknah API لتفعيل تحويل النص إلى كلام."
 
-#: includes/class-ats-moknah-admin.php:3039
+#: includes/class-ats-moknah-admin.php:3052
 msgid "Enter a new API key to replace current key"
 msgstr "أدخل مفتاح API جديد لاستبدال المفتاح الحالي"
 
 #. translators: %s: masked API key suffix
-#: includes/class-ats-moknah-admin.php:3045
+#: includes/class-ats-moknah-admin.php:3058
 #, php-format
 msgid "Current key: %s"
 msgstr "المفتاح الحالي: %s"
 
-#: includes/class-ats-moknah-admin.php:3055
+#: includes/class-ats-moknah-admin.php:3071
 msgid "Article Selector"
 msgstr "مُحدد المقال"
 
-#: includes/class-ats-moknah-admin.php:3056
+#: includes/class-ats-moknah-admin.php:3072
 msgid ""
 "Enter the innermost CSS selector that directly contains the post title and "
 "body."
 msgstr "أدخل مُحدد CSS الأعمق الذي يحتوي مباشرةً على عنوان المقال ومحتواه."
 
-#: includes/class-ats-moknah-admin.php:3068
+#: includes/class-ats-moknah-admin.php:3084
 msgid "Skipped Selectors"
 msgstr "المُحددات المستثناة"
 
-#: includes/class-ats-moknah-admin.php:3069
+#: includes/class-ats-moknah-admin.php:3085
 msgid ""
-"A list of CSS selectors inside \"Article Selector\" which you plan to ignore"
-" them from being highlighted"
+"A list of CSS selectors inside \"Article Selector\" which you plan to ignore "
+"them from being highlighted"
 msgstr ""
 "قائمة بمُحددات CSS داخل \"مُحدد المقال\" التي ترغب في استثنائها من التمييز."
 
-#: includes/class-ats-moknah-admin.php:3070
+#: includes/class-ats-moknah-admin.php:3086
 msgid "'.highlighter-skip' Selector is included by default"
 msgstr "المُحدد '.highlighter-skip' مُضمّن افتراضيًا."
 
-#: includes/class-ats-moknah-admin.php:3082
+#: includes/class-ats-moknah-admin.php:3098
 msgid "Callback url"
 msgstr "رابط الاستدعاء (Callback URL)"
 
-#: includes/class-ats-moknah-admin.php:3083
+#: includes/class-ats-moknah-admin.php:3099
 msgid "( optional )"
 msgstr "( اختياري )"
 
-#: includes/class-ats-moknah-admin.php:3084
+#: includes/class-ats-moknah-admin.php:3100
 msgid "Enter the callback URL to receive audio file notifications."
 msgstr "أدخل رابط الاستدعاء (Callback URL) لتلقي إشعارات ملفات الصوت."
 
 #. translators: %s: Default callback URL
-#: includes/class-ats-moknah-admin.php:3090
+#: includes/class-ats-moknah-admin.php:3106
 #, php-format
 msgid "Default: %s"
 msgstr "الافتراضي: %s"
 
-#: includes/class-ats-moknah-admin.php:3108
+#: includes/class-ats-moknah-admin.php:3124
 msgid "Voice Settings"
 msgstr "إعدادات الصوت"
 
-#: includes/class-ats-moknah-admin.php:3113
+#: includes/class-ats-moknah-admin.php:3129
 msgid "Default Voice"
 msgstr "الصوت الافتراضي"
 
-#: includes/class-ats-moknah-admin.php:3114
+#: includes/class-ats-moknah-admin.php:3130
 msgid "Select the default voice for new articles."
 msgstr "حدد الصوت الافتراضي للمقالات الجديدة."
 
-#: includes/class-ats-moknah-admin.php:3143
+#: includes/class-ats-moknah-admin.php:3159
 msgid "Please save your API key first to load available voices."
 msgstr "يرجى حفظ مفتاح API أولاً لتحميل الأصوات المتاحة."
 
-#: includes/class-ats-moknah-admin.php:3153
+#: includes/class-ats-moknah-admin.php:3169
 msgid "Display Settings"
 msgstr "إعدادات العرض"
 
-#: includes/class-ats-moknah-admin.php:3158
+#: includes/class-ats-moknah-admin.php:3174
 msgid "Post Types & Player Position"
 msgstr "أنواع المحتوى وموضع المشغل"
 
-#: includes/class-ats-moknah-admin.php:3159
+#: includes/class-ats-moknah-admin.php:3175
 msgid "Enable ATS per content type and choose where its player appears."
 msgstr "فعّل ATS لكل نوع محتوى واختر مكان ظهور المشغل فيه."
 
-#: includes/class-ats-moknah-admin.php:3166
+#: includes/class-ats-moknah-admin.php:3182
 msgid "Post type"
 msgstr "نوع المحتوى"
 
-#: includes/class-ats-moknah-admin.php:3167
+#: includes/class-ats-moknah-admin.php:3183
 msgid "Enabled"
 msgstr "مفعّل"
 
-#: includes/class-ats-moknah-admin.php:3218
+#: includes/class-ats-moknah-admin.php:3234
 msgid "e.g. .entry-meta  or  #post-title  or  .wp-block-post-featured-image"
 msgstr "مثال: ‎.entry-meta أو ‎#post-title أو ‎.wp-block-post-featured-image"
 
-#: includes/class-ats-moknah-admin.php:3220
+#: includes/class-ats-moknah-admin.php:3236
 msgid ""
 "CSS selector of the element (class, ID…). The first match on the page is "
 "used; if nothing matches, the player shows at the top of the content."
 msgstr ""
-"مُحدِّد CSS للعنصر (class أو ID…). يُستخدم أول تطابق في الصفحة؛ وإذا لم يوجد"
-" تطابق، يظهر المشغل أعلى المحتوى."
+"مُحدِّد CSS للعنصر (class أو ID…). يُستخدم أول تطابق في الصفحة؛ وإذا لم يوجد "
+"تطابق، يظهر المشغل أعلى المحتوى."
 
-#: includes/class-ats-moknah-admin.php:3235
+#: includes/class-ats-moknah-admin.php:3249
+#: includes/class-ats-moknah-feedback.php:446
+#: includes/class-ats-moknah-feedback.php:447
+#: includes/class-ats-moknah-feedback.php:659
+msgid "Listener Feedback"
+msgstr "آراء المستمعين"
+
+#: includes/class-ats-moknah-admin.php:3250
+msgid ""
+"Ask listeners \"How was this audio?\" in the player after they listen to "
+"half of an article. Results appear under ATS Moknah → Listener Feedback."
+msgstr ""
+"اسأل المستمعين \"كيف كان هذا الصوت؟\" في المشغل بعد استماعهم إلى نصف المقال. "
+"تظهر النتائج ضمن ATS Moknah → آراء المستمعين."
+
+#: includes/class-ats-moknah-admin.php:3257
+msgid "Show the feedback question in the player"
+msgstr "إظهار سؤال التقييم في المشغل"
+
+#: includes/class-ats-moknah-admin.php:3260
+msgid "Keep plain \"Good\" votes for"
+msgstr "الاحتفاظ بتقييمات «جيد» العادية لمدة"
+
+#: includes/class-ats-moknah-admin.php:3266
+msgid ""
+"Totals and charts are kept forever. \"Not good\" votes, reasons and comments "
+"are never removed automatically."
+msgstr ""
+"تُحفظ الإجماليات والرسوم البيانية للأبد. لا تُحذف تقييمات «ليس جيدًا» والأسباب "
+"والتعليقات تلقائيًا أبدًا."
+
+#: includes/class-ats-moknah-admin.php:3268
+msgid "View listener feedback"
+msgstr "عرض آراء المستمعين"
+
+#: includes/class-ats-moknah-admin.php:3276
 msgid "Save Settings"
 msgstr "حفظ الإعدادات"
 
-#: includes/class-ats-moknah-admin.php:3381
+#: includes/class-ats-moknah-admin.php:3422
 msgid "API authentication failed. Please check your API key in settings."
 msgstr ""
 "فشلت مصادقة واجهة برمجة التطبيقات (API). يرجى التحقق من مفتاح API الخاص بك "
 "في الإعدادات."
 
-#: includes/class-ats-moknah-admin.php:3385
+#: includes/class-ats-moknah-admin.php:3426
 msgid "Invalid request data. Please check your input and try again."
 msgstr "بيانات الطلب غير صالحة. يرجى التحقق من مدخلاتك والمحاولة مرة أخرى."
 
-#: includes/class-ats-moknah-admin.php:3389
+#: includes/class-ats-moknah-admin.php:3430
 msgid ""
 "The selected voice ID is invalid. Please choose a valid voice and try again."
-msgstr ""
-"مُعرّف الصوت المحدد غير صالح. يرجى اختيار صوت صالح والمحاولة مرة أخرى."
+msgstr "مُعرّف الصوت المحدد غير صالح. يرجى اختيار صوت صالح والمحاولة مرة أخرى."
 
-#: includes/class-ats-moknah-admin.php:3393
+#: includes/class-ats-moknah-admin.php:3434
 msgid "Trial limit exceeded. Please contact api@moknah.io."
 msgstr "تم تجاوز حد الفترة التجريبية. يرجى التواصل مع api@moknah.io."
 
-#: includes/class-ats-moknah-admin.php:3397
+#: includes/class-ats-moknah-admin.php:3438
 msgid "Your account is suspended or inactive. Please contact api@moknah.io."
 msgstr "حسابك معلق أو غير نشط. يرجى التواصل مع api@moknah.io."
 
-#: includes/class-ats-moknah-admin.php:3401
-msgid ""
-"This article is already being processed. Please wait until it finishes."
+#: includes/class-ats-moknah-admin.php:3442
+msgid "This article is already being processed. Please wait until it finishes."
 msgstr "تتم معالجة هذا المقال بالفعل. يرجى الانتظار حتى تنتهي العملية."
 
-#: includes/class-ats-moknah-admin.php:3405
+#: includes/class-ats-moknah-admin.php:3446
 msgid ""
 "An error occurred while processing your request. Please try again later."
 msgstr "حدث خطأ أثناء معالجة طلبك. يرجى المحاولة مرة أخرى لاحقًا."
 
-#: includes/class-ats-moknah-admin.php:3409
+#: includes/class-ats-moknah-admin.php:3450
 msgid ""
 "Unable to connect to Moknah API. Please check your internet connection and "
 "try again."
@@ -1361,13 +1444,316 @@ msgstr ""
 "تعذر الاتصال بواجهة Moknah API. يرجى التحقق من اتصالك بالإنترنت والمحاولة "
 "مرة أخرى."
 
-#: includes/class-ats-moknah-admin.php:3413
+#: includes/class-ats-moknah-admin.php:3454
 msgid "Request timed out. Please try again later."
 msgstr "انتهت مهلة الطلب. يرجى المحاولة مرة أخرى لاحقًا."
 
-#: includes/class-ats-moknah-admin.php:3417
+#: includes/class-ats-moknah-admin.php:3458
 msgid "Too many requests. Please wait and try again."
 msgstr "عدد كبير جدًا من الطلبات. يرجى الانتظار ثم المحاولة مرة أخرى."
+
+#: includes/class-ats-moknah-feedback.php:42
+msgid "Pronunciation"
+msgstr "النطق"
+
+#: includes/class-ats-moknah-feedback.php:43
+msgid "Voice quality"
+msgstr "جودة الصوت"
+
+#: includes/class-ats-moknah-feedback.php:44
+msgid "Too fast or too slow"
+msgstr "سريع جدًا أو بطيء جدًا"
+
+#: includes/class-ats-moknah-feedback.php:45
+msgid "Wrong or missing text"
+msgstr "نص خاطئ أو ناقص"
+
+#: includes/class-ats-moknah-feedback.php:46
+msgid "Player problem"
+msgstr "مشكلة في المشغل"
+
+#: includes/class-ats-moknah-feedback.php:47
+msgid "Other"
+msgstr "أخرى"
+
+#: includes/class-ats-moknah-feedback.php:54
+#: includes/class-ats-moknah-feedback.php:655
+msgid "30 days"
+msgstr "30 يومًا"
+
+#: includes/class-ats-moknah-feedback.php:55
+#: includes/class-ats-moknah-feedback.php:655
+msgid "90 days"
+msgstr "90 يومًا"
+
+#: includes/class-ats-moknah-feedback.php:56
+msgid "180 days"
+msgstr "180 يومًا"
+
+#: includes/class-ats-moknah-feedback.php:57
+msgid "1 year"
+msgstr "سنة واحدة"
+
+#: includes/class-ats-moknah-feedback.php:58
+msgid "Forever"
+msgstr "للأبد"
+
+#: includes/class-ats-moknah-feedback.php:428
+msgid "How was this audio?"
+msgstr "كيف كان هذا الصوت؟"
+
+#: includes/class-ats-moknah-feedback.php:429
+#: includes/class-ats-moknah-feedback.php:711
+#: includes/class-ats-moknah-feedback.php:797
+msgid "Good"
+msgstr "جيد"
+
+#: includes/class-ats-moknah-feedback.php:430
+#: includes/class-ats-moknah-feedback.php:711
+#: includes/class-ats-moknah-feedback.php:798
+msgid "Not good"
+msgstr "غير جيد"
+
+#: includes/class-ats-moknah-feedback.php:431
+msgid "Close"
+msgstr "إغلاق"
+
+#: includes/class-ats-moknah-feedback.php:432
+msgid "What could be better?"
+msgstr "ما الذي يمكن تحسينه؟"
+
+#: includes/class-ats-moknah-feedback.php:433
+msgid "Optional: tell us more…"
+msgstr "اختياري: أخبرنا بالمزيد…"
+
+#: includes/class-ats-moknah-feedback.php:434
+msgid "Send"
+msgstr "إرسال"
+
+#: includes/class-ats-moknah-feedback.php:435
+msgid "Thanks for your feedback!"
+msgstr "شكرًا على ملاحظاتك!"
+
+#: includes/class-ats-moknah-feedback.php:629
+#: includes/class-ats-moknah-frontend.php:512
+#: includes/class-ats-moknah-player-design-admin.php:559
+msgid "Previous"
+msgstr "السابق"
+
+#. translators: %d: page number
+#: includes/class-ats-moknah-feedback.php:632
+#, php-format
+msgid "Page %d"
+msgstr "الصفحة %d"
+
+#: includes/class-ats-moknah-feedback.php:634
+#: includes/class-ats-moknah-frontend.php:513
+#: includes/class-ats-moknah-player-design-admin.php:560
+msgid "Next"
+msgstr "التالي"
+
+#: includes/class-ats-moknah-feedback.php:655
+msgid "7 days"
+msgstr "7 أيام"
+
+#: includes/class-ats-moknah-feedback.php:655
+msgid "All time"
+msgstr "كل الأوقات"
+
+#: includes/class-ats-moknah-feedback.php:660
+msgid ""
+"What your readers say about the audio, from the \"How was this audio?\" "
+"question in the player."
+msgstr "ما يقوله قرّاؤك عن الصوت، من سؤال \"كيف كان هذا الصوت؟\" في المشغل."
+
+#: includes/class-ats-moknah-feedback.php:664
+msgid ""
+"Listener feedback is turned off. Turn it on in Settings → Display Settings."
+msgstr "آراء المستمعين معطّلة. فعّلها من الإعدادات → إعدادات العرض."
+
+#: includes/class-ats-moknah-feedback.php:679
+msgid "From"
+msgstr "من"
+
+#: includes/class-ats-moknah-feedback.php:682
+msgid "To"
+msgstr "إلى"
+
+#: includes/class-ats-moknah-feedback.php:684
+msgid "Apply"
+msgstr "تطبيق"
+
+#: includes/class-ats-moknah-feedback.php:686
+#: views/views-ats-moknah-admin-analytics.php:38
+msgid "Export CSV"
+msgstr "تصدير كملف CSV"
+
+#: includes/class-ats-moknah-feedback.php:690
+#: includes/class-ats-moknah-feedback.php:796
+msgid "Responses"
+msgstr "الردود"
+
+#: includes/class-ats-moknah-feedback.php:692
+#: includes/class-ats-moknah-feedback.php:799
+msgid "Satisfaction"
+msgstr "نسبة الرضا"
+
+#: includes/class-ats-moknah-feedback.php:696
+#: includes/class-ats-moknah-feedback.php:800
+msgid "Comments"
+msgstr "التعليقات"
+
+#: includes/class-ats-moknah-feedback.php:702
+msgid "Responses by month"
+msgstr "الردود حسب الشهر"
+
+#: includes/class-ats-moknah-feedback.php:702
+msgid "Responses by day"
+msgstr "الردود حسب اليوم"
+
+#: includes/class-ats-moknah-feedback.php:704
+msgid "Responses over time"
+msgstr "الردود عبر الوقت"
+
+#: includes/class-ats-moknah-feedback.php:714
+msgid "Top reasons for \"Not good\""
+msgstr "أبرز أسباب \"غير جيد\""
+
+#: includes/class-ats-moknah-feedback.php:716
+msgid "No reasons selected yet."
+msgstr "لم يتم اختيار أي أسباب بعد."
+
+#: includes/class-ats-moknah-feedback.php:729
+msgid "Articles"
+msgstr "المقالات"
+
+#: includes/class-ats-moknah-feedback.php:730
+msgid "Comments & issues"
+msgstr "التعليقات والمشكلات"
+
+#: includes/class-ats-moknah-feedback.php:759
+msgid "Most \"Not good\""
+msgstr "الأكثر «ليس جيدًا»"
+
+#: includes/class-ats-moknah-feedback.php:760
+msgid "Most responses"
+msgstr "الأكثر ردودًا"
+
+#: includes/class-ats-moknah-feedback.php:761
+msgid "Lowest satisfaction"
+msgstr "الأقل رضا"
+
+#: includes/class-ats-moknah-feedback.php:762
+msgid "Highest satisfaction"
+msgstr "الأعلى رضا"
+
+#: includes/class-ats-moknah-feedback.php:763
+msgid "Most recent"
+msgstr "الأحدث"
+
+#: includes/class-ats-moknah-feedback.php:770
+msgid "Search article title or ID…"
+msgstr "ابحث بعنوان المقال أو رقمه…"
+
+#: includes/class-ats-moknah-feedback.php:771
+msgid "Sort by"
+msgstr "ترتيب حسب"
+
+#: includes/class-ats-moknah-feedback.php:778
+msgid "Min. responses"
+msgstr "الحد الأدنى للردود"
+
+#: includes/class-ats-moknah-feedback.php:781
+#: includes/class-ats-moknah-feedback.php:859
+msgid "Filter"
+msgstr "تصفية"
+
+#: includes/class-ats-moknah-feedback.php:783
+#: includes/class-ats-moknah-feedback.php:861
+msgid "Clear filters"
+msgstr "مسح عوامل التصفية"
+
+#: includes/class-ats-moknah-feedback.php:789
+msgid ""
+"No articles match these filters. Readers see the question after listening to "
+"half of an article."
+msgstr ""
+"لا توجد مقالات تطابق عوامل التصفية هذه. يرى القراء السؤال بعد الاستماع إلى "
+"نصف المقال."
+
+#: includes/class-ats-moknah-feedback.php:795
+#: views/views-ats-moknah-admin-heatmap.php:51
+msgid "Article"
+msgstr "المقال"
+
+#: includes/class-ats-moknah-feedback.php:810
+msgid "Edit post"
+msgstr "تحرير المقال"
+
+#: includes/class-ats-moknah-feedback.php:817
+msgid "View feedback"
+msgstr "عرض الملاحظات"
+
+#: includes/class-ats-moknah-feedback.php:840
+msgid "Remove article filter"
+msgstr "إزالة تصفية المقال"
+
+#: includes/class-ats-moknah-feedback.php:843
+msgid "Article title or ID…"
+msgstr "عنوان المقال أو رقمه…"
+
+#: includes/class-ats-moknah-feedback.php:845
+msgid "Reason"
+msgstr "السبب"
+
+#: includes/class-ats-moknah-feedback.php:846
+msgid "All reasons"
+msgstr "كل الأسباب"
+
+#: includes/class-ats-moknah-feedback.php:852
+msgid "All devices"
+msgstr "كل الأجهزة"
+
+#: includes/class-ats-moknah-feedback.php:855
+msgid "Tablet"
+msgstr "جهاز لوحي"
+
+#: includes/class-ats-moknah-feedback.php:857
+msgid "With comment"
+msgstr "مع تعليق"
+
+#: includes/class-ats-moknah-feedback.php:858
+msgid "Search in comments…"
+msgstr "ابحث في التعليقات…"
+
+#: includes/class-ats-moknah-feedback.php:867
+msgid "No feedback matches these filters."
+msgstr "لا توجد ملاحظات تطابق عوامل التصفية هذه."
+
+#: includes/class-ats-moknah-feedback.php:867
+msgid "Nothing to review — readers only left positive votes."
+msgstr "لا شيء للمراجعة — ترك القرّاء تقييمات إيجابية فقط."
+
+#: includes/class-ats-moknah-feedback.php:875
+msgid "Select all"
+msgstr "تحديد الكل"
+
+#: includes/class-ats-moknah-feedback.php:876
+msgid "Delete selected"
+msgstr "حذف المحدد"
+
+#: includes/class-ats-moknah-feedback.php:881
+msgid "Select"
+msgstr "تحديد"
+
+#: includes/class-ats-moknah-feedback.php:914
+msgid "Delete the selected feedback? This cannot be undone."
+msgstr "حذف الملاحظات المحددة؟ لا يمكن التراجع عن ذلك."
+
+#: includes/class-ats-moknah-feedback.php:1001
+#: includes/class-ats-moknah-feedback.php:1032
+msgid "Not allowed."
+msgstr "غير مسموح."
 
 #: includes/class-ats-moknah-frontend.php:505
 #: includes/class-ats-moknah-player-design-admin.php:552
@@ -1398,16 +1784,6 @@ msgstr "الانتقال إلى المقال السابق"
 #: includes/class-ats-moknah-player-design-admin.php:558
 msgid "Go to next post"
 msgstr "الانتقال إلى المقال التالي"
-
-#: includes/class-ats-moknah-frontend.php:512
-#: includes/class-ats-moknah-player-design-admin.php:559
-msgid "Previous"
-msgstr "السابق"
-
-#: includes/class-ats-moknah-frontend.php:513
-#: includes/class-ats-moknah-player-design-admin.php:560
-msgid "Next"
-msgstr "التالي"
 
 #: includes/class-ats-moknah-frontend.php:514
 #: includes/class-ats-moknah-player-design-admin.php:561
@@ -1443,6 +1819,109 @@ msgstr "خروج"
 #: includes/class-ats-moknah-player-design-admin.php:567
 msgid "AI Voice Generated by"
 msgstr "تم إنشاء الصوت بالذكاء الاصطناعي بواسطة"
+
+#. translators: %s: new version number
+#: includes/class-ats-moknah-notices.php:110
+#, php-format
+msgid "ATS Moknah %s is available"
+msgstr "الإصدار %s من ATS Moknah متاح"
+
+#: includes/class-ats-moknah-notices.php:116
+msgid "Auto-updates are on — it will update automatically soon."
+msgstr "التحديث التلقائي مفعّل — سيتم التحديث تلقائيًا قريبًا."
+
+#. translators: %s: installed version number
+#: includes/class-ats-moknah-notices.php:119
+#, php-format
+msgid "You are using version %s. Update to get the latest features and fixes."
+msgstr "أنت تستخدم الإصدار %s. حدّث للحصول على أحدث الميزات والإصلاحات."
+
+#: includes/class-ats-moknah-notices.php:126
+msgid "Update now"
+msgstr "حدّث الآن"
+
+#: includes/class-ats-moknah-notices.php:128
+msgid "What's new"
+msgstr "ما الجديد"
+
+#: includes/class-ats-moknah-notices.php:142
+msgid ""
+"Get an API key in a few clicks: register on Moknah.io, request company "
+"access, and paste the key in Settings."
+msgstr ""
+"احصل على مفتاح API بخطوات بسيطة: سجّل في Moknah.io، واطلب وصول الشركة، ثم "
+"الصق المفتاح في الإعدادات."
+
+#: includes/class-ats-moknah-notices.php:143
+msgid ""
+"ATS works on pages and custom post types, with a player position per post "
+"type."
+msgstr ""
+"يعمل ATS على الصفحات وأنواع المحتوى المخصصة، مع موضع مستقل للمشغل لكل نوع "
+"محتوى."
+
+#: includes/class-ats-moknah-notices.php:144
+msgid ""
+"Player Design: Custom CSS, editable player stylesheet and five new Pro "
+"presets."
+msgstr ""
+"تصميم المشغل: CSS مخصص، وملف أنماط قابل للتعديل، وخمسة أنماط احترافية جديدة."
+
+#: includes/class-ats-moknah-notices.php:145
+msgid "Admin translated into more languages."
+msgstr "ترجمة لوحة التحكم إلى لغات أكثر."
+
+#. translators: %s: version number
+#: includes/class-ats-moknah-notices.php:159
+#, php-format
+msgid "What's new in ATS Moknah %s"
+msgstr "ما الجديد في ATS Moknah %s"
+
+#: includes/class-ats-moknah-notices.php:167
+msgid "Full changelog"
+msgstr "سجل التغييرات الكامل"
+
+#: includes/class-ats-moknah-notices.php:170
+msgid "Got it"
+msgstr "حسنًا"
+
+#: includes/class-ats-moknah-notices.php:224
+msgid "Get API key"
+msgstr "احصل على مفتاح API"
+
+#: includes/class-ats-moknah-notices.php:225
+msgid "Rate ATS Moknah on WordPress.org"
+msgstr "قيّم ATS Moknah على WordPress.org"
+
+#: includes/class-ats-moknah-notices.php:225
+msgid "Rate"
+msgstr "قيّم"
+
+#: includes/class-ats-moknah-notices.php:232
+msgid ""
+"Register with an email on your website's domain (e.g. you@yourcompany.com "
+"for yourcompany.com). Company access can only be requested when the email "
+"domain matches the website."
+msgstr ""
+"سجّل ببريد إلكتروني على نطاق موقعك (مثل you@yourcompany.com لموقع yourcompany."
+"com). لا يمكن طلب وصول الشركة إلا إذا تطابق نطاق البريد الإلكتروني مع الموقع."
+
+#: includes/class-ats-moknah-notices.php:234
+msgid "Important:"
+msgstr "مهم:"
+
+#: includes/class-ats-moknah-notices.php:237
+msgid "Create a Moknah account"
+msgstr "أنشئ حسابًا في مُكنة"
+
+#: includes/class-ats-moknah-notices.php:238
+msgid "Request company access"
+msgstr "اطلب وصول الشركة"
+
+#: includes/class-ats-moknah-notices.php:239
+msgid ""
+"After approval, copy your API key from your Moknah account and paste it here."
+msgstr "بعد الموافقة، انسخ مفتاح API من حسابك في مُكنة والصقه هنا."
 
 #: includes/class-ats-moknah-player-design-admin.php:63
 msgid "Pro: Aurora Card"
@@ -1485,8 +1964,8 @@ msgid ""
 "This extended preview article helps you test how the pinned player behaves "
 "during long reading sessions."
 msgstr ""
-"تساعدك مقالة المعاينة المُطولة هذه على اختبار سلوك المشغل المُثبّت أثناء "
-"جلسات القراءة الطويلة."
+"تساعدك مقالة المعاينة المُطولة هذه على اختبار سلوك المشغل المُثبّت أثناء جلسات "
+"القراءة الطويلة."
 
 #: includes/class-ats-moknah-player-design-admin.php:614
 msgid ""
@@ -1498,8 +1977,8 @@ msgstr ""
 
 #: includes/class-ats-moknah-player-design-admin.php:615
 msgid ""
-"Use this area to validate spacing, contrast, and readability across dark and"
-" light theme modes with your current design preset."
+"Use this area to validate spacing, contrast, and readability across dark and "
+"light theme modes with your current design preset."
 msgstr ""
 "استخدم هذه المنطقة للتحقق من المسافات، والتباين، وسهولة القراءة عبر أوضاع "
 "المظهر الداكن والفاتح باستخدام نمط التصميم الحالي."
@@ -1517,8 +1996,8 @@ msgid ""
 "Try different device widths from the toolbar to confirm controls remain "
 "reachable and do not overlap article text on mobile breakpoints."
 msgstr ""
-"جرّب عروضًا مختلفة للأجهزة من شريط الأدوات للتأكد من أن عناصر التحكم تظل "
-"قابلة للوصول ولا تتداخل مع نص المقال في مقاسات الجوال."
+"جرّب عروضًا مختلفة للأجهزة من شريط الأدوات للتأكد من أن عناصر التحكم تظل قابلة "
+"للوصول ولا تتداخل مع نص المقال في مقاسات الجوال."
 
 #: includes/class-ats-moknah-player-design-admin.php:618
 msgid ""
@@ -1533,8 +2012,8 @@ msgid ""
 "Keep scrolling to reach the footer section and validate that the floating "
 "rescue button remains visible while the main player is out of view."
 msgstr ""
-"واصل التمرير للوصول إلى قسم التذييل وتأكد من أن زر الإنقاذ العائم يظل مرئيًا"
-" أثناء خروج المشغل الرئيسي عن الشاشة."
+"واصل التمرير للوصول إلى قسم التذييل وتأكد من أن زر الإنقاذ العائم يظل مرئيًا "
+"أثناء خروج المشغل الرئيسي عن الشاشة."
 
 #: includes/class-ats-moknah-player-design-admin.php:620
 msgid ""
@@ -1588,6 +2067,92 @@ msgstr ""
 "قم بتثبيت المشغل، ومرر لأسفل، وتأكد من ظهور الزر العائم للتشغيل/الإيقاف "
 "المؤقت فقط عندما يخرج المشغل عن الشاشة."
 
+#: includes/class-ats-moknah-rating.php:65
+msgid "How does this audio sound?"
+msgstr "كيف تبدو جودة هذا الصوت؟"
+
+#: includes/class-ats-moknah-rating.php:66
+msgid "How would you rate ATS Moknah?"
+msgstr "ما تقييمك لـ ATS Moknah؟"
+
+#: includes/class-ats-moknah-rating.php:74
+msgid "Tap a star — it takes one second and helps us a lot."
+msgstr "اضغط على نجمة — يستغرق ذلك ثانية واحدة ويساعدنا كثيرًا."
+
+#: includes/class-ats-moknah-rating.php:77
+msgid "Rating"
+msgstr "التقييم"
+
+#. translators: %d: number of stars
+#: includes/class-ats-moknah-rating.php:80
+#, php-format
+msgid "%d star"
+msgid_plural "%d stars"
+msgstr[0] "%d نجوم"
+msgstr[1] "نجمة واحدة"
+msgstr[2] "نجمتان"
+msgstr[3] "%d نجوم"
+msgstr[4] "%d نجمة"
+msgstr[5] "%d نجمة"
+
+#: includes/class-ats-moknah-rating.php:83
+msgid "Not now"
+msgstr "ليس الآن"
+
+#: includes/class-ats-moknah-rating.php:88
+msgid "Thank you! Would you share that on WordPress.org?"
+msgstr "شكرًا لك! هل تشاركنا رأيك على WordPress.org؟"
+
+#: includes/class-ats-moknah-rating.php:89
+msgid ""
+"It takes about 30 seconds. Sign in to WordPress.org and you land right on "
+"the review form."
+msgstr ""
+"يستغرق ذلك نحو 30 ثانية. سجّل الدخول إلى WordPress.org وستنتقل مباشرة إلى "
+"نموذج التقييم."
+
+#: includes/class-ats-moknah-rating.php:93
+msgid "Share on WordPress.org"
+msgstr "شارك على WordPress.org"
+
+#: includes/class-ats-moknah-rating.php:95
+msgid "Maybe later"
+msgstr "ربما لاحقًا"
+
+#: includes/class-ats-moknah-rating.php:101
+msgid "Sorry to hear that. What should we improve?"
+msgstr "نأسف لسماع ذلك. ما الذي يجب أن نحسّنه؟"
+
+#: includes/class-ats-moknah-rating.php:102
+msgid "Your message goes privately to the Moknah team — no account needed."
+msgstr "تصل رسالتك بشكل خاص إلى فريق مُكنة — دون الحاجة إلى حساب."
+
+#: includes/class-ats-moknah-rating.php:104
+msgid "Tell us what went wrong or what is missing…"
+msgstr "أخبرنا بما حدث من خطأ أو ما ينقص…"
+
+#. translators: %s: the current user's email address
+#: includes/class-ats-moknah-rating.php:109
+#, php-format
+msgid "Moknah may reply to %s"
+msgstr "يمكن لمُكنة الرد على %s"
+
+#: includes/class-ats-moknah-rating.php:113
+msgid "Send feedback"
+msgstr "إرسال الملاحظات"
+
+#: includes/class-ats-moknah-rating.php:114
+msgid "Or post a public review on WordPress.org"
+msgstr "أو انشر تقييمًا عامًا على WordPress.org"
+
+#: includes/class-ats-moknah-rating.php:120
+msgid "Thank you — we read every message."
+msgstr "شكرًا لك — نقرأ كل رسالة."
+
+#: includes/class-ats-moknah-rating.php:170
+msgid "Please write a short message."
+msgstr "يرجى كتابة رسالة قصيرة."
+
 #: views/views-ats-moknah-admin-analytics.php:16
 msgid "Audio Analytics"
 msgstr "تحليلات الصوت"
@@ -1607,10 +2172,6 @@ msgstr "تصدير الصفحة الحالية"
 #: views/views-ats-moknah-admin-analytics.php:34
 msgid "Export All Pages"
 msgstr "تصدير جميع الصفحات"
-
-#: views/views-ats-moknah-admin-analytics.php:38
-msgid "Export CSV"
-msgstr "تصدير كملف CSV"
 
 #: views/views-ats-moknah-admin-analytics.php:47
 #: views/views-ats-moknah-admin-heatmap.php:36
@@ -1803,10 +2364,6 @@ msgstr "خريطة الاستماع الحرارية للصوت"
 msgid "See exactly where listeners drop off across your audio articles."
 msgstr "اعرف بدقة أين يتوقف المستمعون في مقالاتك الصوتية."
 
-#: views/views-ats-moknah-admin-heatmap.php:51
-msgid "Article"
-msgstr "المقال"
-
 #: views/views-ats-moknah-admin-heatmap.php:58
 msgid "Search by title…"
 msgstr "ابحث بالعنوان…"
@@ -1883,8 +2440,8 @@ msgid ""
 "No listen data found for this post in the selected period. Data is recorded "
 "as visitors listen to the audio."
 msgstr ""
-"لم يتم العثور على بيانات استماع لهذا المقال في الفترة المحددة. تُسجَّل "
-"البيانات أثناء استماع الزوار إلى الصوت."
+"لم يتم العثور على بيانات استماع لهذا المقال في الفترة المحددة. تُسجَّل البيانات "
+"أثناء استماع الزوار إلى الصوت."
 
 #: views/views-ats-moknah-admin-heatmap.php:229
 msgid "Select an article to view its heatmap"

@@ -1,0 +1,166 @@
+/* ATS Moknah – listener feedback inside the player (uses the player's theme variables) */
+#mk-mp-d1 .mk-fb {
+    position: relative;
+    z-index: 2;
+    display: none;
+    margin-top: 12px;
+    padding: 10px 40px 10px 14px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--mk-mp-d1-text-primary) 7%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mk-mp-d1-text-primary) 10%, transparent);
+    color: var(--mk-mp-d1-text-primary);
+    font-size: 13px;
+    line-height: 1.4;
+    direction: inherit;
+}
+
+#mk-mp-d1 .mk-fb.is-open {
+    display: block;
+    animation: mk-fb-in .25s ease-out;
+}
+
+@keyframes mk-fb-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+
+#mk-mp-d1 .mk-fb [hidden] { display: none !important; }
+
+#mk-mp-d1 .mk-fb__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#mk-mp-d1 .mk-fb__q {
+    font-weight: 600;
+    margin-inline-end: 4px;
+}
+
+#mk-mp-d1 .mk-fb__vote,
+#mk-mp-d1 .mk-fb__chip,
+#mk-mp-d1 .mk-fb__send,
+#mk-mp-d1 .mk-fb__close {
+    font: inherit;
+    cursor: pointer;
+    color: inherit;
+    border: 0;
+    background: none;
+    margin: 0;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+#mk-mp-d1 .mk-fb__vote {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--mk-mp-d1-text-primary) 10%, transparent);
+    font-weight: 600;
+    font-size: 12.5px;
+    transition: background .15s, color .15s, transform .1s;
+}
+
+#mk-mp-d1 .mk-fb__vote:hover { transform: translateY(-1px); }
+#mk-mp-d1 .mk-fb__vote--up:hover { background: color-mix(in srgb, #22c55e 28%, transparent); }
+#mk-mp-d1 .mk-fb__vote--down:hover { background: color-mix(in srgb, #ef4444 28%, transparent); }
+
+#mk-mp-d1 .mk-fb__more {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#mk-mp-d1 .mk-fb__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+#mk-mp-d1 .mk-fb__chip {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--mk-mp-d1-text-primary) 22%, transparent);
+    font-size: 12px;
+    transition: background .15s, border-color .15s;
+}
+
+#mk-mp-d1 .mk-fb__chip.is-on {
+    background: var(--mk-mp-d1-accent);
+    border-color: var(--mk-mp-d1-accent);
+    color: #fff;
+}
+
+#mk-mp-d1 .mk-fb__row--send { flex-wrap: nowrap; }
+
+#mk-mp-d1 .mk-fb__input {
+    flex: 1;
+    min-width: 0;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--mk-mp-d1-text-primary) 18%, transparent);
+    background: color-mix(in srgb, var(--mk-mp-d1-bg) 70%, transparent);
+    color: var(--mk-mp-d1-text-primary);
+    font: inherit;
+    font-size: 12.5px;
+    outline: none;
+    box-shadow: none;
+}
+
+#mk-mp-d1 .mk-fb__input:focus { border-color: var(--mk-mp-d1-accent); }
+
+#mk-mp-d1 .mk-fb__send {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--mk-mp-d1-accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: 12.5px;
+    white-space: nowrap;
+}
+
+#mk-mp-d1 .mk-fb__done {
+    font-weight: 600;
+    gap: 8px;
+}
+
+#mk-mp-d1 .mk-fb__done i { color: #22c55e; }
+
+#mk-mp-d1 .mk-fb__close {
+    position: absolute;
+    top: 8px;
+    inset-inline-end: 8px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: .6;
+    font-size: 12px;
+}
+
+#mk-mp-d1 .mk-fb__close:hover { opacity: 1; background: color-mix(in srgb, var(--mk-mp-d1-text-primary) 10%, transparent); }
+
+#mk-mp-d1 .mk-fb button:focus-visible,
+#mk-mp-d1 .mk-fb input:focus-visible {
+    outline: 2px solid var(--mk-mp-d1-accent);
+    outline-offset: 2px;
+}
+
+#mk-mp-d1.mk-mp-car-mode-active .mk-fb { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    #mk-mp-d1 .mk-fb.is-open { animation: none; }
+}
+
+/* Pill-shaped presets (e.g. Island): soften corners while the question is open */
+#mk-mp-d1 .mk-mp-d1-audio-player:has(> .mk-fb.is-open) { border-radius: 22px !important; }

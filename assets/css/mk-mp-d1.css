@@ -72,11 +72,21 @@
 .mk-mp-d1.mk-mp-unpinned {
     position: fixed;
     z-index: 10000;
-    left: 50%;
+    /* Centered without transform: a transform here would trap the fixed car mode overlay inside the bar. */
+    left: 0;
+    right: 0;
+    margin-left: auto;
+    margin-right: auto;
     bottom: 20px;
-    transform: translateX(-50%);
     width: calc(100% - 40px);
     max-width: 900px;
+}
+
+/* Car mode must cover the whole screen, whatever a preset or theme sets on the player. */
+.mk-mp-d1.mk-mp-car-mode-active {
+    transform: none !important;
+    filter: none !important;
+    contain: none !important;
 }
 
 .mk-mp-d1-audio-player {
@@ -1099,3 +1109,15 @@ body.mk-mp-d1-car-mode-lock {
     }
 }
 
+/* ATS Moknah: attention pulse on the play button until the reader starts the audio (3 times, then stops) */
+#mk-mp-d1.mk-mp-attract .mk-mp-d1-play-pause {
+	animation: mk-mp-attract 1.6s ease-out 3;
+}
+@keyframes mk-mp-attract {
+	0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--mk-mp-d1-accent, #ea8606) 55%, transparent); }
+	70% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--mk-mp-d1-accent, #ea8606) 0%, transparent); }
+	100% { box-shadow: 0 0 0 0 transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+	#mk-mp-d1.mk-mp-attract .mk-mp-d1-play-pause { animation: none; }
+}

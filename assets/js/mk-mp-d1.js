@@ -228,7 +228,6 @@ document.addEventListener("DOMContentLoaded", function () {
 			mkMpD1PrevPostUrl = (targetRoot.getAttribute('data-prev-post-url') || '').trim();
 			mkMpD1NextPostUrl = (targetRoot.getAttribute('data-next-post-url') || '').trim();
 			mkMpD1CarModeTitle = (targetRoot.getAttribute('data-article-title') || '').trim();
-			console.log('TITLE',targetRoot.getAttribute('data-article-title'));
 			// mkMpD1.dataset.articleTitle = mkMpD1CarModeTitle;
 			mkMpD1.dataset.prevPostUrl = mkMpD1PrevPostUrl;
 			mkMpD1.dataset.nextPostUrl = mkMpD1NextPostUrl;
@@ -238,6 +237,9 @@ document.addEventListener("DOMContentLoaded", function () {
 			const newPostId = parseInt(targetRoot.getAttribute('data-post-id'), 10) || null;
 			const newVoiceId = targetRoot.getAttribute('data-voice-id') || '';
 			const newTrackToken = targetRoot.getAttribute('data-track-token') || '';
+			if (newPostId) {
+				mkMpD1.dataset.postId = String(newPostId); // used by "continue listening"
+			}
 			if (window.atsmoknahAnalytics && newPostId) {
 				window.atsmoknahAnalytics.postId = newPostId;
 				window.atsmoknahAnalytics.voiceId = newVoiceId;
@@ -669,6 +671,74 @@ document.addEventListener("DOMContentLoaded", function () {
 	if (mkMpD1VolumeControl) {
 		mkMpD1VolumeControl.style.setProperty('--mk-mp-d1-volume-percentage', `${mkMpD1VolumeControl.value * 100}%`);
 	}
+
+	// ---------------------------------------------------------------- More listeners
+	// 1) "Continue listening": remember where a reader stopped and start from there next time.
+	// 2) A short attention pulse on the play button for readers who have not played yet.
+	(function () {
+		const POS_KEY = (id) => 'mk_mp_pos_' + id;
+		const titleEl = mkMpD1.querySelector('.mk-mp-d1-title');
+		const baseTitle = titleEl ? titleEl.textContent : '';
+		const resumeLabel = mkMpD1.dataset.resumeLabel || '';
+		let lastSaved = 0;
+		let resumedFor = null;
+
+		const read = (key) => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } };
+		const write = (key, val) => { try { if (val === null) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* private mode */ } };
+		const postId = () => mkMpD1.dataset.postId || '';
+
+		const savePosition = () => {
+			const id = postId();
+			const d = mkMpD1Audio.duration;
+			const t = mkMpD1Audio.currentTime || 0;
+			if (!id || !d || !isFinite(d)) return;
+			// Nothing worth resuming at the very start or in the last 15 seconds.
+			if (t < 10 || t > d - 15) { write(POS_KEY(id), null); return; }
+			write(POS_KEY(id), { t: Math.floor(t), at: Date.now() });
+		};
+
+		const restorePosition = () => {
+			const id = postId();
+			if (!id || resumedFor === id || !mkMpD1Audio.paused) return;
+			resumedFor = id;
+			const saved = read(POS_KEY(id));
+			const d = mkMpD1Audio.duration;
+			if (!saved || !d || !isFinite(d)) { if (titleEl && mkMpD1.classList.contains('mk-mp-has-resume')) { titleEl.textContent = baseTitle; mkMpD1.classList.remove('mk-mp-has-resume'); } return; }
+			if (Date.now() - (saved.at || 0) > 60 * 24 * 3600 * 1000 || saved.t < 10 || saved.t > d - 15) { write(POS_KEY(id), null); return; }
+			try { mkMpD1Audio.currentTime = saved.t; } catch (e) { return; }
+			if (titleEl && resumeLabel && !mkMpD1.classList.contains('mk-mp-car-mode-active')) {
+				titleEl.textContent = resumeLabel + ' · ' + mkMpD1FormatTime(saved.t);
+				mkMpD1.classList.add('mk-mp-has-resume');
+			}
+		};
+
+		if (mkMpD1Audio.readyState >= 1) restorePosition();
+		mkMpD1Audio.addEventListener('loadedmetadata', restorePosition);
+		mkMpD1Audio.addEventListener('timeupdate', () => {
+			const now = Date.now();
+			if (now - lastSaved > 5000) { lastSaved = now; savePosition(); }
+		});
+		mkMpD1Audio.addEventListener('pause', savePosition);
+		mkMpD1Audio.addEventListener('ended', () => write(POS_KEY(postId()), null));
+		mkMpD1Audio.addEventListener('emptied', () => { resumedFor = null; });
+		window.addEventListener('pagehide', () => { if (!mkMpD1Audio.paused) savePosition(); });
+
+		mkMpD1Audio.addEventListener('play', () => {
+			mkMpD1.classList.remove('mk-mp-attract');
+			if (titleEl && mkMpD1.classList.contains('mk-mp-has-resume')) {
+				titleEl.textContent = baseTitle;
+				mkMpD1.classList.remove('mk-mp-has-resume');
+			}
+		});
+
+		// Pulse the play button a few times, once, if the reader has not started the audio yet.
+		const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (!reduceMotion) {
+			setTimeout(() => {
+				if (mkMpD1Audio.paused && mkMpD1Audio.currentTime === 0) mkMpD1.classList.add('mk-mp-attract');
+			}, 2500);
+		}
+	})();
 
 	// Initialize marquee animation duration
 	if (mkMpD1CarTitleText) {

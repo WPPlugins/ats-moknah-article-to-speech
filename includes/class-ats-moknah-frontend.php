@@ -119,7 +119,7 @@ class AtsMoknahFrontend
             'carModeMainButtonMinHeight' => (string)$car_mode_main_button_min_height,
             'carModeColumnsDesktop' => $car_mode_columns_desktop,
             'carModeColumnsMobile' => $car_mode_columns_mobile,
-        ];
+        ] + \AtsMoknahPlugin\PlayerDesignAdmin::sanitizeHighlighter($preset);
     }
 
     private static function build_analytics_track_token(int $post_id): string
@@ -381,19 +381,15 @@ class AtsMoknahFrontend
             'audioID' => 'mk-mp-d1-audio',
             'skipClasses' => $skipped_selectors,
             'debug' => false,
-            'styles' => [
-                'baseColor' => '#333',
-                'highlightColor' => '#f6a21f',
-                'highlightTextColor' => '#000',
-                'underlineHeight' => '3px',
-                'underlineOffset' => '-2px',
-                'animationDuration' => '0.3s',
-            ],
+            'styles' => \AtsMoknahPlugin\PlayerDesignAdmin::highlighterStyles(is_array($published_preset ?? null) ? $published_preset : []),
         ];
         $inline_js = 'window.MoknahTTS.init(' . wp_json_encode($inline_config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . ');';
 
         wp_add_inline_script('mk-mp-d1', $inline_js);
-        // Analytics tracker
+        // Analytics tracker: real visitors only. Signed-in users (editors checking their articles) are not counted.
+        if (is_user_logged_in() && apply_filters('ats_moknah_analytics_exclude_logged_in', true, get_current_user_id())) {
+            return;
+        }
         wp_enqueue_script(
             'ats-moknah-player-analytics',
             ATS_MOKNAH_URL . 'assets/js/player-analytics.js',
@@ -404,12 +400,11 @@ class AtsMoknahFrontend
 
         wp_localize_script('ats-moknah-player-analytics', 'atsmoknahAnalytics', [
             'restUrl' => esc_url_raw(rest_url('ats-moknah/v1/analytics')),
-            'nonce' => wp_create_nonce('wp_rest'),
             'postId' => (int)$post->ID,
             'voiceId' => sanitize_text_field((string)get_post_meta($post->ID, '_ats_moknah_voice_id', true)),
             'trackToken' => self::build_analytics_track_token((int)$post->ID),
             'audioSelector' => '#mk-mp-d1-audio',
-            'playButtonSelector' => '#mk-mp-d1-play-pause',
+            'bucketSize' => \AtsMoknahAnalyticsDb::HEATMAP_BUCKET_SIZE,
         ]);
 
     }
@@ -496,6 +491,7 @@ class AtsMoknahFrontend
                  '{{post_id}}',
                  '{{voice_id}}',
                  '{{track_token}}',
+                 '{{resume_label}}',
              ],
              [
                  esc_url($audio_url),
@@ -523,6 +519,7 @@ class AtsMoknahFrontend
                  (int)$post->ID,
                  esc_attr($voice_id),
                  esc_attr($track_token),
+                 esc_attr__('Continue listening', 'ats-moknah-article-to-speech'),
              ],
              $template
          );
@@ -544,12 +541,12 @@ class AtsMoknahFrontend
      private static function allowed_player_html(): array
      {
          return [
-             'div' => ['class' => true, 'id' => true, 'style' => true, 'role' => true, 'aria-label' => true, 'aria-hidden' => true, 'data-article-title'=> true, 'data-prev-post-url' => true, 'data-next-post-url' => true, 'data-play-label' => true, 'data-pause-label' => true, 'data-post-id' => true, 'data-voice-id' => true, 'data-track-token' => true],
+             'div' => ['class' => true, 'id' => true, 'style' => true, 'role' => true, 'aria-label' => true, 'aria-hidden' => true, 'data-article-title'=> true, 'data-prev-post-url' => true, 'data-next-post-url' => true, 'data-play-label' => true, 'data-pause-label' => true, 'data-post-id' => true, 'data-voice-id' => true, 'data-track-token' => true, 'data-resume-label' => true],
              'button' => ['class' => true, 'id' => true, 'type' => true, 'aria-label' => true, 'aria-disabled' => true, 'disabled' => true, 'data-on-label' => true, 'data-off-label' => true],
              'i' => ['class' => true, 'id' => true],
              'input' => ['type' => true, 'class' => true, 'id' => true, 'value' => true, 'step' => true, 'min' => true, 'max' => true],
              'span' => ['id' => true, 'class' => true],
-             'audio' => ['id' => true, 'src' => true, 'controls' => true],
+             'audio' => ['id' => true, 'src' => true, 'controls' => true, 'preload' => true],
              'a' => ['href' => true, 'target' => true, 'rel' => true],
          ];
      }

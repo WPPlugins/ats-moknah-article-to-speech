@@ -68,6 +68,13 @@ class PlayerDesignAdmin
                     'lightBg' => '#ffffff',
                     'lightAccent' => '#6b5bff',
                     'lightText' => '#14142b',
+                    'hlStyle' => 'pill',
+                    'hlAnimation' => 'pop',
+                    'hlColor' => '#6b5bff',
+                    'hlTextColor' => '#ffffff',
+                    'hlBold' => '0',
+                    'hlThickness' => '3',
+                    'hlSpeed' => 'normal',
                     'defaultPin' => 'pinned',
                     'defaultTheme' => 'dark',
                     'visualizerEnabled' => '1',
@@ -125,6 +132,13 @@ CSS,
                     'lightBg' => '#ffffff',
                     'lightAccent' => '#ff4f0f',
                     'lightText' => '#16161a',
+                    'hlStyle' => 'underline',
+                    'hlAnimation' => 'slide',
+                    'hlColor' => '#ff4f0f',
+                    'hlTextColor' => '',
+                    'hlBold' => '1',
+                    'hlThickness' => '4',
+                    'hlSpeed' => 'normal',
                     'defaultPin' => 'pinned',
                     'defaultTheme' => 'dark',
                     'visualizerEnabled' => '1',
@@ -180,6 +194,13 @@ CSS,
                     'lightBg' => '#ffffff',
                     'lightAccent' => '#c8102e',
                     'lightText' => '#111111',
+                    'hlStyle' => 'underline',
+                    'hlAnimation' => 'fade',
+                    'hlColor' => '#c8102e',
+                    'hlTextColor' => '',
+                    'hlBold' => '0',
+                    'hlThickness' => '2',
+                    'hlSpeed' => 'normal',
                     'defaultPin' => 'pinned',
                     'defaultTheme' => 'light',
                     'visualizerEnabled' => '1',
@@ -238,6 +259,13 @@ CSS,
                     'lightBg' => '#fbf4ea',
                     'lightAccent' => '#b8621b',
                     'lightText' => '#2a1d15',
+                    'hlStyle' => 'marker',
+                    'hlAnimation' => 'slide',
+                    'hlColor' => '#e8a45a',
+                    'hlTextColor' => '',
+                    'hlBold' => '0',
+                    'hlThickness' => '3',
+                    'hlSpeed' => 'slow',
                     'defaultPin' => 'pinned',
                     'defaultTheme' => 'dark',
                     'visualizerEnabled' => '1',
@@ -307,6 +335,13 @@ CSS,
                     'lightBg' => '#ffffff',
                     'lightAccent' => '#0a84ff',
                     'lightText' => '#000000',
+                    'hlStyle' => 'pill',
+                    'hlAnimation' => 'pop',
+                    'hlColor' => '#0a84ff',
+                    'hlTextColor' => '#ffffff',
+                    'hlBold' => '0',
+                    'hlThickness' => '3',
+                    'hlSpeed' => 'fast',
                     'defaultPin' => 'pinned',
                     'defaultTheme' => 'dark',
                     'visualizerEnabled' => '1',
@@ -357,6 +392,54 @@ CSS,
      * Custom CSS from the Player Design page. CSS only: HTML/script can't get in,
      * and it can't close the <style> tag it is printed in.
      */
+    /** Highlighter design defaults (the look before 1.4.2, so existing sites keep it until they change it). */
+    public const HIGHLIGHTER_DEFAULTS = [
+        'hlStyle' => 'underline',
+        'hlAnimation' => 'pulse',
+        'hlColor' => '#f6a21f',
+        'hlTextColor' => '#000000',
+        'hlBold' => '1',
+        'hlThickness' => '3',
+        'hlSpeed' => 'normal',
+    ];
+
+    /** Clean highlighter fields from a preset (falls back to the defaults). */
+    public static function sanitizeHighlighter(array $preset): array
+    {
+        $d = self::HIGHLIGHTER_DEFAULTS;
+        $pick = static function ($value, array $allowed, string $default): string {
+            $value = (string)$value;
+            return in_array($value, $allowed, true) ? $value : $default;
+        };
+        return [
+            'hlStyle' => $pick($preset['hlStyle'] ?? '', ['underline', 'marker', 'pill', 'box', 'glow', 'text'], $d['hlStyle']),
+            'hlAnimation' => $pick($preset['hlAnimation'] ?? '', ['slide', 'fade', 'pop', 'pulse', 'none'], $d['hlAnimation']),
+            'hlColor' => sanitize_hex_color((string)($preset['hlColor'] ?? '')) ?: $d['hlColor'],
+            // '' = keep the page's text color
+            'hlTextColor' => array_key_exists('hlTextColor', $preset) && (string)$preset['hlTextColor'] === ''
+                ? ''
+                : (sanitize_hex_color((string)($preset['hlTextColor'] ?? '')) ?: $d['hlTextColor']),
+            'hlBold' => (($preset['hlBold'] ?? $d['hlBold']) === '0') ? '0' : '1',
+            'hlThickness' => (string)max(1, min(6, (int)($preset['hlThickness'] ?? $d['hlThickness']))),
+            'hlSpeed' => $pick($preset['hlSpeed'] ?? '', ['fast', 'normal', 'slow'], $d['hlSpeed']),
+        ];
+    }
+
+    /** Settings passed to the front-end highlighter (moknah-highlighter.js). */
+    public static function highlighterStyles(array $preset): array
+    {
+        $h = self::sanitizeHighlighter($preset);
+        return [
+            'style' => $h['hlStyle'],
+            'animation' => $h['hlAnimation'],
+            'color' => $h['hlColor'],
+            'textColor' => $h['hlTextColor'],
+            'bold' => $h['hlBold'],
+            'thickness' => $h['hlThickness'],
+            'speed' => $h['hlSpeed'],
+        ];
+    }
+
     public static function sanitizeCustomCss(string $css, int $max = 30000): string
     {
         $css = wp_strip_all_tags($css);
@@ -453,7 +536,7 @@ CSS,
             'carModeMainButtonMinHeight' => (string)$car_mode_main_button_min_height,
             'carModeColumnsDesktop' => $car_mode_columns_desktop,
             'carModeColumnsMobile' => $car_mode_columns_mobile,
-        ];
+        ] + self::sanitizeHighlighter($preset);
     }
 
     public static function ajaxPublishPlayerPreset(): void
@@ -593,14 +676,8 @@ CSS,
             'audioID' => 'mk-mp-d1-audio',
             'skipClasses' => $skipped_selectors,
             'debug' => false,
-            'styles' => [
-                'baseColor' => '#333',
-                'highlightColor' => '#f6a21f',
-                'highlightTextColor' => '#000',
-                'underlineHeight' => '3px',
-                'underlineOffset' => '-2px',
-                'animationDuration' => '0.3s',
-            ],
+            // The Player Design screen updates these live while you edit.
+            'styles' => self::highlighterStyles([]),
         ];
         $preview_inline_js = 'window.MoknahTTS.init(' . wp_json_encode($preview_inline_config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . ');';
         wp_add_inline_script('mk-mp-d1', $preview_inline_js);

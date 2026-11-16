@@ -595,6 +595,7 @@ class AtsMoknahAnalyticsAdmin
 
             $tot_play_rate = ($totals->impressions > 0) ? round($totals->plays * 100 / $totals->impressions, 2) : 0;
             $tot_completion_rate = ($totals->plays > 0) ? round($totals->completions * 100 / $totals->plays, 2) : 0;
+            $carmode = AtsMoknahAnalyticsDb::carmode_totals(); // all time, from the first detected use
             $group_title = self::get_group_title($group_by);
             $unique_visitors_note = self::get_unique_visitors_note($group_by);
             $show_segment_unique_visitors = self::should_show_segment_unique_visitors($group_by);

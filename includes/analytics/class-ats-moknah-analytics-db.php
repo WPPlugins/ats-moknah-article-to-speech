@@ -12,14 +12,15 @@ class AtsMoknahAnalyticsDb
     const TABLE_UNIQUE_VISITS = 'ats_moknah_stats_unique_visits';
     const TABLE_LISTEN_HEATMAP = 'ats_moknah_stats_listen_heatmap';
     const TABLE_RATE_LIMIT = 'ats_rate_limit';
+    const TABLE_CARMODE = 'ats_moknah_stats_carmode';
     const CRON_CLEANUP_HOOK = 'ats_moknah_cleanup_rate_limit';
     const SCHEMA_OPTION = 'ats_moknah_analytics_schema_version';
-    const SCHEMA_VERSION = '2.2.0';
+    const SCHEMA_VERSION = '2.3.0';
     const REPORT_LIMIT = 100;
     const EXPORT_MAX   = 5000;
     const LISTEN_CAP   = 3600;
     const RATE_LIMIT_WINDOW   = 60;
-    const RATE_LIMIT_MAX_HITS = 30;
+    const RATE_LIMIT_MAX_HITS = 240; // per IP per minute; shared IPs (offices, mobile networks) need room
     const HEATMAP_BUCKET_SIZE = 5; // Track in 5-second buckets
 
     public static function activate_hook(): void
@@ -84,6 +85,10 @@ class AtsMoknahAnalyticsDb
 
     public static function maybe_create_tables(): void
     {
+        // Only run dbDelta when the schema changes (this is called on every request).
+        if (get_option(self::SCHEMA_OPTION) === self::SCHEMA_VERSION) {
+            return;
+        }
         global $wpdb;
         $totals = self::qt($wpdb, self::TABLE_TOTALS);
         $daily  = self::qt($wpdb, self::TABLE_DAILY);
@@ -205,7 +210,19 @@ class AtsMoknahAnalyticsDb
             KEY bucket_idx (time_bucket)
         ) {$collate};";
 
+        // Car mode: how many times readers turned it on, per article per day.
+        $carmode = self::qt($wpdb, self::TABLE_CARMODE);
+        $sql_carmode = "CREATE TABLE IF NOT EXISTS {$carmode} (
+            post_id BIGINT UNSIGNED NOT NULL,
+            day DATE NOT NULL,
+            uses BIGINT UNSIGNED NOT NULL DEFAULT 0,
+            updated_at DATETIME NOT NULL,
+            PRIMARY KEY (post_id, day),
+            KEY day_idx (day)
+        ) {$collate};";
+
         require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+        dbDelta($sql_carmode);
         dbDelta($sql_totals);
         dbDelta($sql_daily);
         dbDelta($sql_daily_dimensions);
@@ -215,6 +232,20 @@ class AtsMoknahAnalyticsDb
         dbDelta($sql_rate_limit);
 
         update_option(self::SCHEMA_OPTION, self::SCHEMA_VERSION, false);
+    }
+
+    /** All car mode uses ever, and the day of the first detected use ('' if none yet). Not tied to the date filter. */
+    public static function carmode_totals(): array
+    {
+        global $wpdb;
+        self::maybe_create_tables();
+        $table = self::qt($wpdb, self::TABLE_CARMODE);
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
+        $row = $wpdb->get_row("SELECT COALESCE(SUM(uses),0) AS uses, MIN(day) AS first_day FROM {$table}");
+        return [
+            'uses' => $row ? (int) $row->uses : 0,
+            'since' => ($row && $row->first_day) ? (string) $row->first_day : '',
+        ];
     }
 
     public static function qt($wpdb, string $suffix): string

@@ -49,66 +49,108 @@
 			audio.addEventListener('seeking', clear);
 		},
 
+		/**
+		 * Highlighter design. The look is driven by two attributes and a few CSS variables on a root
+		 * element (the page's <html>, or a demo box in the admin), so it can be changed live:
+		 *   data-mk-hl-style: underline | marker | pill | box | glow | text
+		 *   data-mk-hl-anim:  slide | fade | pop | pulse | none
+		 *   data-mk-hl-bold:  1 | 0
+		 *   --mk-hl-color, --mk-hl-text, --mk-hl-thickness, --mk-hl-speed
+		 */
+		normalizeStyles: function (styles) {
+			styles = styles || {};
+			const pick = (v, list, d) => (list.indexOf(v) !== -1 ? v : d);
+			const px = (v, d) => { const n = parseFloat(v); return isFinite(n) ? Math.max(1, Math.min(8, n)) + 'px' : d; };
+			let speed = styles.speed || styles.animationDuration || '0.3s';
+			if (speed === 'fast') speed = '0.15s';
+			if (speed === 'normal') speed = '0.3s';
+			if (speed === 'slow') speed = '0.5s';
+			const bold = styles.bold !== undefined
+				? !(styles.bold === '0' || styles.bold === false)
+				: ['normal', '400', 'inherit'].indexOf(String(styles.highlightFontWeight || 'bold')) === -1;
+			return {
+				style: pick(styles.style, ['underline', 'marker', 'pill', 'box', 'glow', 'text'], 'underline'),
+				animation: pick(styles.animation, ['slide', 'fade', 'pop', 'pulse', 'none'], 'pulse'),
+				color: styles.color || styles.highlightColor || '#f6a21f',
+				// '' = keep the page's text color (readable on light and dark sites)
+				text: (styles.textColor !== undefined ? styles.textColor : (styles.highlightTextColor || '#000000')) || '',
+				bold: bold,
+				thickness: px(styles.thickness || styles.underlineHeight, '3px'),
+				speed: speed
+			};
+		},
+
+		applyStyles: function (root, styles) {
+			if (!root) return;
+			const s = this.normalizeStyles(styles);
+			root.setAttribute('data-mk-hl-style', s.style);
+			root.setAttribute('data-mk-hl-anim', s.animation);
+			root.style.setProperty('--mk-hl-color', s.color);
+			if (s.text) root.style.setProperty('--mk-hl-text', s.text); else root.style.removeProperty('--mk-hl-text');
+			root.setAttribute('data-mk-hl-text', s.text ? 'custom' : 'page');
+			root.setAttribute('data-mk-hl-bold', s.bold ? '1' : '0');
+			root.style.setProperty('--mk-hl-thickness', s.thickness);
+			root.style.setProperty('--mk-hl-speed', s.speed);
+		},
+
+		baseCss: function () {
+			const W = '.moknah-word';
+			const st = (n) => `[data-mk-hl-style="${n}"] ${W}`;
+			const an = (n) => `[data-mk-hl-anim="${n}"] ${W}`;
+			return `
+${W}{display:inline-block;position:relative;cursor:pointer;isolation:isolate;border-radius:4px;transition:color var(--mk-hl-speed,.3s) ease,text-shadow var(--mk-hl-speed,.3s) ease,transform var(--mk-hl-speed,.3s) cubic-bezier(.4,0,.2,1)}
+${W}::before,${W}::after{content:'';position:absolute;pointer-events:none;opacity:0;transform-origin:left center;transition:transform var(--mk-hl-speed,.3s) cubic-bezier(.4,0,.2,1),opacity var(--mk-hl-speed,.3s) ease}
+[dir="rtl"] ${W}::before,[dir="rtl"] ${W}::after,${W}:dir(rtl)::before,${W}:dir(rtl)::after{transform-origin:right center}
+[dir="ltr"] ${W}::before,[dir="ltr"] ${W}::after{transform-origin:left center}
+${W}.highlight{background:transparent;box-shadow:none;padding:0;border:0}
+[data-mk-hl-text="page"] ${W}.highlight{color:inherit}
+[data-mk-hl-text="custom"] ${W}.highlight{color:var(--mk-hl-text,#000)}
+[data-mk-hl-bold="1"] ${W}.highlight{font-weight:700}
+${W}.highlight::before,${W}.highlight::after{opacity:1}
+.moknah-dir-wrapper{unicode-bidi:isolate;display:inline}
+
+${st('underline')}::before{left:0;right:0;bottom:-2px;height:var(--mk-hl-thickness,3px);background:var(--mk-hl-color,#f6a21f);border-radius:99px}
+${st('underline')}::after{inset:0;background:color-mix(in srgb,var(--mk-hl-color,#f6a21f) 14%,transparent);border-radius:4px;z-index:-1}
+
+${st('marker')}::before{display:none}
+${st('marker')}::after{left:-2px;right:-2px;top:44%;bottom:2%;background:color-mix(in srgb,var(--mk-hl-color,#f6a21f) 55%,transparent);border-radius:3px 6px 4px 7px;z-index:-1}
+
+${st('pill')}::before{display:none}
+${st('pill')}::after{top:-1px;bottom:-1px;left:-5px;right:-5px;background:var(--mk-hl-color,#f6a21f);border-radius:99px;z-index:-1;box-shadow:0 2px 8px color-mix(in srgb,var(--mk-hl-color,#f6a21f) 35%,transparent)}
+
+${st('box')}::before{display:none}
+${st('box')}::after{top:-2px;bottom:-2px;left:-4px;right:-4px;border:var(--mk-hl-thickness,2px) solid var(--mk-hl-color,#f6a21f);border-radius:6px;z-index:-1}
+
+${st('glow')}::before,${st('glow')}::after{display:none}
+${st('glow')}.highlight{color:var(--mk-hl-color,#f6a21f);text-shadow:0 0 .55em color-mix(in srgb,var(--mk-hl-color,#f6a21f) 70%,transparent)}
+
+${st('text')}::before,${st('text')}::after{display:none}
+${st('text')}.highlight{color:var(--mk-hl-color,#f6a21f)}
+
+${an('slide')}::before,${an('slide')}::after,${an('pulse')}::before,${an('pulse')}::after{transform:scaleX(0)}
+${an('slide')}.highlight::before,${an('slide')}.highlight::after,${an('pulse')}.highlight::before,${an('pulse')}.highlight::after{transform:scaleX(1)}
+${an('pop')}::after{transform:scale(.8)}
+${an('pop')}.highlight{transform:scale(1.06)}
+${an('pop')}.highlight::after{transform:none}
+${an('pulse')}.highlight{animation:mk-hl-pulse 2s infinite}
+${an('none')},${an('none')}::before,${an('none')}::after{transition:none!important;animation:none!important}
+@keyframes mk-hl-pulse{0%{transform:scale(1.05)}50%{transform:scale(1.02)}100%{transform:scale(1.05)}}
+@media (prefers-reduced-motion: reduce){${W},${W}::before,${W}::after{transition:none!important;animation:none!important}}
+`;
+		},
+
+		injectBaseCss: function (doc) {
+			doc = doc || document;
+			if (doc.getElementById('moknah-highlighter-css')) return;
+			const el = doc.createElement('style');
+			el.id = 'moknah-highlighter-css';
+			el.textContent = this.baseCss();
+			(doc.head || doc.documentElement).appendChild(el);
+		},
+
 		_injectStyles: function (styles) {
-			const styleSheet = document.createElement('style');
-			styleSheet.textContent = `
-                .moknah-word {
-                    display: inline-block;
-                    position: relative;
-                    cursor: pointer;
-                    transition: all ${styles.animationDuration} cubic-bezier(0.4, 0, 0.2, 1);
-                }
-
-                .moknah-word::before {
-                    content: '';
-                    position: absolute;
-                    bottom: ${styles.underlineOffset};
-                    left: 0;
-                    width: 100%;
-                    height: ${styles.underlineHeight};
-                    background-color: ${styles.highlightColor};
-                    transform: scaleX(0);
-                    transform-origin: left;
-                    transition: transform ${styles.animationDuration} cubic-bezier(0.4, 0, 0.2, 1);
-                    opacity: 0;
-                }
-
-                .moknah-word::after {
-                    content: '';
-                    position: absolute;
-                    left: 0;
-                    right: 0;
-                    bottom: 0;
-                    top: 0;
-                    background-color: ${styles.highlightColor}20;
-                    transform: scaleX(0);
-                    transform-origin: left;
-                    transition: transform ${styles.animationDuration} cubic-bezier(0.4, 0, 0.2, 1);
-                    z-index: -1;
-                }
-
-                .moknah-word.highlight {
-                    color: ${styles.highlightTextColor};
-                    font-weight: ${styles.highlightFontWeight};
-                    transform: scale(1.05);
-                    animation: pulse 2s infinite;
-                }
-
-                .moknah-word.highlight::before { transform: scaleX(1); opacity: 1; }
-                .moknah-word.highlight::after  { transform: scaleX(1); }
-
-                .moknah-dir-wrapper {
-                    unicode-bidi: isolate;
-                    display: inline;
-                }
-
-                @keyframes pulse {
-                    0% { transform: scale(1.05); }
-                    50% { transform: scale(1.02); }
-                    100% { transform: scale(1.05); }
-                }
-            `;
-			document.head.appendChild(styleSheet);
+			this.injectBaseCss(document);
+			this.applyStyles(document.documentElement, styles);
 		},
 
 		destroy: function () {

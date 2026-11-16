@@ -76,6 +76,18 @@ $export_action = admin_url('admin-post.php', is_ssl() ? 'https' : 'http');
                         class="ats-kpi-unit">%</span></div>
         </div>
         <div class="ats-kpi-card">
+            <div class="ats-kpi-title"><?php esc_html_e('Car Mode Uses', 'ats-moknah-article-to-speech'); ?></div>
+            <div class="ats-kpi-val"><?php echo esc_html(number_format_i18n((int)($carmode['uses'] ?? 0))); ?></div>
+            <div class="ats-kpi-note"><?php
+                if (!empty($carmode['since'])) {
+                    /* translators: %s: date of the first car mode use */
+                    printf(esc_html__('Since first use on %s (all time)', 'ats-moknah-article-to-speech'), esc_html(date_i18n(get_option('date_format'), strtotime($carmode['since']))));
+                } else {
+                    esc_html_e('No car mode use yet', 'ats-moknah-article-to-speech');
+                }
+            ?></div>
+        </div>
+        <div class="ats-kpi-card">
             <div class="ats-kpi-title"><?php esc_html_e('Total Listen Time', 'ats-moknah-article-to-speech'); ?></div>
             <div class="ats-kpi-val"><?php echo esc_html(number_format_i18n(((float)$totals->listen_seconds) / 60, 1)); ?>
                 <span class="ats-kpi-unit"> min</span></div>

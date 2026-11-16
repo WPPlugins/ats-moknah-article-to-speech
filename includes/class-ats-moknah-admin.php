@@ -103,24 +103,15 @@ class Admin
         add_action('admin_enqueue_scripts', [self::class, 'enqueueAdminAssets']);
         add_action('wp_ajax_atsmoknah_generate', [self::class, 'ajaxGenerate']);
         add_action('admin_notices', [self::class, 'displayAdminNotices']);
-        add_action('update_option', [self::class, 'maybeResetVoicesCache'], 10, 3);
+        // Runs on every Save of the settings form (even when nothing changed), unlike 'update_option'.
+        add_filter('pre_update_option_ats_moknah_api_key', [self::class, 'resetVoicesOnSave'], 10, 1);
     }
 
-    public static function maybeResetVoicesCache($option, $old_value, $value)
+    /** Settings saved: forget the cached voice list so the page loads a fresh one from Moknah. */
+    public static function resetVoicesOnSave($value)
     {
-        static $done = false;
-
-        if ($done) {
-            return;
-        }
-
-        if (
-                isset($_POST['option_page']) &&
-                $_POST['option_page'] === 'ats_moknah_settings'
-        ) {
-            delete_transient('ats_moknah_voices');
-            $done = true;
-        }
+        delete_transient('ats_moknah_voices');
+        return $value;
     }
 
     /**
@@ -295,101 +286,108 @@ class Admin
 
     public static function ajaxGenerate()
     {
+        $post_id = 0;
         try {
             if (!check_ajax_referer('atsmoknah_ajax', 'nonce', false)) {
-                throw new \Exception(__('Security verification failed. Please refresh the page and try again.', 'ats-moknah-article-to-speech'));
+                throw new GenerationException('session_expired');
             }
 
             $post_id = intval($_POST['post_id'] ?? 0);
-            if (!$post_id) {
-                throw new \Exception(__('Invalid post ID provided.', 'ats-moknah-article-to-speech'));
-            }
-
-            $post = get_post($post_id);
+            $post = $post_id ? get_post($post_id) : null;
             if (!$post) {
-                throw new \Exception(__('Post not found. It may have been deleted.', 'ats-moknah-article-to-speech'));
+                throw new GenerationException('post_not_found');
             }
 
             if (!current_user_can('edit_post', $post_id)) {
-                throw new \Exception(__('You do not have permission to generate audio for this post.', 'ats-moknah-article-to-speech'));
+                throw new GenerationException('permission_denied');
             }
 
-            // --- NEW: Backend Check to prevent generation if already queued/processing ---
+            // A generation that is still running (or queued) cannot be started again.
             $current_status = get_post_meta($post_id, '_ats_moknah_status', true);
             $started_at = get_post_meta($post_id, '_ats_moknah_started_at', true);
             $timeout = 300; // 5 minutes
 
-            if (
-                    in_array($current_status, ['preprocessing', 'processing', 'queued'], true) &&
-                    $started_at &&
-                    (time() - (int)$started_at) < $timeout
-            ) {
-                throw new \Exception(__('Audio generation is currently in progress or queued. Please wait.', 'ats-moknah-article-to-speech'));
-            }
-
-// If timeout passed → auto reset status
-            if (
-                    in_array($current_status, ['preprocessing', 'processing', 'queued'], true) &&
-                    $started_at &&
-                    (time() - (int)$started_at) >= $timeout
-            ) {
-                update_post_meta($post_id, '_ats_moknah_status', 'failed');
-                update_post_meta($post_id, '_ats_moknah_status_details', 'Processing timeout. You can retry.');
+            if (in_array($current_status, ['preprocessing', 'processing', 'queued'], true) && $started_at) {
+                if ((time() - (int)$started_at) < $timeout) {
+                    throw new GenerationException('already_processing');
+                }
+                // Nothing came back in time: release the post so it can be retried.
+                Errors::markFailed($post_id, 'generation_timeout');
             }
 
             $enabled = isset($_POST['ats_moknah_enabled']) ? sanitize_text_field(wp_unslash($_POST['ats_moknah_enabled'])) : '0';
+            $enabled = $enabled === '1' ? '1' : '0';
             update_post_meta($post_id, '_ats_moknah_enabled', $enabled);
+            if ($enabled !== '1') {
+                throw new GenerationException('not_enabled');
+            }
 
-            $preprocess = isset($_POST['ats_moknah_preprocessing']) ? sanitize_text_field(wp_unslash($_POST['ats_moknah_preprocessing'])) : '1';
+            // The article language is required: it decides which preprocessing is offered.
+            $language_raw = isset($_POST['ats_moknah_language']) ? sanitize_text_field(wp_unslash($_POST['ats_moknah_language'])) : '';
+            if ($language_raw === '') {
+                throw new GenerationException('language_required');
+            }
+            $language = Languages::normalize($language_raw);
+            if ($language === '') {
+                throw new GenerationException('language_invalid', $language_raw);
+            }
+            update_post_meta($post_id, Languages::META_KEY, $language);
+
+            // Tashkeel ("2") exists for Arabic only; any other language is sent without it.
+            $preprocess = isset($_POST['ats_moknah_preprocessing']) ? sanitize_text_field(wp_unslash($_POST['ats_moknah_preprocessing'])) : '0';
+            $preprocess = ($preprocess === '2' && Languages::supportsTashkeel($language)) ? '2' : '0';
             update_post_meta($post_id, '_ats_moknah_preprocessing', $preprocess);
+
+            $api_key = get_option('ats_moknah_api_key');
+            if (empty($api_key)) {
+                throw new GenerationException('api_key_missing');
+            }
 
             $voice = isset($_POST['ats_moknah_voice_id']) ? sanitize_text_field(wp_unslash($_POST['ats_moknah_voice_id'])) : '';
 
             if ($voice) {
                 $voices = self::getVoices();
                 if (empty($voices)) {
-                    throw new \Exception(__('Unable to load available voices. Please check your API key in settings.', 'ats-moknah-article-to-speech'));
+                    throw new GenerationException('voices_unavailable');
                 }
 
                 if (!array_key_exists($voice, $voices)) {
-                    throw new \Exception(__('Selected voice is not available. Please choose a different voice.', 'ats-moknah-article-to-speech'));
+                    throw new GenerationException('voice_unavailable', $voice);
                 }
 
                 update_post_meta($post_id, '_ats_moknah_voice_id', $voice);
             }
 
-            if ($enabled !== '1') {
-                throw new \Exception(__('Please enable Text-to-Speech before generating audio.', 'ats-moknah-article-to-speech'));
-            }
-
-            $api_key = get_option('ats_moknah_api_key');
-            if (empty($api_key)) {
-                throw new \Exception(__('API key not configured. Please add your Moknah API key in settings.', 'ats-moknah-article-to-speech'));
-            }
-
             $content = trim(wp_strip_all_tags(strip_shortcodes($post->post_content)));
-            if (empty($content)) {
-                throw new \Exception(__('Post content is empty. Please add content before generating audio.', 'ats-moknah-article-to-speech'));
+            if ($content === '') {
+                throw new GenerationException('content_empty');
             }
 
-            if (strlen($content) < 50) {
-                throw new \Exception(__('Post content is too short. Please add at least 50 characters of content.', 'ats-moknah-article-to-speech'));
+            if (self::textLength($content) < 50) {
+                throw new GenerationException('content_too_short');
             }
             update_post_meta($post_id, '_ats_moknah_started_at', time());
             self::generateTTS($post_id);
-            self::addNotice(__('Audio generation started. Notifications to post author are disabled.', 'ats-moknah-article-to-speech'));
             wp_send_json_success([
-                    'message' => __('Audio generation started successfully. Notifications to post author are disabled.', 'ats-moknah-article-to-speech'),
+                    'message' => __('Audio generation started. This usually takes a few minutes.', 'ats-moknah-article-to-speech'),
                     'status' => 'processing'
             ]);
 
-
-        } catch (\Exception $e) {
-            wp_send_json_error([
-                    'message' => $e->getMessage(),
-                    'code' => 'generation_failed'
-            ]);
+        } catch (GenerationException $e) {
+            $error = Errors::describe($e->getErrorCode(), $e->getDetails());
+        } catch (\Throwable $e) {
+            $error = Errors::describe('unknown', $e->getMessage());
         }
+
+        // Tells the editor whether the post itself is now marked failed, or the request was only refused.
+        $error['post_status'] = $post_id ? (string)get_post_meta($post_id, '_ats_moknah_status', true) : '';
+        wp_send_json_error($error);
+    }
+
+    /** Characters, not bytes: Arabic letters are two bytes each. */
+    private static function textLength(string $text): int
+    {
+        return function_exists('mb_strlen') ? mb_strlen($text, 'UTF-8') : strlen($text);
     }
 
     public static function enqueueAdminAssets($hook)
@@ -397,6 +395,8 @@ class Admin
         if (strpos((string)$hook, 'ats-moknah-player-design') !== false) {
             // Needed for the background image picker on player design page.
             wp_enqueue_media();
+            // Highlighter styles for the live highlighter demo.
+            wp_enqueue_script('moknah-highlighter', ATS_MOKNAH_URL . 'assets/js/moknah-highlighter.js', [], filemtime(ATS_MOKNAH_PATH . 'assets/js/moknah-highlighter.js'), true);
             // WordPress' built-in CodeMirror for the Custom CSS box (false if the user turned syntax highlighting off).
             $code_editor = function_exists('wp_enqueue_code_editor')
                     ? wp_enqueue_code_editor(['type' => 'text/css', 'codemirror' => ['lineWrapping' => true, 'indentUnit' => 2, 'tabSize' => 2]])
@@ -438,12 +438,12 @@ JS;
         }
 
         if ($hook === 'post.php' || $hook === 'post-new.php') {
-            wp_enqueue_style('ats-moknah-admin', ATS_MOKNAH_URL . 'assets/css/admin.css', [], '1.0');
+            wp_enqueue_style('ats-moknah-admin', ATS_MOKNAH_URL . 'assets/css/admin.css', [], (string)filemtime(ATS_MOKNAH_PATH . 'assets/css/admin.css'));
             wp_enqueue_script(
                     'ats-moknah-admin',
                     ATS_MOKNAH_URL . 'assets/js/admin.js',
                     ['jquery', 'wp-i18n'],
-                    '1.0',
+                    (string)filemtime(ATS_MOKNAH_PATH . 'assets/js/admin.js'),
                     true
             );
             wp_set_script_translations(
@@ -455,7 +455,30 @@ JS;
                     'ajaxUrl' => esc_url(admin_url('admin-ajax.php')),
                     'nonce' => wp_create_nonce('atsmoknah_ajax'),
                     'voices' => self::getVoices(),
-                    'errors' => self::$errors
+                    'errors' => self::$errors,
+                    'tashkeelLanguages' => Languages::tashkeelLanguages(),
+                    'errorCatalog' => Errors::all(),
+                    'i18n' => [
+                            'cancel' => __('Cancel', 'ats-moknah-article-to-speech'),
+                            'confirmTitle' => __('Generate audio for this post?', 'ats-moknah-article-to-speech'),
+                            'confirmBody' => __('The saved version of this post will be converted to audio. This usually takes a few minutes.', 'ats-moknah-article-to-speech'),
+                            'confirmButton' => __('Generate audio', 'ats-moknah-article-to-speech'),
+                            'summaryLanguage' => __('Language', 'ats-moknah-article-to-speech'),
+                            'summaryVoice' => __('Voice', 'ats-moknah-article-to-speech'),
+                            'summaryTashkeel' => __('Arabic Tashkeel', 'ats-moknah-article-to-speech'),
+                            'on' => __('On', 'ats-moknah-article-to-speech'),
+                            'off' => __('Off', 'ats-moknah-article-to-speech'),
+                            'defaultVoice' => __('Default voice', 'ats-moknah-article-to-speech'),
+                            'starting' => __('Starting…', 'ats-moknah-article-to-speech'),
+                            'processing' => __('Processing...', 'ats-moknah-article-to-speech'),
+                            'regenerate' => __('Regenerate Audio', 'ats-moknah-article-to-speech'),
+                            'tryAgain' => __('Try Again', 'ats-moknah-article-to-speech'),
+                            /* translators: %s: remaining time, e.g. 4:59 */
+                            'retryIn' => __('Retry in %s', 'ats-moknah-article-to-speech'),
+                            'completed' => __('Audio is ready.', 'ats-moknah-article-to-speech'),
+                            'technicalDetails' => __('Technical details', 'ats-moknah-article-to-speech'),
+                            'failed' => __('Failed', 'ats-moknah-article-to-speech'),
+                    ],
             ]);
         }
     }
@@ -835,6 +858,11 @@ JS;
                     display: none !important;
                 }
 
+                .ats-hl-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+                .ats-hl-demo { padding: 14px 16px; border-radius: 10px; font-size: 16px; line-height: 2; border: 1px solid #dcdcde; }
+                .ats-hl-demo.is-light { background: #ffffff; color: #1d2327; }
+                .ats-hl-demo.is-dark { background: #16181d; color: #e6e8eb; border-color: #16181d; font-family: Tahoma, Arial, sans-serif; margin-top: 8px; }
+                .ats-hl-demo-wrap .ats-help { margin-top: 6px; }
                 .ats-accordion {
                     border: 1px solid #dcdcde;
                     border-radius: 10px;
@@ -1203,6 +1231,64 @@ JS;
                                 </div>
                             </div>
 
+                        </div>
+                    </details>
+
+                    <!-- 3b. HIGHLIGHTER -->
+                    <details class="ats-accordion" id="ats-hl-accordion">
+                        <summary><span
+                                    class="ats-summary-icon">🖍️</span><?php esc_html_e('Highlighter', 'ats-moknah-article-to-speech'); ?>
+                            <span class="ats-summary-chevron">▼</span></summary>
+                        <div class="ats-accordion-content">
+                            <p class="ats-help"><?php esc_html_e('How the word being read is highlighted in your article. Each built-in preset comes with matching highlighter colors.', 'ats-moknah-article-to-speech'); ?></p>
+                            <div class="ats-hl-layout">
+                                <div class="ats-field-grid">
+                                    <label><?php esc_html_e('Style', 'ats-moknah-article-to-speech'); ?>
+                                        <select id="ats-hl-style">
+                                            <option value="underline"><?php esc_html_e('Underline', 'ats-moknah-article-to-speech'); ?></option>
+                                            <option value="marker"><?php esc_html_e('Marker pen', 'ats-moknah-article-to-speech'); ?></option>
+                                            <option value="pill"><?php esc_html_e('Pill', 'ats-moknah-article-to-speech'); ?></option>
+                                            <option value="box"><?php esc_html_e('Outline box', 'ats-moknah-article-to-speech'); ?></option>
+                                            <option value="glow"><?php esc_html_e('Glow', 'ats-moknah-article-to-speech'); ?></option>
+                                            <option value="text"><?php esc_html_e('Text color only', 'ats-moknah-article-to-speech'); ?></option>
+                                        </select></label>
+                                    <label><?php esc_html_e('Animation', 'ats-moknah-article-to-speech'); ?>
+                                        <select id="ats-hl-animation">
+                                            <option value="slide"><?php esc_html_e('Slide in', 'ats-moknah-article-to-speech'); ?></option>
+                                            <option value="fade"><?php esc_html_e('Fade', 'ats-moknah-article-to-speech'); ?></option>
+                                            <option value="pop"><?php esc_html_e('Pop', 'ats-moknah-article-to-speech'); ?></option>
+                                            <option value="pulse"><?php esc_html_e('Slide in + pulse', 'ats-moknah-article-to-speech'); ?></option>
+                                            <option value="none"><?php esc_html_e('None', 'ats-moknah-article-to-speech'); ?></option>
+                                        </select></label>
+                                    <label><?php esc_html_e('Speed', 'ats-moknah-article-to-speech'); ?>
+                                        <select id="ats-hl-speed">
+                                            <option value="fast"><?php esc_html_e('Fast', 'ats-moknah-article-to-speech'); ?></option>
+                                            <option value="normal"><?php esc_html_e('Normal', 'ats-moknah-article-to-speech'); ?></option>
+                                            <option value="slow"><?php esc_html_e('Slow', 'ats-moknah-article-to-speech'); ?></option>
+                                        </select></label>
+                                    <label><?php esc_html_e('Highlight color', 'ats-moknah-article-to-speech'); ?>
+                                        <input type="color" id="ats-hl-color" value="#f6a21f"></label>
+                                    <label id="ats-hl-text-mode-field"><?php esc_html_e('Highlighted text', 'ats-moknah-article-to-speech'); ?>
+                                        <select id="ats-hl-text-mode">
+                                            <option value="page"><?php esc_html_e('Keep page text color', 'ats-moknah-article-to-speech'); ?></option>
+                                            <option value="custom"><?php esc_html_e('Custom color', 'ats-moknah-article-to-speech'); ?></option>
+                                        </select></label>
+                                    <label id="ats-hl-text-field"><?php esc_html_e('Highlighted text color', 'ats-moknah-article-to-speech'); ?>
+                                        <input type="color" id="ats-hl-text" value="#000000"></label>
+                                    <label><?php esc_html_e('Bold highlighted word', 'ats-moknah-article-to-speech'); ?>
+                                        <select id="ats-hl-bold">
+                                            <option value="1"><?php esc_html_e('On', 'ats-moknah-article-to-speech'); ?></option>
+                                            <option value="0"><?php esc_html_e('Off', 'ats-moknah-article-to-speech'); ?></option>
+                                        </select></label>
+                                    <label id="ats-hl-thickness-field"><?php esc_html_e('Line thickness', 'ats-moknah-article-to-speech'); ?>
+                                        <input type="range" id="ats-hl-thickness" min="1" max="6" step="1" value="3"></label>
+                                </div>
+                                <div class="ats-hl-demo-wrap" aria-hidden="true">
+                                    <div class="ats-hl-demo is-light" dir="ltr"><span class="moknah-word">Readers</span> <span class="moknah-word">can</span> <span class="moknah-word">listen</span> <span class="moknah-word">to</span> <span class="moknah-word">every</span> <span class="moknah-word">article</span> <span class="moknah-word">while</span> <span class="moknah-word">they</span> <span class="moknah-word">read.</span></div>
+                                    <div class="ats-hl-demo is-dark" dir="rtl"><span class="moknah-word">يستطيع</span> <span class="moknah-word">القرّاء</span> <span class="moknah-word">الاستماع</span> <span class="moknah-word">إلى</span> <span class="moknah-word">كل</span> <span class="moknah-word">مقال</span> <span class="moknah-word">أثناء</span> <span class="moknah-word">القراءة.</span></div>
+                                    <p class="ats-help"><?php esc_html_e('Preview on a light and a dark page. Words are also highlighted in the article preview while audio plays.', 'ats-moknah-article-to-speech'); ?></p>
+                                </div>
+                            </div>
                         </div>
                     </details>
 
@@ -1801,6 +1887,7 @@ JS;
 					});
 
 					function applyDesign() {
+						applyHighlighterDemo();
 						if (!iframe || !iframe.contentDocument) return;
 						var doc = iframe.contentDocument;
 						var win = iframe.contentWindow;
@@ -1973,7 +2060,61 @@ JS;
 						win.mkMpD1IconOverrides.themeLight = themeIcon;
 						win.mkMpD1IconOverrides.followOn = followIcon;
 						win.mkMpD1IconOverrides.followOff = followIcon;
+
+						// Highlighter: article preview inside the frame
+						if (win.MoknahTTS && win.MoknahTTS.applyStyles) {
+							win.MoknahTTS.injectBaseCss(doc);
+							win.MoknahTTS.applyStyles(doc.documentElement, getHighlighterStyles());
+						}
 					}
+
+					function getHighlighterStyles() {
+						return {
+							style: document.getElementById('ats-hl-style').value,
+							animation: document.getElementById('ats-hl-animation').value,
+							color: document.getElementById('ats-hl-color').value,
+							textColor: document.getElementById('ats-hl-text-mode').value === 'page' ? '' : document.getElementById('ats-hl-text').value,
+							bold: document.getElementById('ats-hl-bold').value,
+							thickness: document.getElementById('ats-hl-thickness').value,
+							speed: document.getElementById('ats-hl-speed').value
+						};
+					}
+
+					// Highlighter demo next to the controls (light + dark page), cycling through the words.
+					function applyHighlighterDemo() {
+						var styles = getHighlighterStyles();
+						var usesText = ['glow', 'text'].indexOf(styles.style) === -1;
+						var usesLine = ['underline', 'box'].indexOf(styles.style) !== -1;
+						var textField = document.getElementById('ats-hl-text-field');
+						var lineField = document.getElementById('ats-hl-thickness-field');
+						var modeField = document.getElementById('ats-hl-text-mode-field');
+						if (modeField) modeField.style.display = usesText ? '' : 'none';
+						if (textField) textField.style.display = (usesText && document.getElementById('ats-hl-text-mode').value === 'custom') ? '' : 'none';
+						if (lineField) lineField.style.display = usesLine ? '' : 'none';
+						if (!window.MoknahTTS || !window.MoknahTTS.applyStyles) return;
+						window.MoknahTTS.injectBaseCss(document);
+						document.querySelectorAll('.ats-hl-demo').forEach(function (box) {
+							window.MoknahTTS.applyStyles(box, styles);
+						});
+					}
+					(function () {
+						var demos = document.querySelectorAll('.ats-hl-demo');
+						var step = 0;
+						if (!demos.length) return;
+						setInterval(function () {
+							demos.forEach(function (box) {
+								var words = box.querySelectorAll('.moknah-word');
+								words.forEach(function (w, i) { w.classList.toggle('highlight', i === step % words.length); });
+							});
+							step++;
+						}, 650);
+						['ats-hl-style', 'ats-hl-animation', 'ats-hl-color', 'ats-hl-text-mode', 'ats-hl-text', 'ats-hl-bold', 'ats-hl-thickness', 'ats-hl-speed'].forEach(function (id) {
+							var el = document.getElementById(id);
+							if (el) { el.addEventListener('input', applyHighlighterDemo); el.addEventListener('change', applyHighlighterDemo); }
+						});
+						window.addEventListener('load', applyHighlighterDemo);
+						applyHighlighterDemo();
+					})();
 
 					function bindIframePreviewInteractions() {
 						if (!iframe || !iframe.contentDocument) {
@@ -2041,7 +2182,14 @@ JS;
 						iconVolume: 'fas fa-volume-up',
 						iconPin: 'fas fa-thumbtack',
 						iconFollow: 'fas fa-highlighter',
-						iconTheme: 'fas fa-moon'
+						iconTheme: 'fas fa-moon',
+						hlStyle: 'underline',
+						hlAnimation: 'pulse',
+						hlColor: '#f6a21f',
+						hlTextColor: '#000000',
+						hlBold: '1',
+						hlThickness: '3',
+						hlSpeed: 'normal'
 					};
 
 					var BUILTIN_PRESETS = {};
@@ -2051,7 +2199,14 @@ JS;
 						darkText: '#f3fffb',
 						lightBg: '#effcf6',
 						lightAccent: '#1f9e77',
-						lightText: '#14342f'
+						lightText: '#14342f',
+						hlStyle: 'marker',
+						hlAnimation: 'slide',
+						hlColor: '#4dd4a8',
+						hlTextColor: '',
+						hlBold: '0',
+						hlThickness: '3',
+						hlSpeed: 'normal'
 					});
 					BUILTIN_PRESETS.__mk_royal_amethyst = Object.assign({}, DEFAULT_PRESET, {
 						darkBg: '#2e2559',
@@ -2059,7 +2214,14 @@ JS;
 						darkText: '#f6f2ff',
 						lightBg: '#f5f1ff',
 						lightAccent: '#6f4ee8',
-						lightText: '#2e2559'
+						lightText: '#2e2559',
+						hlStyle: 'underline',
+						hlAnimation: 'slide',
+						hlColor: '#6f4ee8',
+						hlTextColor: '',
+						hlBold: '0',
+						hlThickness: '3',
+						hlSpeed: 'normal'
 					});
 					BUILTIN_PRESETS.__mk_ocean_teal = Object.assign({}, DEFAULT_PRESET, {
 						darkBg: '#0f2a43',
@@ -2067,7 +2229,14 @@ JS;
 						darkText: '#ebf7ff',
 						lightBg: '#eef8fb',
 						lightAccent: '#0f8f97',
-						lightText: '#0f2a43'
+						lightText: '#0f2a43',
+						hlStyle: 'box',
+						hlAnimation: 'fade',
+						hlColor: '#0f8f97',
+						hlTextColor: '',
+						hlBold: '0',
+						hlThickness: '2',
+						hlSpeed: 'normal'
 					});
 					BUILTIN_PRESETS.__mk_sunset_ember = Object.assign({}, DEFAULT_PRESET, {
 						darkBg: '#3a1f2f',
@@ -2075,7 +2244,14 @@ JS;
 						darkText: '#fff5f1',
 						lightBg: '#fff1e9',
 						lightAccent: '#e55f2f',
-						lightText: '#3a1f2f'
+						lightText: '#3a1f2f',
+						hlStyle: 'pill',
+						hlAnimation: 'fade',
+						hlColor: '#e55f2f',
+						hlTextColor: '#ffffff',
+						hlBold: '0',
+						hlThickness: '3',
+						hlSpeed: 'normal'
 					});
 					BUILTIN_PRESETS.__mk_charcoal_lime = Object.assign({}, DEFAULT_PRESET, {
 						darkBg: '#1f2933',
@@ -2083,7 +2259,14 @@ JS;
 						darkText: '#f4f7fa',
 						lightBg: '#fafcec',
 						lightAccent: '#8da000',
-						lightText: '#1f2933'
+						lightText: '#1f2933',
+						hlStyle: 'marker',
+						hlAnimation: 'slide',
+						hlColor: '#d5e24a',
+						hlTextColor: '',
+						hlBold: '0',
+						hlThickness: '3',
+						hlSpeed: 'normal'
 					});
 
 					var BUILTIN_PRESET_LABELS = {};
@@ -2152,6 +2335,13 @@ JS;
 							iconPin: document.getElementById('ats-icon-pin').value,
 							iconFollow: document.getElementById('ats-icon-follow').value,
 							iconTheme: document.getElementById('ats-icon-theme').value,
+							hlStyle: document.getElementById('ats-hl-style').value,
+							hlAnimation: document.getElementById('ats-hl-animation').value,
+							hlColor: document.getElementById('ats-hl-color').value,
+							hlTextColor: document.getElementById('ats-hl-text-mode').value === 'page' ? '' : document.getElementById('ats-hl-text').value,
+							hlBold: document.getElementById('ats-hl-bold').value,
+							hlThickness: document.getElementById('ats-hl-thickness').value,
+							hlSpeed: document.getElementById('ats-hl-speed').value,
 							customCss: getCustomCss(),
 							baseCss: getBaseCss(),
 							baseCssVersion: baseCssEdited ? baseCssVersion : ''
@@ -2216,6 +2406,16 @@ JS;
 						document.getElementById('ats-icon-pin').value = preset.iconPin || 'fas fa-thumbtack';
 						document.getElementById('ats-icon-follow').value = preset.iconFollow || 'fas fa-highlighter';
 						document.getElementById('ats-icon-theme').value = preset.iconTheme || 'fas fa-moon';
+						// Highlighter (older saved presets have no highlighter fields: keep the classic look)
+						document.getElementById('ats-hl-style').value = preset.hlStyle || 'underline';
+						document.getElementById('ats-hl-animation').value = preset.hlAnimation || 'pulse';
+						document.getElementById('ats-hl-color').value = preset.hlColor || '#f6a21f';
+						var hlText = (preset.hlTextColor === undefined) ? '#000000' : preset.hlTextColor;
+						document.getElementById('ats-hl-text-mode').value = hlText ? 'custom' : 'page';
+						document.getElementById('ats-hl-text').value = hlText || '#000000';
+						document.getElementById('ats-hl-bold').value = (preset.hlBold === '0') ? '0' : '1';
+						document.getElementById('ats-hl-thickness').value = preset.hlThickness || '3';
+						document.getElementById('ats-hl-speed').value = preset.hlSpeed || 'normal';
 						setCustomCss(preset.customCss || '');
 						setBaseCss(preset.baseCss || '', preset.baseCssVersion || '');
 						applyDesign();
@@ -2425,7 +2625,7 @@ JS;
 							applyDesign();
 						});
 					}
-					document.querySelectorAll('#ats-design-message,#ats-design-bg-dark,#ats-design-accent-dark,#ats-design-text-dark,#ats-design-bg-light,#ats-design-accent-light,#ats-design-text-light,#ats-default-pin,#ats-default-follow,#ats-default-theme,#ats-default-speed,#ats-show-pin,#ats-show-follow,#ats-show-theme,#ats-show-speed,#ats-show-floating-stop,#ats-floating-stop-location,#ats-visualizer-enabled,#ats-show-car-mode-toggle,#ats-car-mode-autoplay-default,#ats-car-mode-show-prev-next,#ats-car-mode-show-speed,#ats-car-mode-show-autoplay,#ats-car-mode-show-off,#ats-car-mode-overlay-bg,#ats-car-mode-button-bg,#ats-car-mode-button-text,#ats-car-mode-button-border,#ats-car-mode-main-button-bg,#ats-car-mode-main-button-text,#ats-bg-image-enabled,#ats-bg-image-use-same,#ats-bg-image-min-width,#ats-bg-image-dark-url,#ats-bg-image-light-url,#ats-icon-play,#ats-icon-pause,#ats-icon-volume,#ats-icon-pin,#ats-icon-follow,#ats-icon-theme').forEach(function (el) {
+					document.querySelectorAll('#ats-design-message,#ats-design-bg-dark,#ats-design-accent-dark,#ats-design-text-dark,#ats-design-bg-light,#ats-design-accent-light,#ats-design-text-light,#ats-default-pin,#ats-default-follow,#ats-default-theme,#ats-default-speed,#ats-show-pin,#ats-show-follow,#ats-show-theme,#ats-show-speed,#ats-show-floating-stop,#ats-floating-stop-location,#ats-visualizer-enabled,#ats-show-car-mode-toggle,#ats-car-mode-autoplay-default,#ats-car-mode-show-prev-next,#ats-car-mode-show-speed,#ats-car-mode-show-autoplay,#ats-car-mode-show-off,#ats-car-mode-overlay-bg,#ats-car-mode-button-bg,#ats-car-mode-button-text,#ats-car-mode-button-border,#ats-car-mode-main-button-bg,#ats-car-mode-main-button-text,#ats-bg-image-enabled,#ats-bg-image-use-same,#ats-bg-image-min-width,#ats-bg-image-dark-url,#ats-bg-image-light-url,#ats-icon-play,#ats-icon-pause,#ats-icon-volume,#ats-icon-pin,#ats-icon-follow,#ats-icon-theme,#ats-hl-style,#ats-hl-animation,#ats-hl-color,#ats-hl-text-mode,#ats-hl-text,#ats-hl-bold,#ats-hl-thickness,#ats-hl-speed').forEach(function (el) {
 						el.addEventListener('input', applyDesign);
 						el.addEventListener('change', applyDesign);
 					});
@@ -2666,70 +2866,17 @@ JS;
         }
     }
 
-    /**
-     * Turn a raw generation error into a short title + actionable hint.
-     *
-     * @return array{title:string, hint:string, action:string, action_url:string}
-     */
-    public static function describeGenerationError(string $raw): array
-    {
-        $r = strtolower($raw);
-        $settings = admin_url('admin.php?page=ats-moknah-article-to-speech');
-        $map = [
-                [['credit', 'balance', 'insufficient', 'quota', 'limit exceeded', '402'],
-                        __('Not enough credits', 'ats-moknah-article-to-speech'),
-                        __('Your Moknah balance is too low for this article. Top up, then try again.', 'ats-moknah-article-to-speech'),
-                        __('Top up credits', 'ats-moknah-article-to-speech'), 'https://moknah.io/'],
-                [['api key', 'apikey', 'unauthor', 'forbidden', 'invalid key', '401', '403'],
-                        __('API key rejected', 'ats-moknah-article-to-speech'),
-                        __('Moknah did not accept your API key. Check it in settings.', 'ats-moknah-article-to-speech'),
-                        __('Open settings', 'ats-moknah-article-to-speech'), $settings],
-                [['timeout', 'timed out', 'took too long'],
-                        __('Generation timed out', 'ats-moknah-article-to-speech'),
-                        __('Moknah did not finish within 5 minutes. This is usually temporary — try again.', 'ats-moknah-article-to-speech'),
-                        '', ''],
-                [['curl', 'could not resolve', 'connection', 'network', 'unreachable', 'ssl'],
-                        __('Could not reach Moknah', 'ats-moknah-article-to-speech'),
-                        __('Your server could not connect to the Moknah API. Check the site\'s internet access and try again.', 'ats-moknah-article-to-speech'),
-                        '', ''],
-                [['empty', 'no content', 'too short'],
-                        __('Nothing to convert', 'ats-moknah-article-to-speech'),
-                        __('The post has no readable text. Add content, save, then try again.', 'ats-moknah-article-to-speech'),
-                        '', ''],
-                [['too long', 'too large', 'max length', 'exceeds'],
-                        __('Article too long', 'ats-moknah-article-to-speech'),
-                        __('This post is longer than the API allows in one request. Shorten it or contact Moknah.', 'ats-moknah-article-to-speech'),
-                        '', ''],
-                [['callback'],
-                        __('Callback failed', 'ats-moknah-article-to-speech'),
-                        __('The audio was made but your site could not receive it. Check the Callback URL in settings.', 'ats-moknah-article-to-speech'),
-                        __('Open settings', 'ats-moknah-article-to-speech'), $settings],
-        ];
-        foreach ($map as [$needles, $title, $hint, $action, $url]) {
-            foreach ($needles as $n) {
-                if (str_contains($r, $n)) {
-                    return ['title' => $title, 'hint' => $hint, 'action' => $action, 'action_url' => $url];
-                }
-            }
-        }
-        return [
-                'title' => __('Audio generation failed', 'ats-moknah-article-to-speech'),
-                'hint' => __('Try again. If it keeps failing, send the details below to sales@moknah.io.', 'ats-moknah-article-to-speech'),
-                'action' => '',
-                'action_url' => '',
-        ];
-    }
-
     public static function renderControlsBox($post)
     {
         wp_nonce_field('ats_moknah_meta', 'ats_moknah_nonce');
 
         $enabled = get_post_meta($post->ID, '_ats_moknah_enabled', true) === '1';
-        $preprocessing = get_post_meta($post->ID, '_ats_moknah_preprocessing', true) === '1';
+        $language = Languages::forPost((int)$post->ID);
+        $tashkeelOffered = Languages::supportsTashkeel($language);
+        $preprocessing = $tashkeelOffered && get_post_meta($post->ID, '_ats_moknah_preprocessing', true) === '2';
         $voice = get_post_meta($post->ID, '_ats_moknah_voice_id', true);
         $audioUrl = get_post_meta($post->ID, '_ats_moknah_audio_url', true);
         $status = get_post_meta($post->ID, '_ats_moknah_status', true);
-        $status_details = get_post_meta($post->ID, '_ats_moknah_status_details', true);
         $defaultVoice = get_option('ats_moknah_voice_id');
         $current = $voice ?: $defaultVoice;
 
@@ -2769,7 +2916,8 @@ JS;
             $state = ['idle', __('No audio yet', 'ats-moknah-article-to-speech'), 'minus'];
         }
         $preprocessType = $audioUrl ? (string)get_post_meta($post->ID, '_moknah_preprocess_type', true) : '';
-        $position = self::getPlayerPosition((string)$post->post_type);
+        $audioLanguage = $audioUrl ? Languages::label(get_post_meta($post->ID, '_ats_moknah_audio_language', true)) : '';
+        $position =self::getPlayerPosition((string)$post->post_type);
         $positionLabel = self::getPlayerPositions()[$position] ?? '';
         if (self::positionNeedsSelector($position)) {
             $positionLabel = ($position === 'before_element'
@@ -2815,8 +2963,7 @@ JS;
 
             <div id="ats-mb-error-slot">
                 <?php if ($status === 'failed'):
-                    $raw_error = (string)($status_details ?: __('No details were returned.', 'ats-moknah-article-to-speech'));
-                    $err = self::describeGenerationError($raw_error);
+                    $err = Errors::forPost((int)$post->ID);
                     $failed_at = (int)get_post_meta($post->ID, '_ats_moknah_started_at', true);
                     ?>
                     <div class="ats-mb-error" role="alert">
@@ -2824,7 +2971,7 @@ JS;
                             <span class="ats-mb-error-icon dashicons dashicons-warning" aria-hidden="true"></span>
                             <div class="ats-mb-error-text">
                                 <strong class="ats-mb-error-title"><?php echo esc_html($err['title']); ?></strong>
-                                <span class="ats-mb-error-hint"><?php echo esc_html($err['hint']); ?></span>
+                                <span class="ats-mb-error-hint"><?php echo esc_html($err['message']); ?></span>
                             </div>
                         </div>
                         <?php if ($audioUrl): ?>
@@ -2833,25 +2980,27 @@ JS;
                                 <?php esc_html_e('Your previous audio is still live on the post.', 'ats-moknah-article-to-speech'); ?>
                             </p>
                         <?php endif; ?>
-                        <details class="ats-mb-error-details">
-                            <summary>
-                                <?php esc_html_e('Technical details', 'ats-moknah-article-to-speech'); ?>
-                                <?php if ($failed_at > 0): ?>
-                                    <span class="ats-mb-error-time">
-                                        <?php
-                                        printf(
-                                        /* translators: %s: human time difference, e.g. "5 mins" */
-                                                esc_html__('%s ago', 'ats-moknah-article-to-speech'),
-                                                esc_html(human_time_diff($failed_at, time()))
-                                        );
-                                        ?>
-                                    </span>
-                                <?php endif; ?>
-                            </summary>
-                            <code><?php echo esc_html($raw_error); ?></code>
-                        </details>
+                        <?php if ($err['details'] !== ''): ?>
+                            <details class="ats-mb-error-details">
+                                <summary>
+                                    <?php esc_html_e('Technical details', 'ats-moknah-article-to-speech'); ?>
+                                    <?php if ($failed_at > 0): ?>
+                                        <span class="ats-mb-error-time">
+                                            <?php
+                                            printf(
+                                            /* translators: %s: human time difference, e.g. "5 mins" */
+                                                    esc_html__('%s ago', 'ats-moknah-article-to-speech'),
+                                                    esc_html(human_time_diff($failed_at, time()))
+                                            );
+                                            ?>
+                                        </span>
+                                    <?php endif; ?>
+                                </summary>
+                                <code><?php echo esc_html($err['details']); ?></code>
+                            </details>
+                        <?php endif; ?>
                         <?php if ($err['action'] !== ''): ?>
-                            <a class="ats-mb-error-action" href="<?php echo esc_url($err['action_url']); ?>"
+                            <a class="ats-mb-error-action" href="<?php echo esc_url($err['action_url'], ['http', 'https', 'mailto']); ?>"
                                     <?php echo str_starts_with($err['action_url'], 'http') ? 'target="_blank" rel="noopener"' : ''; ?>>
                                 <?php echo esc_html($err['action']); ?> &rarr;
                             </a>
@@ -2870,15 +3019,38 @@ JS;
                            value="1" <?php checked($enabled); ?> <?php disabled($controlsDisabled); ?>>
                     <span class="ats-toggle-slider"></span>
                 </label>
-                <label class="ats-toggle ats-mb-switch">
-                    <span class="ats-mb-switch-text">
-                        <span class="ats-toggle-label"><?php esc_html_e('AI preprocessing', 'ats-moknah-article-to-speech'); ?></span>
-                        <span class="ats-mb-desc"><?php esc_html_e('Clean and add tashkeel before speech (Arabic).', 'ats-moknah-article-to-speech'); ?></span>
-                    </span>
-                    <input type="checkbox" name="ats_moknah_preprocessing"
-                           value="1" <?php checked($preprocessing); ?> <?php disabled($controlsDisabled); ?>>
-                    <span class="ats-toggle-slider"></span>
+            </div>
+
+            <div class="ats-mb-section ats-mb-language">
+                <label class="ats-mb-field-label" for="ats-language-select">
+                    <?php esc_html_e('Article language', 'ats-moknah-article-to-speech'); ?>
+                    <span class="ats-mb-required"><?php esc_html_e('Required', 'ats-moknah-article-to-speech'); ?></span>
                 </label>
+                <select name="ats_moknah_language" id="ats-language-select"
+                        class="ats-select ats-mb-select" aria-required="true"
+                        aria-describedby="ats-language-help" <?php disabled($controlsDisabled); ?>>
+                    <option value="" disabled <?php selected($language, ''); ?>>
+                        <?php esc_html_e('Select a language', 'ats-moknah-article-to-speech'); ?>
+                    </option>
+                    <?php foreach (Languages::choices() as $code => $label): ?>
+                        <option value="<?php echo esc_attr($code); ?>" <?php selected($language, $code); ?>>
+                            <?php echo esc_html($label); ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+                <span class="ats-mb-desc" id="ats-language-help"><?php esc_html_e('The language the article is written in. Audio cannot be generated without it.', 'ats-moknah-article-to-speech'); ?></span>
+
+                <div class="ats-mb-tashkeel" id="ats-tashkeel-row" <?php echo $tashkeelOffered ? '' : 'hidden'; ?>>
+                    <label class="ats-toggle ats-mb-switch">
+                        <span class="ats-mb-switch-text">
+                            <span class="ats-toggle-label"><?php esc_html_e('Arabic Tashkeel', 'ats-moknah-article-to-speech'); ?></span>
+                            <span class="ats-mb-desc"><?php esc_html_e('Adds diacritics with AI for more accurate pronunciation. Uses twice the credits.', 'ats-moknah-article-to-speech'); ?></span>
+                        </span>
+                        <input type="checkbox" name="ats_moknah_preprocessing"
+                               value="2" <?php checked($preprocessing); ?> <?php disabled($controlsDisabled); ?>>
+                        <span class="ats-toggle-slider"></span>
+                    </label>
+                </div>
             </div>
 
             <div class="ats-mb-section">
@@ -2914,10 +3086,13 @@ JS;
                 <div class="ats-mb-section ats-mb-result">
                     <div class="ats-mb-result-head">
                         <span class="ats-mb-field-label"><?php esc_html_e('Generated audio', 'ats-moknah-article-to-speech'); ?></span>
-                        <span class="ats-mb-chip <?php echo $preprocessType === '2' ? 'ats-mb-chip--on' : ''; ?>">
-                            <?php echo $preprocessType === '2'
-                                    ? esc_html__('AI preprocessed', 'ats-moknah-article-to-speech')
-                                    : esc_html__('No preprocessing', 'ats-moknah-article-to-speech'); ?>
+                        <span class="ats-mb-chips">
+                            <?php if ($audioLanguage !== ''): ?>
+                                <span class="ats-mb-chip"><?php echo esc_html($audioLanguage); ?></span>
+                            <?php endif; ?>
+                            <?php if ($preprocessType === '2'): ?>
+                                <span class="ats-mb-chip ats-mb-chip--on"><?php esc_html_e('Tashkeel', 'ats-moknah-article-to-speech'); ?></span>
+                            <?php endif; ?>
                         </span>
                     </div>
                     <audio controls preload="metadata" src="<?php echo esc_url($audioUrl); ?>"></audio>
@@ -2969,7 +3144,13 @@ JS;
 
         update_post_meta($post_id, '_ats_moknah_enabled', isset($_POST['ats_moknah_enabled']) ? '1' : '0');
 
-        $voice = isset($_POST['ats_moknah_voice_id']) ? sanitize_text_field(wp_unslash($_POST['ats_moknah_voice_id'])) : '';
+        // Only a valid choice is stored; a missing field (disabled while processing) keeps the saved language.
+        $language = isset($_POST['ats_moknah_language']) ? Languages::normalize(sanitize_text_field(wp_unslash($_POST['ats_moknah_language']))) : '';
+        if ($language !== '') {
+            update_post_meta($post_id, Languages::META_KEY, $language);
+        }
+
+        $voice =isset($_POST['ats_moknah_voice_id']) ? sanitize_text_field(wp_unslash($_POST['ats_moknah_voice_id'])) : '';
         if ($voice && array_key_exists($voice, self::getVoices())) {
             update_post_meta($post_id, '_ats_moknah_voice_id', $voice);
         } else {
@@ -2992,28 +3173,18 @@ JS;
             });
         }
 
-        if (
-                isset($_GET['settings-updated'], $_GET['_wpnonce']) &&
-                wp_verify_nonce(
-                        sanitize_text_field(wp_unslash($_GET['_wpnonce'])),
-                        'ats_moknah_settings_updated'
-                ) &&
-                'true' === sanitize_text_field(wp_unslash($_GET['settings-updated']))
-        ) {
-            echo '<div class="notice notice-success is-dismissible"><p>' .
-                    esc_html__('Settings saved successfully.', 'ats-moknah-article-to-speech') .
-                    '</p></div>';
-        }
+        // The "saved" / "saved and cache cleared" message is shown by Cache::notice().
 
 
         ?>
         <div class="wrap ats-settings-wrap">
             <div class="ats-settings-header">
                 <h1>
-                    <img src="<?php echo esc_url(ATS_MOKNAH_URL . 'assets/images/favicon.ico'); ?>"
+                    <img src="<?php echo esc_url(ATS_MOKNAH_URL . 'assets/images/logo-mark.svg'); ?>"
                          alt="<?php esc_attr_e('Moknah Logo', 'ats-moknah-article-to-speech'); ?>"
                          class="ats-settings-logo">
                     <?php esc_html_e('ATS Moknah Settings', 'ats-moknah-article-to-speech'); ?>
+
                 </h1>
                 <p class="description"><?php esc_html_e('Configure your Article to Speech settings and default preferences.', 'ats-moknah-article-to-speech'); ?></p>
             </div>
@@ -3272,6 +3443,7 @@ JS;
 
                 </div>
 
+                <?php Cache::renderSaveDialog(); ?>
                 <div class="ats-settings-footer">
                     <?php submit_button(__('Save Settings', 'ats-moknah-article-to-speech'), 'primary', 'submit', false); ?>
                 </div>
@@ -3300,52 +3472,54 @@ JS;
         return implode("\n", $lines);
     }
 
+    /**
+     * Send the post to Moknah. On failure the post is marked "failed" with an
+     * error code (see Errors) and a GenerationException is thrown.
+     *
+     * @throws GenerationException
+     */
     public static function generateTTS($post_id)
     {
+        $post_id = (int)$post_id;
         if (get_post_meta($post_id, '_ats_moknah_processing', true)) {
-            throw new \Exception('Audio generation is already in progress for this post.');
+            throw new GenerationException('already_processing');
         }
 
         $current_status = get_post_meta($post_id, '_ats_moknah_status', true);
         $started_at = get_post_meta($post_id, '_ats_moknah_started_at', true);
         $timeout = 300; // 5 minutes
 
-        if (
-                in_array($current_status, ['preprocessing', 'processing', 'queued'], true) &&
-                $started_at &&
-                (time() - (int)$started_at) < $timeout
-        ) {
-            throw new \Exception('Audio generation is currently in progress or queued. Please wait.');
-        }
-
-        if (
-                in_array($current_status, ['preprocessing', 'processing', 'queued'], true) &&
-                $started_at &&
-                (time() - (int)$started_at) >= $timeout
-        ) {
-            update_post_meta($post_id, '_ats_moknah_status', 'failed');
-            update_post_meta($post_id, '_ats_moknah_status_details', 'Processing timeout. You can retry.');
+        if (in_array($current_status, ['preprocessing', 'processing', 'queued'], true) && $started_at) {
+            if ((time() - (int)$started_at) < $timeout) {
+                throw new GenerationException('already_processing');
+            }
+            Errors::markFailed($post_id, 'generation_timeout');
         }
 
         update_post_meta($post_id, '_ats_moknah_processing', '1');
 
         try {
             $post = get_post($post_id);
-            if (!$post || !self::isPostTypeEnabled((string)$post->post_type)) {
-                throw new \Exception('ATS is not enabled for this post type. Enable it in ATS Moknah settings.');
+            if (!$post) {
+                throw new GenerationException('post_not_found');
+            }
+            if (!self::isPostTypeEnabled((string)$post->post_type)) {
+                throw new GenerationException('post_type_disabled');
             }
 
             $enabled = get_post_meta($post_id, '_ats_moknah_enabled', true);
             if ($enabled !== '1') {
-                throw new \Exception('Text-to-Speech is not enabled for this post.');
+                throw new GenerationException('not_enabled');
             }
 
-            update_post_meta($post_id, '_ats_moknah_status', 'processing');
-            update_post_meta($post_id, '_ats_moknah_status_details', 'Preparing content for audio generation...');
+            $language = Languages::normalize(get_post_meta($post_id, Languages::META_KEY, true));
+            if ($language === '') {
+                throw new GenerationException('language_required');
+            }
 
             $apiKey = get_option('ats_moknah_api_key');
             if (empty($apiKey)) {
-                throw new \Exception('API key is not configured. Please add your Moknah API key in plugin settings.');
+                throw new GenerationException('api_key_missing');
             }
 
             $callbackURL = get_option('ats_moknah_callback_url');
@@ -3359,8 +3533,12 @@ JS;
             }
 
             if (empty($voice_id)) {
-                throw new \Exception('No voice selected. Please select a voice in post settings or configure a default voice.');
+                throw new GenerationException('voice_required');
             }
+
+            Errors::clear($post_id);
+            update_post_meta($post_id, '_ats_moknah_status', 'processing');
+            update_post_meta($post_id, '_ats_moknah_status_details', '');
 
             $client = new \AtsMoknahPlugin\MoknahClient(
                     'https://api.moknah.io/process-text',
@@ -3389,86 +3567,39 @@ JS;
             $content = self::normalize_punctuation($content);
 
             if (empty($content)) {
-                throw new \Exception('Post content is empty after processing. Please add content to your post.');
+                throw new GenerationException('content_empty');
             }
 
-            if (strlen($content) < 50) {
-                throw new \Exception('Post content is too short (less than 50 characters). Please add more content.');
+            if (self::textLength($content) < 50) {
+                throw new GenerationException('content_too_short');
             }
 
-
-            $preprocessing = get_post_meta($post_id, '_ats_moknah_preprocessing', true);
+            // Tashkeel is offered for Arabic only; the API rejects it for any other language.
+            $preprocessing = get_post_meta($post_id, '_ats_moknah_preprocessing', true) === '2'
+                    && Languages::supportsTashkeel($language) ? '2' : '0';
 
             $client->processText(
                     $content,
                     $post->post_title,
                     (string)$post_id,
-                    $voice_id,
+                    (string)$voice_id,
                     $callbackURL,
                     $preprocessing,
-                    true
+                    true,
+                    $language
             );
 
+            update_post_meta($post_id, '_ats_moknah_audio_language', $language);
             update_post_meta($post_id, '_ats_moknah_status', 'queued');
-            update_post_meta($post_id, '_ats_moknah_status_details', 'Audio generation request sent successfully. Processing may take a few minutes.');
+            update_post_meta($post_id, '_ats_moknah_status_details', '');
 
-        } catch (\Exception $e) {
-            $errorData = json_decode($e->getMessage(), true);
-            $code = $errorData['code'] ?? null;
-
-            switch ($code) {
-
-                case 'AUTH_FAILED':
-                    $error_message = __('API authentication failed. Please check your API key in settings.', 'ats-moknah-article-to-speech');
-                    break;
-
-                case 'VALIDATION_ERROR':
-                    $error_message = __('Invalid request data. Please check your input and try again.', 'ats-moknah-article-to-speech');
-                    break;
-
-                case 'INVALID_VOICE_ID':
-                    $error_message = __('The selected voice ID is invalid. Please choose a valid voice and try again.', 'ats-moknah-article-to-speech');
-                    break;
-
-                case 'TRIAL_LIMIT_EXCEEDED':
-                    $error_message = __('Trial limit exceeded. Please contact api@moknah.io.', 'ats-moknah-article-to-speech');
-                    break;
-
-                case 'ACCESS_SUSPENDED':
-                    $error_message = __('Your account is suspended or inactive. Please contact api@moknah.io.', 'ats-moknah-article-to-speech');
-                    break;
-
-                case 'ALREADY_PROCESSING':
-                    $error_message = __('This article is already being processed. Please wait until it finishes.', 'ats-moknah-article-to-speech');
-                    break;
-
-                case 'PROCESSING_ERROR':
-                    $error_message = __('An error occurred while processing your request. Please try again later.', 'ats-moknah-article-to-speech');
-                    break;
-
-                case 'CONNECTION_ERROR':
-                    $error_message = __('Unable to connect to Moknah API. Please check your internet connection and try again.', 'ats-moknah-article-to-speech');
-                    break;
-
-                case 'TIMEOUT':
-                    $error_message = __('Request timed out. Please try again later.', 'ats-moknah-article-to-speech');
-                    break;
-
-                case 'RATE_LIMIT':
-                    $error_message = __('Too many requests. Please wait and try again.', 'ats-moknah-article-to-speech');
-                    break;
-
-                default:
-                    $error_message = $e->getMessage();
-                    break;
-            }
-            update_post_meta($post_id, '_ats_moknah_status', 'failed');
-            update_post_meta($post_id, '_ats_moknah_status_details', $error_message);
-            delete_post_meta($post_id, '_ats_moknah_processing');
-
+        } catch (GenerationException $e) {
+            Errors::markFailed($post_id, $e->getErrorCode(), $e->getDetails());
+            throw $e;
+        } catch (\Throwable $e) {
+            Errors::markFailed($post_id, 'unknown', $e->getMessage());
             // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
-            throw new \Exception($error_message);
-
+            throw new GenerationException('unknown', $e->getMessage());
         } finally {
             delete_post_meta($post_id, '_ats_moknah_processing');
         }

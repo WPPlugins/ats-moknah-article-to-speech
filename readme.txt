@@ -4,7 +4,7 @@ Tags: text-to-speech, tts, ai voice, audio player, arabic
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -204,13 +204,35 @@ Audio generation time depends on article length and API load. You'll receive an 
 
 == Screenshots ==
 
-1. Admin settings page - Configure API key and voice settings
-2. Post editor meta box - Enable speech generation per post
-3. Frontend audio player - Synchronized text highlighting
-4. Analytics dashboard - Track impressions, plays, completion rates, and listen times
-5. Frontend audio player (playback state) - Demonstrates active playback controls and highlighting context
+1. Settings - API key, article selector, callback URL and default voice with preview
+2. Post editor box - Enable audio per post, pick language and voice, see listener feedback and regenerate
+3. Audio player on an article - Word-by-word highlighting and the "How was this audio?" question
+4. Audio Analytics - Visitors, impressions, plays, play rate, completion rate, car mode uses and listen time per post
+5. Player Design → Highlighter - Choose style, animation, speed and colors with a live light and dark demo
 
 == Changelog ==
+
+= 1.4.2 =
+* Fixed: plays were missed in some cases (for example after clicking the article text, or when the request was rejected), while listen time was still counted. Every play is now counted, whatever starts the audio: the play button, a click on the article text, the floating player, car mode or the keyboard/media keys.
+* Fixed: pausing and resuming no longer counts as a new play, and reloading the page within 30 minutes counts as the same visit.
+* Fixed: listen time only includes audio that was actually heard. Jumping ahead (by seeking or clicking a word) no longer adds the skipped part, and playback speed is handled correctly.
+* Fixed: an article is "completed" only when at least 90% of the audio was heard. Seeking to the end no longer counts as a completion.
+* Fixed: in car mode, each article gets its own impression, play and listen time.
+* Fixed: car mode now opens full screen when the player is floating at the bottom of the page (before, it stayed squeezed inside the player bar).
+* Fixed: busy sites and visitors sharing one IP (offices, mobile networks) no longer lose events to the rate limit, and fully cached pages keep tracking for up to 7 days.
+* Changed: signed-in users are no longer counted, so analytics show real visitors only (filter: `ats_moknah_analytics_exclude_logged_in`).
+* Changed: an impression now means the reader actually saw the player (at least half of it on screen, or a play started some other way). Play rate is therefore plays out of readers who saw the player, and will usually be higher than before.
+* Changed: the listening heatmap counts each part of the audio once per visit.
+* New: "Continue listening" – returning readers continue from where they stopped.
+* New: a short, one-time pulse on the play button invites readers who have not played yet (off for visitors who prefer reduced motion).
+* New: Player Design → Highlighter. Choose how the word being read is highlighted: 6 styles (underline, marker pen, pill, outline box, glow, text color), 5 animations, speed, highlight color, text color (or keep the page's text color, for dark sites), bold and line thickness, with a live demo on a light and a dark page. Every built-in preset comes with matching highlighter colors. Existing sites keep the current look until a new preset is published.
+* New: Analytics shows how many times readers turned on car mode in total, since the first detected use.
+* Fixed: a theme's own ".highlight" styles no longer change the highlighted word.
+* Improved: analytics tables are only checked after an update instead of on every page load.
+* New: Save Settings asks whether to also clear the site cache, so visitors see the changes right away. Supported: WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, WP Fastest Cache, SiteGround Optimizer, Hummingbird, Breeze, Cache Enabler, Comet Cache, Autoptimize, Nginx Helper, WP Engine and Kinsta, plus the WordPress object cache (developers: action `ats_moknah_flush_cache`).
+* Fixed: the "Settings saved" message now appears after saving.
+* Fixed: saving Settings now always refreshes the voice list, even when no setting was changed.
+* New: plugin banners for WordPress.org.
 
 = 1.4.1 =
 * New: "Get an API key" links and step-by-step help in Settings and the post editor (register on Moknah.io, request company access, paste the key), with a clear warning that your Moknah account email must use your website's domain.
@@ -290,6 +312,9 @@ Audio generation time depends on article length and API load. You'll receive an 
 * Frontend audio player integration
 
 == Upgrade Notice ==
+
+= 1.4.2 =
+Accurate analytics (every play counted, real listen time, real completions, signed-in users excluded), car mode usage, a Highlighter designer with matching colors for every preset, "Continue listening" for returning readers, and the voice list refreshing on save. Play rate now counts only readers who actually saw the player.
 
 = 1.4.1 =
 Listener feedback in the player, easier API key setup, in-plugin rating, update notices and admin translations in 15 languages.

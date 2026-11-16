@@ -4,6 +4,8 @@ namespace AtsMoknahPlugin;
 
 if (!defined('ABSPATH')) exit;
 use GuzzleHttp\Client;
+use GuzzleHttp\Exception\ConnectException;
+use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Exception\RequestException;
 
 class MoknahClient {
@@ -17,25 +19,38 @@ class MoknahClient {
         $this->http = new Client(['timeout' => 30]);
     }
 
+    /**
+     * Send an article to Moknah for audio generation.
+     *
+     * @param string $preprocessType "0" none, "2" Arabic Tashkeel (Arabic only)
+     * @param string $language       ISO 639-1 code of the article's language ("ar", "en"...)
+     *
+     * @throws GenerationException with a code from the Errors catalogue
+     */
     public function processText(
         string $text,
         ?string $name,
         string $articleId,
         string $voiceId,
         string $callbackURL,
-        string $preprocessType = "2", # 1: default, 2: AI enhanced ( AI enhanced not working correctly now, so use 1 for testing)
-        bool $regenerate = false
+        string $preprocessType = "0",
+        bool $regenerate = false,
+        string $language = ''
     ): string {
+        $postData = [
+            'name' => $name,
+            'articleId' => $articleId,
+            'voiceId' => $voiceId,
+            'callbackURL' => $callbackURL,
+            'preprocessType' => $preprocessType,
+            'regenerate' => $regenerate,
+        ];
+        if ($language !== '') {
+            $postData['language'] = $language;
+        }
         $payload = [
             'text' => $text,
-            'postData' => [
-                'name' => $name,
-                'articleId' => $articleId,
-                'voiceId' => $voiceId,
-                'callbackURL' => $callbackURL,
-                'preprocessType' => $preprocessType,
-                'regenerate' => $regenerate,
-            ],
+            'postData' => $postData,
         ];
         try {
 
@@ -53,13 +68,21 @@ class MoknahClient {
                 sanitize_text_field($preprocessType)
             );
             return (string)$response->getBody();
+        } catch (ConnectException $e) {
+            // No response at all: DNS, TLS, firewall or a connection timeout.
+            throw new GenerationException(
+                Errors::isTimeoutText($e->getMessage()) ? 'request_timeout' : 'connection_failed',
+                $e->getMessage()
+            );
         } catch (RequestException $e) {
-            $msg = $e->hasResponse()
-                ? wp_strip_all_tags( (string) $e->getResponse()->getBody()->getContents() )
-                : $e->getMessage();
-			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
-            throw new \Exception(sanitize_text_field( $msg ));
-
+            $response = $e->getResponse();
+            throw Errors::fromApiResponse(
+                $response ? $response->getStatusCode() : 0,
+                $response ? (string)$response->getBody() : '',
+                $e->getMessage()
+            );
+        } catch (GuzzleException $e) {
+            throw new GenerationException('connection_failed', $e->getMessage());
         }
     }
 }

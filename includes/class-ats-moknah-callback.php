@@ -23,11 +23,11 @@ class Callback {
             // Accept both 'post_id' and 'id' to be safe
             $postId = intval($_POST['post_id'] ?? $_POST['id'] ?? 0);
             if (!$postId) {
-                wp_send_json_error(['message' => 'Invalid ID'], 400);
+                wp_send_json_error(Errors::describe('post_not_found'), 400);
             }
 
             if (!current_user_can('edit_post', $postId)) {
-                wp_send_json_error(['message' => 'Unauthorized'], 403);
+                wp_send_json_error(Errors::describe('permission_denied'), 403);
             }
 
             $audio   = get_post_meta($postId, '_ats_moknah_audio_url', true);
@@ -41,11 +41,12 @@ class Callback {
                 'srt'     => $srt ?: '',
                 'status'  => $status ?: '',
                 'started_at' => (int) $started_at,
-                'details' => $details ?: ''
+                'details' => $details ?: '',
+                'error'   => $status === 'failed' ? Errors::forPost($postId) : null,
             ]);
 
         } catch (\Exception $e) {
-            wp_send_json_error(['message' => $e->getMessage()], 500);
+            wp_send_json_error(Errors::describe('unknown', $e->getMessage()), 500);
         }
     }
 
@@ -65,7 +66,8 @@ class Callback {
         $srtUrl   = $data['response']['srtFile'] ?? null;
         $signature = $data['response']['signature'] ?? null;
 
-        if (!$postId || !$audioUrl || !$signature) {
+        // A failed generation is reported with null files; it is signed the same way.
+        if (!$postId || !$signature) {
             return false;
         }
 
@@ -75,9 +77,11 @@ class Callback {
         }
 
         $apiKeyHash = hash('sha256', $apiKey, false); // SHA256 hash
-        $payloads = [$postId . '|' . $audioUrl];
-        if (!empty($srtUrl)) {
-            $payloads[] = $postId . '|' . $audioUrl . '|' . $srtUrl;
+        // Moknah signs "articleId|audioFile|srtFile"; a missing URL is the literal "null".
+        $audioPart = !empty($audioUrl) ? $audioUrl : 'null';
+        $payloads = [$postId . '|' . $audioPart . '|' . (!empty($srtUrl) ? $srtUrl : 'null')];
+        if (!empty($audioUrl)) {
+            $payloads[] = $postId . '|' . $audioUrl;
         }
 
         $signature_valid = false;
@@ -104,7 +108,6 @@ class Callback {
             // Validate required fields
             $postId = $data['articleId'] ?? null;
             $response = $data['response'] ?? [];
-            $status = $data['status'] ?? 'unknown';
 
             if (!$postId) {
                 throw new \Exception('Missing articleId in callback data');
@@ -116,22 +119,14 @@ class Callback {
             }
 
             // Handle success case
-            if ($status === 'completed' || $status === 'success' || isset($response['audioFile'])) {
+            if (!empty($response['audioFile'])) {
                 self::handleSuccess($postId, $post, $response);
                 return ['status' => 'success', 'message' => 'Callback processed successfully'];
             }
 
-            // Handle failure case
-            if ($status === 'failed' || $status === 'error') {
-                self::handleFailure($postId, $post, $data);
-                return ['status' => 'success', 'message' => 'Failure callback processed'];
-            }
-
-            // Handle unknown status
-            update_post_meta($postId, '_ats_moknah_status', 'unknown');
-            update_post_meta($postId, '_ats_moknah_status_details', 'Received unknown status from Moknah API: ' . sanitize_text_field($status));
-
-            return ['status' => 'warning', 'message' => 'Unknown callback status'];
+            // No audio file: Moknah reports a failed generation with null files.
+            self::handleFailure($postId, $post, $data);
+            return ['status' => 'success', 'message' => 'Failure callback processed'];
 
         } catch (\Exception $e) {
 
@@ -181,6 +176,7 @@ class Callback {
             update_post_meta($postId, '_ats_moknah_word_count', intval($wordCount));
         }
 
+        Errors::clear((int)$postId);
         update_post_meta($postId, '_ats_moknah_status', 'completed');
         update_post_meta($postId, '_ats_moknah_status_details', 'Audio generated successfully on ' . current_time('F j, Y \a\t g:i a'));
         update_post_meta($postId, '_ats_moknah_completed_at', current_time('mysql'));
@@ -195,17 +191,15 @@ class Callback {
      * Handle failed audio generation
      */
     private static function handleFailure($postId, $post, $data) {
-        $errorMessage = $data['error'] ?? $data['message'] ?? 'Audio generation failed';
+        $errorMessage = (string)($data['error'] ?? $data['message'] ?? '');
         $errorDetails = $data['details'] ?? '';
 
         $fullError = $errorMessage;
         if ($errorDetails) {
-            $fullError .= ' - ' . $errorDetails;
+            $fullError = trim($fullError . ' - ' . (is_string($errorDetails) ? $errorDetails : wp_json_encode($errorDetails)), ' -');
         }
 
-        update_post_meta($postId, '_ats_moknah_status', 'failed');
-        update_post_meta($postId, '_ats_moknah_status_details', sanitize_text_field($fullError));
-        update_post_meta($postId, '_ats_moknah_failed_at', current_time('mysql'));
+        Errors::markFailed((int)$postId, 'generation_failed', $fullError);
 
     }
 }

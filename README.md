@@ -278,6 +278,18 @@ GNU General Public License for more details.
 ---
 ## Changelog
 
+### Version 1.4.2
+- Fixed: every play is counted, whatever starts the audio (play button, article text, floating player, car mode, media keys); pause/resume is not a new play; a reload within 30 minutes is the same visit.
+- Fixed: listen time and completions only include audio that was actually heard (seeking/word jumps excluded; completion = 90% heard).
+- Fixed: car mode credits each article separately; no lost events on shared IPs; cached pages keep tracking for 7 days.
+- Changed: signed-in users are not counted; an impression means the player was actually seen.
+- New: "Continue listening" for returning readers and a one-time play button pulse.
+- New: Player Design → Highlighter (6 styles, 5 animations, speed, colors incl. "keep page text color", bold, thickness, live light/dark demo); matching highlighter colors for every built-in preset.
+- New: total car mode uses in Analytics, since the first detected use.
+- Fixed: theme `.highlight` styles no longer leak into the highlighted word; analytics tables are only checked after updates.
+- Fixed: saving Settings always refreshes the voice list.
+- New: Save Settings offers "Save and clear cache" (detects WP Rocket, LiteSpeed, W3TC, WP Super Cache, WP Fastest Cache, SiteGround, Hummingbird, Breeze, Cache Enabler, Comet Cache, Autoptimize, Nginx Helper, WP Engine, Kinsta + object cache; hook `ats_moknah_flush_cache`) or "Save only"; the saved message now shows.
+
 ### Version 1.4.1
 - New: "Get an API key" links and step-by-step help in Settings and the post editor (register on Moknah.io, request company access, paste the key), with a clear warning that your Moknah account email must use your website's domain.
 - New: notice on ATS Moknah screens when a new version is available, with one-click update (or a note when auto-updates are on).

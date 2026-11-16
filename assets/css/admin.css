@@ -561,6 +561,35 @@
     border-radius: 4px;
 }
 
+/* Article language (required) + Tashkeel, shown for Arabic only */
+.ats-mb-language .ats-mb-field-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.ats-mb-required {
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 10px;
+    letter-spacing: .2px;
+    text-transform: none;
+    background: #fcf0f1;
+    color: #b32d2e;
+}
+.ats-mb-language > .ats-mb-desc { display: block; margin-top: 6px; }
+.ats-mb .ats-mb-select.ats-mb-invalid {
+    border-color: #d63638;
+    box-shadow: 0 0 0 1px #d63638;
+}
+.ats-mb-tashkeel {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--ats-border);
+}
+.ats-mb-tashkeel[hidden] { display: none; }
+.ats-mb-chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+
 .ats-mb-sample {
     display: flex;
     align-items: center;

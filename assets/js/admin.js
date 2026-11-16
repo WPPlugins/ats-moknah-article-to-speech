@@ -1,11 +1,19 @@
 (function ($) {
 	'use strict';
-	const { __ } = wp.i18n;
 
 	$(document).ready(function () {
+		const cfg = window.atsmoknahAdmin || {};
+		const t = cfg.i18n || {};
+		const errorCatalog = cfg.errorCatalog || {};
+		const tashkeelLanguages = cfg.tashkeelLanguages || ['ar'];
+
+		const box = $('.ats-mb');
 		const generateBtn = $('.ats-generate-btn');
 		const postId = generateBtn.data('post-id');
 		const voiceSelect = $('#ats-voice-select');
+		const languageSelect = $('#ats-language-select');
+		const tashkeelRow = $('#ats-tashkeel-row');
+		const tashkeelInput = $('input[name="ats_moknah_preprocessing"]');
 		const audioEl = $('#ats-sample-audio');
 		const sampleBox = $('#ats-voice-sample');
 
@@ -22,6 +30,10 @@
 			const m = Math.floor(seconds / 60);
 			const s = seconds % 60;
 			return `${m}:${s.toString().padStart(2, '0')}`;
+		}
+
+		function retryLabel(seconds) {
+			return (t.retryIn || 'Retry in %s').replace('%s', formatTime(seconds));
 		}
 
 		/**
@@ -41,15 +53,15 @@
 
 				if (remainingSeconds <= 0) {
 					clearInterval(countdownInterval);
-					unlockInterface('Regenerate Audio');
+					unlockInterface(t.regenerate);
 					generateBtn.css({ opacity: '1', cursor: 'pointer' });
 					return;
 				}
 
-				generateBtn.text(`Retry in ${formatTime(remainingSeconds)}`);
+				generateBtn.text(retryLabel(remainingSeconds));
 			}
 
-			lockInterface(`Retry in ${formatTime(RETRY_AFTER_SECONDS)}`);
+			lockInterface(retryLabel(RETRY_AFTER_SECONDS));
 			generateBtn.css({ opacity: '0.6', cursor: 'not-allowed' });
 			updateCountdown();
 			countdownInterval = setInterval(updateCountdown, 1000);
@@ -101,145 +113,225 @@
 		// -------------------------
 		// Modal System
 		// -------------------------
-		function showConfirmModal(title, message, confirmText, onConfirm, onCancel) {
+		/**
+		 * @param {string} title       Plain text.
+		 * @param {jQuery} $body       Content, built with .text() (never raw HTML).
+		 * @param {string} confirmText Plain text.
+		 */
+		function showConfirmModal(title, $body, confirmText, onConfirm, onCancel) {
 			$('#ats-confirm-modal').remove();
 
-			const modalHtml =
-				'<div id="ats-confirm-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 999999; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease;">' +
-				'<div class="ats-modal-box" style="background: #fff; padding: 32px; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); max-width: 500px; width: 90%; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Oxygen-Sans, Ubuntu, Cantarell, \'Helvetica Neue\', sans-serif; transform: scale(0.9); transition: transform 0.3s ease; box-sizing: border-box;">' +
-				'<h3 style="margin: 0 0 16px; font-size: 20px; color: #1d2327; font-weight: 600;">' + title + '</h3>' +
-				'<p style="margin: 0 0 28px; font-size: 15px; color: #50575e; line-height: 1.6;">' + message + '</p>' +
-				'<div style="display: flex; justify-content: flex-end; gap: 12px;">' +
-				'<button id="ats-modal-cancel" class="button button-secondary" style="padding: 8px 20px; border-radius: 4px; cursor: pointer;">Cancel</button>' +
-				'<button id="ats-modal-confirm" class="button button-primary" style="padding: 8px 20px; border-radius: 4px; cursor: pointer;">' + confirmText + '</button>' +
-				'</div>' +
-				'</div>' +
-				'</div>';
+			const $modal = $('<div id="ats-confirm-modal" role="dialog" aria-modal="true"></div>').css({
+				position: 'fixed', top: 0, left: 0, width: '100%', height: '100%',
+				background: 'rgba(0,0,0,0.6)', zIndex: 999999, display: 'flex',
+				alignItems: 'center', justifyContent: 'center', opacity: 0, transition: 'opacity 0.3s ease'
+			});
+			const $modalBox = $('<div class="ats-modal-box"></div>').css({
+				background: '#fff', padding: '32px', borderRadius: '12px',
+				boxShadow: '0 20px 60px rgba(0,0,0,0.3)', maxWidth: '500px', width: '90%',
+				fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif',
+				transform: 'scale(0.9)', transition: 'transform 0.3s ease', boxSizing: 'border-box'
+			});
+			const $title = $('<h3></h3>').text(title).css({
+				margin: '0 0 16px', fontSize: '20px', color: '#1d2327', fontWeight: 600
+			});
+			const $content = $('<div></div>').css({
+				margin: '0 0 28px', fontSize: '15px', color: '#50575e', lineHeight: 1.6
+			}).append($body);
+			const $cancel = $('<button type="button" class="button button-secondary"></button>')
+				.text(t.cancel || 'Cancel').css({ padding: '8px 20px', borderRadius: '4px', cursor: 'pointer' });
+			const $confirm = $('<button type="button" class="button button-primary"></button>')
+				.text(confirmText).css({ padding: '8px 20px', borderRadius: '4px', cursor: 'pointer' });
+			const $actions = $('<div></div>').css({ display: 'flex', justifyContent: 'flex-end', gap: '12px' })
+				.append($cancel, $confirm);
 
-			$('body').append(modalHtml);
+			$modalBox.append($title, $content, $actions);
+			$modal.append($modalBox);
+			$('body').append($modal);
 
-			const $modal = $('#ats-confirm-modal');
-			const $modalBox = $modal.find('.ats-modal-box');
-
-			setTimeout(function() {
+			setTimeout(function () {
 				$modal.css('opacity', '1');
 				$modalBox.css('transform', 'scale(1)');
+				$confirm.trigger('focus');
 			}, 10);
 
 			function closeModal() {
+				$(document).off('keydown.atsModal');
 				$modal.css('opacity', '0');
 				$modalBox.css('transform', 'scale(0.9)');
-				setTimeout(function() {
+				setTimeout(function () {
 					$modal.remove();
 				}, 300);
 			}
 
-			$('#ats-modal-cancel').on('click', function() {
+			function cancel() {
 				closeModal();
 				if (typeof onCancel === 'function') onCancel();
-			});
+			}
 
-			$('#ats-modal-confirm').on('click', function() {
+			$cancel.on('click', cancel);
+
+			$confirm.on('click', function () {
 				closeModal();
 				if (typeof onConfirm === 'function') onConfirm();
 			});
 
-			$modal.on('click', function(e) {
-				if (e.target === this) {
-					closeModal();
-					if (typeof onCancel === 'function') onCancel();
-				}
+			$modal.on('click', function (e) {
+				if (e.target === this) cancel();
 			});
 
-			$modalBox.on('click', function(e) {
-				e.stopPropagation();
+			$(document).on('keydown.atsModal', function (e) {
+				if (e.key === 'Escape') cancel();
 			});
 		}
 
-		// -------------------------
-		// Preprocessing Warning
-		// -------------------------
-		function showPreprocessingWarning(onProceed, onCancel) {
-			const warningHtml =
-				'<div style="padding: 16px; background: #fff8e5; border-left: 4px solid #ffa500; border-radius: 4px; margin-bottom: 20px;">' +
-				'<p style="margin: 0; font-size: 14px; color: #744210; line-height: 1.6;">' +
-				'<strong>⚠️ Arabic Language Only:</strong> Text preprocessing is optimized for Arabic language content only. ' +
-				'Use it only if your article is in Arabic. For other languages, this may cause unexpected results.' +
-				'</p>' +
-				'</div>';
+		/** What will be generated: language, voice and (Arabic only) Tashkeel. */
+		function buildSummary(language, tashkeelOn) {
+			const $wrap = $('<div></div>');
+			$wrap.append($('<p></p>').css({ margin: '0 0 14px' }).text(t.confirmBody || ''));
 
-			showConfirmModal(
-				'Enable Text Preprocessing?',
-				warningHtml + '<p style="margin: 0; font-size: 15px; color: #50575e; line-height: 1.6;">Do you want to proceed with Arabic text preprocessing enabled?</p>',
-				'Yes, Enable Preprocessing',
-				onProceed,
-				onCancel
-			);
+			const $list = $('<dl></dl>').css({
+				margin: 0, padding: '12px 14px', background: '#f6f7f7', borderRadius: '6px',
+				display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '6px 16px', fontSize: '14px'
+			});
+			function row(label, value) {
+				$list.append(
+					$('<dt></dt>').css({ color: '#646970' }).text(label),
+					$('<dd></dd>').css({ margin: 0, color: '#1d2327', fontWeight: 600 }).text(value)
+				);
+			}
+
+			row(t.summaryLanguage || 'Language', $.trim(languageSelect.find(':selected').text()));
+			row(t.summaryVoice || 'Voice', voiceSelect.val()
+				? $.trim(voiceSelect.find(':selected').text())
+				: (t.defaultVoice || 'Default voice'));
+			if (tashkeelLanguages.indexOf(language) !== -1) {
+				row(t.summaryTashkeel || 'Arabic Tashkeel', tashkeelOn ? (t.on || 'On') : (t.off || 'Off'));
+			}
+
+			return $wrap.append($list);
 		}
 
 		// -------------------------
 		// Inline error card (mirrors the PHP markup)
 		// -------------------------
-		function describeError(raw) {
-			const r = String(raw || '').toLowerCase();
-			const rules = [
-				[['credit', 'balance', 'insufficient', 'quota', 'limit exceeded', '402'], __('Not enough credits', 'ats-moknah-article-to-speech'), __('Your Moknah balance is too low for this article. Top up, then try again.', 'ats-moknah-article-to-speech')],
-				[['api key', 'apikey', 'unauthor', 'forbidden', 'invalid key', '401'], __('API key rejected', 'ats-moknah-article-to-speech'), __('Moknah did not accept your API key. Check it in settings.', 'ats-moknah-article-to-speech')],
-				[['permission denied', 'refresh the page', '403', 'nonce'], __('Session expired', 'ats-moknah-article-to-speech'), __('Refresh the page and try again.', 'ats-moknah-article-to-speech')],
-				[['timeout', 'timed out'], __('Generation timed out', 'ats-moknah-article-to-speech'), __('Moknah did not finish within 5 minutes. This is usually temporary — try again.', 'ats-moknah-article-to-speech')],
-				[['no connection', 'network', 'curl', 'connection'], __('Could not reach Moknah', 'ats-moknah-article-to-speech'), __('Check your internet connection and try again.', 'ats-moknah-article-to-speech')],
-				[['server error', '500'], __('Server error', 'ats-moknah-article-to-speech'), __('Your site returned an error. Try again in a moment.', 'ats-moknah-article-to-speech')],
-				[['in progress', 'queued', 'please wait'], __('Already generating', 'ats-moknah-article-to-speech'), __('A generation is already running for this post. Wait for it to finish.', 'ats-moknah-article-to-speech')]
-			];
-			for (const [needles, title, hint] of rules) {
-				if (needles.some(n => r.includes(n))) return { title, hint };
+		/**
+		 * Accepts an error object from the server ({code, title, message, details,
+		 * action, action_url}) or just a code; missing wording comes from the
+		 * catalogue PHP sends with the page.
+		 */
+		function describeError(err) {
+			if (typeof err === 'string') {
+				err = { code: err };
 			}
+			err = (err && typeof err === 'object') ? err : {};
+			const base = errorCatalog[err.code] || errorCatalog.unknown || {};
 			return {
-				title: __('Audio generation failed', 'ats-moknah-article-to-speech'),
-				hint: __('Try again. If it keeps failing, send the details below to sales@moknah.io.', 'ats-moknah-article-to-speech')
+				code: err.code || 'unknown',
+				title: err.title || base.title || 'Audio generation failed',
+				message: err.message || base.message || '',
+				details: err.details || '',
+				action: err.action !== undefined ? err.action : (base.action || ''),
+				action_url: err.action_url !== undefined ? err.action_url : (base.action_url || ''),
+				post_status: err.post_status || ''
 			};
 		}
 
-		function renderErrorCard(raw) {
-			const info = describeError(raw);
+		/**
+		 * @param {object|string} err
+		 * @param {boolean} markFailed Also switch the header pill to "Failed".
+		 */
+		function renderErrorCard(err, markFailed) {
+			const info = describeError(err);
 			const $card = $('<div class="ats-mb-error ats-mb-error--new" role="alert"></div>');
 			const $head = $('<div class="ats-mb-error-head"></div>')
 				.append('<span class="ats-mb-error-icon dashicons dashicons-warning" aria-hidden="true"></span>');
 			const $text = $('<div class="ats-mb-error-text"></div>')
 				.append($('<strong class="ats-mb-error-title"></strong>').text(info.title))
-				.append($('<span class="ats-mb-error-hint"></span>').text(info.hint));
+				.append($('<span class="ats-mb-error-hint"></span>').text(info.message));
 			$head.append($text);
-			const $details = $('<details class="ats-mb-error-details"></details>')
-				.append($('<summary></summary>').text(__('Technical details', 'ats-moknah-article-to-speech')))
-				.append($('<code></code>').text(String(raw || '')));
-			$card.append($head, $details);
-			$('#ats-mb-error-slot').empty().append($card);
+			$card.append($head);
 
-			$('#ats-mb-pill')
-				.attr('class', 'ats-mb-pill ats-mb-pill--failed')
-				.empty()
-				.append('<span class="dashicons dashicons-warning" aria-hidden="true"></span>')
-				.append(document.createTextNode(' ' + __('Failed', 'ats-moknah-article-to-speech')));
+			if (info.details) {
+				$card.append($('<details class="ats-mb-error-details"></details>')
+					.append($('<summary></summary>').text(t.technicalDetails || 'Technical details'))
+					.append($('<code></code>').text(info.details)));
+			}
+
+			if (info.action && info.action_url) {
+				const $link = $('<a class="ats-mb-error-action"></a>')
+					.attr('href', info.action_url)
+					.text(info.action + ' →');
+				if (/^https?:/i.test(info.action_url)) {
+					$link.attr({ target: '_blank', rel: 'noopener' });
+				}
+				$card.append($link);
+			}
+
+			$('#ats-mb-error-slot').empty().append($card).data('code', info.code);
+
+			if (markFailed) {
+				$('#ats-mb-pill')
+					.attr('class', 'ats-mb-pill ats-mb-pill--failed')
+					.empty()
+					.append('<span class="dashicons dashicons-warning" aria-hidden="true"></span>')
+					.append(document.createTextNode(' ' + (t.failed || 'Failed')));
+			}
+
+			return info;
 		}
 
 		function clearErrorCard() {
-			$('#ats-mb-error-slot').empty();
+			$('#ats-mb-error-slot').empty().removeData('code');
 		}
 
 		// -------------------------
 		// UI Helpers
 		// -------------------------
 		function lockInterface(buttonText) {
-			$('.ats-toggle input[type="checkbox"]').prop('disabled', true);
+			box.find('.ats-toggle input[type="checkbox"]').prop('disabled', true);
 			voiceSelect.prop('disabled', true);
+			languageSelect.prop('disabled', true);
 			generateBtn.prop('disabled', true).text(buttonText);
 		}
 
 		function unlockInterface(buttonText) {
-			$('.ats-toggle input[type="checkbox"]').prop('disabled', false);
+			box.find('.ats-toggle input[type="checkbox"]').prop('disabled', false);
 			voiceSelect.prop('disabled', false);
+			languageSelect.prop('disabled', false);
 			generateBtn.prop('disabled', false).text(buttonText);
 		}
+
+		// -------------------------
+		// Language: required; Tashkeel is offered for Arabic only
+		// -------------------------
+		function syncTashkeel() {
+			const offered = tashkeelLanguages.indexOf(languageSelect.val()) !== -1;
+			tashkeelRow.prop('hidden', !offered);
+			if (!offered) {
+				tashkeelInput.prop('checked', false);
+			}
+		}
+
+		function markLanguageInvalid(invalid) {
+			languageSelect.toggleClass('ats-mb-invalid', invalid);
+			if (invalid) {
+				languageSelect.attr('aria-invalid', 'true');
+			} else {
+				languageSelect.removeAttr('aria-invalid');
+			}
+		}
+
+		languageSelect.on('change', function () {
+			syncTashkeel();
+			markLanguageInvalid(false);
+			const shown = $('#ats-mb-error-slot').data('code');
+			if (shown === 'language_required' || shown === 'language_invalid') {
+				clearErrorCard();
+			}
+		});
+
+		syncTashkeel();
 
 		// -------------------------
 		// Voice Sample Preview
@@ -268,15 +360,15 @@
 			if (!postId) return;
 
 			$.ajax({
-				url: atsmoknahAdmin.ajaxUrl,
+				url: cfg.ajaxUrl,
 				type: 'POST',
 				data: {
 					action: 'atsmoknah_get_audio',
 					post_id: postId,
-					nonce: atsmoknahAdmin.nonce
+					nonce: cfg.nonce
 				},
-				success: function(response) {
-					if (response.success && response.data) {
+				success: function (response) {
+					if (response && response.success && response.data) {
 						const status = response.data.status;
 						const startedAt = response.data.started_at;
 
@@ -291,10 +383,10 @@
 							if (pollInterval) clearInterval(pollInterval);
 							if (countdownInterval) clearInterval(countdownInterval);
 
-							showToast('Audio generation completed successfully!', 'success', 4000);
-							unlockInterface('Regenerate Audio');
+							showToast(t.completed || 'Audio is ready.', 'success', 4000);
+							unlockInterface(t.regenerate);
 
-							setTimeout(function() {
+							setTimeout(function () {
 								location.reload();
 							}, 1500);
 						}
@@ -303,25 +395,24 @@
 							if (pollInterval) clearInterval(pollInterval);
 							if (countdownInterval) clearInterval(countdownInterval);
 
-							const details = response.data.details || 'Unknown error';
-							renderErrorCard(details);
-							showToast(describeError(details).title, 'error', 5000);
-							unlockInterface('Regenerate Audio');
-
-							setTimeout(function() {
-								location.reload();
-							}, 2500);
+							const info = renderErrorCard(
+								response.data.error || { code: 'unknown', details: response.data.details || '' },
+								true
+							);
+							showToast(info.title, 'error', 5000);
+							generateBtn.css({ opacity: '1', cursor: 'pointer' });
+							unlockInterface(t.tryAgain);
 						}
 					}
 				},
-				error: function() {
+				error: function () {
 					// Network error - just retry on next poll
 				}
 			});
 		}
 
 		// Check if page loaded in processing state
-		if (String(generateBtn.data('locked')) === '1' || generateBtn.text().trim() === 'Processing...') {
+		if (String(generateBtn.data('locked')) === '1') {
 			pollInterval = setInterval(checkAudioStatus, POLL_INTERVAL);
 			checkAudioStatus(); // Immediate check
 		}
@@ -329,98 +420,95 @@
 		// -------------------------
 		// Generate Button Click
 		// -------------------------
-		generateBtn.on('click', function(e) {
+		generateBtn.on('click', function (e) {
 			e.preventDefault();
 
 			const $btn = $(this);
 			if ($btn.prop('disabled')) return;
 
-			const originalText = $btn.data('original-text') || $btn.text();
-			$btn.data('original-text', originalText);
-
 			const enabled = $('input[name="ats_moknah_enabled"]').is(':checked') ? '1' : '0';
-			const preprocess = $('input[name="ats_moknah_preprocessing"]').is(':checked') ? '2' : '0';
+			const language = languageSelect.val() || '';
+			const tashkeelOn = tashkeelLanguages.indexOf(language) !== -1 && tashkeelInput.is(':checked');
+			const preprocess = tashkeelOn ? '2' : '0';
 			const voiceId = voiceSelect.val();
 
-			if (preprocess === '2') {
-				showPreprocessingWarning(
-					function() {
-						showMainConfirmation();
-					},
-					function() {
-						// Cancelled
-					}
-				);
-			} else {
-				showMainConfirmation();
+			// Nothing is sent until the required choices are made.
+			if (enabled !== '1') {
+				renderErrorCard('not_enabled', false);
+				return;
+			}
+			if (!language) {
+				renderErrorCard('language_required', false);
+				markLanguageInvalid(true);
+				languageSelect.trigger('focus');
+				return;
 			}
 
-			function showMainConfirmation() {
-				showConfirmModal(
-					__('Confirm Audio Generation', 'ats-moknah-article-to-speech'),
-					'Are you sure the generation settings are correct and you want to proceed? This will process your article and may take a few moments.',
-					'Yes, Generate Audio',
-					function() {
-						$btn.prop('disabled', true);
-						clearErrorCard();
-						lockInterface('Starting...');
+			showConfirmModal(
+				t.confirmTitle || 'Generate audio for this post?',
+				buildSummary(language, tashkeelOn),
+				t.confirmButton || 'Generate audio',
+				function () {
+					clearErrorCard();
+					lockInterface(t.starting || 'Starting…');
 
-						$.ajax({
-							url: atsmoknahAdmin.ajaxUrl,
-							type: 'POST',
-							data: {
-								action: 'atsmoknah_generate',
-								nonce: atsmoknahAdmin.nonce,
-								post_id: postId,
-								ats_moknah_enabled: enabled,
-								ats_moknah_preprocessing: preprocess,
-								ats_moknah_voice_id: voiceId
-							},
-							success: function(response) {
-								if (response.success) {
-									showToast(response.data.message, 'info');
-									generateBtn.text('Processing...');
+					$.ajax({
+						url: cfg.ajaxUrl,
+						type: 'POST',
+						data: {
+							action: 'atsmoknah_generate',
+							nonce: cfg.nonce,
+							post_id: postId,
+							ats_moknah_enabled: enabled,
+							ats_moknah_language: language,
+							ats_moknah_preprocessing: preprocess,
+							ats_moknah_voice_id: voiceId
+						},
+						success: function (response) {
+							if (response && response.success) {
+								showToast(response.data.message, 'info');
+								generateBtn.text(t.processing || 'Processing...');
 
-									if (!pollInterval) {
-										pollInterval = setInterval(checkAudioStatus, POLL_INTERVAL);
-										checkAudioStatus();
-									}
-								} else {
-									showError(response.data.message || 'An unknown error occurred');
-								}
-							},
-							error: function(xhr) {
-								let errorMsg = 'Network error occurred. Please try again.';
-
-								if (xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message) {
-									errorMsg = xhr.responseJSON.data.message;
-								} else if (xhr.status === 0) {
-									errorMsg = 'No connection. Please check your internet connection.';
-								} else if (xhr.status === 500) {
-									errorMsg = 'Server error. Please try again later.';
-								} else if (xhr.status === 403) {
-									errorMsg = 'Permission denied. Please refresh the page and try again.';
-								}
-
-								showError(errorMsg);
+								if (pollInterval) clearInterval(pollInterval);
+								pollInterval = setInterval(checkAudioStatus, POLL_INTERVAL);
+								checkAudioStatus();
+							} else {
+								showError(response && response.data ? response.data : 'unknown');
 							}
-						});
-
-						function showError(message) {
-							if (pollInterval) clearInterval(pollInterval);
-							if (countdownInterval) clearInterval(countdownInterval);
-
-							renderErrorCard(message);
-							showToast(describeError(message).title, 'error', 4000);
-							unlockInterface(__('Try Again', 'ats-moknah-article-to-speech'));
-							$btn.prop('disabled', false);
+						},
+						error: function (xhr) {
+							if (xhr.responseJSON && xhr.responseJSON.data && typeof xhr.responseJSON.data === 'object') {
+								showError(xhr.responseJSON.data);
+							} else if (xhr.status === 0) {
+								showError('offline');
+							} else if (xhr.status === 403) {
+								showError('session_expired');
+							} else if (xhr.status >= 500) {
+								showError({ code: 'site_error', details: 'HTTP ' + xhr.status });
+							} else {
+								showError({ code: 'unknown', details: 'HTTP ' + xhr.status });
+							}
 						}
-					},
-					function() {
-						$btn.prop('disabled', false);
+					});
+
+					function showError(err) {
+						if (pollInterval) clearInterval(pollInterval);
+						if (countdownInterval) clearInterval(countdownInterval);
+						pollInterval = null;
+						countdownInterval = null;
+
+						const info = describeError(err);
+						renderErrorCard(info, info.post_status === 'failed');
+						showToast(info.title, 'error', 4000);
+						generateBtn.css({ opacity: '1', cursor: 'pointer' });
+						unlockInterface(t.tryAgain || 'Try Again');
+
+						if (info.code === 'language_required' || info.code === 'language_invalid' || info.code === 'language_rejected') {
+							markLanguageInvalid(true);
+						}
 					}
-				);
-			}
+				}
+			);
 		});
 
 	});

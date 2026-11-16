@@ -43,6 +43,12 @@ class AtsMoknahAnalyticsRest {
                         'required'          => true,
                         'sanitize_callback' => 'sanitize_text_field',
                     ),
+                    // 5-second parts of the audio heard since the last report (listen events).
+                    'buckets'         => array(
+                        'type'              => 'array',
+                        'required'          => false,
+                        'sanitize_callback' => array( self::class, 'sanitize_buckets' ),
+                    ),
                 ),
                 'callback'            => array( self::class, 'handle_event' ),
             )
@@ -106,16 +112,10 @@ class AtsMoknahAnalyticsRest {
             return false;
         }
 
-        $today = wp_date( 'Y-m-d', null, wp_timezone() );
-        $yesterday = wp_date( 'Y-m-d', time() - DAY_IN_SECONDS, wp_timezone() );
-
-        $valid_tokens = array(
-            self::make_tracking_token( $post_id, $today ),
-            self::make_tracking_token( $post_id, $yesterday ),
-        );
-
-        foreach ( $valid_tokens as $token ) {
-            if ( hash_equals( $token, $provided_token ) ) {
+        // Pages can stay in a full-page cache for days: accept tokens from the last 7 days.
+        for ( $i = 0; $i < 7; $i++ ) {
+            $date_key = wp_date( 'Y-m-d', time() - $i * DAY_IN_SECONDS, wp_timezone() );
+            if ( hash_equals( self::make_tracking_token( $post_id, $date_key ), $provided_token ) ) {
                 return true;
             }
         }
@@ -160,7 +160,7 @@ class AtsMoknahAnalyticsRest {
     }
 
     private static function is_valid_event( string $event ): bool {
-        return in_array( $event, array( 'impression', 'play', 'complete', 'listen' ), true );
+        return in_array( $event, array( 'impression', 'play', 'complete', 'listen', 'carmode' ), true );
     }
 
     private static function normalize_event( string $event ): string {
@@ -171,7 +171,36 @@ class AtsMoknahAnalyticsRest {
         return $event;
     }
 
-    public static function sanitize_rest_float( $value, \WP_REST_Request $request = null, string $param = '' ): float {
+    /** @param mixed $value */
+    public static function sanitize_buckets( $value ): array {
+        if ( ! is_array( $value ) ) {
+            return array();
+        }
+        $size = AtsMoknahAnalyticsDb::HEATMAP_BUCKET_SIZE;
+        $out  = array();
+        foreach ( array_slice( $value, 0, 2000 ) as $b ) {
+            if ( ! is_numeric( $b ) ) {
+                continue;
+            }
+            $b = (int) $b;
+            if ( $b < 0 || $b > 6 * HOUR_IN_SECONDS ) {
+                continue;
+            }
+            $out[ (int) ( floor( $b / $size ) * $size ) ] = true;
+        }
+        return array_keys( $out );
+    }
+
+    /**
+     * Visits by signed-in users (editors checking their own articles) are not counted.
+     * Uses the login cookie directly because tracking requests carry no REST nonce.
+     */
+    public static function is_logged_in_request(): bool {
+        $uid = wp_validate_auth_cookie( '', 'logged_in' );
+        return $uid && (bool) apply_filters( 'ats_moknah_analytics_exclude_logged_in', true, (int) $uid );
+    }
+
+    public static function sanitize_rest_float( $value, ?\WP_REST_Request $request = null, string $param = '' ): float {
         return floatval( $value );
     }
 
@@ -576,6 +605,10 @@ class AtsMoknahAnalyticsRest {
         // Low-frequency fallback cleanup in case WP-Cron misses scheduled runs.
         AtsMoknahAnalyticsDb::maybe_run_cleanup_fallback(100);
 
+        if ( self::is_logged_in_request() ) {
+            return new \WP_REST_Response( array( 'ok' => true, 'ignored' => 'logged_in' ), 200 );
+        }
+
         if ( ! self::check_rate_limit() ) {
             return new \WP_REST_Response( array( 'error' => 'rate_limited' ), 429 );
         }
@@ -593,6 +626,30 @@ class AtsMoknahAnalyticsRest {
             return new \WP_REST_Response( array( 'error' => 'invalid_event' ), 400 );
         }
 
+        if ( 'carmode' === $event ) {
+            global $wpdb;
+            AtsMoknahAnalyticsDb::maybe_create_tables();
+            $table = AtsMoknahAnalyticsDb::qt( $wpdb, AtsMoknahAnalyticsDb::TABLE_CARMODE );
+            $wpdb->query( $wpdb->prepare(
+                "INSERT INTO {$table} (post_id, day, uses, updated_at) VALUES (%d, %s, 1, %s)
+                 ON DUPLICATE KEY UPDATE uses = uses + 1, updated_at = VALUES(updated_at)",
+                $post_id,
+                ( new \DateTime( 'now', wp_timezone() ) )->format( 'Y-m-d' ),
+                current_time( 'mysql' )
+            ) );
+            return new \WP_REST_Response( array( 'ok' => true, 'event' => $event ), 200 );
+        }
+
+        if ( 'listen' === $event ) {
+            $buckets = (array) $request->get_param( 'buckets' );
+            foreach ( $buckets as $bucket ) {
+                self::persist_listen_position( $post_id, (float) $bucket, 0.0 );
+            }
+            if ( $seconds < 1 ) {
+                return new \WP_REST_Response( array( 'ok' => true, 'event' => $event ), 200 );
+            }
+        }
+
         if ( ! self::persist_event( $post_id, $event, $seconds, self::build_context( $post_id, $request ) ) ) {
             return new \WP_REST_Response( array( 'error' => 'persist_failed' ), 500 );
         }
@@ -606,7 +663,11 @@ class AtsMoknahAnalyticsRest {
          );
      }
 
+     /** Kept for pages still cached with the old tracker (it now sends heard parts with 'listen'). */
      public static function handle_progress( \WP_REST_Request $request ): \WP_REST_Response {
+         if ( self::is_logged_in_request() ) {
+             return new \WP_REST_Response( array( 'ok' => true, 'ignored' => 'logged_in' ), 200 );
+         }
          if ( ! self::check_rate_limit() ) {
              return new \WP_REST_Response( array( 'error' => 'rate_limited' ), 429 );
          }

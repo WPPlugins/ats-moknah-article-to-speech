@@ -2,7 +2,7 @@
 /*
 Plugin Name: ATS Moknah – Text to Speech, AI Voice & Audio Player
 Description: Turn posts into natural AI voice audio. Text to speech in Arabic, English and more, with an audio player, word highlighting and listener analytics.
-Version: 1.4.1
+Version: 1.4.2
 Requires PHP: 8.2
 Requires at least: 5.8
 Author: Moknah.io
@@ -32,7 +32,7 @@ register_activation_hook(__FILE__, function () {
 
 define('ATS_MOKNAH_PATH', plugin_dir_path(__FILE__));
 define('ATS_MOKNAH_URL', plugin_dir_url(__FILE__));
-define('ATS_MOKNAH_VERSION', '1.4.1');
+define('ATS_MOKNAH_VERSION', '1.4.2');
 
 add_filter('plugin_action_links_' . plugin_basename(__FILE__), function ($links) {
 
@@ -79,6 +79,8 @@ if (file_exists($ats_moknah_autoload)) {
     require_once $ats_moknah_autoload;
 }
 
+require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-languages.php';
+require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-errors.php';
 require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-client.php';
 require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-admin.php';
 require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-player-design-admin.php';
@@ -86,6 +88,7 @@ require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-callback.php';
 require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-notices.php';
 require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-rating.php';
 require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-feedback.php';
+require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-cache.php';
 
 require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-frontend.php';
 \AtsMoknahFrontend::init();
@@ -96,6 +99,7 @@ require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-frontend.php';
 \AtsMoknahPlugin\Notices::register();
 \AtsMoknahPlugin\Rating::register();
 \AtsMoknahPlugin\Feedback::register();
+\AtsMoknahPlugin\Cache::register();
 register_deactivation_hook(__FILE__, ['\\AtsMoknahPlugin\\Feedback', 'deactivate']);
 
 // Register REST callback

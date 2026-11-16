@@ -1,4 +1,4 @@
-<div class="mk-mp-d1 mk-mp-unpinned mk-mp-theme-dark mk-mp-floating-stop-bottom-left highlighter-skip" id="mk-mp-d1" data-article-title="{{article_title}}" data-prev-post-url="{{prev_post_url}}" data-next-post-url="{{next_post_url}}" data-play-label="{{play_audio_label}}" data-pause-label="{{pause_audio_label}}" data-post-id="{{post_id}}" data-voice-id="{{voice_id}}" data-track-token="{{track_token}}">
+<div class="mk-mp-d1 mk-mp-unpinned mk-mp-theme-dark mk-mp-floating-stop-bottom-left highlighter-skip" id="mk-mp-d1" data-article-title="{{article_title}}" data-prev-post-url="{{prev_post_url}}" data-next-post-url="{{next_post_url}}" data-play-label="{{play_audio_label}}" data-pause-label="{{pause_audio_label}}" data-post-id="{{post_id}}" data-voice-id="{{voice_id}}" data-track-token="{{track_token}}" data-resume-label="{{resume_label}}">
     <div class="mk-mp-d1-audio-player">
         <div class="mk-mp-d1-controls-wrapper">
             <button class="mk-mp-d1-control-btn mk-mp-d1-play-pause" id="mk-mp-d1-play-pause">
@@ -108,7 +108,7 @@
         </div>
     </div>
 
-    <audio id="mk-mp-d1-audio" src="{{audio_url}}"></audio>
+    <audio id="mk-mp-d1-audio" src="{{audio_url}}" preload="metadata"></audio>
 
     <button class="mk-mp-d1-floating-stop" id="mk-mp-d1-floating-stop" type="button">
         <i class="fas fa-play"></i>

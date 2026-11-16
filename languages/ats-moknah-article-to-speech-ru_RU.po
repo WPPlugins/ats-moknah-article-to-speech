@@ -3,8 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ATS Moknah 1.4.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ats-moknah-"
-"article-to-speech\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ats-moknah-article-to-speech\n"
 "POT-Creation-Date: 2026-10-04T17:19:10+00:00\n"
 "PO-Revision-Date: 2026-10-04 16:10+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
@@ -13,8 +12,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "X-Domain: ats-moknah-article-to-speech\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
@@ -71,10 +69,10 @@ msgid ""
 "string. An anonymous first-party cookie (ats_vid) may be set for visitor "
 "deduplication."
 msgstr ""
-"Для предотвращения злоупотреблений и исключения дублей ATS Moknah хранит хеш "
-"посетителя с солью, хеш IP с солью, анонимизированный IP-адрес и сокращённую "
-"строку user-agent. Для исключения повторного учёта посетителей может "
-"устанавливаться анонимный собственный cookie (ats_vid)."
+"Для предотвращения злоупотреблений и исключения дублей ATS Moknah хранит хеш"
+" посетителя с солью, хеш IP с солью, анонимизированный IP-адрес и "
+"сокращённую строку user-agent. Для исключения повторного учёта посетителей "
+"может устанавливаться анонимный собственный cookie (ats_vid)."
 
 #: ats-moknah.php:63
 msgid ""
@@ -111,10 +109,10 @@ msgid ""
 "stored in this site's database with a salted visitor hash (no IP address). "
 "Nothing is sent to Moknah."
 msgstr ""
-"Если отзывы слушателей включены, посетители могут оценить аудио в плеере. Их "
-"оценка, выбранные причины, необязательный комментарий, голос и тип "
-"устройства сохраняются в базе данных этого сайта вместе с хешем посетителя с "
-"солью (без IP-адреса). В Moknah ничего не отправляется."
+"Если отзывы слушателей включены, посетители могут оценить аудио в плеере. Их"
+" оценка, выбранные причины, необязательный комментарий, голос и тип "
+"устройства сохраняются в базе данных этого сайта вместе с хешем посетителя с"
+" солью (без IP-адреса). В Moknah ничего не отправляется."
 
 #: ats-moknah.php:69 includes/class-ats-moknah-admin.php:46
 #: includes/class-ats-moknah-admin.php:47
@@ -265,7 +263,8 @@ msgstr ""
 "Создание аудио уже выполняется или стоит в очереди. Пожалуйста, подождите."
 
 #: includes/class-ats-moknah-admin.php:351
-msgid "Unable to load available voices. Please check your API key in settings."
+msgid ""
+"Unable to load available voices. Please check your API key in settings."
 msgstr ""
 "Не удалось загрузить доступные голоса. Проверьте API-ключ в настройках."
 
@@ -663,7 +662,8 @@ msgstr "Значки"
 #: includes/class-ats-moknah-admin.php:1274
 msgid "Font Awesome class names for each player icon (e.g. fas fa-play)."
 msgstr ""
-"Имена классов Font Awesome для каждого значка плеера (например, fas fa-play)."
+"Имена классов Font Awesome для каждого значка плеера (например, fas fa-"
+"play)."
 
 #: includes/class-ats-moknah-admin.php:1276
 msgid "Play"
@@ -711,8 +711,8 @@ msgid ""
 "with the preset; Publish to apply it on your site."
 msgstr ""
 "Добавьте собственный CSS поверх стилей плеера. Он отображается в "
-"предпросмотре сразу и сохраняется вместе с пресетом; нажмите «Опубликовать», "
-"чтобы применить его на сайте."
+"предпросмотре сразу и сохраняется вместе с пресетом; нажмите «Опубликовать»,"
+" чтобы применить его на сайте."
 
 #: includes/class-ats-moknah-admin.php:1312
 msgid "Insert a selector"
@@ -776,11 +776,11 @@ msgstr "Только на мобильных"
 
 #: includes/class-ats-moknah-admin.php:1332
 msgid ""
-"Tip: start rules with #mk-mp-d1 so they only affect the player. Use !"
-"important if a built-in style wins."
+"Tip: start rules with #mk-mp-d1 so they only affect the player. Use "
+"!important if a built-in style wins."
 msgstr ""
-"Совет: начинайте правила с #mk-mp-d1, чтобы они действовали только на плеер. "
-"Используйте !important, если встроенный стиль имеет приоритет."
+"Совет: начинайте правила с #mk-mp-d1, чтобы они действовали только на плеер."
+" Используйте !important, если встроенный стиль имеет приоритет."
 
 #: includes/class-ats-moknah-admin.php:1338
 msgid ""
@@ -789,8 +789,8 @@ msgid ""
 "Publish."
 msgstr ""
 "Полная встроенная таблица стилей плеера. Измените её, чтобы поменять или "
-"удалить любое существующее правило; после публикации ваша копия заменит файл "
-"плагина на сайте."
+"удалить любое существующее правило; после публикации ваша копия заменит файл"
+" плагина на сайте."
 
 #: includes/class-ats-moknah-admin.php:1342
 msgid "Customize stylesheet"
@@ -952,9 +952,11 @@ msgstr "Недопустимый файл пресета."
 
 #: includes/class-ats-moknah-admin.php:1453
 msgid ""
-"The published preset cannot be overwritten. Publish a different preset first."
+"The published preset cannot be overwritten. Publish a different preset "
+"first."
 msgstr ""
-"Опубликованный пресет нельзя перезаписать. Сначала опубликуйте другой пресет."
+"Опубликованный пресет нельзя перезаписать. Сначала опубликуйте другой "
+"пресет."
 
 #: includes/class-ats-moknah-admin.php:1454
 msgid "Failed to publish preset."
@@ -1239,13 +1241,14 @@ msgstr "Изменить"
 #: includes/class-ats-moknah-admin.php:2954
 msgid "Regenerate after editing the post so the audio matches."
 msgstr ""
-"После редактирования записи создайте аудио заново, чтобы оно соответствовало "
-"тексту."
+"После редактирования записи создайте аудио заново, чтобы оно соответствовало"
+" тексту."
 
 #: includes/class-ats-moknah-admin.php:2955
 msgid "Save your latest edits first — the saved content is converted."
 msgstr ""
-"Сначала сохраните последние изменения — преобразуется сохранённое содержимое."
+"Сначала сохраните последние изменения — преобразуется сохранённое "
+"содержимое."
 
 #: includes/class-ats-moknah-admin.php:3004
 msgid "Settings saved successfully."
@@ -1269,8 +1272,8 @@ msgstr "Внимание:"
 
 #: includes/class-ats-moknah-admin.php:3025
 msgid ""
-"Unable to load voices from Moknah API. Please verify your API key is correct "
-"and has the necessary permissions."
+"Unable to load voices from Moknah API. Please verify your API key is correct"
+" and has the necessary permissions."
 msgstr ""
 "Не удалось загрузить голоса из Moknah API. Убедитесь, что API-ключ указан "
 "верно и имеет необходимые права."
@@ -1315,8 +1318,8 @@ msgstr "Исключаемые селекторы"
 
 #: includes/class-ats-moknah-admin.php:3085
 msgid ""
-"A list of CSS selectors inside \"Article Selector\" which you plan to ignore "
-"them from being highlighted"
+"A list of CSS selectors inside \"Article Selector\" which you plan to ignore"
+" them from being highlighted"
 msgstr ""
 "Список CSS-селекторов внутри «Селектора статьи», которые нужно исключить из "
 "подсветки"
@@ -1335,7 +1338,8 @@ msgstr "( необязательно )"
 
 #: includes/class-ats-moknah-admin.php:3100
 msgid "Enter the callback URL to receive audio file notifications."
-msgstr "Укажите URL обратного вызова для получения уведомлений об аудиофайлах."
+msgstr ""
+"Укажите URL обратного вызова для получения уведомлений об аудиофайлах."
 
 #. translators: %s: Default callback URL
 #: includes/class-ats-moknah-admin.php:3106
@@ -1370,8 +1374,8 @@ msgstr "Типы записей и положение плеера"
 #: includes/class-ats-moknah-admin.php:3175
 msgid "Enable ATS per content type and choose where its player appears."
 msgstr ""
-"Включите ATS для нужных типов содержимого и выберите, где будет отображаться "
-"плеер."
+"Включите ATS для нужных типов содержимого и выберите, где будет отображаться"
+" плеер."
 
 #: includes/class-ats-moknah-admin.php:3182
 msgid "Post type"
@@ -1420,8 +1424,8 @@ msgstr "Хранить обычные оценки «Хорошо»"
 
 #: includes/class-ats-moknah-admin.php:3266
 msgid ""
-"Totals and charts are kept forever. \"Not good\" votes, reasons and comments "
-"are never removed automatically."
+"Totals and charts are kept forever. \"Not good\" votes, reasons and comments"
+" are never removed automatically."
 msgstr ""
 "Итоги и графики хранятся всегда. Оценки «Не очень», причины и комментарии "
 "никогда не удаляются автоматически."
@@ -1460,7 +1464,8 @@ msgstr ""
 "Ваша учётная запись заблокирована или неактивна. Свяжитесь с api@moknah.io."
 
 #: includes/class-ats-moknah-admin.php:3442
-msgid "This article is already being processed. Please wait until it finishes."
+msgid ""
+"This article is already being processed. Please wait until it finishes."
 msgstr "Эта статья уже обрабатывается. Дождитесь завершения."
 
 #: includes/class-ats-moknah-admin.php:3446
@@ -1711,8 +1716,8 @@ msgstr "Сбросить фильтры"
 
 #: includes/class-ats-moknah-feedback.php:789
 msgid ""
-"No articles match these filters. Readers see the question after listening to "
-"half of an article."
+"No articles match these filters. Readers see the question after listening to"
+" half of an article."
 msgstr ""
 "Нет статей, соответствующих этим фильтрам. Читатели видят вопрос после "
 "прослушивания половины статьи."
@@ -1960,7 +1965,8 @@ msgstr "Запросить корпоративный доступ"
 
 #: includes/class-ats-moknah-notices.php:239
 msgid ""
-"After approval, copy your API key from your Moknah account and paste it here."
+"After approval, copy your API key from your Moknah account and paste it "
+"here."
 msgstr ""
 "После одобрения скопируйте API-ключ из своей учётной записи Moknah и "
 "вставьте его сюда."
@@ -2020,11 +2026,11 @@ msgstr ""
 
 #: includes/class-ats-moknah-player-design-admin.php:615
 msgid ""
-"Use this area to validate spacing, contrast, and readability across dark and "
-"light theme modes with your current design preset."
+"Use this area to validate spacing, contrast, and readability across dark and"
+" light theme modes with your current design preset."
 msgstr ""
-"Используйте эту область, чтобы проверить отступы, контрастность и читаемость "
-"в тёмной и светлой темах с текущим пресетом дизайна."
+"Используйте эту область, чтобы проверить отступы, контрастность и читаемость"
+" в тёмной и светлой темах с текущим пресетом дизайна."
 
 #: includes/class-ats-moknah-player-design-admin.php:616
 msgid ""
@@ -2040,9 +2046,9 @@ msgid ""
 "Try different device widths from the toolbar to confirm controls remain "
 "reachable and do not overlap article text on mobile breakpoints."
 msgstr ""
-"Попробуйте разную ширину устройства на панели инструментов, чтобы убедиться, "
-"что элементы управления остаются доступными и не перекрывают текст статьи на "
-"мобильных разрешениях."
+"Попробуйте разную ширину устройства на панели инструментов, чтобы убедиться,"
+" что элементы управления остаются доступными и не перекрывают текст статьи "
+"на мобильных разрешениях."
 
 #: includes/class-ats-moknah-player-design-admin.php:618
 msgid ""
@@ -2150,8 +2156,8 @@ msgid ""
 "It takes about 30 seconds. Sign in to WordPress.org and you land right on "
 "the review form."
 msgstr ""
-"Это займёт около 30 секунд. Войдите на WordPress.org, и вы сразу попадёте на "
-"форму отзыва."
+"Это займёт около 30 секунд. Войдите на WordPress.org, и вы сразу попадёте на"
+" форму отзыва."
 
 #: includes/class-ats-moknah-rating.php:93
 msgid "Share on WordPress.org"
@@ -2203,7 +2209,8 @@ msgstr "Аналитика аудио"
 
 #: views/views-ats-moknah-admin-analytics.php:17
 msgid "Analyze listening by post, voice, country, and device."
-msgstr "Анализируйте прослушивания по записям, голосам, странам и устройствам."
+msgstr ""
+"Анализируйте прослушивания по записям, голосам, странам и устройствам."
 
 #: views/views-ats-moknah-admin-analytics.php:32
 msgid "Export scope"
@@ -2532,3 +2539,526 @@ msgstr "Для этой записи уже выполняется создан�
 #: assets/js/admin.js:360
 msgid "Confirm Audio Generation"
 msgstr "Подтвердите создание аудио"
+
+#: includes/class-ats-moknah-frontend.php
+msgid "Continue listening"
+msgstr "Продолжить прослушивание"
+
+#: includes/class-ats-moknah-notices.php
+msgid ""
+"Accurate analytics: every play is counted however it starts, and listen time"
+" and completions only include audio that was actually heard."
+msgstr ""
+"Точная аналитика: учитывается каждое воспроизведение, как бы оно ни "
+"началось, а время прослушивания и завершения включают только реально "
+"прослушанное аудио."
+
+#: includes/class-ats-moknah-notices.php
+msgid ""
+"Only real visitors are counted: signed-in users are excluded, and "
+"impressions now count readers who actually saw the player."
+msgstr ""
+"Учитываются только реальные посетители: вошедшие пользователи исключены, а "
+"показы теперь считают читателей, которые действительно увидели плеер."
+
+#: includes/class-ats-moknah-notices.php
+msgid ""
+"More listeners: readers can continue where they stopped, and the play button"
+" gently invites new readers."
+msgstr ""
+"Больше слушателей: читатели могут продолжить с того места, где остановились,"
+" а кнопка воспроизведения ненавязчиво приглашает новых читателей."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Saving Settings now always refreshes the voice list."
+msgstr "Сохранение настроек теперь всегда обновляет список голосов."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Highlighter"
+msgstr "Подсветка"
+
+#: includes/class-ats-moknah-admin.php
+msgid ""
+"How the word being read is highlighted in your article. Each built-in preset"
+" comes with matching highlighter colors."
+msgstr ""
+"Как подсвечивается читаемое слово в статье. Каждый встроенный пресет "
+"поставляется с подходящими цветами подсветки."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Style"
+msgstr "Стиль"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Underline"
+msgstr "Подчёркивание"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Marker pen"
+msgstr "Маркер"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Pill"
+msgstr "Капсула"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Outline box"
+msgstr "Рамка"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Glow"
+msgstr "Свечение"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Text color only"
+msgstr "Только цвет текста"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Animation"
+msgstr "Анимация"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Slide in"
+msgstr "Выезд"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Fade"
+msgstr "Появление"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Pop"
+msgstr "Всплытие"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Slide in + pulse"
+msgstr "Выезд + пульсация"
+
+#: includes/class-ats-moknah-admin.php
+msgid "None"
+msgstr "Нет"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Speed"
+msgstr "Скорость"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Fast"
+msgstr "Быстро"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Normal"
+msgstr "Обычно"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Slow"
+msgstr "Медленно"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Highlight color"
+msgstr "Цвет подсветки"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Highlighted text"
+msgstr "Подсвеченный текст"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Keep page text color"
+msgstr "Сохранять цвет текста страницы"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Custom color"
+msgstr "Свой цвет"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Highlighted text color"
+msgstr "Цвет подсвеченного текста"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Bold highlighted word"
+msgstr "Выделять подсвеченное слово жирным"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Line thickness"
+msgstr "Толщина линии"
+
+#: includes/class-ats-moknah-admin.php
+msgid ""
+"Preview on a light and a dark page. Words are also highlighted in the "
+"article preview while audio plays."
+msgstr ""
+"Предпросмотр на светлой и тёмной странице. В предпросмотре статьи слова тоже"
+" подсвечиваются во время воспроизведения."
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Car Mode Uses"
+msgstr "Использований режима «В машине»"
+
+#: includes/class-ats-moknah-notices.php
+msgid ""
+"Player Design → Highlighter: choose how the word being read is highlighted, "
+"with matching colors for every preset."
+msgstr ""
+"Дизайн плеера → Подсветка: выберите, как подсвечивать читаемое слово, с "
+"подходящими цветами для каждого пресета."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Analytics now shows how often readers use car mode."
+msgstr ""
+"Аналитика теперь показывает, как часто читатели используют режим «В машине»."
+
+#: views/views-ats-moknah-admin-analytics.php
+#, php-format
+msgid "Since first use on %s (all time)"
+msgstr "С первого использования %s (всего)"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "No car mode use yet"
+msgstr "Режим «В машине» ещё не использовался"
+
+#: includes/class-ats-moknah-cache.php
+msgid "Save settings"
+msgstr "Сохранить настройки"
+
+#: includes/class-ats-moknah-cache.php
+msgid "Clear the site cache too, so visitors see the changes right away?"
+msgstr "Очистить и кэш сайта, чтобы посетители сразу увидели изменения?"
+
+#: includes/class-ats-moknah-cache.php
+#, php-format
+msgid "Detected: %s"
+msgstr "Обнаружено: %s"
+
+#: includes/class-ats-moknah-cache.php
+msgid ""
+"No caching plugin detected. The WordPress object cache will be cleared."
+msgstr ""
+"Плагины кэширования не обнаружены. Будет очищен объектный кэш WordPress."
+
+#: includes/class-ats-moknah-cache.php
+msgid "Save and clear cache"
+msgstr "Сохранить и очистить кэш"
+
+#: includes/class-ats-moknah-cache.php
+msgid "Save only"
+msgstr "Только сохранить"
+
+#: includes/class-ats-moknah-cache.php
+#, php-format
+msgid "Settings saved and the cache was cleared: %s."
+msgstr "Настройки сохранены, кэш очищен: %s."
+
+#: includes/class-ats-moknah-cache.php
+msgid "WordPress object cache"
+msgstr "Объектный кэш WordPress"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Audio generation started. This usually takes a few minutes."
+msgstr "Создание аудио началось. Обычно это занимает несколько минут."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Generate audio for this post?"
+msgstr "Создать аудио для этой записи?"
+
+#: includes/class-ats-moknah-admin.php
+msgid "The saved version of this post will be converted to audio. This usually takes a few minutes."
+msgstr "Сохранённая версия этой записи будет преобразована в аудио. Обычно это занимает несколько минут."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Generate audio"
+msgstr "Создать аудио"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Language"
+msgstr "Язык"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Arabic Tashkeel"
+msgstr "Арабский ташкиль"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Default voice"
+msgstr "Голос по умолчанию"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Starting…"
+msgstr "Запуск…"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Retry in %s"
+msgstr "Повторить через %s"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Audio is ready."
+msgstr "Аудио готово."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Article language"
+msgstr "Язык статьи"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Required"
+msgstr "Обязательно"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Select a language"
+msgstr "Выберите язык"
+
+#: includes/class-ats-moknah-admin.php
+msgid "The language the article is written in. Audio cannot be generated without it."
+msgstr "Язык, на котором написана статья. Без него создать аудио невозможно."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Adds diacritics with AI for more accurate pronunciation. Uses twice the credits."
+msgstr "Расставляет огласовки с помощью AI для более точного произношения. Расходует вдвое больше кредитов."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Tashkeel"
+msgstr "Ташкиль"
+
+#: includes/class-ats-moknah-errors.php
+msgid "Your editing session has expired. Reload the page and try again."
+msgstr "Сессия редактирования истекла. Перезагрузите страницу и повторите попытку."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Post not found"
+msgstr "Запись не найдена"
+
+#: includes/class-ats-moknah-errors.php
+msgid "This post could not be found. It may have been deleted. Reload the page and try again."
+msgstr "Не удалось найти эту запись. Возможно, она была удалена. Перезагрузите страницу и повторите попытку."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Permission required"
+msgstr "Требуются права"
+
+#: includes/class-ats-moknah-errors.php
+msgid "Your account is not allowed to generate audio for this post. Ask an administrator for access."
+msgstr "У вашей учётной записи нет прав на создание аудио для этой записи. Попросите администратора предоставить доступ."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Not enabled for this content type"
+msgstr "Не включено для этого типа содержимого"
+
+#: includes/class-ats-moknah-errors.php
+msgid "Article to Speech is turned off for this post type. Enable it in the plugin settings."
+msgstr "Озвучивание статей отключено для этого типа записей. Включите его в настройках плагина."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Text-to-Speech is turned off"
+msgstr "Озвучивание текста отключено"
+
+#: includes/class-ats-moknah-errors.php
+msgid "Turn on “Enable Text-to-Speech” for this post, then generate again."
+msgstr "Включите опцию «Включить озвучивание текста» для этой записи, затем создайте аудио снова."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Choose the language this article is written in, then generate again."
+msgstr "Выберите язык, на котором написана эта статья, затем создайте аудио снова."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Language not available"
+msgstr "Язык недоступен"
+
+#: includes/class-ats-moknah-errors.php
+msgid "The selected language is not in the supported list. Choose another language and try again."
+msgstr "Выбранного языка нет в списке поддерживаемых. Выберите другой язык и повторите попытку."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Choose a voice for this post, or set a default voice in the plugin settings."
+msgstr "Выберите голос для этой записи или задайте голос по умолчанию в настройках плагина."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Voices could not be loaded"
+msgstr "Не удалось загрузить голоса"
+
+#: includes/class-ats-moknah-errors.php
+msgid "The voice list could not be retrieved from Moknah. Check your API key in the plugin settings, then reload this page."
+msgstr "Не удалось получить список голосов от Moknah. Проверьте API-ключ в настройках плагина, затем перезагрузите эту страницу."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Add your Moknah API key in the plugin settings to generate audio."
+msgstr "Добавьте API-ключ Moknah в настройках плагина, чтобы создавать аудио."
+
+#: includes/class-ats-moknah-errors.php
+msgid "No content to convert"
+msgstr "Нет содержимого для преобразования"
+
+#: includes/class-ats-moknah-errors.php
+msgid "This post has no readable text yet. Add your content, save the post, then generate again."
+msgstr "В этой записи пока нет читаемого текста. Добавьте содержимое, сохраните запись, затем создайте аудио снова."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Content too short"
+msgstr "Содержимое слишком короткое"
+
+#: includes/class-ats-moknah-errors.php
+msgid "Add at least 50 characters of text, save the post, then generate again."
+msgstr "Добавьте не менее 50 символов текста, сохраните запись, затем создайте аудио снова."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Generation in progress"
+msgstr "Создание выполняется"
+
+#: includes/class-ats-moknah-errors.php
+msgid "Audio for this post is already being generated. Please wait for it to finish before trying again."
+msgstr "Аудио для этой записи уже создаётся. Дождитесь завершения, прежде чем повторять попытку."
+
+#: includes/class-ats-moknah-errors.php
+msgid "API key not accepted"
+msgstr "API-ключ не принят"
+
+#: includes/class-ats-moknah-errors.php
+msgid "Moknah did not recognize the API key saved in the plugin settings. Check the key and try again."
+msgstr "Moknah не распознал API-ключ, сохранённый в настройках плагина. Проверьте ключ и повторите попытку."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Article to Speech is not active on this key"
+msgstr "Озвучивание статей не активировано для этого ключа"
+
+#: includes/class-ats-moknah-errors.php
+msgid "This API key does not include the Article to Speech service. Contact Moknah to activate it."
+msgstr "Этот API-ключ не включает сервис «Озвучивание статей». Свяжитесь с Moknah, чтобы активировать его."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Voice not available"
+msgstr "Голос недоступен"
+
+#: includes/class-ats-moknah-errors.php
+msgid "The selected voice cannot be used with your API key. Choose another voice and try again."
+msgstr "Выбранный голос нельзя использовать с вашим API-ключом. Выберите другой голос и повторите попытку."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Language not accepted"
+msgstr "Язык не принят"
+
+#: includes/class-ats-moknah-errors.php
+msgid "Moknah could not use the selected language for this request. Choose the language the article is written in and try again."
+msgstr "Moknah не смог использовать выбранный язык для этого запроса. Выберите язык, на котором написана статья, и повторите попытку."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Content not accepted"
+msgstr "Содержимое не принято"
+
+#: includes/class-ats-moknah-errors.php
+msgid "This article could not be processed under Moknah’s content policy. Review the text and try again, or contact support if you believe this is a mistake."
+msgstr "Эту статью не удалось обработать в соответствии с политикой Moknah в отношении содержимого. Проверьте текст и повторите попытку или обратитесь в поддержку, если считаете, что это ошибка."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Insufficient credits"
+msgstr "Недостаточно кредитов"
+
+#: includes/class-ats-moknah-errors.php
+msgid "Your Moknah balance does not cover this article. Add credits, then generate again."
+msgstr "Вашего баланса Moknah недостаточно для этой статьи. Добавьте кредиты, затем создайте аудио снова."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Trial limit reached"
+msgstr "Достигнут лимит пробного периода"
+
+#: includes/class-ats-moknah-errors.php
+msgid "Your trial allowance has been used. Contact Moknah to continue generating audio."
+msgstr "Лимит пробного периода исчерпан. Свяжитесь с Moknah, чтобы продолжить создавать аудио."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Account inactive"
+msgstr "Учётная запись неактивна"
+
+#: includes/class-ats-moknah-errors.php
+msgid "Your Moknah account is suspended or inactive. Contact Moknah to restore access."
+msgstr "Ваша учётная запись Moknah приостановлена или неактивна. Свяжитесь с Moknah, чтобы восстановить доступ."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Too many requests"
+msgstr "Слишком много запросов"
+
+#: includes/class-ats-moknah-errors.php
+msgid "Moknah received too many requests from this site in a short time. Wait a minute, then try again."
+msgstr "Moknah получил слишком много запросов с этого сайта за короткое время. Подождите минуту и повторите попытку."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Request not accepted"
+msgstr "Запрос не принят"
+
+#: includes/class-ats-moknah-errors.php
+msgid "Moknah could not accept this request. Check the language and voice, then try again. If the problem continues, contact support with the technical details below."
+msgstr "Moknah не смог принять этот запрос. Проверьте язык и голос, затем повторите попытку. Если проблема сохраняется, обратитесь в поддержку и приложите технические подробности, указанные ниже."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Moknah could not process the request"
+msgstr "Moknah не смог обработать запрос"
+
+#: includes/class-ats-moknah-errors.php
+msgid "A temporary problem occurred on the Moknah service and no audio was created. Please try again in a few minutes."
+msgstr "В сервисе Moknah возникла временная проблема, и аудио не было создано. Повторите попытку через несколько минут."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Generation failed — refund pending"
+msgstr "Ошибка создания — ожидается возврат"
+
+#: includes/class-ats-moknah-errors.php
+msgid "The request failed and the credits charged could not be returned automatically. Contact Moknah support and include the technical details below."
+msgstr "Запрос не выполнен, а списанные кредиты не удалось вернуть автоматически. Обратитесь в поддержку Moknah и приложите технические подробности, указанные ниже."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Unable to reach Moknah"
+msgstr "Не удалось подключиться к Moknah"
+
+#: includes/class-ats-moknah-errors.php
+msgid "Your site could not connect to the Moknah service. Check that the server allows outgoing HTTPS connections, then try again."
+msgstr "Вашему сайту не удалось подключиться к сервису Moknah. Убедитесь, что сервер разрешает исходящие HTTPS-соединения, затем повторите попытку."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Request timed out"
+msgstr "Время ожидания запроса истекло"
+
+#: includes/class-ats-moknah-errors.php
+msgid "Moknah did not respond in time. This is usually temporary — please try again."
+msgstr "Moknah не ответил вовремя. Обычно это временно — повторите попытку."
+
+#: includes/class-ats-moknah-errors.php
+msgid "The audio was not delivered within 5 minutes. This is usually temporary — please try again."
+msgstr "Аудио не было доставлено в течение 5 минут. Обычно это временно — повторите попытку."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Audio could not be generated"
+msgstr "Не удалось создать аудио"
+
+#: includes/class-ats-moknah-errors.php
+msgid "Moknah was unable to generate audio for this article. Credits charged for this request are refunded automatically. Please try again."
+msgstr "Moknah не смог создать аудио для этой статьи. Кредиты, списанные за этот запрос, возвращаются автоматически. Повторите попытку."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Audio could not be delivered"
+msgstr "Не удалось доставить аудио"
+
+#: includes/class-ats-moknah-errors.php
+msgid "The audio was generated but your site could not receive it. Check the Callback URL in the plugin settings."
+msgstr "Аудио создано, но ваш сайт не смог его получить. Проверьте URL обратного вызова в настройках плагина."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Your site could not complete the request"
+msgstr "Вашему сайту не удалось выполнить запрос"
+
+#: includes/class-ats-moknah-errors.php
+msgid "WordPress returned an error while starting the generation. Try again; if the problem continues, check the site’s error log."
+msgstr "WordPress вернул ошибку при запуске создания аудио. Повторите попытку; если проблема сохраняется, проверьте журнал ошибок сайта."
+
+#: includes/class-ats-moknah-errors.php
+msgid "No connection"
+msgstr "Нет соединения"
+
+#: includes/class-ats-moknah-errors.php
+msgid "Your browser could not reach the site. Check your internet connection and try again."
+msgstr "Браузеру не удалось связаться с сайтом. Проверьте подключение к интернету и повторите попытку."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Something went wrong while generating the audio. Try again; if the problem continues, contact Moknah support and include the technical details below."
+msgstr "При создании аудио произошла ошибка. Повторите попытку; если проблема сохраняется, обратитесь в поддержку Moknah и приложите технические подробности, указанные ниже."
+
+#: includes/class-ats-moknah-errors.php
+msgid "Add credits"
+msgstr "Добавить кредиты"
+
+#: includes/class-ats-moknah-errors.php
+msgid "Contact support"
+msgstr "Обратиться в поддержку"

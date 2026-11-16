@@ -135,14 +135,15 @@ class Notices
 
     // ------------------------------------------------------------ What's new
 
-    /** Highlights for the current version. Keep short: 3–4 items. */
+    /** Highlights for the current version. Keep short: 3–5 items. */
     private static function highlights(): array
     {
         return [
-            __('Get an API key in a few clicks: register on Moknah.io, request company access, and paste the key in Settings.', 'ats-moknah-article-to-speech'),
-            __('ATS works on pages and custom post types, with a player position per post type.', 'ats-moknah-article-to-speech'),
-            __('Player Design: Custom CSS, editable player stylesheet and five new Pro presets.', 'ats-moknah-article-to-speech'),
-            __('Admin translated into more languages.', 'ats-moknah-article-to-speech'),
+            __('Accurate analytics: every play is counted however it starts, and listen time and completions only include audio that was actually heard.', 'ats-moknah-article-to-speech'),
+            __('Only real visitors are counted: signed-in users are excluded, and impressions now count readers who actually saw the player.', 'ats-moknah-article-to-speech'),
+            __('More listeners: readers can continue where they stopped, and the play button gently invites new readers.', 'ats-moknah-article-to-speech'),
+            __('Player Design → Highlighter: choose how the word being read is highlighted, with matching colors for every preset.', 'ats-moknah-article-to-speech'),
+            __('Analytics now shows how often readers use car mode.', 'ats-moknah-article-to-speech'),
         ];
     }
 

@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ATS Moknah 1.4.1\n"
+"Project-Id-Version: ATS Moknah 1.4.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ats-moknah-article-to-speech\n"
 "POT-Creation-Date: 2026-10-04T17:19:10+00:00\n"
 "PO-Revision-Date: 2026-10-04 16:10+0000\n"
@@ -31,10 +31,7 @@ msgstr "https://github.com/Moknahio/Moknah-ATS"
 msgid ""
 "Turn posts into natural AI voice audio. Text to speech in Arabic, English "
 "and more, with an audio player, word highlighting and listener analytics."
-msgstr ""
-"Verwandle Beiträge in natürliche KI-Sprachaudios. Text-to-Speech auf "
-"Arabisch, Englisch und in weiteren Sprachen, mit Audio-Player, "
-"Worthervorhebung und Hörer-Statistiken."
+msgstr "Verwandle Beiträge in Audio mit natürlicher KI-Stimme. Text-to-Speech auf Arabisch, Englisch und in weiteren Sprachen – mit Audio-Player, Wort-Hervorhebung und Hörer-Statistiken."
 
 #. Author of the plugin
 #: ats-moknah.php includes/class-ats-moknah-frontend.php:522
@@ -58,9 +55,7 @@ msgstr ""
 msgid ""
 "The analytics module stores playback events and aggregated totals in your "
 "WordPress database."
-msgstr ""
-"Das Analytics-Modul speichert Wiedergabeereignisse und aggregierte Summen in"
-" deiner WordPress-Datenbank."
+msgstr "Das Statistikmodul speichert Wiedergabeereignisse und aggregierte Summen in deiner WordPress-Datenbank."
 
 #: ats-moknah.php:62
 msgid ""
@@ -68,19 +63,13 @@ msgid ""
 "hash, a salted IP hash, an anonymized IP value, and a truncated user-agent "
 "string. An anonymous first-party cookie (ats_vid) may be set for visitor "
 "deduplication."
-msgstr ""
-"Zur Missbrauchsprävention und Deduplizierung speichert ATS Moknah einen "
-"gesalzenen Besucher-Hash, einen gesalzenen IP-Hash, einen anonymisierten IP-"
-"Wert und eine gekürzte User-Agent-Zeichenkette. Zur Besucher-Deduplizierung "
-"kann ein anonymes First-Party-Cookie (ats_vid) gesetzt werden."
+msgstr "Zur Missbrauchsprävention und Deduplizierung speichert ATS Moknah einen gesalzenen Besucher-Hash, einen gesalzenen IP-Hash, einen anonymisierten IP-Wert und eine gekürzte User-Agent-Zeichenfolge. Zur Besucher-Deduplizierung kann ein anonymes First-Party-Cookie (ats_vid) gesetzt werden."
 
 #: ats-moknah.php:63
 msgid ""
 "Analytics data retention is controlled by your site policy; a common "
 "retention window is 30 to 90 days for raw event data."
-msgstr ""
-"Die Aufbewahrung der Analysedaten richtet sich nach den Richtlinien deiner "
-"Website; üblich sind 30 bis 90 Tage für Rohereignisdaten."
+msgstr "Die Aufbewahrung der Statistikdaten richtet sich nach den Richtlinien deiner Website; üblich sind 30 bis 90 Tage für Rohereignisdaten."
 
 #: ats-moknah.php:64
 msgid ""
@@ -234,11 +223,11 @@ msgstr "Ende des Inhalts"
 
 #: includes/class-ats-moknah-admin.php:169
 msgid "Before a custom element"
-msgstr "Vor einem benutzerdefinierten Element"
+msgstr "Vor einem individuellen Element"
 
 #: includes/class-ats-moknah-admin.php:170
 msgid "After a custom element"
-msgstr "Nach einem benutzerdefinierten Element"
+msgstr "Nach einem individuellen Element"
 
 #: includes/class-ats-moknah-admin.php:278
 #: includes/class-ats-moknah-admin.php:282
@@ -339,7 +328,7 @@ msgstr ""
 
 #: includes/class-ats-moknah-admin.php:490
 msgid "Overwrite preset?"
-msgstr "Vorlage überschreiben?"
+msgstr "Voreinstellung überschreiben?"
 
 #: includes/class-ats-moknah-admin.php:494
 #: includes/class-ats-moknah-admin.php:506
@@ -352,7 +341,7 @@ msgstr "Überschreiben"
 
 #: includes/class-ats-moknah-admin.php:502
 msgid "Delete preset?"
-msgstr "Vorlage löschen?"
+msgstr "Voreinstellung löschen?"
 
 #: includes/class-ats-moknah-admin.php:508
 #: includes/class-ats-moknah-admin.php:1021
@@ -365,11 +354,11 @@ msgstr "Design-Einstellungen"
 
 #: includes/class-ats-moknah-admin.php:1003
 msgid "Presets"
-msgstr "Vorlagen"
+msgstr "Voreinstellungen"
 
 #: includes/class-ats-moknah-admin.php:1008
 msgid "Preset name…"
-msgstr "Name der Vorlage …"
+msgstr "Name der Voreinstellung …"
 
 #: includes/class-ats-moknah-admin.php:1010
 msgid "Save"
@@ -377,7 +366,7 @@ msgstr "Speichern"
 
 #: includes/class-ats-moknah-admin.php:1014
 msgid "Select a preset…"
-msgstr "Vorlage auswählen …"
+msgstr "Voreinstellung auswählen …"
 
 #: includes/class-ats-moknah-admin.php:1017
 #: includes/class-ats-moknah-admin.php:1427
@@ -398,7 +387,7 @@ msgstr "Importieren"
 
 #: includes/class-ats-moknah-admin.php:1035
 msgid "Appearance"
-msgstr "Erscheinungsbild"
+msgstr "Design"
 
 #: includes/class-ats-moknah-admin.php:1040
 msgid "Player Colors"
@@ -406,7 +395,7 @@ msgstr "Player-Farben"
 
 #: includes/class-ats-moknah-admin.php:1043
 msgid "Dark Theme"
-msgstr "Dunkles Design"
+msgstr "Dunkles Theme"
 
 #: includes/class-ats-moknah-admin.php:1045
 #: includes/class-ats-moknah-admin.php:1057
@@ -425,7 +414,7 @@ msgstr "Text"
 
 #: includes/class-ats-moknah-admin.php:1055
 msgid "Light Theme"
-msgstr "Helles Design"
+msgstr "Helles Theme"
 
 #: includes/class-ats-moknah-admin.php:1070
 msgid "Background Image"
@@ -449,11 +438,11 @@ msgstr "Bildmodus"
 
 #: includes/class-ats-moknah-admin.php:1079
 msgid "Same for both themes"
-msgstr "Gleich für beide Designs"
+msgstr "Gleich für beide Themes"
 
 #: includes/class-ats-moknah-admin.php:1080
 msgid "Separate per theme"
-msgstr "Getrennt pro Design"
+msgstr "Getrennt pro Theme"
 
 #: includes/class-ats-moknah-admin.php:1082
 msgid "Show Above Width (px)"
@@ -461,7 +450,7 @@ msgstr "Anzeigen ab Breite (px)"
 
 #: includes/class-ats-moknah-admin.php:1087
 msgid "Dark Theme Image"
-msgstr "Bild für dunkles Design"
+msgstr "Bild für dunkles Theme"
 
 #: includes/class-ats-moknah-admin.php:1090
 #: includes/class-ats-moknah-admin.php:1103
@@ -481,7 +470,7 @@ msgstr "Leeren"
 
 #: includes/class-ats-moknah-admin.php:1100
 msgid "Light Theme Image"
-msgstr "Bild für helles Design"
+msgstr "Bild für helles Theme"
 
 #: includes/class-ats-moknah-admin.php:1120
 msgid "Player Settings"
@@ -497,7 +486,7 @@ msgstr "Audio-Hinweis"
 
 #: includes/class-ats-moknah-admin.php:1130
 msgid "Default Theme"
-msgstr "Standard-Design"
+msgstr "Standard-Theme"
 
 #: includes/class-ats-moknah-admin.php:1132
 msgid "Dark"
@@ -579,7 +568,7 @@ msgstr "Mitlesen-Button"
 
 #: includes/class-ats-moknah-admin.php:1171
 msgid "Theme Toggle"
-msgstr "Design-Umschalter"
+msgstr "Theme-Umschalter"
 
 #: includes/class-ats-moknah-admin.php:1176
 #: includes/class-ats-moknah-admin.php:1229
@@ -631,7 +620,7 @@ msgstr "Verhalten"
 
 #: includes/class-ats-moknah-admin.php:1219
 msgid "Default Autoplay"
-msgstr "Standard-Autoplay"
+msgstr "Automatische Wiedergabe (Standard)"
 
 #: includes/class-ats-moknah-admin.php:1224
 msgid "Previous / Next"
@@ -639,7 +628,7 @@ msgstr "Zurück / Weiter"
 
 #: includes/class-ats-moknah-admin.php:1234
 msgid "Autoplay Toggle"
-msgstr "Autoplay-Umschalter"
+msgstr "Umschalter für automatische Wiedergabe"
 
 #: includes/class-ats-moknah-admin.php:1239
 msgid "Exit Button"
@@ -663,7 +652,7 @@ msgstr "Button-Text"
 
 #: includes/class-ats-moknah-admin.php:1256
 msgid "Button Border"
-msgstr "Button-Rahmen"
+msgstr "Button-Rand"
 
 #: includes/class-ats-moknah-admin.php:1258
 msgid "Play Button Background"
@@ -703,11 +692,11 @@ msgstr "Mitlesen"
 
 #: includes/class-ats-moknah-admin.php:1291
 msgid "Theme"
-msgstr "Design"
+msgstr "Theme"
 
 #: includes/class-ats-moknah-admin.php:1299
 msgid "Custom CSS"
-msgstr "Benutzerdefiniertes CSS"
+msgstr "Individuelles CSS"
 
 #: includes/class-ats-moknah-admin.php:1303
 msgid "Additional CSS"
@@ -725,10 +714,7 @@ msgstr "Bearbeitet"
 msgid ""
 "Add your own CSS on top of the player styles. It previews live and is saved "
 "with the preset; Publish to apply it on your site."
-msgstr ""
-"Füge eigenes CSS zusätzlich zu den Player-Styles hinzu. Es wird live in der "
-"Vorschau angezeigt und mit der Vorlage gespeichert; veröffentliche sie, um "
-"es auf deiner Website anzuwenden."
+msgstr "Füge eigenes CSS zusätzlich zu den Player-Styles hinzu. Es wird live in der Vorschau angezeigt und mit der Voreinstellung gespeichert; veröffentliche sie, um es auf deiner Website anzuwenden."
 
 #: includes/class-ats-moknah-admin.php:1312
 msgid "Insert a selector"
@@ -744,11 +730,11 @@ msgstr "Player"
 
 #: includes/class-ats-moknah-admin.php:1315
 msgid "Dark theme"
-msgstr "Dunkles Design"
+msgstr "Dunkles Theme"
 
 #: includes/class-ats-moknah-admin.php:1316
 msgid "Light theme"
-msgstr "Helles Design"
+msgstr "Helles Theme"
 
 #: includes/class-ats-moknah-admin.php:1317
 msgid "Pinned (sticky)"
@@ -885,7 +871,7 @@ msgstr ""
 
 #: includes/class-ats-moknah-admin.php:1433
 msgid "Select preset"
-msgstr "Vorlage auswählen"
+msgstr "Voreinstellung auswählen"
 
 #: includes/class-ats-moknah-admin.php:1434
 msgid "(Built-in)"
@@ -894,30 +880,28 @@ msgstr "(Integriert)"
 #: includes/class-ats-moknah-admin.php:1435
 #, php-format
 msgid "A preset named \"%s\" already exists. Do you want to overwrite it?"
-msgstr ""
-"Eine Vorlage mit dem Namen „%s“ existiert bereits. Möchtest du sie "
-"überschreiben?"
+msgstr "Eine Voreinstellung mit dem Namen „%s“ existiert bereits. Möchtest du sie überschreiben?"
 
 #: includes/class-ats-moknah-admin.php:1436
 #, php-format
 msgid "Delete preset \"%s\"? This action cannot be undone."
-msgstr "Vorlage „%s“ löschen? Dies kann nicht rückgängig gemacht werden."
+msgstr "Voreinstellung „%s“ löschen? Dies kann nicht rückgängig gemacht werden."
 
 #: includes/class-ats-moknah-admin.php:1437
 msgid "Preset overwritten."
-msgstr "Vorlage überschrieben."
+msgstr "Voreinstellung überschrieben."
 
 #: includes/class-ats-moknah-admin.php:1438
 msgid "Preset saved."
-msgstr "Vorlage gespeichert."
+msgstr "Voreinstellung gespeichert."
 
 #: includes/class-ats-moknah-admin.php:1439
 msgid "Preset not found."
-msgstr "Vorlage nicht gefunden."
+msgstr "Voreinstellung nicht gefunden."
 
 #: includes/class-ats-moknah-admin.php:1440
 msgid "Preset loaded."
-msgstr "Vorlage geladen."
+msgstr "Voreinstellung geladen."
 
 #: includes/class-ats-moknah-admin.php:1441
 msgid "Media library is not available."
@@ -933,62 +917,58 @@ msgstr "Dieses Bild verwenden"
 
 #: includes/class-ats-moknah-admin.php:1444
 msgid "Please enter a preset name."
-msgstr "Bitte gib einen Namen für die Vorlage ein."
+msgstr "Bitte gib einen Namen für die Voreinstellung ein."
 
 #: includes/class-ats-moknah-admin.php:1445
 msgid "Built-in preset names are reserved."
-msgstr "Namen integrierter Vorlagen sind reserviert."
+msgstr "Namen integrierter Voreinstellungen sind reserviert."
 
 #: includes/class-ats-moknah-admin.php:1446
 msgid "Preset deleted."
-msgstr "Vorlage gelöscht."
+msgstr "Voreinstellung gelöscht."
 
 #: includes/class-ats-moknah-admin.php:1447
 msgid "Please select a preset first."
-msgstr "Bitte wähle zuerst eine Vorlage aus."
+msgstr "Bitte wähle zuerst eine Voreinstellung aus."
 
 #: includes/class-ats-moknah-admin.php:1448
 msgid "Built-in presets cannot be deleted."
-msgstr "Integrierte Vorlagen können nicht gelöscht werden."
+msgstr "Integrierte Voreinstellungen können nicht gelöscht werden."
 
 #: includes/class-ats-moknah-admin.php:1449
 msgid "Published preset cannot be deleted. Publish another preset first."
-msgstr ""
-"Die veröffentlichte Vorlage kann nicht gelöscht werden. Veröffentliche "
-"zuerst eine andere Vorlage."
+msgstr "Die veröffentlichte Voreinstellung kann nicht gelöscht werden. Veröffentliche zuerst eine andere Voreinstellung."
 
 #: includes/class-ats-moknah-admin.php:1450
 msgid "Preset exported."
-msgstr "Vorlage exportiert."
+msgstr "Voreinstellung exportiert."
 
 #: includes/class-ats-moknah-admin.php:1451
 msgid "Preset imported."
-msgstr "Vorlage importiert."
+msgstr "Voreinstellung importiert."
 
 #: includes/class-ats-moknah-admin.php:1452
 msgid "Invalid preset file."
-msgstr "Ungültige Vorlagendatei."
+msgstr "Ungültige Voreinstellungsdatei."
 
 #: includes/class-ats-moknah-admin.php:1453
 msgid ""
 "The published preset cannot be overwritten. Publish a different preset "
 "first."
-msgstr ""
-"Die veröffentlichte Vorlage kann nicht überschrieben werden. Veröffentliche "
-"zuerst eine andere Vorlage."
+msgstr "Die veröffentlichte Voreinstellung kann nicht überschrieben werden. Veröffentliche zuerst eine andere Voreinstellung."
 
 #: includes/class-ats-moknah-admin.php:1454
 msgid "Failed to publish preset."
-msgstr "Vorlage konnte nicht veröffentlicht werden."
+msgstr "Voreinstellung konnte nicht veröffentlicht werden."
 
 #: includes/class-ats-moknah-admin.php:1455
 #: includes/class-ats-moknah-player-design-admin.php:480
 msgid "Preset published successfully."
-msgstr "Vorlage erfolgreich veröffentlicht."
+msgstr "Voreinstellung erfolgreich veröffentlicht."
 
 #: includes/class-ats-moknah-admin.php:1456
 msgid "Aurora Mint"
-msgstr "Aurora-Mint"
+msgstr "Polarlicht-Minze"
 
 #: includes/class-ats-moknah-admin.php:1457
 msgid "Royal Amethyst"
@@ -1000,7 +980,7 @@ msgstr "Ozean-Petrol"
 
 #: includes/class-ats-moknah-admin.php:1459
 msgid "Sunset Ember"
-msgstr "Sonnenuntergangsglut"
+msgstr "Abendglut"
 
 #: includes/class-ats-moknah-admin.php:1460
 msgid "Charcoal Lime"
@@ -1871,17 +1851,17 @@ msgstr "Wiedergabegeschwindigkeit"
 #: includes/class-ats-moknah-frontend.php:515
 #: includes/class-ats-moknah-player-design-admin.php:562
 msgid "Autoplay"
-msgstr "Autoplay"
+msgstr "Automatische Wiedergabe"
 
 #: includes/class-ats-moknah-frontend.php:516
 #: includes/class-ats-moknah-player-design-admin.php:563
 msgid "Autoplay On"
-msgstr "Autoplay an"
+msgstr "Automatische Wiedergabe an"
 
 #: includes/class-ats-moknah-frontend.php:517
 #: includes/class-ats-moknah-player-design-admin.php:564
 msgid "Autoplay Off"
-msgstr "Autoplay aus"
+msgstr "Automatische Wiedergabe aus"
 
 #: includes/class-ats-moknah-frontend.php:519
 #: includes/class-ats-moknah-player-design-admin.php:565
@@ -1939,17 +1919,13 @@ msgstr ""
 msgid ""
 "ATS works on pages and custom post types, with a player position per post "
 "type."
-msgstr ""
-"ATS funktioniert auf Seiten und benutzerdefinierten Inhaltstypen, mit einer "
-"Player-Position pro Inhaltstyp."
+msgstr "ATS funktioniert auf Seiten und individuellen Inhaltstypen, mit einer Player-Position pro Inhaltstyp."
 
 #: includes/class-ats-moknah-notices.php:144
 msgid ""
 "Player Design: Custom CSS, editable player stylesheet and five new Pro "
 "presets."
-msgstr ""
-"Player-Design: benutzerdefiniertes CSS, bearbeitbares Player-Stylesheet und "
-"fünf neue Pro-Vorlagen."
+msgstr "Player-Design: individuelles CSS, bearbeitbares Player-Stylesheet und fünf neue Pro-Voreinstellungen."
 
 #: includes/class-ats-moknah-notices.php:145
 msgid "Admin translated into more languages."
@@ -2013,7 +1989,7 @@ msgstr ""
 
 #: includes/class-ats-moknah-player-design-admin.php:63
 msgid "Pro: Aurora Card"
-msgstr "Pro: Aurora-Karte"
+msgstr "Pro: Polarlicht-Karte"
 
 #: includes/class-ats-moknah-player-design-admin.php:120
 msgid "Pro: Waveform"
@@ -2021,11 +1997,11 @@ msgstr "Pro: Wellenform"
 
 #: includes/class-ats-moknah-player-design-admin.php:175
 msgid "Pro: Editorial"
-msgstr "Pro: Editorial"
+msgstr "Pro: Redaktionell"
 
 #: includes/class-ats-moknah-player-design-admin.php:233
 msgid "Pro: Vinyl"
-msgstr "Pro: Vinyl"
+msgstr "Pro: Schallplatte"
 
 #: includes/class-ats-moknah-player-design-admin.php:302
 msgid "Pro: Island"
@@ -2041,7 +2017,7 @@ msgstr "Du darfst das Player-Design nicht veröffentlichen."
 
 #: includes/class-ats-moknah-player-design-admin.php:473
 msgid "Invalid preset payload."
-msgstr "Ungültige Vorlagendaten."
+msgstr "Ungültige Voreinstellungsdaten."
 
 #: includes/class-ats-moknah-player-design-admin.php:504
 msgid "You are not allowed to access this preview."
@@ -2059,18 +2035,13 @@ msgstr ""
 msgid ""
 "Scroll down until the player leaves the viewport, then verify the floating "
 "play/pause rescue button appears in the configured screen position."
-msgstr ""
-"Scrolle nach unten, bis der Player den sichtbaren Bereich verlässt, und "
-"prüfe dann, ob der schwebende Wiedergabe-/Pause-Button an der eingestellten "
-"Bildschirmposition erscheint."
+msgstr "Scrolle nach unten, bis der Player den Viewport verlässt, und prüfe dann, ob der schwebende Wiedergabe-/Pause-Button an der eingestellten Bildschirmposition erscheint."
 
 #: includes/class-ats-moknah-player-design-admin.php:615
 msgid ""
 "Use this area to validate spacing, contrast, and readability across dark and"
 " light theme modes with your current design preset."
-msgstr ""
-"Nutze diesen Bereich, um Abstände, Kontrast und Lesbarkeit im dunklen und "
-"hellen Design mit deiner aktuellen Design-Vorlage zu prüfen."
+msgstr "Nutze diesen Bereich, um Abstände, Kontrast und Lesbarkeit im dunklen und hellen Theme mit deiner aktuellen Design-Voreinstellung zu prüfen."
 
 #: includes/class-ats-moknah-player-design-admin.php:616
 msgid ""
@@ -2094,10 +2065,7 @@ msgstr ""
 msgid ""
 "If your site uses aggressive sticky headers or custom animations, this "
 "longer content makes those interactions easier to catch before publishing."
-msgstr ""
-"Wenn deine Website auffällige fixierte Header oder eigene Animationen "
-"verwendet, lassen sich solche Wechselwirkungen mit diesem längeren Inhalt "
-"vor dem Veröffentlichen leichter erkennen."
+msgstr "Wenn deine Website auffällige fixierte Header oder individuelle Animationen verwendet, lassen sich solche Wechselwirkungen mit diesem längeren Inhalt vor dem Veröffentlichen leichter erkennen."
 
 #: includes/class-ats-moknah-player-design-admin.php:619
 msgid ""
@@ -2196,9 +2164,7 @@ msgstr "Danke! Möchtest du das auf WordPress.org teilen?"
 msgid ""
 "It takes about 30 seconds. Sign in to WordPress.org and you land right on "
 "the review form."
-msgstr ""
-"Das dauert etwa 30 Sekunden. Melde dich bei WordPress.org an und du landest "
-"direkt im Bewertungsformular."
+msgstr "Das dauert etwa 30 Sekunden. Melde dich bei WordPress.org an und du landest direkt im Rezensionsformular."
 
 #: includes/class-ats-moknah-rating.php:93
 msgid "Share on WordPress.org"
@@ -2232,7 +2198,7 @@ msgstr "Feedback senden"
 
 #: includes/class-ats-moknah-rating.php:114
 msgid "Or post a public review on WordPress.org"
-msgstr "Oder schreibe eine öffentliche Bewertung auf WordPress.org"
+msgstr "Oder schreibe eine öffentliche Rezension auf WordPress.org"
 
 #: includes/class-ats-moknah-rating.php:120
 msgid "Thank you — we read every message."
@@ -2389,7 +2355,7 @@ msgstr "Letztes Jahr"
 #: views/views-ats-moknah-admin-analytics.php:148
 #: views/views-ats-moknah-admin-heatmap.php:91
 msgid "Custom Range"
-msgstr "Benutzerdefinierter Zeitraum"
+msgstr "Individueller Zeitraum"
 
 #: views/views-ats-moknah-admin-analytics.php:133
 msgid "Search"
@@ -2429,7 +2395,7 @@ msgstr "Hördauer"
 
 #: views/views-ats-moknah-admin-analytics.php:230
 msgid "No analytics data found for this period."
-msgstr "Für diesen Zeitraum wurden keine Analysedaten gefunden."
+msgstr "Für diesen Zeitraum wurden keine Statistikdaten gefunden."
 
 #: views/views-ats-moknah-admin-analytics.php:237
 msgid "Totals"
@@ -2468,7 +2434,7 @@ msgstr "Zeitraum"
 
 #: views/views-ats-moknah-admin-heatmap.php:98
 msgid "Custom Period"
-msgstr "Benutzerdefinierter Zeitraum"
+msgstr "Individueller Zeitraum"
 
 #: views/views-ats-moknah-admin-heatmap.php:105
 msgid "From — To"
@@ -2588,9 +2554,7 @@ msgstr "Weiterhören"
 msgid ""
 "Accurate analytics: every play is counted however it starts, and listen time"
 " and completions only include audio that was actually heard."
-msgstr ""
-"Genaue Statistiken: Jede Wiedergabe wird gezählt, egal wie sie startet, und "
-"Hörzeit sowie Abschlüsse enthalten nur tatsächlich gehörtes Audio."
+msgstr "Genaue Statistiken: Jede Wiedergabe wird gezählt, egal wie sie startet, und Hördauer sowie Abschlüsse enthalten nur tatsächlich gehörtes Audio."
 
 #: includes/class-ats-moknah-notices.php
 msgid ""
@@ -2604,9 +2568,7 @@ msgstr ""
 msgid ""
 "More listeners: readers can continue where they stopped, and the play button"
 " gently invites new readers."
-msgstr ""
-"Mehr Hörer: Leser können dort weiterhören, wo sie aufgehört haben, und der "
-"Play-Button lädt neue Leser dezent ein."
+msgstr "Mehr Hörer: Leser können dort weiterhören, wo sie aufgehört haben, und der Wiedergabe-Button lädt neue Leser dezent ein."
 
 #: includes/class-ats-moknah-notices.php
 msgid "Saving Settings now always refreshes the voice list."
@@ -2622,9 +2584,7 @@ msgstr "Hervorhebung"
 msgid ""
 "How the word being read is highlighted in your article. Each built-in preset"
 " comes with matching highlighter colors."
-msgstr ""
-"So wird das gerade vorgelesene Wort in deinem Artikel hervorgehoben. Jedes "
-"integrierte Preset bringt passende Hervorhebungsfarben mit."
+msgstr "So wird das gerade vorgelesene Wort in deinem Artikel hervorgehoben. Jede integrierte Voreinstellung bringt passende Hervorhebungsfarben mit."
 
 #: includes/class-ats-moknah-admin.php
 msgid "Style"
@@ -2640,7 +2600,7 @@ msgstr "Textmarker"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Pill"
-msgstr "Pille"
+msgstr "Pillenform"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Outline box"
@@ -2708,7 +2668,7 @@ msgstr "Textfarbe der Seite beibehalten"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Custom color"
-msgstr "Eigene Farbe"
+msgstr "Individuelle Farbe"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Highlighted text color"
@@ -2732,19 +2692,17 @@ msgstr ""
 
 #: views/views-ats-moknah-admin-analytics.php
 msgid "Car Mode Uses"
-msgstr "Nutzungen des Automodus"
+msgstr "Nutzungen des Fahrmodus"
 
 #: includes/class-ats-moknah-notices.php
 msgid ""
 "Player Design → Highlighter: choose how the word being read is highlighted, "
 "with matching colors for every preset."
-msgstr ""
-"Player-Design → Hervorhebung: Wähle, wie das gerade vorgelesene Wort "
-"hervorgehoben wird, mit passenden Farben für jedes Preset."
+msgstr "Player-Design → Hervorhebung: Wähle, wie das gerade vorgelesene Wort hervorgehoben wird, mit passenden Farben für jede Voreinstellung."
 
 #: includes/class-ats-moknah-notices.php
 msgid "Analytics now shows how often readers use car mode."
-msgstr "Die Statistiken zeigen jetzt, wie oft Leser den Automodus nutzen."
+msgstr "Die Statistiken zeigen jetzt, wie oft Leser den Fahrmodus nutzen."
 
 #: views/views-ats-moknah-admin-analytics.php
 #, php-format
@@ -2753,7 +2711,7 @@ msgstr "Seit der ersten Nutzung am %s (gesamt)"
 
 #: views/views-ats-moknah-admin-analytics.php
 msgid "No car mode use yet"
-msgstr "Automodus noch nicht genutzt"
+msgstr "Fahrmodus noch nicht genutzt"
 
 #: includes/class-ats-moknah-cache.php
 msgid "Save settings"
@@ -3102,3 +3060,41 @@ msgstr "Guthaben aufladen"
 #: includes/class-ats-moknah-errors.php
 msgid "Contact support"
 msgstr "Support kontaktieren"
+
+#. translators: %s: number of minutes of audio, e.g. 4
+#: includes/class-ats-moknah-frontend.php
+#, php-format
+msgid "%s min"
+msgstr "%s Min."
+
+#: includes/class-ats-moknah-frontend.php
+msgid "Listen"
+msgstr "Anhören"
+
+#: includes/class-ats-moknah-frontend.php
+msgid "Couldn’t load the audio. Tap play to try again."
+msgstr "Das Audio konnte nicht geladen werden. Tippe auf Abspielen, um es erneut zu versuchen."
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "In the selected period"
+msgstr "Im gewählten Zeitraum"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Readers see how long the audio is before pressing play, also on iPhone."
+msgstr "Leser sehen schon vor dem Abspielen, wie lang das Audio ist – auch auf dem iPhone."
+
+#: includes/class-ats-moknah-notices.php
+msgid "A loading spinner shows until the sound starts, with a one-tap retry if the audio cannot load."
+msgstr "Ein Ladesymbol erscheint, bis der Ton startet; lässt sich das Audio nicht laden, genügt ein Tippen für einen neuen Versuch."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Bigger play button on phones, and the floating button of a pinned player now says “Listen” with the audio length."
+msgstr "Größere Abspieltaste auf Smartphones, und die schwebende Taste eines angehefteten Players zeigt jetzt „Anhören“ mit der Länge des Audios."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Analytics: Car Mode Uses now follows the selected date range."
+msgstr "Statistik: „Nutzungen des Fahrmodus“ folgt jetzt dem gewählten Zeitraum."
+
+#: includes/class-ats-moknah-notices.php
+msgid "New texts appear translated even when WordPress uses a language pack for your language."
+msgstr "Neue Texte erscheinen übersetzt, auch wenn WordPress für deine Sprache ein Sprachpaket verwendet."

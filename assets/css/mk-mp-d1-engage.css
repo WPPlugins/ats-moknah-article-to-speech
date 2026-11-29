@@ -1,0 +1,173 @@
+/*
+ * ATS Moknah – player additions that help readers start listening:
+ * listening time up front, loading / error feedback, a labelled floating
+ * button, and a clearer play button on phones.
+ * Kept apart from mk-mp-d1.css so it also applies when a site owner uses an
+ * edited copy of the player stylesheet (Player Design → Custom CSS).
+ */
+
+/* ---------- Title row: "Listen to the article · 4 min" ---------- */
+#mk-mp-d1 .mk-mp-d1-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+#mk-mp-d1 .mk-mp-d1-heading .mk-mp-d1-title {
+    min-width: 0;
+}
+
+#mk-mp-d1 .mk-mp-d1-listen-time {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--mk-mp-d1-text-secondary, inherit);
+}
+
+#mk-mp-d1 .mk-mp-d1-listen-time::before {
+    content: "· ";
+}
+
+#mk-mp-d1 .mk-mp-d1-listen-time:empty {
+    display: none;
+}
+
+/* ---------- Loading: spinner on the play buttons until sound starts ---------- */
+#mk-mp-d1 .mk-mp-d1-play-pause,
+#mk-mp-d1 #mk-mp-d1-car-play-pause {
+    position: relative;
+}
+
+#mk-mp-d1.mk-mp-loading .mk-mp-d1-play-pause i,
+#mk-mp-d1.mk-mp-loading #mk-mp-d1-car-play-pause i {
+    visibility: hidden;
+}
+
+#mk-mp-d1.mk-mp-loading .mk-mp-d1-play-pause::after,
+#mk-mp-d1.mk-mp-loading #mk-mp-d1-car-play-pause::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 38%;
+    height: 38%;
+    margin: auto;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: mk-mp-d1-spin 0.8s linear infinite;
+}
+
+@keyframes mk-mp-d1-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---------- Error: message in place of the title, play retries ---------- */
+#mk-mp-d1 .mk-mp-d1-status {
+    display: none;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+    white-space: normal;
+}
+
+#mk-mp-d1.mk-mp-error .mk-mp-d1-status {
+    display: block;
+    color: #ffb4a8;
+}
+
+#mk-mp-d1.mk-mp-error.mk-mp-theme-light .mk-mp-d1-status {
+    color: #b32d2e;
+}
+
+#mk-mp-d1.mk-mp-error .mk-mp-d1-title,
+#mk-mp-d1.mk-mp-error .mk-mp-d1-listen-time {
+    display: none;
+}
+
+/* ---------- Floating button (pinned player out of view): "Listen · 4 min" until the audio starts ---------- */
+#mk-mp-d1 .mk-mp-d1-floating-stop .mk-mp-d1-floating-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#mk-mp-d1 .mk-mp-d1-floating-stop .mk-mp-d1-floating-label {
+    display: none;
+}
+
+#mk-mp-d1 .mk-mp-d1-floating-stop.has-label:not(.is-started) {
+    width: auto;
+    height: 52px;
+    gap: 10px;
+    padding: 0 20px 0 18px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+#mk-mp-d1 .mk-mp-d1-floating-stop.has-label:not(.is-started) .mk-mp-d1-floating-label {
+    display: inline;
+    white-space: nowrap;
+}
+
+#mk-mp-d1.mk-mp-loading .mk-mp-d1-floating-stop .mk-mp-d1-floating-icon i {
+    visibility: hidden;
+}
+
+#mk-mp-d1.mk-mp-loading .mk-mp-d1-floating-stop .mk-mp-d1-floating-icon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 16px;
+    height: 16px;
+    margin: auto;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: mk-mp-d1-spin 0.8s linear infinite;
+}
+
+/* ---------- Phones: a clearly bigger play button, no volume slider ---------- */
+@container (max-width: 480px) {
+    #mk-mp-d1 .mk-mp-d1-play-pause {
+        width: 54px;
+        height: 54px;
+        font-size: 18px;
+    }
+
+    #mk-mp-d1 .mk-mp-d1-progress-section {
+        width: calc(100% - 68px);
+    }
+}
+
+@container (max-width: 380px) {
+    #mk-mp-d1 .mk-mp-d1-play-pause {
+        width: 52px;
+        height: 52px;
+        font-size: 17px;
+    }
+
+    #mk-mp-d1 .mk-mp-d1-progress-section {
+        width: calc(100% - 64px);
+    }
+}
+
+/* Touch screens: the page cannot change the volume on iPhones, and phones have volume keys. */
+@media (hover: none) and (pointer: coarse) {
+    #mk-mp-d1 .mk-mp-d1-volume-wrapper {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #mk-mp-d1.mk-mp-loading .mk-mp-d1-play-pause::after,
+    #mk-mp-d1.mk-mp-loading #mk-mp-d1-car-play-pause::after {
+        animation-duration: 2s;
+    }
+}

@@ -1,76 +1,101 @@
-=== ATS Moknah – Text to Speech, AI Voice & Audio Player ===
+=== ATS Moknah – AI Text to Speech & Audio Player ===
 Contributors: moknah
-Tags: text-to-speech, tts, ai voice, audio player, arabic
+Tags: text to speech, tts, audio player, ai voice, accessibility
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.4.2
+Stable tag: 1.4.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Turn posts into natural AI voice audio. Text to speech in Arabic, English and more, with an audio player, word highlighting and listener analytics.
+Turn posts into natural AI audio in 130+ languages and hundreds of dialects. Listen player, word highlighting and listener analytics.
 
 == Description ==
 
-**ATS Moknah** is a text to speech plugin for WordPress that turns your posts, pages and articles into natural AI voice audio. Add a "Listen to the article" audio player to every post, highlight each word as it is read, and see how many readers listen with built-in audio analytics.
+https://youtu.be/B-AVPTN8jEU
 
-Built by Moknah, an Arabic-first AI voice platform, ATS Moknah delivers some of the most natural **Arabic text to speech** available for WordPress, including Gulf, Egyptian, Levantine and Maghrebi dialects, alongside English and other languages. It is ideal for news sites, blogs and publishers who want to offer audio articles, improve accessibility for visually impaired readers, and keep visitors on the page longer.
+**ATS Moknah is a text to speech plugin for WordPress that turns your posts, pages and articles into natural AI voice audio, in 130+ languages and hundreds of dialects.**
 
-With **over 95 different AI voices** supporting **multiple Arabic dialects** and **multiple languages**, you can deliver content that resonates with your diverse audience in their preferred voice and language.
+Add a "Listen to the article" audio player to every post, highlight each word as it is read, and see how many readers listen with built-in audio analytics.
 
-Now featuring a robust **Audio Analytics Dashboard**, you can track exactly how your audience is engaging with your generated audio directly from your WordPress admin panel.
+🎁 **Start free: when your company access request is approved, you get at least 15,000 free credits that never expire.** That is roughly 3 to 5 articles of about 500 words, depending on the language, to try the plugin on your own content before you spend anything. Running a large site and need more to evaluate properly? Email sales@moknah.io and we will gladly arrange a larger trial.
 
-= Key Features =
+Built by [Moknah](https://moknah.io/), a multilingual AI audio platform, ATS Moknah is made for publishers around the world who need audio at scale. Whether you publish ten articles a day or have thousands in your archive, the plugin generates audio for each post in the language it is written in.
 
-* 🎙️ **AI-Powered Text-to-Speech** - Convert articles to natural-sounding speech
-* 🌍 **95+ AI Voices** - Choose from a vast library of professional AI voices
-* 🗣️ **Multiple Arabic Dialects** - Support for various Arabic regional dialects (Gulf, Egyptian, Levantine, Maghrebi, and more)
-* 🌐 **Multi-Language Support** - Generate speech in multiple languages
-* 📝 **Text Highlighting** - Synchronized text highlighting follows the audio
-* 📊 **Advanced Audio Analytics** - Track impressions, plays, completion rates, and listen times
-* 💬 **Listener Feedback** - Readers rate the audio in the player (good / not good + reasons); see results per article in your dashboard
-* 📈 **Exportable Reports** - Generate structured, business-ready CSV reports with date filtering
-* ⚙️ **Per-Post Control** - Enable/disable speech generation for individual posts
-* 🗂️ **Any Post Type** - Enable ATS for posts, pages, and custom post types
-* 📍 **Player Position per Post Type** - Top or bottom of content, or before/after any element (CSS selector)
-* 🤖 **AI Preprocessing** - Clean and optimize text for better speech quality
-* 🔐 **Secure API Integration** - Uses the Moknah TTS API for reliable voice generation
-* 🎨 **Player Design Studio** - Live preview, colors, icons, presets, and publish site-wide
-* ✨ **Pro Player Presets** - Aurora Card, Waveform, Editorial, Vinyl, and Island layouts
-* 🧩 **Custom CSS** - Add your own CSS, or edit the player's full built-in stylesheet
-* 🚗 **Car Mode** - Large-button, distraction-free listening mode
-* 📧 **Email Notifications** - Get notified when audio generation is complete
+= Why ATS Moknah =
 
-= How It Works =
+* **130+ languages, hundreds of dialects.** Write in the language or dialect of your audience and the voice follows the text as it is written, from English, Spanish, French, Hindi and Chinese to Arabic and regional dialects.
+* **Precise processing for every language.** Every language has its own rules for numbers, abbreviations, punctuation, names and pronunciation. Moknah's independent AI review prepares your text with processing designed for the language of each post, splitting, cleaning and checking it as it will be pronounced, so you don't have to prepare anything by hand.
+* **Built for volume.** From a single blog to a publisher with thousands of articles, generation, quality control and audio stay consistent and stable.
+* **A player your readers will use.** Word-by-word highlighting, Car Mode, listener feedback, and a Player Design Studio to match your site.
+* **Know what your audience does.** A built-in Audio Analytics dashboard shows impressions, plays, completion rates and listen times, right inside your WordPress admin.
+
+Ideal for news sites, blogs and publishers who want to offer audio articles, improve accessibility for visually impaired readers, and keep visitors on the page longer.
+
+== Key Features ==
+
+* 🎙️ **AI Text-to-Speech** – Convert articles into natural-sounding speech
+* 🌍 **130+ Languages** – Audio in the language each post is written in
+* 🗣️ **Hundreds of Dialects** – Regional dialects within a language, voiced as they are written
+* 🎧 **Large Voice Library** – Choose from professional AI voices across languages and dialects
+* 🧠 **Per-Language AI Processing & Review** – Language-specific text preparation, splitting and checking for better speech quality
+* 📝 **Text Highlighting** – Synchronized word highlighting follows the audio
+* 📊 **Advanced Audio Analytics** – Track impressions, plays, completion rates and listen times
+* 💬 **Listener Feedback** – Readers rate the audio in the player (good / not good + reasons); see results per article in your dashboard
+* 📈 **Exportable Reports** – Business-ready CSV reports with date filtering
+* ⚙️ **Per-Post Control** – Enable or disable speech generation for individual posts
+* 🗂️ **Any Post Type** – Enable ATS for posts, pages and custom post types
+* 📍 **Player Position per Post Type** – Top or bottom of content, or before/after any element (CSS selector)
+* 🎨 **Player Design Studio** – Live preview, colors, icons, presets, and publish site-wide
+* ✨ **Pro Player Presets** – Aurora Card, Waveform, Editorial, Vinyl, and Island layouts
+* 🧩 **Custom CSS** – Add your own CSS, or edit the player's full built-in stylesheet
+* 🚗 **Car Mode** – Large-button, distraction-free listening mode
+* 🔐 **Secure API Integration** – Uses the Moknah TTS API for reliable voice generation
+* 📧 **Email Notifications** – Get notified when audio generation is complete
+
+== How It Works ==
 
 1. Install and activate the plugin
-2. Create an account on Moknah.io **with an email on your website's domain**, request company access, and get your API key once approved
-3. Configure your settings and choose from 95+ voices
+2. Create an account on Moknah.io with an email on your website's domain, request company access, and get your API key plus at least 15,000 free credits once approved
+3. Configure your settings and choose your voices
 4. Enable speech generation for individual posts
-5. Audio player automatically appears on the frontend
-6. Monitor listener engagement via the built-in Analytics dashboard
+5. The audio player appears automatically on the front end
+6. Monitor listener engagement in the built-in Analytics dashboard
 
-= Perfect For =
+== Perfect For ==
 
 * News websites and blogs
+* Publishers with large archives
+* Multilingual websites
+* Regional and dialect-focused content
 * Educational content
 * Accessibility compliance
-* Multilingual websites
-* Arabic content creators
-* Content publishers targeting diverse audiences
 
-= API Key Required =
+== API Key Required ==
 
 To use ATS Moknah, you need an API key from Moknah.io.
 
-**⚠️ Important: register with an email on your website's domain.** Company access can only be requested from an account whose email domain matches the company website. For `https://yourcompany.com`, register with an address like `you@yourcompany.com`. Accounts using Gmail, Outlook, Yahoo or another domain cannot submit the request.
+⚠️ **Important:** register with an email on your website's domain. Company access can only be requested from an account whose email domain matches the company website. For `https://yourcompany.com`, register with an address like `you@yourcompany.com`. Accounts using Gmail, Outlook, Yahoo or another domain cannot submit the request.
 
 1. Create an account at [moknah.io](https://moknah.io/app/acc/register/) using your company email (see above).
 2. Open [Request Company Access](https://moknah.io/en/app/acc/my-company/request/) and submit your company name and website.
-3. Wait for your company to be approved.
-4. After approval, manage your API key from your Moknah account and paste it into **Settings → ATS Moknah → Moknah API Key**.
+3. Wait for your company to be approved. **Approved companies receive at least 15,000 free credits, valid forever (some sites are granted more; for large sites, email sales@moknah.io for a larger trial).**
+4. After approval, generate the API key type that suits you (Standard or Advanced, see below), manage it from your Moknah account and paste it into Settings → ATS Moknah → Moknah API Key.
 
-= Privacy & Data Usage =
+= Standard or Advanced key? Try before you choose =
+
+Moknah offers two types of API keys, and each works in its own way:
+
+* **Standard** – Standard voices with settings by mode, including emotion, quality and dialect options.
+* **Advanced** – A newer model with its own voices, directed by context, which performs consistently across languages.
+
+Not sure which one suits your site? Before generating your API key, try the Moknah platform with any free account: listen to a short sample of your own content with both options, and decide which voice and style (especially for dialects, in any language) fits your audience best. You can always ask us for advice at sales@moknah.io to get the best possible result.
+
+= Pricing =
+
+See the [Moknah pricing page](https://moknah.io/en/pricing/) for current plans. Working with large volumes or have bigger needs? Contact us at sales@moknah.io and we will build a custom plan that fits your requirements.
+
+== Privacy & Data Usage ==
 
 ATS Moknah sends post title/content to the Moknah TTS API only when audio generation is requested.
 
@@ -82,16 +107,16 @@ When country headers are unavailable, the plugin may call `ipapi.co` to resolve 
 
 If listener feedback is enabled, visitors can rate the audio in the player. Their vote, chosen reasons, optional comment, the voice and device type are stored in your WordPress database with a salted visitor hash (no IP address); nothing is sent to Moknah.
 
-If an administrator chooses to send feedback from the plugin's rating card, the message, star rating, site URL, plugin/WordPress/PHP versions and (only if they allow it) their email address are emailed to Moknah. Nothing is sent unless they click **Send feedback**.
+If an administrator chooses to send feedback from the plugin's rating card, the message, star rating, site URL, plugin/WordPress/PHP versions and (only if they allow it) their email address are emailed to Moknah. Nothing is sent unless they click Send feedback.
 
-For your site’s full policy text, WordPress provides a detailed template in **Settings → Privacy → Privacy Policy Guide**.
+For your site's full policy text, WordPress provides a detailed template in Settings → Privacy → Privacy Policy Guide.
 
-= Support =
+== Support ==
 
 For technical support, API questions, or feature requests:
 
-* **Email**: sales@moknah.io
-* **Website**: [https://moknah.io/](https://moknah.io/)
+* Email: sales@moknah.io
+* Website: https://moknah.io/
 
 == Installation ==
 
@@ -114,7 +139,7 @@ For technical support, API questions, or feature requests:
 
 1. Go to **WordPress Dashboard → Settings → ATS Moknah**
 2. Enter your Moknah API key in the provided field
-3. Choose from **95+ AI voices**
+3. Choose your default voice
 4. Configure callback URL for API responses
 5. Customize frontend display options
 6. Click **Save Changes**
@@ -123,11 +148,11 @@ For technical support, API questions, or feature requests:
 
 = Do I need an API key? =
 
-Yes. Register at [moknah.io](https://moknah.io/app/acc/register/) with an email on your website's domain (e.g. you@yourcompany.com), submit the [Request Company Access](https://moknah.io/en/app/acc/my-company/request/) form, and once your company is approved you can create and manage your API key from your Moknah account. See **API Key Required** above.
+Yes. Register at [moknah.io](https://moknah.io/app/acc/register/) with an email on your website's domain (e.g. you@yourcompany.com), submit the [Request Company Access](https://moknah.io/en/app/acc/my-company/request/) form, and once your company is approved you can create and manage your API key from your Moknah account. Approved companies receive at least 15,000 free credits that never expire. See **API Key Required** above.
 
 = How much does the API cost? =
 
-Contact sales@moknah.io for pricing information and plans.
+See the [Moknah pricing page](https://moknah.io/en/pricing/) for current plans. For large volumes or a custom plan, contact sales@moknah.io.
 
 = How does the Analytics tracking work? =
 
@@ -135,7 +160,7 @@ The plugin tracks player events (impressions, plays, duration listened, and comp
 
 = What languages and dialects are supported? =
 
-ATS Moknah supports multiple languages with over 95 different AI voices. We offer extensive support for Arabic dialects including Gulf, Egyptian, Levantine, Maghrebi, and more. Contact sales@moknah.io for a complete list of available languages, dialects, and voices.
+ATS Moknah generates audio in 130+ languages and hundreds of dialects, in the language each post is written in, with text processing designed for each language. Contact sales@moknah.io for the full list of languages, dialects and voices.
 
 = Can I use different voices for different posts? =
 
@@ -154,7 +179,7 @@ API key usage terms depend on your agreement with Moknah. Contact sales@moknah.i
 1. Create or edit a post (or any enabled post type)
 2. Find the **ATS Options** box in the editor sidebar
 3. Turn on **Enable Text-to-Speech**
-4. Turn on **AI preprocessing** if desired
+4. Choose the **article language** (required). For Arabic, you can also turn on **Arabic Tashkeel**
 5. Select your preferred **voice** and listen to the preview
 6. Save your edits, then click **Generate Audio**
 7. You'll be notified by email when the audio is ready (if enabled in settings)
@@ -211,6 +236,17 @@ Audio generation time depends on article length and API load. You'll receive an 
 5. Player Design → Highlighter - Choose style, animation, speed and colors with a live light and dark demo
 
 == Changelog ==
+
+= 1.4.3 =
+* New: the player shows how long the audio is before it plays ("Listen to the article · 4 min" and the total time), also on iPhone, where it used to show 0:00. The length is read once in the background from the subtitle file.
+* New: a loading spinner on the play button until the sound starts, and a clear message with one-tap retry if the audio cannot load (before, a failed load did nothing).
+* New: when the player is pinned in the article and scrolled out of view, its floating button says "Listen · 4 min" until the audio first starts.
+* Improved: on phones the play button is bigger and the volume slider is hidden (phones have volume buttons, and iPhones do not let a page change the volume).
+* Changed: Analytics → Car Mode Uses now follows the selected date range and article search, like the other figures. "All time" still shows the total since the first use.
+* Fixed: texts added since the last WordPress.org translation update showed in English on sites that use a language pack (for example Arabic, Spanish and Turkish). The translations shipped with the plugin now fill the gaps.
+* Fixed: the player no longer writes the article title to the browser console.
+* Improved: the new texts are translated in all 15 languages.
+* Improved: new plugin description and setup guide in the readme, with a video.
 
 = 1.4.2 =
 * Fixed: plays were missed in some cases (for example after clicking the article text, or when the request was rejected), while listen time was still counted. Every play is now counted, whatever starts the audio: the play button, a click on the article text, the floating player, car mode or the keyboard/media keys.
@@ -313,6 +349,9 @@ Audio generation time depends on article length and API load. You'll receive an 
 
 == Upgrade Notice ==
 
+= 1.4.3 =
+Helps more readers press play: the audio length shows before playing (also on iPhone), loading and retry feedback, a labelled floating button and a bigger play button on phones. Car Mode Uses now follows the selected dates.
+
 = 1.4.2 =
 Accurate analytics (every play counted, real listen time, real completions, signed-in users excluded), car mode usage, a Highlighter designer with matching colors for every preset, "Continue listening" for returning readers, and the voice list refreshing on save. Play rate now counts only readers who actually saw the player.
 
@@ -344,16 +383,14 @@ Initial release of ATS Moknah - Article to Speech plugin.
 
 = Multilingual Implementation Note =
 
-ATS Moknah does **not automatically manage multilingual posts**.
-Language detection and multilingual management are the responsibility of the site and its developers.
+ATS Moknah generates audio in the language of each post, but it does not automatically manage multilingual posts. Language detection and multilingual management are the responsibility of the site and its developers.
 
-> ⚠️ Conflicts only occur if multiple language versions of a post share the same post ID.
-> To prevent overwriting audio, generate a **unique TTS identifier per language**.
+⚠️ Conflicts only occur if multiple language versions of a post share the same post ID. To prevent overwriting audio, generate a unique TTS identifier per language.
 
 = Credits =
 
-**Author**: Moknah.io
-**Author URI**: [https://moknah.io/](https://moknah.io/)
-**Plugin URI**: [https://moknah.io/](https://moknah.io/)
+Author: Moknah.io
+Author URI: https://moknah.io/
+Plugin URI: https://moknah.io/
 
 Made with ❤️ by [Moknah.io](https://moknah.io/)

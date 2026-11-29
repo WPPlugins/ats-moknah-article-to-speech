@@ -38,7 +38,6 @@ document.addEventListener("DOMContentLoaded", function () {
 	const mkMpD1PlayLabel = (mkMpD1.dataset.playLabel || 'Play audio').trim();
 	const mkMpD1PauseLabel = (mkMpD1.dataset.pauseLabel || 'Pause audio').trim();
 	let mkMpD1CarModeTitle = (mkMpD1.dataset.articleTitle || 'Post Title').trim();
-	console.log(mkMpD1.dataset.articleTitle);
 	let mkMpD1CurrentAudioPostUrl = window.location.href;
 	let mkMpD1NavigationInFlight = false;
 	const mkMpD1ResolveFlag = (value, fallback) => {
@@ -164,11 +163,88 @@ document.addEventListener("DOMContentLoaded", function () {
 
 	const mkMpD1TogglePlayback = () => {
 		if (mkMpD1Audio.paused) {
-			mkMpD1Audio.play();
+			mkMpD1Play();
 		} else {
 			mkMpD1Audio.pause();
 		}
 	};
+
+	// ---- Loading / error feedback -------------------------------------------------
+	const mkMpD1StatusEl = document.getElementById('mk-mp-d1-status');
+	const mkMpD1ListenTimeEl = document.getElementById('mk-mp-d1-listen-time');
+	let mkMpD1PlayRequested = false;
+
+	function mkMpD1SetLoading(on) {
+		mkMpD1.classList.toggle('mk-mp-loading', !!on);
+		if (on) {
+			mkMpD1PlayPauseButton.setAttribute('aria-busy', 'true');
+		} else {
+			mkMpD1PlayPauseButton.removeAttribute('aria-busy');
+		}
+	}
+
+	function mkMpD1SetError(on) {
+		mkMpD1.classList.toggle('mk-mp-error', !!on);
+		if (mkMpD1StatusEl) {
+			mkMpD1StatusEl.textContent = on ? (mkMpD1.dataset.errorLabel || '') : '';
+		}
+	}
+
+	function mkMpD1Play() {
+		mkMpD1PlayRequested = true;
+		if (mkMpD1.classList.contains('mk-mp-error-pending')) {
+			mkMpD1.classList.remove('mk-mp-error-pending');
+			mkMpD1.classList.add('mk-mp-error');
+		}
+		if (mkMpD1.classList.contains('mk-mp-error')) {
+			// Retry: reload the file and continue where the reader was.
+			mkMpD1SetError(false);
+			const resumeAt = mkMpD1Audio.currentTime || 0;
+			try { mkMpD1Audio.load(); } catch (e) { /* ignore */ }
+			if (resumeAt > 0) {
+				mkMpD1Audio.addEventListener('loadedmetadata', () => { try { mkMpD1Audio.currentTime = resumeAt; } catch (e) { /* ignore */ } }, { once: true });
+			}
+		}
+		mkMpD1SetLoading(true);
+		const attempt = mkMpD1Audio.play();
+		if (attempt && typeof attempt.catch === 'function') {
+			attempt.catch((err) => {
+				mkMpD1SetLoading(false);
+				// Interrupted by a pause, or blocked by the browser: not a broken file.
+				if (err && (err.name === 'AbortError' || err.name === 'NotAllowedError')) return;
+				mkMpD1SetError(true);
+			});
+		}
+	}
+
+	mkMpD1Audio.addEventListener('playing', () => { mkMpD1SetLoading(false); mkMpD1SetError(false); });
+	mkMpD1Audio.addEventListener('waiting', () => { if (!mkMpD1Audio.paused) mkMpD1SetLoading(true); });
+	mkMpD1Audio.addEventListener('pause', () => mkMpD1SetLoading(false));
+	mkMpD1Audio.addEventListener('ended', () => mkMpD1SetLoading(false));
+	mkMpD1Audio.addEventListener('error', () => {
+		mkMpD1SetLoading(false);
+		// Shown only once the reader asked for the audio; a failed preload is retried on play.
+		if (mkMpD1PlayRequested) mkMpD1SetError(true);
+		else mkMpD1.classList.add('mk-mp-error-pending');
+	});
+
+	// ---- Listening time ("· 4 min"), kept in step with the real audio length ----
+	function mkMpD1MinutesText(seconds) {
+		const label = mkMpD1.dataset.minutesLabel || '%s min';
+		const minutes = Math.max(1, Math.round(seconds / 60));
+		let shown = String(minutes);
+		try { shown = minutes.toLocaleString(document.documentElement.lang || undefined); } catch (e) { /* keep */ }
+		return label.replace('%s', shown).replace('%d', shown);
+	}
+
+	function mkMpD1SetListenTime(seconds) {
+		if (!mkMpD1ListenTimeEl || !seconds || !isFinite(seconds)) return;
+		const text = mkMpD1MinutesText(seconds);
+		if (mkMpD1ListenTimeEl.textContent !== text) {
+			mkMpD1ListenTimeEl.textContent = text;
+			mkMpD1.dispatchEvent(new CustomEvent('mk-mp-listen-time'));
+		}
+	}
 
 	const mkMpD1NormalizeUrl = (url) => {
 		try {
@@ -257,19 +333,27 @@ document.addEventListener("DOMContentLoaded", function () {
 				mkMpD1ScheduleMarqueeUpdate();
 			}
 
+			const targetListenTime = pageDoc.getElementById('mk-mp-d1-listen-time');
+			const targetDuration = pageDoc.getElementById('mk-mp-d1-duration');
+			if (mkMpD1ListenTimeEl) {
+				mkMpD1ListenTimeEl.textContent = targetListenTime ? targetListenTime.textContent.trim() : '';
+				mkMpD1.dispatchEvent(new CustomEvent('mk-mp-listen-time'));
+			}
+			mkMpD1SetError(false);
+			mkMpD1.classList.remove('mk-mp-error-pending');
 			mkMpD1CurrentTimeDisplay.textContent = '0:00';
-			mkMpD1DurationDisplay.textContent = '0:00';
+			mkMpD1DurationDisplay.textContent = targetDuration ? (targetDuration.textContent.trim() || '0:00') : '0:00';
 			if (mkMpD1ProgressBar) {
 				mkMpD1ProgressBar.value = 0;
 				mkMpD1ProgressBar.style.setProperty('--mk-mp-d1-progress-percentage', '0%');
 			}
 			if (mkMpD1CarProgressFill) { mkMpD1CarProgressFill.style.width = '0%'; }
 			if (mkMpD1CarTimeCurrent) { mkMpD1CarTimeCurrent.textContent = '0:00'; }
-			if (mkMpD1CarTimeDuration) { mkMpD1CarTimeDuration.textContent = '0:00'; }
+			if (mkMpD1CarTimeDuration) { mkMpD1CarTimeDuration.textContent = mkMpD1DurationDisplay.textContent; }
 			mkMpD1UpdateNavigationButtons();
 
 			if (shouldAutoplay) {
-				mkMpD1Audio.play().catch(() => {});
+				mkMpD1Play();
 			}
 		} catch (e) {
 			window.location.href = url;
@@ -324,6 +408,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			if (mkMpD1CarTimeDuration) {
 				mkMpD1CarTimeDuration.textContent = formatted;
 			}
+			mkMpD1SetListenTime(mkMpD1Audio.duration);
 		}
 	};
 
@@ -349,7 +434,12 @@ document.addEventListener("DOMContentLoaded", function () {
 			mkMpD1CarPlayPause.setAttribute('aria-label', mkMpD1Audio.paused ? mkMpD1PlayLabel : mkMpD1PauseLabel);
 		}
 		if (mkMpD1FloatingStopButton) {
-			mkMpD1FloatingStopButton.innerHTML = icon;
+			const floatingIcon = mkMpD1FloatingStopButton.querySelector('.mk-mp-d1-floating-icon');
+			if (floatingIcon) {
+				floatingIcon.innerHTML = icon;
+			} else {
+				mkMpD1FloatingStopButton.innerHTML = icon;
+			}
 			mkMpD1FloatingStopButton.classList.toggle('is-playing', !mkMpD1Audio.paused);
 			mkMpD1FloatingStopButton.setAttribute('aria-label', mkMpD1Audio.paused ? mkMpD1PlayLabel : mkMpD1PauseLabel);
 		}
@@ -740,6 +830,25 @@ document.addEventListener("DOMContentLoaded", function () {
 		}
 	})();
 
+	// 3) The floating button (pinned player scrolled out of view) says "Listen · 4 min" until the
+	//    audio first starts, then it is the usual round play / pause button.
+	(function () {
+		const btn = mkMpD1FloatingStopButton;
+		const labelEl = document.getElementById('mk-mp-d1-floating-label');
+		if (!btn || !labelEl) return;
+		btn.classList.add('has-label');
+
+		const refresh = () => {
+			const listen = mkMpD1.dataset.listenLabel || labelEl.textContent;
+			const time = mkMpD1ListenTimeEl ? mkMpD1ListenTimeEl.textContent.trim() : '';
+			labelEl.textContent = time ? `${listen} · ${time}` : listen;
+			if (!btn.classList.contains('is-started')) btn.setAttribute('aria-label', labelEl.textContent);
+		};
+
+		mkMpD1Audio.addEventListener('play', () => btn.classList.add('is-started'));
+		mkMpD1.addEventListener('mk-mp-listen-time', refresh);
+		refresh();
+	})();
 	// Initialize marquee animation duration
 	if (mkMpD1CarTitleText) {
 		mkMpD1ScheduleMarqueeUpdate();

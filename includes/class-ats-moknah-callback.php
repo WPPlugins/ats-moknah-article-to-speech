@@ -168,8 +168,10 @@ class Callback {
             update_post_meta($postId, '_ats_moknah_srt_url', esc_url_raw($srtUrl));
         }
 
-        if ($duration) {
-            update_post_meta($postId, '_ats_moknah_audio_duration', sanitize_text_field($duration));
+        // New audio: its length is read again from the new SRT file (or taken from the API when it sends one).
+        Duration::reset((int)$postId);
+        if (is_numeric($duration) && (float)$duration > 0) {
+            update_post_meta($postId, Duration::META_KEY, round((float)$duration, 2));
         }
 
         if ($wordCount) {

@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ATS Moknah – Text to Speech, AI Voice & Audio Player 1.4.1\n"
+"Project-Id-Version: ATS Moknah – Text to Speech, AI Voice & Audio Player 1.4.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ats-moknah-article-to-speech\n"
 "POT-Creation-Date: 2026-10-04T17:19:10+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -2890,4 +2890,42 @@ msgstr ""
 
 #: includes/class-ats-moknah-errors.php
 msgid "Contact support"
+msgstr ""
+
+#. translators: %s: number of minutes of audio, e.g. 4
+#: includes/class-ats-moknah-frontend.php
+#, php-format
+msgid "%s min"
+msgstr ""
+
+#: includes/class-ats-moknah-frontend.php
+msgid "Listen"
+msgstr ""
+
+#: includes/class-ats-moknah-frontend.php
+msgid "Couldn’t load the audio. Tap play to try again."
+msgstr ""
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "In the selected period"
+msgstr ""
+
+#: includes/class-ats-moknah-notices.php
+msgid "Readers see how long the audio is before pressing play, also on iPhone."
+msgstr ""
+
+#: includes/class-ats-moknah-notices.php
+msgid "A loading spinner shows until the sound starts, with a one-tap retry if the audio cannot load."
+msgstr ""
+
+#: includes/class-ats-moknah-notices.php
+msgid "Bigger play button on phones, and the floating button of a pinned player now says “Listen” with the audio length."
+msgstr ""
+
+#: includes/class-ats-moknah-notices.php
+msgid "Analytics: Car Mode Uses now follows the selected date range."
+msgstr ""
+
+#: includes/class-ats-moknah-notices.php
+msgid "New texts appear translated even when WordPress uses a language pack for your language."
 msgstr ""

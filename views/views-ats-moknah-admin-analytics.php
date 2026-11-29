@@ -79,11 +79,13 @@ $export_action = admin_url('admin-post.php', is_ssl() ? 'https' : 'http');
             <div class="ats-kpi-title"><?php esc_html_e('Car Mode Uses', 'ats-moknah-article-to-speech'); ?></div>
             <div class="ats-kpi-val"><?php echo esc_html(number_format_i18n((int)($carmode['uses'] ?? 0))); ?></div>
             <div class="ats-kpi-note"><?php
-                if (!empty($carmode['since'])) {
+                if (empty($carmode['since'])) {
+                    esc_html_e('No car mode use yet', 'ats-moknah-article-to-speech');
+                } elseif (empty($carmode['all_time'])) {
+                    esc_html_e('In the selected period', 'ats-moknah-article-to-speech');
+                } else {
                     /* translators: %s: date of the first car mode use */
                     printf(esc_html__('Since first use on %s (all time)', 'ats-moknah-article-to-speech'), esc_html(date_i18n(get_option('date_format'), strtotime($carmode['since']))));
-                } else {
-                    esc_html_e('No car mode use yet', 'ats-moknah-article-to-speech');
                 }
             ?></div>
         </div>

@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ATS Moknah 1.4.1\n"
+"Project-Id-Version: ATS Moknah 1.4.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ats-moknah-article-to-speech\n"
 "POT-Creation-Date: 2026-10-04T17:19:10+00:00\n"
 "PO-Revision-Date: 2026-10-04 16:10+0000\n"
@@ -19,7 +19,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: ats-moknah.php
 msgid "ATS Moknah – Text to Speech, AI Voice & Audio Player"
-msgstr "ATS Moknah – Teks ke Ucapan, Suara AI & Pemutar Audio"
+msgstr "ATS Moknah – Teks ke Ucapan, Suara AI, dan Pemutar Audio"
 
 #. Plugin URI of the plugin
 #: ats-moknah.php
@@ -50,17 +50,13 @@ msgstr "https://moknah.io/"
 #: ats-moknah.php:60
 msgid ""
 "ATS Moknah sends post content to the Moknah TTS API to generate audio files."
-msgstr ""
-"ATS Moknah mengirim konten pos ke API TTS Moknah untuk menghasilkan file "
-"audio."
+msgstr "ATS Moknah mengirim konten pos ke API TTS Moknah untuk menghasilkan berkas audio."
 
 #: ats-moknah.php:61
 msgid ""
 "The analytics module stores playback events and aggregated totals in your "
 "WordPress database."
-msgstr ""
-"Modul analitik menyimpan peristiwa pemutaran dan total agregat di basis data"
-" WordPress Anda."
+msgstr "Modul analitik menyimpan event pemutaran dan total agregat di basis data WordPress Anda."
 
 #: ats-moknah.php:62
 msgid ""
@@ -68,19 +64,13 @@ msgid ""
 "hash, a salted IP hash, an anonymized IP value, and a truncated user-agent "
 "string. An anonymous first-party cookie (ats_vid) may be set for visitor "
 "deduplication."
-msgstr ""
-"Untuk mencegah penyalahgunaan dan menghapus duplikasi, ATS Moknah menyimpan "
-"hash pengunjung yang diberi salt, hash IP yang diberi salt, nilai IP yang "
-"dianonimkan, dan string user-agent yang dipotong. Cookie pihak pertama "
-"anonim (ats_vid) dapat dipasang untuk menghapus duplikasi pengunjung."
+msgstr "Untuk mencegah penyalahgunaan dan menghapus duplikasi, ATS Moknah menyimpan hash pengunjung yang diberi salt, hash IP yang diberi salt, nilai IP yang dianonimkan, dan string pengenal browser yang dipotong. Kuki pihak pertama anonim (ats_vid) dapat dipasang untuk menghapus duplikasi pengunjung."
 
 #: ats-moknah.php:63
 msgid ""
 "Analytics data retention is controlled by your site policy; a common "
 "retention window is 30 to 90 days for raw event data."
-msgstr ""
-"Retensi data analitik diatur oleh kebijakan situs Anda; periode retensi yang"
-" umum untuk data peristiwa mentah adalah 30 hingga 90 hari."
+msgstr "Retensi data analitik diatur oleh kebijakan situs Anda; periode retensi yang umum untuk data event mentah adalah 30 hingga 90 hari."
 
 #: ats-moknah.php:64
 msgid ""
@@ -97,10 +87,7 @@ msgid ""
 "If an administrator chooses to send feedback from the plugin, the message, "
 "star rating, site URL, plugin/WordPress/PHP versions and (only if allowed) "
 "the administrator's email are emailed to Moknah."
-msgstr ""
-"Jika administrator memilih mengirim masukan dari plugin, pesan, rating "
-"bintang, URL situs, versi plugin/WordPress/PHP, dan (hanya jika diizinkan) "
-"email administrator akan dikirim melalui email ke Moknah."
+msgstr "Jika administrator memilih mengirim masukan dari plugin, pesan, rating bintang, URL situs, versi plugin/WordPress/PHP, dan (hanya jika diizinkan) e-mail administrator akan dikirim melalui e-mail ke Moknah."
 
 #: ats-moknah.php:66
 msgid ""
@@ -108,11 +95,7 @@ msgid ""
 "Their vote, chosen reasons, optional comment, the voice and device type are "
 "stored in this site's database with a salted visitor hash (no IP address). "
 "Nothing is sent to Moknah."
-msgstr ""
-"Jika umpan balik pendengar diaktifkan, pengunjung dapat menilai audio di "
-"pemutar. Suara mereka, alasan yang dipilih, komentar opsional, suara "
-"narator, dan jenis perangkat disimpan di database situs ini bersama hash "
-"pengunjung yang di-salt (tanpa alamat IP). Tidak ada yang dikirim ke Moknah."
+msgstr "Jika masukan pendengar diaktifkan, pengunjung dapat menilai audio di pemutar. Penilaian mereka, alasan yang dipilih, komentar opsional, suara, dan tipe perangkat disimpan di basis data situs ini bersama hash pengunjung yang diberi salt (tanpa alamat IP). Tidak ada yang dikirim ke Moknah."
 
 #: ats-moknah.php:69 includes/class-ats-moknah-admin.php:46
 #: includes/class-ats-moknah-admin.php:47
@@ -177,9 +160,7 @@ msgstr ""
 msgid ""
 "Country and device views use website-wide unique visitors: each visitor is "
 "counted once in totals for the selected filters."
-msgstr ""
-"Tampilan negara dan perangkat menggunakan pengunjung unik di seluruh situs: "
-"setiap pengunjung dihitung sekali dalam total untuk filter yang dipilih."
+msgstr "Tampilan negara dan perangkat menggunakan pengunjung unik di seluruh situs web: setiap pengunjung dihitung sekali dalam total untuk penyaring yang dipilih."
 
 #: includes/analytics/class-ats-moknah-analytics-admin.php:106
 msgid ""
@@ -212,7 +193,7 @@ msgstr "Nama tabel tidak valid."
 
 #: includes/class-ats-moknah-admin.php:35
 msgid "Failed to load voices. Please check your API key and try again."
-msgstr "Gagal memuat suara. Periksa kunci API Anda dan coba lagi."
+msgstr "Gagal memuat suara. Mohon periksa API Key Anda dan coba lagi."
 
 #: includes/class-ats-moknah-admin.php:56
 #: includes/class-ats-moknah-admin.php:57
@@ -221,7 +202,7 @@ msgstr "Pengaturan"
 
 #: includes/class-ats-moknah-admin.php:167
 msgid "Top of content (default)"
-msgstr "Bagian atas konten (bawaan)"
+msgstr "Bagian atas konten (standar)"
 
 #: includes/class-ats-moknah-admin.php:168
 msgid "Bottom of content"
@@ -242,7 +223,7 @@ msgstr "ATS Moknah:"
 
 #: includes/class-ats-moknah-admin.php:300
 msgid "Security verification failed. Please refresh the page and try again."
-msgstr "Verifikasi keamanan gagal. Muat ulang halaman dan coba lagi."
+msgstr "Verifikasi keamanan gagal. Mohon segarkan halaman dan coba lagi."
 
 #: includes/class-ats-moknah-admin.php:305
 msgid "Invalid post ID provided."
@@ -258,48 +239,43 @@ msgstr "Anda tidak memiliki izin untuk menghasilkan audio untuk pos ini."
 
 #: includes/class-ats-moknah-admin.php:327
 msgid "Audio generation is currently in progress or queued. Please wait."
-msgstr "Pembuatan audio sedang berlangsung atau dalam antrean. Harap tunggu."
+msgstr "Pembuatan audio sedang berlangsung atau dalam antrean. Mohon tunggu."
 
 #: includes/class-ats-moknah-admin.php:351
 msgid ""
 "Unable to load available voices. Please check your API key in settings."
-msgstr ""
-"Tidak dapat memuat suara yang tersedia. Periksa kunci API Anda di "
-"pengaturan."
+msgstr "Tidak dapat memuat suara yang tersedia. Mohon periksa API Key Anda di pengaturan."
 
 #: includes/class-ats-moknah-admin.php:355
 msgid "Selected voice is not available. Please choose a different voice."
-msgstr "Suara yang dipilih tidak tersedia. Pilih suara lain."
+msgstr "Suara yang dipilih tidak tersedia. Mohon pilih suara lain."
 
 #: includes/class-ats-moknah-admin.php:362
 msgid "Please enable Text-to-Speech before generating audio."
-msgstr "Aktifkan Teks ke Ucapan sebelum menghasilkan audio."
+msgstr "Mohon aktifkan Teks ke Ucapan sebelum menghasilkan audio."
 
 #: includes/class-ats-moknah-admin.php:367
 msgid "API key not configured. Please add your Moknah API key in settings."
-msgstr ""
-"Kunci API belum dikonfigurasi. Tambahkan kunci API Moknah Anda di "
-"pengaturan."
+msgstr "API Key belum dikonfigurasi. Mohon tambahkan API Key Moknah Anda di pengaturan."
 
 #: includes/class-ats-moknah-admin.php:372
 msgid "Post content is empty. Please add content before generating audio."
-msgstr "Konten pos kosong. Tambahkan konten sebelum menghasilkan audio."
+msgstr "Konten pos kosong. Mohon tambahkan konten sebelum menghasilkan audio."
 
 #: includes/class-ats-moknah-admin.php:376
 msgid ""
 "Post content is too short. Please add at least 50 characters of content."
-msgstr "Konten pos terlalu pendek. Tambahkan konten minimal 50 karakter."
+msgstr "Konten pos terlalu pendek. Mohon tambahkan konten minimal 50 karakter."
 
 #: includes/class-ats-moknah-admin.php:380
 msgid "Audio generation started. Notifications to post author are disabled."
-msgstr "Pembuatan audio dimulai. Notifikasi ke penulis pos dinonaktifkan."
+msgstr "Pembuatan audio dimulai. Pemberitahuan ke penulis pos dinonaktifkan."
 
 #: includes/class-ats-moknah-admin.php:382
 msgid ""
 "Audio generation started successfully. Notifications to post author are "
 "disabled."
-msgstr ""
-"Pembuatan audio berhasil dimulai. Notifikasi ke penulis pos dinonaktifkan."
+msgstr "Pembuatan audio berhasil dimulai. Pemberitahuan ke penulis pos dinonaktifkan."
 
 #: includes/class-ats-moknah-admin.php:470
 #: includes/class-ats-moknah-admin.php:1129
@@ -365,11 +341,11 @@ msgstr "Pilih preset…"
 #: includes/class-ats-moknah-admin.php:1017
 #: includes/class-ats-moknah-admin.php:1427
 msgid "Published"
-msgstr "Diterbitkan"
+msgstr "Dipublikasikan"
 
 #: includes/class-ats-moknah-admin.php:1019
 msgid "Publish"
-msgstr "Terbitkan"
+msgstr "Publikasikan"
 
 #: includes/class-ats-moknah-admin.php:1023
 msgid "Export"
@@ -449,7 +425,7 @@ msgstr "Gambar Tema Gelap"
 #: includes/class-ats-moknah-admin.php:1090
 #: includes/class-ats-moknah-admin.php:1103
 msgid "No image set"
-msgstr "Belum ada gambar"
+msgstr "Belum ada gambar yang diatur"
 
 #: includes/class-ats-moknah-admin.php:1093
 #: includes/class-ats-moknah-admin.php:1106
@@ -460,7 +436,7 @@ msgstr "Pilih"
 #: includes/class-ats-moknah-admin.php:1108
 #: views/views-ats-moknah-admin-analytics.php:164
 msgid "Clear"
-msgstr "Hapus"
+msgstr "Bersihkan"
 
 #: includes/class-ats-moknah-admin.php:1100
 msgid "Light Theme Image"
@@ -472,7 +448,7 @@ msgstr "Pengaturan Pemutar"
 
 #: includes/class-ats-moknah-admin.php:1125
 msgid "Defaults"
-msgstr "Bawaan"
+msgstr "Standar"
 
 #: includes/class-ats-moknah-admin.php:1127
 msgid "Audio Message"
@@ -480,7 +456,7 @@ msgstr "Pesan Audio"
 
 #: includes/class-ats-moknah-admin.php:1130
 msgid "Default Theme"
-msgstr "Tema Bawaan"
+msgstr "Tema Standar"
 
 #: includes/class-ats-moknah-admin.php:1132
 msgid "Dark"
@@ -492,11 +468,11 @@ msgstr "Terang"
 
 #: includes/class-ats-moknah-admin.php:1135
 msgid "Default Speed"
-msgstr "Kecepatan Bawaan"
+msgstr "Kecepatan Standar"
 
 #: includes/class-ats-moknah-admin.php:1145
 msgid "Default Pin"
-msgstr "Sematan Bawaan"
+msgstr "Sematan Standar"
 
 #: includes/class-ats-moknah-admin.php:1147
 msgid "Unpinned"
@@ -508,7 +484,7 @@ msgstr "Disematkan"
 
 #: includes/class-ats-moknah-admin.php:1150
 msgid "Default Follow"
-msgstr "Ikuti Bawaan"
+msgstr "Mode Ikuti Standar"
 
 #: includes/class-ats-moknah-admin.php:1152
 #: includes/class-ats-moknah-admin.php:1222
@@ -562,7 +538,7 @@ msgstr "Tombol Ikuti"
 
 #: includes/class-ats-moknah-admin.php:1171
 msgid "Theme Toggle"
-msgstr "Pengalih Tema"
+msgstr "Beralih Tema"
 
 #: includes/class-ats-moknah-admin.php:1176
 #: includes/class-ats-moknah-admin.php:1229
@@ -614,15 +590,15 @@ msgstr "Perilaku"
 
 #: includes/class-ats-moknah-admin.php:1219
 msgid "Default Autoplay"
-msgstr "Putar Otomatis Bawaan"
+msgstr "Putar Otomatis Standar"
 
 #: includes/class-ats-moknah-admin.php:1224
 msgid "Previous / Next"
-msgstr "Sebelumnya / Berikutnya"
+msgstr "Sebelumnya / Selanjutnya"
 
 #: includes/class-ats-moknah-admin.php:1234
 msgid "Autoplay Toggle"
-msgstr "Pengalih Putar Otomatis"
+msgstr "Beralih Putar Otomatis"
 
 #: includes/class-ats-moknah-admin.php:1239
 msgid "Exit Button"
@@ -634,7 +610,7 @@ msgstr "Warna"
 
 #: includes/class-ats-moknah-admin.php:1250
 msgid "Overlay"
-msgstr "Lapisan"
+msgstr "Overlay"
 
 #: includes/class-ats-moknah-admin.php:1252
 msgid "Button Background"
@@ -708,18 +684,15 @@ msgstr "Diedit"
 msgid ""
 "Add your own CSS on top of the player styles. It previews live and is saved "
 "with the preset; Publish to apply it on your site."
-msgstr ""
-"Tambahkan CSS Anda sendiri di atas gaya pemutar. CSS dipratinjau secara "
-"langsung dan disimpan bersama preset; klik Terbitkan untuk menerapkannya di "
-"situs Anda."
+msgstr "Tambahkan CSS Anda sendiri di atas gaya pemutar. CSS dipratinjau secara langsung dan disimpan bersama preset; klik Publikasikan untuk menerapkannya di situs Anda."
 
 #: includes/class-ats-moknah-admin.php:1312
 msgid "Insert a selector"
-msgstr "Sisipkan selektor"
+msgstr "Tambahkan selektor"
 
 #: includes/class-ats-moknah-admin.php:1313
 msgid "Insert:"
-msgstr "Sisipkan:"
+msgstr "Tambahkan:"
 
 #: includes/class-ats-moknah-admin.php:1314
 msgid "Player"
@@ -735,7 +708,7 @@ msgstr "Tema terang"
 
 #: includes/class-ats-moknah-admin.php:1317
 msgid "Pinned (sticky)"
-msgstr "Disematkan (lengket)"
+msgstr "Tersemat"
 
 #: includes/class-ats-moknah-admin.php:1318
 msgid "Play button"
@@ -747,7 +720,7 @@ msgstr "Judul"
 
 #: includes/class-ats-moknah-admin.php:1320
 msgid "Progress bar"
-msgstr "Bilah kemajuan"
+msgstr "Bar progres"
 
 #: includes/class-ats-moknah-admin.php:1322
 msgid "Icon buttons"
@@ -771,25 +744,20 @@ msgstr "Kata yang disorot"
 
 #: includes/class-ats-moknah-admin.php:1327
 msgid "Mobile only"
-msgstr "Hanya seluler"
+msgstr "Hanya ponsel"
 
 #: includes/class-ats-moknah-admin.php:1332
 msgid ""
 "Tip: start rules with #mk-mp-d1 so they only affect the player. Use "
 "!important if a built-in style wins."
-msgstr ""
-"Tips: awali aturan dengan #mk-mp-d1 agar hanya memengaruhi pemutar. Gunakan "
-"!important jika gaya bawaan lebih diutamakan."
+msgstr "Petunjuk: awali aturan dengan #mk-mp-d1 agar hanya memengaruhi pemutar. Gunakan !important jika gaya terintegrasi lebih diutamakan."
 
 #: includes/class-ats-moknah-admin.php:1338
 msgid ""
 "The player's full built-in stylesheet. Customize it to change or remove any "
 "existing rule; your copy replaces the plugin's file on the site after you "
 "Publish."
-msgstr ""
-"Stylesheet bawaan lengkap milik pemutar. Sesuaikan untuk mengubah atau "
-"menghapus aturan yang ada; salinan Anda akan menggantikan file plugin di "
-"situs setelah Anda mengklik Terbitkan."
+msgstr "Stylesheet terintegrasi lengkap milik pemutar. Sesuaikan untuk mengubah atau menghapus aturan yang ada; salinan Anda akan menggantikan berkas plugin di situs setelah Anda mengklik Publikasikan."
 
 #: includes/class-ats-moknah-admin.php:1342
 msgid "Customize stylesheet"
@@ -797,16 +765,13 @@ msgstr "Sesuaikan stylesheet"
 
 #: includes/class-ats-moknah-admin.php:1343
 msgid "Reset to default"
-msgstr "Atur ulang ke bawaan"
+msgstr "Atur ulang ke standar"
 
 #: includes/class-ats-moknah-admin.php:1347
 msgid ""
 "The plugin's default stylesheet has changed (plugin update) since this copy "
 "was edited. New fixes won't apply until you reset or merge them in."
-msgstr ""
-"Stylesheet bawaan plugin telah berubah (pembaruan plugin) sejak salinan ini "
-"diedit. Perbaikan baru tidak akan diterapkan sampai Anda mengatur ulang atau"
-" menggabungkannya."
+msgstr "Stylesheet standar plugin telah berubah (pembaruan plugin) sejak salinan ini diedit. Perbaikan baru tidak akan diterapkan sampai Anda mengatur ulang atau menggabungkannya."
 
 #: includes/class-ats-moknah-admin.php:1351
 msgid ""
@@ -833,7 +798,7 @@ msgstr "Desktop"
 #: includes/class-ats-moknah-admin.php:1368
 #: includes/class-ats-moknah-feedback.php:854
 msgid "Mobile"
-msgstr "Seluler"
+msgstr "Ponsel"
 
 #: includes/class-ats-moknah-admin.php:1371
 msgid "Width"
@@ -850,11 +815,11 @@ msgstr "Bingkai Pratinjau Pemutar Audio"
 
 #: includes/class-ats-moknah-admin.php:1387
 msgid "Player template not found."
-msgstr "Templat pemutar tidak ditemukan."
+msgstr "Template pemutar tidak ditemukan."
 
 #: includes/class-ats-moknah-admin.php:1430
 msgid "Using the plugin's default stylesheet (read-only)."
-msgstr "Menggunakan stylesheet bawaan plugin (hanya baca)."
+msgstr "Menggunakan stylesheet standar plugin (hanya baca)."
 
 #: includes/class-ats-moknah-admin.php:1431
 msgid "Using your edited stylesheet."
@@ -862,7 +827,7 @@ msgstr "Menggunakan stylesheet yang Anda edit."
 
 #: includes/class-ats-moknah-admin.php:1432
 msgid "Discard your edited stylesheet and go back to the plugin default?"
-msgstr "Buang stylesheet yang Anda edit dan kembali ke bawaan plugin?"
+msgstr "Buang stylesheet yang Anda edit dan kembali ke standar plugin?"
 
 #: includes/class-ats-moknah-admin.php:1433
 msgid "Select preset"
@@ -870,7 +835,7 @@ msgstr "Pilih preset"
 
 #: includes/class-ats-moknah-admin.php:1434
 msgid "(Built-in)"
-msgstr "(Bawaan)"
+msgstr "(Terintegrasi)"
 
 #: includes/class-ats-moknah-admin.php:1435
 #, php-format
@@ -912,11 +877,11 @@ msgstr "Gunakan gambar ini"
 
 #: includes/class-ats-moknah-admin.php:1444
 msgid "Please enter a preset name."
-msgstr "Masukkan nama preset."
+msgstr "Mohon masukkan nama preset."
 
 #: includes/class-ats-moknah-admin.php:1445
 msgid "Built-in preset names are reserved."
-msgstr "Nama preset bawaan sudah dicadangkan."
+msgstr "Nama preset terintegrasi sudah dicadangkan."
 
 #: includes/class-ats-moknah-admin.php:1446
 msgid "Preset deleted."
@@ -924,17 +889,15 @@ msgstr "Preset dihapus."
 
 #: includes/class-ats-moknah-admin.php:1447
 msgid "Please select a preset first."
-msgstr "Pilih preset terlebih dahulu."
+msgstr "Mohon pilih preset terlebih dahulu."
 
 #: includes/class-ats-moknah-admin.php:1448
 msgid "Built-in presets cannot be deleted."
-msgstr "Preset bawaan tidak dapat dihapus."
+msgstr "Preset terintegrasi tidak dapat dihapus."
 
 #: includes/class-ats-moknah-admin.php:1449
 msgid "Published preset cannot be deleted. Publish another preset first."
-msgstr ""
-"Preset yang diterbitkan tidak dapat dihapus. Terbitkan preset lain terlebih "
-"dahulu."
+msgstr "Preset yang dipublikasikan tidak dapat dihapus. Publikasikan preset lain terlebih dahulu."
 
 #: includes/class-ats-moknah-admin.php:1450
 msgid "Preset exported."
@@ -946,28 +909,26 @@ msgstr "Preset diimpor."
 
 #: includes/class-ats-moknah-admin.php:1452
 msgid "Invalid preset file."
-msgstr "File preset tidak valid."
+msgstr "Berkas preset tidak valid."
 
 #: includes/class-ats-moknah-admin.php:1453
 msgid ""
 "The published preset cannot be overwritten. Publish a different preset "
 "first."
-msgstr ""
-"Preset yang diterbitkan tidak dapat ditimpa. Terbitkan preset lain terlebih "
-"dahulu."
+msgstr "Preset yang dipublikasikan tidak dapat ditimpa. Publikasikan preset lain terlebih dahulu."
 
 #: includes/class-ats-moknah-admin.php:1454
 msgid "Failed to publish preset."
-msgstr "Gagal menerbitkan preset."
+msgstr "Gagal memublikasikan preset."
 
 #: includes/class-ats-moknah-admin.php:1455
 #: includes/class-ats-moknah-player-design-admin.php:480
 msgid "Preset published successfully."
-msgstr "Preset berhasil diterbitkan."
+msgstr "Preset berhasil dipublikasikan."
 
 #: includes/class-ats-moknah-admin.php:1456
 msgid "Aurora Mint"
-msgstr "Aurora Mint"
+msgstr "Hijau Mint Aurora"
 
 #: includes/class-ats-moknah-admin.php:1457
 msgid "Royal Amethyst"
@@ -1010,11 +971,11 @@ msgstr "Isi ulang kredit"
 
 #: includes/class-ats-moknah-admin.php:2684 assets/js/admin.js:187
 msgid "API key rejected"
-msgstr "Kunci API ditolak"
+msgstr "API Key ditolak"
 
 #: includes/class-ats-moknah-admin.php:2685 assets/js/admin.js:187
 msgid "Moknah did not accept your API key. Check it in settings."
-msgstr "Moknah tidak menerima kunci API Anda. Periksa di pengaturan."
+msgstr "Moknah tidak menerima API Key Anda. Periksa di pengaturan."
 
 #: includes/class-ats-moknah-admin.php:2686
 #: includes/class-ats-moknah-admin.php:2706
@@ -1078,9 +1039,7 @@ msgstr "Callback gagal"
 msgid ""
 "The audio was made but your site could not receive it. Check the Callback "
 "URL in settings."
-msgstr ""
-"Audio sudah dibuat, tetapi situs Anda tidak dapat menerimanya. Periksa URL "
-"Callback di pengaturan."
+msgstr "Audio sudah dibuat, tetapi situs Anda tidak dapat menerimanya. Periksa URL callback di pengaturan."
 
 #: includes/class-ats-moknah-admin.php:2716 assets/js/admin.js:198
 msgid "Audio generation failed"
@@ -1138,24 +1097,22 @@ msgstr "Artikel ke Ucapan"
 
 #: includes/class-ats-moknah-admin.php:2797
 msgid "API key required"
-msgstr "Kunci API diperlukan"
+msgstr "API Key wajib"
 
 #: includes/class-ats-moknah-admin.php:2799
 msgid "Add your Moknah API key to start generating audio."
-msgstr "Tambahkan kunci API Moknah Anda untuk mulai membuat audio."
+msgstr "Tambahkan API Key Moknah Anda untuk mulai membuat audio."
 
 #: includes/class-ats-moknah-admin.php:2802
 #: includes/class-ats-moknah-notices.php:242
 msgid "Get an API key"
-msgstr "Dapatkan kunci API"
+msgstr "Dapatkan API Key"
 
 #: includes/class-ats-moknah-admin.php:2804
 msgid ""
 "Register with an email on your website's domain — company access requires a "
 "matching email domain."
-msgstr ""
-"Daftar dengan email yang menggunakan domain situs web Anda — akses "
-"perusahaan memerlukan domain email yang sesuai."
+msgstr "Daftar dengan e-mail yang menggunakan domain situs web Anda — akses perusahaan memerlukan domain e-mail yang sesuai."
 
 #: includes/class-ats-moknah-admin.php:2808
 #: includes/class-ats-moknah-admin.php:2900
@@ -1164,7 +1121,7 @@ msgstr "Tidak ada suara yang tersedia"
 
 #: includes/class-ats-moknah-admin.php:2810
 msgid "Voices could not be loaded. Check your API key."
-msgstr "Suara tidak dapat dimuat. Periksa kunci API Anda."
+msgstr "Suara tidak dapat dimuat. Periksa API Key Anda."
 
 #: includes/class-ats-moknah-admin.php:2818
 msgid "No details were returned."
@@ -1259,8 +1216,7 @@ msgstr "Pengaturan ATS Moknah"
 
 #: includes/class-ats-moknah-admin.php:3018
 msgid "Configure your Article to Speech settings and default preferences."
-msgstr ""
-"Konfigurasikan pengaturan Artikel ke Ucapan dan preferensi bawaan Anda."
+msgstr "Konfigurasikan pengaturan Artikel ke Ucapan dan preferensi standar Anda."
 
 #: includes/class-ats-moknah-admin.php:3024
 msgid "Warning:"
@@ -1270,9 +1226,7 @@ msgstr "Peringatan:"
 msgid ""
 "Unable to load voices from Moknah API. Please verify your API key is correct"
 " and has the necessary permissions."
-msgstr ""
-"Tidak dapat memuat suara dari API Moknah. Pastikan kunci API Anda benar dan "
-"memiliki izin yang diperlukan."
+msgstr "Tidak dapat memuat suara dari API Moknah. Mohon pastikan API Key Anda benar dan memiliki izin yang diperlukan."
 
 #: includes/class-ats-moknah-admin.php:3038
 msgid "API Configuration"
@@ -1280,22 +1234,21 @@ msgstr "Konfigurasi API"
 
 #: includes/class-ats-moknah-admin.php:3043
 msgid "Moknah API Key"
-msgstr "Kunci API Moknah"
+msgstr "API Key Moknah"
 
 #: includes/class-ats-moknah-admin.php:3044
 msgid "Enter your Moknah API key to enable text-to-speech conversion."
-msgstr ""
-"Masukkan kunci API Moknah Anda untuk mengaktifkan konversi teks ke ucapan."
+msgstr "Masukkan API Key Moknah Anda untuk mengaktifkan konversi teks ke ucapan."
 
 #: includes/class-ats-moknah-admin.php:3052
 msgid "Enter a new API key to replace current key"
-msgstr "Masukkan kunci API baru untuk mengganti kunci saat ini"
+msgstr "Masukkan API Key baru untuk mengganti API Key saat ini"
 
 #. translators: %s: masked API key suffix
 #: includes/class-ats-moknah-admin.php:3058
 #, php-format
 msgid "Current key: %s"
-msgstr "Kunci saat ini: %s"
+msgstr "API Key saat ini: %s"
 
 #: includes/class-ats-moknah-admin.php:3071
 msgid "Article Selector"
@@ -1322,11 +1275,11 @@ msgstr ""
 
 #: includes/class-ats-moknah-admin.php:3086
 msgid "'.highlighter-skip' Selector is included by default"
-msgstr "Selektor '.highlighter-skip' disertakan secara bawaan"
+msgstr "Selektor '.highlighter-skip' disertakan secara otomatis"
 
 #: includes/class-ats-moknah-admin.php:3098
 msgid "Callback url"
-msgstr "URL Callback"
+msgstr "URL callback"
 
 #: includes/class-ats-moknah-admin.php:3099
 msgid "( optional )"
@@ -1334,13 +1287,13 @@ msgstr "( opsional )"
 
 #: includes/class-ats-moknah-admin.php:3100
 msgid "Enter the callback URL to receive audio file notifications."
-msgstr "Masukkan URL callback untuk menerima notifikasi file audio."
+msgstr "Masukkan URL callback untuk menerima pemberitahuan berkas audio."
 
 #. translators: %s: Default callback URL
 #: includes/class-ats-moknah-admin.php:3106
 #, php-format
 msgid "Default: %s"
-msgstr "Bawaan: %s"
+msgstr "Standar: %s"
 
 #: includes/class-ats-moknah-admin.php:3124
 msgid "Voice Settings"
@@ -1348,16 +1301,15 @@ msgstr "Pengaturan Suara"
 
 #: includes/class-ats-moknah-admin.php:3129
 msgid "Default Voice"
-msgstr "Suara Bawaan"
+msgstr "Suara Standar"
 
 #: includes/class-ats-moknah-admin.php:3130
 msgid "Select the default voice for new articles."
-msgstr "Pilih suara bawaan untuk artikel baru."
+msgstr "Pilih suara standar untuk artikel baru."
 
 #: includes/class-ats-moknah-admin.php:3159
 msgid "Please save your API key first to load available voices."
-msgstr ""
-"Simpan kunci API Anda terlebih dahulu untuk memuat suara yang tersedia."
+msgstr "Mohon simpan API Key Anda terlebih dahulu untuk memuat suara yang tersedia."
 
 #: includes/class-ats-moknah-admin.php:3169
 msgid "Display Settings"
@@ -1365,19 +1317,19 @@ msgstr "Pengaturan Tampilan"
 
 #: includes/class-ats-moknah-admin.php:3174
 msgid "Post Types & Player Position"
-msgstr "Jenis Pos & Posisi Pemutar"
+msgstr "Tipe Pos & Posisi Pemutar"
 
 #: includes/class-ats-moknah-admin.php:3175
 msgid "Enable ATS per content type and choose where its player appears."
-msgstr "Aktifkan ATS per jenis konten dan pilih tempat pemutar ditampilkan."
+msgstr "Aktifkan ATS per tipe konten dan pilih tempat pemutar ditampilkan."
 
 #: includes/class-ats-moknah-admin.php:3182
 msgid "Post type"
-msgstr "Jenis pos"
+msgstr "Tipe pos"
 
 #: includes/class-ats-moknah-admin.php:3183
 msgid "Enabled"
-msgstr "Aktif"
+msgstr "Diaktifkan"
 
 #: includes/class-ats-moknah-admin.php:3234
 msgid "e.g. .entry-meta  or  #post-title  or  .wp-block-post-featured-image"
@@ -1398,36 +1350,31 @@ msgstr ""
 #: includes/class-ats-moknah-feedback.php:447
 #: includes/class-ats-moknah-feedback.php:659
 msgid "Listener Feedback"
-msgstr "Umpan Balik Pendengar"
+msgstr "Masukan Pendengar"
 
 #: includes/class-ats-moknah-admin.php:3250
 msgid ""
 "Ask listeners \"How was this audio?\" in the player after they listen to "
 "half of an article. Results appear under ATS Moknah → Listener Feedback."
-msgstr ""
-"Tanyakan kepada pendengar “Bagaimana audio ini?” di pemutar setelah mereka "
-"mendengarkan separuh artikel. Hasilnya muncul di ATS Moknah → Umpan Balik "
-"Pendengar."
+msgstr "Tanyakan kepada pendengar \"Bagaimana audio ini?\" di pemutar setelah mereka mendengarkan separuh artikel. Hasilnya muncul di ATS Moknah → Masukan Pendengar."
 
 #: includes/class-ats-moknah-admin.php:3257
 msgid "Show the feedback question in the player"
-msgstr "Tampilkan pertanyaan umpan balik di pemutar"
+msgstr "Tampilkan pertanyaan masukan di pemutar"
 
 #: includes/class-ats-moknah-admin.php:3260
 msgid "Keep plain \"Good\" votes for"
-msgstr "Simpan suara \"Bagus\" biasa selama"
+msgstr "Simpan penilaian \"Bagus\" tanpa komentar selama"
 
 #: includes/class-ats-moknah-admin.php:3266
 msgid ""
 "Totals and charts are kept forever. \"Not good\" votes, reasons and comments"
 " are never removed automatically."
-msgstr ""
-"Total dan grafik disimpan selamanya. Suara \"Kurang bagus\", alasan, dan "
-"komentar tidak pernah dihapus secara otomatis."
+msgstr "Total dan grafik disimpan selamanya. Penilaian \"Kurang bagus\", alasan, dan komentar tidak pernah dihapus secara otomatis."
 
 #: includes/class-ats-moknah-admin.php:3268
 msgid "View listener feedback"
-msgstr "Lihat umpan balik pendengar"
+msgstr "Lihat masukan pendengar"
 
 #: includes/class-ats-moknah-admin.php:3276
 msgid "Save Settings"
@@ -1435,51 +1382,48 @@ msgstr "Simpan Pengaturan"
 
 #: includes/class-ats-moknah-admin.php:3422
 msgid "API authentication failed. Please check your API key in settings."
-msgstr "Autentikasi API gagal. Periksa kunci API Anda di pengaturan."
+msgstr "Autentikasi API gagal. Mohon periksa API Key Anda di pengaturan."
 
 #: includes/class-ats-moknah-admin.php:3426
 msgid "Invalid request data. Please check your input and try again."
-msgstr "Data permintaan tidak valid. Periksa masukan Anda dan coba lagi."
+msgstr "Data permintaan tidak valid. Mohon periksa input Anda dan coba lagi."
 
 #: includes/class-ats-moknah-admin.php:3430
 msgid ""
 "The selected voice ID is invalid. Please choose a valid voice and try again."
-msgstr ""
-"ID suara yang dipilih tidak valid. Pilih suara yang valid dan coba lagi."
+msgstr "ID suara yang dipilih tidak valid. Mohon pilih suara yang valid dan coba lagi."
 
 #: includes/class-ats-moknah-admin.php:3434
 msgid "Trial limit exceeded. Please contact api@moknah.io."
-msgstr "Batas uji coba terlampaui. Hubungi api@moknah.io."
+msgstr "Batas uji coba terlampaui. Mohon hubungi api@moknah.io."
 
 #: includes/class-ats-moknah-admin.php:3438
 msgid "Your account is suspended or inactive. Please contact api@moknah.io."
-msgstr "Akun Anda ditangguhkan atau tidak aktif. Hubungi api@moknah.io."
+msgstr "Akun Anda ditangguhkan atau tidak aktif. Mohon hubungi api@moknah.io."
 
 #: includes/class-ats-moknah-admin.php:3442
 msgid ""
 "This article is already being processed. Please wait until it finishes."
-msgstr "Artikel ini sedang diproses. Harap tunggu hingga selesai."
+msgstr "Artikel ini sedang diproses. Mohon tunggu hingga selesai."
 
 #: includes/class-ats-moknah-admin.php:3446
 msgid ""
 "An error occurred while processing your request. Please try again later."
-msgstr "Terjadi kesalahan saat memproses permintaan Anda. Coba lagi nanti."
+msgstr "Terjadi eror saat memproses permintaan Anda. Mohon coba lagi nanti."
 
 #: includes/class-ats-moknah-admin.php:3450
 msgid ""
 "Unable to connect to Moknah API. Please check your internet connection and "
 "try again."
-msgstr ""
-"Tidak dapat terhubung ke API Moknah. Periksa koneksi internet Anda dan coba "
-"lagi."
+msgstr "Tidak dapat terhubung ke API Moknah. Mohon periksa koneksi internet Anda dan coba lagi."
 
 #: includes/class-ats-moknah-admin.php:3454
 msgid "Request timed out. Please try again later."
-msgstr "Waktu permintaan habis. Coba lagi nanti."
+msgstr "Waktu permintaan habis. Mohon coba lagi nanti."
 
 #: includes/class-ats-moknah-admin.php:3458
 msgid "Too many requests. Please wait and try again."
-msgstr "Terlalu banyak permintaan. Harap tunggu dan coba lagi."
+msgstr "Terlalu banyak permintaan. Mohon tunggu dan coba lagi."
 
 #: includes/class-ats-moknah-feedback.php:42
 msgid "Pronunciation"
@@ -1499,7 +1443,7 @@ msgstr "Teks salah atau hilang"
 
 #: includes/class-ats-moknah-feedback.php:46
 msgid "Player problem"
-msgstr "Masalah pemutar"
+msgstr "Kendala pemutar"
 
 #: includes/class-ats-moknah-feedback.php:47
 msgid "Other"
@@ -1561,7 +1505,7 @@ msgstr "Kirim"
 
 #: includes/class-ats-moknah-feedback.php:435
 msgid "Thanks for your feedback!"
-msgstr "Terima kasih atas umpan balik Anda!"
+msgstr "Terima kasih atas masukan Anda!"
 
 #: includes/class-ats-moknah-feedback.php:629
 #: includes/class-ats-moknah-frontend.php:512
@@ -1579,7 +1523,7 @@ msgstr "Halaman %d"
 #: includes/class-ats-moknah-frontend.php:513
 #: includes/class-ats-moknah-player-design-admin.php:560
 msgid "Next"
-msgstr "Berikutnya"
+msgstr "Selanjutnya"
 
 #: includes/class-ats-moknah-feedback.php:655
 msgid "7 days"
@@ -1593,16 +1537,12 @@ msgstr "Sepanjang waktu"
 msgid ""
 "What your readers say about the audio, from the \"How was this audio?\" "
 "question in the player."
-msgstr ""
-"Apa kata pembaca Anda tentang audio, dari pertanyaan “Bagaimana audio ini?” "
-"di pemutar."
+msgstr "Apa kata pembaca Anda tentang audio, dari pertanyaan \"Bagaimana audio ini?\" di pemutar."
 
 #: includes/class-ats-moknah-feedback.php:664
 msgid ""
 "Listener feedback is turned off. Turn it on in Settings → Display Settings."
-msgstr ""
-"Umpan balik pendengar dinonaktifkan. Aktifkan di Pengaturan → Pengaturan "
-"Tampilan."
+msgstr "Masukan pendengar dinonaktifkan. Aktifkan di Pengaturan → Pengaturan Tampilan."
 
 #: includes/class-ats-moknah-feedback.php:679
 msgid "From"
@@ -1650,7 +1590,7 @@ msgstr "Tanggapan dari waktu ke waktu"
 
 #: includes/class-ats-moknah-feedback.php:714
 msgid "Top reasons for \"Not good\""
-msgstr "Alasan teratas untuk “Kurang bagus”"
+msgstr "Alasan teratas untuk \"Kurang bagus\""
 
 #: includes/class-ats-moknah-feedback.php:716
 msgid "No reasons selected yet."
@@ -1662,7 +1602,7 @@ msgstr "Artikel"
 
 #: includes/class-ats-moknah-feedback.php:730
 msgid "Comments & issues"
-msgstr "Komentar & masalah"
+msgstr "Komentar & kendala"
 
 #: includes/class-ats-moknah-feedback.php:759
 msgid "Most \"Not good\""
@@ -1704,15 +1644,13 @@ msgstr "Saring"
 #: includes/class-ats-moknah-feedback.php:783
 #: includes/class-ats-moknah-feedback.php:861
 msgid "Clear filters"
-msgstr "Hapus filter"
+msgstr "Bersihkan penyaring"
 
 #: includes/class-ats-moknah-feedback.php:789
 msgid ""
 "No articles match these filters. Readers see the question after listening to"
 " half of an article."
-msgstr ""
-"Tidak ada artikel yang cocok dengan filter ini. Pembaca melihat pertanyaan "
-"setelah mendengarkan separuh artikel."
+msgstr "Tidak ada artikel yang cocok dengan penyaring ini. Pembaca melihat pertanyaan setelah mendengarkan separuh artikel."
 
 #: includes/class-ats-moknah-feedback.php:795
 #: views/views-ats-moknah-admin-heatmap.php:51
@@ -1729,7 +1667,7 @@ msgstr "Lihat masukan"
 
 #: includes/class-ats-moknah-feedback.php:840
 msgid "Remove article filter"
-msgstr "Hapus filter artikel"
+msgstr "Hapus penyaring artikel"
 
 #: includes/class-ats-moknah-feedback.php:843
 msgid "Article title or ID…"
@@ -1761,12 +1699,11 @@ msgstr "Cari di komentar…"
 
 #: includes/class-ats-moknah-feedback.php:867
 msgid "No feedback matches these filters."
-msgstr "Tidak ada masukan yang cocok dengan filter ini."
+msgstr "Tidak ada masukan yang cocok dengan penyaring ini."
 
 #: includes/class-ats-moknah-feedback.php:867
 msgid "Nothing to review — readers only left positive votes."
-msgstr ""
-"Tidak ada yang perlu ditinjau — pembaca hanya memberikan suara positif."
+msgstr "Tidak ada yang perlu ditinjau — pembaca hanya memberikan penilaian positif."
 
 #: includes/class-ats-moknah-feedback.php:875
 msgid "Select all"
@@ -1817,7 +1754,7 @@ msgstr "Ke pos sebelumnya"
 #: includes/class-ats-moknah-frontend.php:511
 #: includes/class-ats-moknah-player-design-admin.php:558
 msgid "Go to next post"
-msgstr "Ke pos berikutnya"
+msgstr "Ke pos selanjutnya"
 
 #: includes/class-ats-moknah-frontend.php:514
 #: includes/class-ats-moknah-player-design-admin.php:561
@@ -1885,17 +1822,13 @@ msgstr "Yang baru"
 msgid ""
 "Get an API key in a few clicks: register on Moknah.io, request company "
 "access, and paste the key in Settings."
-msgstr ""
-"Dapatkan kunci API hanya dengan beberapa klik: daftar di Moknah.io, minta "
-"akses perusahaan, lalu tempel kuncinya di Pengaturan."
+msgstr "Dapatkan API Key hanya dengan beberapa klik: daftar di Moknah.io, minta akses perusahaan, lalu tempel kuncinya di Pengaturan."
 
 #: includes/class-ats-moknah-notices.php:143
 msgid ""
 "ATS works on pages and custom post types, with a player position per post "
 "type."
-msgstr ""
-"ATS berfungsi di halaman dan jenis pos khusus, dengan posisi pemutar per "
-"jenis pos."
+msgstr "ATS berfungsi di halaman dan tipe pos khusus, dengan posisi pemutar per tipe pos."
 
 #: includes/class-ats-moknah-notices.php:144
 msgid ""
@@ -1907,7 +1840,7 @@ msgstr ""
 
 #: includes/class-ats-moknah-notices.php:145
 msgid "Admin translated into more languages."
-msgstr "Admin diterjemahkan ke lebih banyak bahasa."
+msgstr "Panel administrator kini tersedia dalam lebih banyak bahasa."
 
 #. translators: %s: version number
 #: includes/class-ats-moknah-notices.php:159
@@ -1917,7 +1850,7 @@ msgstr "Yang baru di ATS Moknah %s"
 
 #: includes/class-ats-moknah-notices.php:167
 msgid "Full changelog"
-msgstr "Log perubahan lengkap"
+msgstr "Catatan perubahan lengkap"
 
 #: includes/class-ats-moknah-notices.php:170
 msgid "Got it"
@@ -1925,7 +1858,7 @@ msgstr "Mengerti"
 
 #: includes/class-ats-moknah-notices.php:224
 msgid "Get API key"
-msgstr "Dapatkan kunci API"
+msgstr "Dapatkan API Key"
 
 #: includes/class-ats-moknah-notices.php:225
 msgid "Rate ATS Moknah on WordPress.org"
@@ -1940,10 +1873,7 @@ msgid ""
 "Register with an email on your website's domain (e.g. you@yourcompany.com "
 "for yourcompany.com). Company access can only be requested when the email "
 "domain matches the website."
-msgstr ""
-"Daftar dengan email yang menggunakan domain situs web Anda (mis. "
-"you@yourcompany.com untuk yourcompany.com). Akses perusahaan hanya dapat "
-"diminta jika domain email sesuai dengan situs web."
+msgstr "Daftar dengan e-mail yang menggunakan domain situs web Anda (mis. you@yourcompany.com untuk yourcompany.com). Akses perusahaan hanya dapat diminta jika domain e-mail sesuai dengan situs web."
 
 #: includes/class-ats-moknah-notices.php:234
 msgid "Important:"
@@ -1961,8 +1891,7 @@ msgstr "Minta akses perusahaan"
 msgid ""
 "After approval, copy your API key from your Moknah account and paste it "
 "here."
-msgstr ""
-"Setelah disetujui, salin kunci API dari akun Moknah Anda dan tempel di sini."
+msgstr "Setelah disetujui, salin API Key dari akun Moknah Anda dan tempel di sini."
 
 #: includes/class-ats-moknah-player-design-admin.php:63
 msgid "Pro: Aurora Card"
@@ -1990,7 +1919,7 @@ msgstr "Pemeriksaan keamanan gagal."
 
 #: includes/class-ats-moknah-player-design-admin.php:466
 msgid "You are not allowed to publish player design."
-msgstr "Anda tidak diizinkan menerbitkan desain pemutar."
+msgstr "Anda tidak diperbolehkan memublikasikan desain pemutar."
 
 #: includes/class-ats-moknah-player-design-admin.php:473
 msgid "Invalid preset payload."
@@ -1998,7 +1927,7 @@ msgstr "Data preset tidak valid."
 
 #: includes/class-ats-moknah-player-design-admin.php:504
 msgid "You are not allowed to access this preview."
-msgstr "Anda tidak diizinkan mengakses pratinjau ini."
+msgstr "Anda tidak diperbolehkan mengakses pratinjau ini."
 
 #: includes/class-ats-moknah-player-design-admin.php:613
 msgid ""
@@ -2012,51 +1941,37 @@ msgstr ""
 msgid ""
 "Scroll down until the player leaves the viewport, then verify the floating "
 "play/pause rescue button appears in the configured screen position."
-msgstr ""
-"Gulir ke bawah hingga pemutar keluar dari area pandang, lalu pastikan tombol"
-" penyelamat putar/jeda mengambang muncul di posisi layar yang dikonfigurasi."
+msgstr "Gulir ke bawah hingga pemutar keluar dari area pandang, lalu pastikan tombol putar/jeda mengambang muncul di posisi layar yang dikonfigurasi."
 
 #: includes/class-ats-moknah-player-design-admin.php:615
 msgid ""
 "Use this area to validate spacing, contrast, and readability across dark and"
 " light theme modes with your current design preset."
-msgstr ""
-"Gunakan area ini untuk memeriksa jarak, kontras, dan keterbacaan pada mode "
-"tema gelap dan terang dengan preset desain Anda saat ini."
+msgstr "Gunakan area ini untuk memeriksa spasi, kontras, dan keterbacaan pada mode tema gelap dan terang dengan preset desain Anda saat ini."
 
 #: includes/class-ats-moknah-player-design-admin.php:616
 msgid ""
 "The preview runs inside your active WordPress setup so theme styles, "
 "typography, and global CSS can affect the player as they do on real pages."
-msgstr ""
-"Pratinjau berjalan di dalam instalasi WordPress aktif Anda sehingga gaya "
-"tema, tipografi, dan CSS global dapat memengaruhi pemutar seperti di halaman"
-" sebenarnya."
+msgstr "Pratinjau berjalan di dalam pengaturan WordPress aktif Anda sehingga gaya tema, tipografi, dan CSS global dapat memengaruhi pemutar seperti di halaman sebenarnya."
 
 #: includes/class-ats-moknah-player-design-admin.php:617
 msgid ""
 "Try different device widths from the toolbar to confirm controls remain "
 "reachable and do not overlap article text on mobile breakpoints."
-msgstr ""
-"Coba berbagai lebar perangkat dari bilah alat untuk memastikan kontrol tetap"
-" mudah dijangkau dan tidak menimpa teks artikel pada breakpoint seluler."
+msgstr "Coba berbagai lebar perangkat dari toolbar untuk memastikan kontrol tetap mudah dijangkau dan tidak menimpa teks artikel pada breakpoint ponsel."
 
 #: includes/class-ats-moknah-player-design-admin.php:618
 msgid ""
 "If your site uses aggressive sticky headers or custom animations, this "
 "longer content makes those interactions easier to catch before publishing."
-msgstr ""
-"Jika situs Anda menggunakan header lengket yang agresif atau animasi khusus,"
-" konten yang lebih panjang ini memudahkan Anda menemukan masalah interaksi "
-"sebelum menerbitkan."
+msgstr "Jika situs Anda menggunakan header tersemat yang agresif atau animasi khusus, konten yang lebih panjang ini memudahkan Anda menemukan interaksi tersebut sebelum memublikasikan."
 
 #: includes/class-ats-moknah-player-design-admin.php:619
 msgid ""
 "Keep scrolling to reach the footer section and validate that the floating "
 "rescue button remains visible while the main player is out of view."
-msgstr ""
-"Terus gulir hingga mencapai bagian footer dan pastikan tombol penyelamat "
-"mengambang tetap terlihat saat pemutar utama tidak tampak."
+msgstr "Terus gulir hingga mencapai bagian footer dan pastikan tombol mengambang tetap terlihat saat pemutar utama tidak tampak."
 
 #: includes/class-ats-moknah-player-design-admin.php:620
 msgid ""
@@ -2100,7 +2015,7 @@ msgstr ""
 
 #: includes/class-ats-moknah-player-design-admin.php:693
 msgid "Preview Tips"
-msgstr "Tips Pratinjau"
+msgstr "Petunjuk Pratinjau"
 
 #: includes/class-ats-moknah-player-design-admin.php:694
 msgid ""
@@ -2145,9 +2060,7 @@ msgstr "Terima kasih! Maukah Anda membagikannya di WordPress.org?"
 msgid ""
 "It takes about 30 seconds. Sign in to WordPress.org and you land right on "
 "the review form."
-msgstr ""
-"Hanya sekitar 30 detik. Masuk ke WordPress.org dan Anda langsung menuju "
-"formulir ulasan."
+msgstr "Hanya sekitar 30 detik. Masuk ke WordPress.org dan Anda langsung menuju formulir tinjauan."
 
 #: includes/class-ats-moknah-rating.php:93
 msgid "Share on WordPress.org"
@@ -2173,7 +2086,7 @@ msgstr "Ceritakan apa yang salah atau apa yang kurang…"
 #: includes/class-ats-moknah-rating.php:109
 #, php-format
 msgid "Moknah may reply to %s"
-msgstr "Moknah boleh membalas ke %s"
+msgstr "Moknah dapat membalas ke %s"
 
 #: includes/class-ats-moknah-rating.php:113
 msgid "Send feedback"
@@ -2181,7 +2094,7 @@ msgstr "Kirim masukan"
 
 #: includes/class-ats-moknah-rating.php:114
 msgid "Or post a public review on WordPress.org"
-msgstr "Atau tulis ulasan publik di WordPress.org"
+msgstr "Atau tulis tinjauan publik di WordPress.org"
 
 #: includes/class-ats-moknah-rating.php:120
 msgid "Thank you — we read every message."
@@ -2189,7 +2102,7 @@ msgstr "Terima kasih — kami membaca setiap pesan."
 
 #: includes/class-ats-moknah-rating.php:170
 msgid "Please write a short message."
-msgstr "Silakan tulis pesan singkat."
+msgstr "Mohon tulis pesan singkat."
 
 #: views/views-ats-moknah-admin-analytics.php:16
 msgid "Audio Analytics"
@@ -2272,7 +2185,7 @@ msgstr "Preset Tanggal"
 
 #: views/views-ats-moknah-admin-analytics.php:108
 msgid "Date range quick filters"
-msgstr "Filter cepat rentang tanggal"
+msgstr "Penyaring cepat rentang tanggal"
 
 #: views/views-ats-moknah-admin-analytics.php:110
 #: views/views-ats-moknah-admin-heatmap.php:84
@@ -2500,7 +2413,7 @@ msgstr "Sesi berakhir"
 
 #: assets/js/admin.js:188
 msgid "Refresh the page and try again."
-msgstr "Muat ulang halaman dan coba lagi."
+msgstr "Segarkan halaman dan coba lagi."
 
 #: assets/js/admin.js:190
 msgid "Check your internet connection and try again."
@@ -2508,11 +2421,11 @@ msgstr "Periksa koneksi internet Anda dan coba lagi."
 
 #: assets/js/admin.js:191
 msgid "Server error"
-msgstr "Kesalahan server"
+msgstr "Eror server"
 
 #: assets/js/admin.js:191
 msgid "Your site returned an error. Try again in a moment."
-msgstr "Situs Anda mengembalikan kesalahan. Coba lagi sebentar lagi."
+msgstr "Situs Anda mengembalikan eror. Coba lagi sebentar lagi."
 
 #: assets/js/admin.js:192
 msgid "Already generating"
@@ -2534,18 +2447,13 @@ msgstr "Lanjutkan mendengarkan"
 msgid ""
 "Accurate analytics: every play is counted however it starts, and listen time"
 " and completions only include audio that was actually heard."
-msgstr ""
-"Analitik akurat: setiap pemutaran dihitung bagaimanapun cara dimulainya, dan"
-" waktu mendengarkan serta penyelesaian hanya mencakup audio yang benar-benar"
-" didengar."
+msgstr "Analitik akurat: setiap pemutaran dihitung bagaimanapun cara dimulainya, dan waktu dengar serta penyelesaian hanya mencakup audio yang benar-benar didengar."
 
 #: includes/class-ats-moknah-notices.php
 msgid ""
 "Only real visitors are counted: signed-in users are excluded, and "
 "impressions now count readers who actually saw the player."
-msgstr ""
-"Hanya pengunjung nyata yang dihitung: pengguna yang masuk dikecualikan, dan "
-"tayangan kini menghitung pembaca yang benar-benar melihat pemutar."
+msgstr "Hanya pengunjung nyata yang dihitung: pengguna yang sudah login dikecualikan, dan impresi kini menghitung pembaca yang benar-benar melihat pemutar."
 
 #: includes/class-ats-moknah-notices.php
 msgid ""
@@ -2557,7 +2465,7 @@ msgstr ""
 
 #: includes/class-ats-moknah-notices.php
 msgid "Saving Settings now always refreshes the voice list."
-msgstr "Menyimpan Pengaturan kini selalu memperbarui daftar suara."
+msgstr "Menyimpan Pengaturan kini selalu menyegarkan daftar suara."
 
 #: includes/class-ats-moknah-admin.php
 msgid "Highlighter"
@@ -2567,9 +2475,7 @@ msgstr "Penyorot"
 msgid ""
 "How the word being read is highlighted in your article. Each built-in preset"
 " comes with matching highlighter colors."
-msgstr ""
-"Cara kata yang sedang dibacakan disorot di artikel Anda. Setiap preset "
-"bawaan dilengkapi warna sorotan yang serasi."
+msgstr "Cara kata yang sedang dibacakan disorot di artikel Anda. Setiap preset terintegrasi dilengkapi warna sorotan yang serasi."
 
 #: includes/class-ats-moknah-admin.php
 msgid "Style"
@@ -2589,7 +2495,7 @@ msgstr "Pil"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Outline box"
-msgstr "Kotak garis"
+msgstr "Kotak garis tepi"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Glow"
@@ -2677,7 +2583,7 @@ msgstr ""
 
 #: views/views-ats-moknah-admin-analytics.php
 msgid "Car Mode Uses"
-msgstr "Penggunaan mode mobil"
+msgstr "Penggunaan mode berkendara"
 
 #: includes/class-ats-moknah-notices.php
 msgid ""
@@ -2689,8 +2595,7 @@ msgstr ""
 
 #: includes/class-ats-moknah-notices.php
 msgid "Analytics now shows how often readers use car mode."
-msgstr ""
-"Analitik kini menampilkan seberapa sering pembaca menggunakan mode mobil."
+msgstr "Analitik kini menampilkan seberapa sering pembaca menggunakan mode berkendara."
 
 #: views/views-ats-moknah-admin-analytics.php
 #, php-format
@@ -2699,7 +2604,7 @@ msgstr "Sejak penggunaan pertama pada %s (total)"
 
 #: views/views-ats-moknah-admin-analytics.php
 msgid "No car mode use yet"
-msgstr "Mode mobil belum pernah digunakan"
+msgstr "Mode berkendara belum pernah digunakan"
 
 #: includes/class-ats-moknah-cache.php
 msgid "Save settings"
@@ -2707,7 +2612,7 @@ msgstr "Simpan pengaturan"
 
 #: includes/class-ats-moknah-cache.php
 msgid "Clear the site cache too, so visitors see the changes right away?"
-msgstr "Hapus juga cache situs agar pengunjung langsung melihat perubahannya?"
+msgstr "Bersihkan juga cache situs agar pengunjung langsung melihat perubahannya?"
 
 #: includes/class-ats-moknah-cache.php
 #, php-format
@@ -2717,12 +2622,11 @@ msgstr "Terdeteksi: %s"
 #: includes/class-ats-moknah-cache.php
 msgid ""
 "No caching plugin detected. The WordPress object cache will be cleared."
-msgstr ""
-"Tidak ada plugin cache yang terdeteksi. Cache objek WordPress akan dihapus."
+msgstr "Tidak ada plugin cache yang terdeteksi. Cache objek WordPress akan dibersihkan."
 
 #: includes/class-ats-moknah-cache.php
 msgid "Save and clear cache"
-msgstr "Simpan dan hapus cache"
+msgstr "Simpan dan bersihkan cache"
 
 #: includes/class-ats-moknah-cache.php
 msgid "Save only"
@@ -2731,7 +2635,7 @@ msgstr "Simpan saja"
 #: includes/class-ats-moknah-cache.php
 #, php-format
 msgid "Settings saved and the cache was cleared: %s."
-msgstr "Pengaturan disimpan dan cache dihapus: %s."
+msgstr "Pengaturan disimpan dan cache dibersihkan: %s."
 
 #: includes/class-ats-moknah-cache.php
 msgid "WordPress object cache"
@@ -2763,7 +2667,7 @@ msgstr "Harakat Arab"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Default voice"
-msgstr "Suara bawaan"
+msgstr "Suara standar"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Starting…"
@@ -2815,7 +2719,7 @@ msgstr "Pos ini tidak dapat ditemukan. Mungkin telah dihapus. Muat ulang halaman
 
 #: includes/class-ats-moknah-errors.php
 msgid "Permission required"
-msgstr "Izin diperlukan"
+msgstr "Wajib memiliki izin"
 
 #: includes/class-ats-moknah-errors.php
 msgid "Your account is not allowed to generate audio for this post. Ask an administrator for access."
@@ -2823,11 +2727,11 @@ msgstr "Akun Anda tidak diizinkan membuat audio untuk pos ini. Mintalah akses ke
 
 #: includes/class-ats-moknah-errors.php
 msgid "Not enabled for this content type"
-msgstr "Tidak diaktifkan untuk jenis konten ini"
+msgstr "Tidak diaktifkan untuk tipe konten ini"
 
 #: includes/class-ats-moknah-errors.php
 msgid "Article to Speech is turned off for this post type. Enable it in the plugin settings."
-msgstr "Artikel ke Ucapan dinonaktifkan untuk jenis pos ini. Aktifkan di pengaturan plugin."
+msgstr "Artikel ke Ucapan dinonaktifkan untuk tipe pos ini. Aktifkan di pengaturan plugin."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Text-to-Speech is turned off"
@@ -2835,7 +2739,7 @@ msgstr "Teks ke Ucapan dinonaktifkan"
 
 #: includes/class-ats-moknah-errors.php
 msgid "Turn on “Enable Text-to-Speech” for this post, then generate again."
-msgstr "Nyalakan opsi “Aktifkan Teks ke Ucapan” untuk pos ini, lalu buat audio lagi."
+msgstr "Nyalakan opsi \"Aktifkan Teks ke Ucapan\" untuk pos ini, lalu buat audio lagi."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Choose the language this article is written in, then generate again."
@@ -2851,7 +2755,7 @@ msgstr "Bahasa yang dipilih tidak ada dalam daftar yang didukung. Pilih bahasa l
 
 #: includes/class-ats-moknah-errors.php
 msgid "Choose a voice for this post, or set a default voice in the plugin settings."
-msgstr "Pilih suara untuk pos ini, atau tetapkan suara bawaan di pengaturan plugin."
+msgstr "Pilih suara untuk pos ini, atau atur suara standar di pengaturan plugin."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Voices could not be loaded"
@@ -2859,11 +2763,11 @@ msgstr "Suara tidak dapat dimuat"
 
 #: includes/class-ats-moknah-errors.php
 msgid "The voice list could not be retrieved from Moknah. Check your API key in the plugin settings, then reload this page."
-msgstr "Daftar suara tidak dapat diambil dari Moknah. Periksa kunci API Anda di pengaturan plugin, lalu muat ulang halaman ini."
+msgstr "Daftar suara tidak dapat diambil dari Moknah. Periksa API Key Anda di pengaturan plugin, lalu muat ulang halaman ini."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Add your Moknah API key in the plugin settings to generate audio."
-msgstr "Tambahkan kunci API Moknah Anda di pengaturan plugin untuk membuat audio."
+msgstr "Tambahkan API Key Moknah Anda di pengaturan plugin untuk membuat audio."
 
 #: includes/class-ats-moknah-errors.php
 msgid "No content to convert"
@@ -2887,23 +2791,23 @@ msgstr "Pembuatan sedang berlangsung"
 
 #: includes/class-ats-moknah-errors.php
 msgid "Audio for this post is already being generated. Please wait for it to finish before trying again."
-msgstr "Audio untuk pos ini sedang dibuat. Harap tunggu hingga selesai sebelum mencoba lagi."
+msgstr "Audio untuk pos ini sedang dibuat. Mohon tunggu hingga selesai sebelum mencoba lagi."
 
 #: includes/class-ats-moknah-errors.php
 msgid "API key not accepted"
-msgstr "Kunci API tidak diterima"
+msgstr "API Key tidak diterima"
 
 #: includes/class-ats-moknah-errors.php
 msgid "Moknah did not recognize the API key saved in the plugin settings. Check the key and try again."
-msgstr "Moknah tidak mengenali kunci API yang tersimpan di pengaturan plugin. Periksa kunci tersebut dan coba lagi."
+msgstr "Moknah tidak mengenali API Key yang tersimpan di pengaturan plugin. Periksa kunci tersebut dan coba lagi."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Article to Speech is not active on this key"
-msgstr "Artikel ke Ucapan tidak aktif pada kunci ini"
+msgstr "Artikel ke Ucapan tidak aktif pada API Key ini"
 
 #: includes/class-ats-moknah-errors.php
 msgid "This API key does not include the Article to Speech service. Contact Moknah to activate it."
-msgstr "Kunci API ini tidak mencakup layanan Artikel ke Ucapan. Hubungi Moknah untuk mengaktifkannya."
+msgstr "API Key ini tidak mencakup layanan Artikel ke Ucapan. Hubungi Moknah untuk mengaktifkannya."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Voice not available"
@@ -2911,7 +2815,7 @@ msgstr "Suara tidak tersedia"
 
 #: includes/class-ats-moknah-errors.php
 msgid "The selected voice cannot be used with your API key. Choose another voice and try again."
-msgstr "Suara yang dipilih tidak dapat digunakan dengan kunci API Anda. Pilih suara lain dan coba lagi."
+msgstr "Suara yang dipilih tidak dapat digunakan dengan API Key Anda. Pilih suara lain dan coba lagi."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Language not accepted"
@@ -2927,7 +2831,7 @@ msgstr "Konten tidak diterima"
 
 #: includes/class-ats-moknah-errors.php
 msgid "This article could not be processed under Moknah’s content policy. Review the text and try again, or contact support if you believe this is a mistake."
-msgstr "Artikel ini tidak dapat diproses berdasarkan kebijakan konten Moknah. Tinjau teksnya dan coba lagi, atau hubungi dukungan jika menurut Anda ini sebuah kekeliruan."
+msgstr "Artikel ini tidak dapat diproses berdasarkan kebijakan konten Moknah. Tinjau teksnya dan coba lagi, atau hubungi tim bantuan jika menurut Anda ini sebuah kekeliruan."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Insufficient credits"
@@ -2947,11 +2851,11 @@ msgstr "Jatah uji coba Anda telah habis. Hubungi Moknah untuk melanjutkan pembua
 
 #: includes/class-ats-moknah-errors.php
 msgid "Account inactive"
-msgstr "Akun tidak aktif"
+msgstr "Akun non-aktif"
 
 #: includes/class-ats-moknah-errors.php
 msgid "Your Moknah account is suspended or inactive. Contact Moknah to restore access."
-msgstr "Akun Moknah Anda ditangguhkan atau tidak aktif. Hubungi Moknah untuk memulihkan akses."
+msgstr "Akun Moknah Anda ditangguhkan atau non-aktif. Hubungi Moknah untuk memulihkan akses."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Too many requests"
@@ -2967,7 +2871,7 @@ msgstr "Permintaan tidak diterima"
 
 #: includes/class-ats-moknah-errors.php
 msgid "Moknah could not accept this request. Check the language and voice, then try again. If the problem continues, contact support with the technical details below."
-msgstr "Moknah tidak dapat menerima permintaan ini. Periksa bahasa dan suara, lalu coba lagi. Jika masalah berlanjut, hubungi dukungan dengan menyertakan detail teknis di bawah ini."
+msgstr "Moknah tidak dapat menerima permintaan ini. Periksa bahasa dan suara, lalu coba lagi. Jika kendala berlanjut, hubungi tim bantuan dengan menyertakan detail teknis di bawah ini."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Moknah could not process the request"
@@ -2975,7 +2879,7 @@ msgstr "Moknah tidak dapat memproses permintaan"
 
 #: includes/class-ats-moknah-errors.php
 msgid "A temporary problem occurred on the Moknah service and no audio was created. Please try again in a few minutes."
-msgstr "Terjadi masalah sementara pada layanan Moknah dan tidak ada audio yang dibuat. Silakan coba lagi dalam beberapa menit."
+msgstr "Terjadi kendala sementara pada layanan Moknah dan tidak ada audio yang dibuat. Mohon coba lagi dalam beberapa menit."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Generation failed — refund pending"
@@ -2983,7 +2887,7 @@ msgstr "Pembuatan gagal — pengembalian kredit tertunda"
 
 #: includes/class-ats-moknah-errors.php
 msgid "The request failed and the credits charged could not be returned automatically. Contact Moknah support and include the technical details below."
-msgstr "Permintaan gagal dan kredit yang dipotong tidak dapat dikembalikan secara otomatis. Hubungi dukungan Moknah dan sertakan detail teknis di bawah ini."
+msgstr "Permintaan gagal dan kredit yang dipotong tidak dapat dikembalikan secara otomatis. Hubungi tim bantuan Moknah dan sertakan detail teknis di bawah ini."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Unable to reach Moknah"
@@ -2999,11 +2903,11 @@ msgstr "Waktu permintaan habis"
 
 #: includes/class-ats-moknah-errors.php
 msgid "Moknah did not respond in time. This is usually temporary — please try again."
-msgstr "Moknah tidak merespons tepat waktu. Hal ini biasanya bersifat sementara — silakan coba lagi."
+msgstr "Moknah tidak merespons tepat waktu. Hal ini biasanya bersifat sementara — mohon coba lagi."
 
 #: includes/class-ats-moknah-errors.php
 msgid "The audio was not delivered within 5 minutes. This is usually temporary — please try again."
-msgstr "Audio tidak terkirim dalam 5 menit. Hal ini biasanya bersifat sementara — silakan coba lagi."
+msgstr "Audio tidak terkirim dalam 5 menit. Hal ini biasanya bersifat sementara — mohon coba lagi."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Audio could not be generated"
@@ -3011,7 +2915,7 @@ msgstr "Audio tidak dapat dibuat"
 
 #: includes/class-ats-moknah-errors.php
 msgid "Moknah was unable to generate audio for this article. Credits charged for this request are refunded automatically. Please try again."
-msgstr "Moknah tidak dapat membuat audio untuk artikel ini. Kredit yang dipotong untuk permintaan ini dikembalikan secara otomatis. Silakan coba lagi."
+msgstr "Moknah tidak dapat membuat audio untuk artikel ini. Kredit yang dipotong untuk permintaan ini dikembalikan secara otomatis. Mohon coba lagi."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Audio could not be delivered"
@@ -3019,7 +2923,7 @@ msgstr "Audio tidak dapat dikirim"
 
 #: includes/class-ats-moknah-errors.php
 msgid "The audio was generated but your site could not receive it. Check the Callback URL in the plugin settings."
-msgstr "Audio telah dibuat, tetapi situs Anda tidak dapat menerimanya. Periksa URL Callback di pengaturan plugin."
+msgstr "Audio telah dibuat, tetapi situs Anda tidak dapat menerimanya. Periksa URL callback di pengaturan plugin."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Your site could not complete the request"
@@ -3027,7 +2931,7 @@ msgstr "Situs Anda tidak dapat menyelesaikan permintaan"
 
 #: includes/class-ats-moknah-errors.php
 msgid "WordPress returned an error while starting the generation. Try again; if the problem continues, check the site’s error log."
-msgstr "WordPress mengembalikan kesalahan saat memulai pembuatan. Coba lagi; jika masalah berlanjut, periksa log kesalahan situs."
+msgstr "WordPress mengembalikan eror saat memulai pembuatan. Coba lagi; jika kendala berlanjut, periksa log eror situs."
 
 #: includes/class-ats-moknah-errors.php
 msgid "No connection"
@@ -3035,11 +2939,11 @@ msgstr "Tidak ada koneksi"
 
 #: includes/class-ats-moknah-errors.php
 msgid "Your browser could not reach the site. Check your internet connection and try again."
-msgstr "Peramban Anda tidak dapat menjangkau situs. Periksa koneksi internet Anda dan coba lagi."
+msgstr "Browser Anda tidak dapat menjangkau situs. Periksa koneksi internet Anda dan coba lagi."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Something went wrong while generating the audio. Try again; if the problem continues, contact Moknah support and include the technical details below."
-msgstr "Terjadi kesalahan saat membuat audio. Coba lagi; jika masalah berlanjut, hubungi dukungan Moknah dan sertakan detail teknis di bawah ini."
+msgstr "Terjadi kesalahan saat membuat audio. Coba lagi; jika kendala berlanjut, hubungi tim bantuan Moknah dan sertakan detail teknis di bawah ini."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Add credits"
@@ -3047,4 +2951,42 @@ msgstr "Tambah kredit"
 
 #: includes/class-ats-moknah-errors.php
 msgid "Contact support"
-msgstr "Hubungi dukungan"
+msgstr "Hubungi tim bantuan"
+
+#. translators: %s: number of minutes of audio, e.g. 4
+#: includes/class-ats-moknah-frontend.php
+#, php-format
+msgid "%s min"
+msgstr "%s mnt"
+
+#: includes/class-ats-moknah-frontend.php
+msgid "Listen"
+msgstr "Dengarkan"
+
+#: includes/class-ats-moknah-frontend.php
+msgid "Couldn’t load the audio. Tap play to try again."
+msgstr "Audio tidak dapat dimuat. Ketuk putar untuk mencoba lagi."
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "In the selected period"
+msgstr "Dalam periode yang dipilih"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Readers see how long the audio is before pressing play, also on iPhone."
+msgstr "Pembaca melihat durasi audio sebelum memutarnya, juga di iPhone."
+
+#: includes/class-ats-moknah-notices.php
+msgid "A loading spinner shows until the sound starts, with a one-tap retry if the audio cannot load."
+msgstr "Indikator memuat tampil sampai suara dimulai, dan cukup satu ketukan untuk mencoba lagi jika audio gagal dimuat."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Bigger play button on phones, and the floating button of a pinned player now says “Listen” with the audio length."
+msgstr "Tombol putar lebih besar di ponsel, dan tombol mengambang pada pemutar yang disematkan kini menampilkan “Dengarkan” beserta durasi audio."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Analytics: Car Mode Uses now follows the selected date range."
+msgstr "Analitik: “Penggunaan mode berkendara” kini mengikuti rentang tanggal yang dipilih."
+
+#: includes/class-ats-moknah-notices.php
+msgid "New texts appear translated even when WordPress uses a language pack for your language."
+msgstr "Teks baru tampil dalam terjemahan meskipun WordPress memakai paket bahasa untuk bahasa Anda."

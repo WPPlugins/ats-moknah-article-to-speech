@@ -237,6 +237,13 @@ class AtsMoknahFrontend
             );
         }
 
+        wp_enqueue_style(
+            'mk-mp-d1-engage',
+            ATS_MOKNAH_URL . 'assets/css/mk-mp-d1-engage.css',
+            ['mk-mp-d1'],
+            filemtime(ATS_MOKNAH_PATH . 'assets/css/mk-mp-d1-engage.css')
+        );
+
         if (!empty($published_preset)) {
             $background_image_dark = !empty($published_preset['bgImageDarkUrl'])
                 ? $published_preset['bgImageDarkUrl']
@@ -463,6 +470,11 @@ class AtsMoknahFrontend
 
          $track_token = self::build_analytics_track_token((int)$post->ID);
          $voice_id = sanitize_text_field((string)get_post_meta($post->ID, '_ats_moknah_voice_id', true));
+         $duration = \AtsMoknahPlugin\Duration::forPlayer((int)$post->ID);
+         /* translators: %s: number of minutes of audio, e.g. 4 */
+         $minutes_label = __('%s min', 'ats-moknah-article-to-speech');
+         $pill_listen = __('Listen', 'ats-moknah-article-to-speech');
+         $listen_time = $duration > 0 ? sprintf($minutes_label, number_format_i18n(\AtsMoknahPlugin\Duration::minutes($duration))) : '';
          
          $player_html = str_replace(
              [
@@ -492,6 +504,12 @@ class AtsMoknahFrontend
                  '{{voice_id}}',
                  '{{track_token}}',
                  '{{resume_label}}',
+                 '{{duration_text}}',
+                 '{{listen_time}}',
+                 '{{listen_pill_text}}',
+                 '{{minutes_label}}',
+                 '{{listen_label}}',
+                 '{{error_label}}',
              ],
              [
                  esc_url($audio_url),
@@ -520,6 +538,12 @@ class AtsMoknahFrontend
                  esc_attr($voice_id),
                  esc_attr($track_token),
                  esc_attr__('Continue listening', 'ats-moknah-article-to-speech'),
+                 esc_html($duration > 0 ? \AtsMoknahPlugin\Duration::clock($duration) : '0:00'),
+                 esc_html($listen_time),
+                 esc_html($listen_time !== '' ? $pill_listen . ' · ' . $listen_time : $pill_listen),
+                 esc_attr($minutes_label),
+                 esc_attr($pill_listen),
+                 esc_attr__('Couldn’t load the audio. Tap play to try again.', 'ats-moknah-article-to-speech'),
              ],
              $template
          );
@@ -541,11 +565,11 @@ class AtsMoknahFrontend
      private static function allowed_player_html(): array
      {
          return [
-             'div' => ['class' => true, 'id' => true, 'style' => true, 'role' => true, 'aria-label' => true, 'aria-hidden' => true, 'data-article-title'=> true, 'data-prev-post-url' => true, 'data-next-post-url' => true, 'data-play-label' => true, 'data-pause-label' => true, 'data-post-id' => true, 'data-voice-id' => true, 'data-track-token' => true, 'data-resume-label' => true],
+             'div' => ['class' => true, 'id' => true, 'style' => true, 'role' => true, 'aria-label' => true, 'aria-hidden' => true, 'data-article-title'=> true, 'data-prev-post-url' => true, 'data-next-post-url' => true, 'data-play-label' => true, 'data-pause-label' => true, 'data-post-id' => true, 'data-voice-id' => true, 'data-track-token' => true, 'data-resume-label' => true, 'data-minutes-label' => true, 'data-listen-label' => true, 'data-error-label' => true],
              'button' => ['class' => true, 'id' => true, 'type' => true, 'aria-label' => true, 'aria-disabled' => true, 'disabled' => true, 'data-on-label' => true, 'data-off-label' => true],
              'i' => ['class' => true, 'id' => true],
              'input' => ['type' => true, 'class' => true, 'id' => true, 'value' => true, 'step' => true, 'min' => true, 'max' => true],
-             'span' => ['id' => true, 'class' => true],
+             'span' => ['id' => true, 'class' => true, 'role' => true, 'aria-live' => true],
              'audio' => ['id' => true, 'src' => true, 'controls' => true, 'preload' => true],
              'a' => ['href' => true, 'target' => true, 'rel' => true],
          ];

@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ATS Moknah 1.4.1\n"
+"Project-Id-Version: ATS Moknah 1.4.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ats-moknah-article-to-speech\n"
 "POT-Creation-Date: 2026-10-04T17:19:10+00:00\n"
 "PO-Revision-Date: 2026-10-04 16:10+0000\n"
@@ -88,9 +88,7 @@ msgid ""
 "If an administrator chooses to send feedback from the plugin, the message, "
 "star rating, site URL, plugin/WordPress/PHP versions and (only if allowed) "
 "the administrator's email are emailed to Moknah."
-msgstr ""
-"管理者がプラグインからフィードバックを送信した場合、メッセージ、星評価、サイト URL、プラグイン/WordPress/PHP "
-"のバージョン、および（許可した場合のみ）管理者のメールアドレスが Moknah にメールで送信されます。"
+msgstr "管理者がプラグインからフィードバックを送信した場合、メッセージ、星評価、サイト URL、プラグイン/WordPress/PHP のバージョン、および (許可した場合のみ) 管理者のメールアドレスが Moknah にメールで送信されます。"
 
 #: ats-moknah.php:66
 msgid ""
@@ -98,9 +96,7 @@ msgid ""
 "Their vote, chosen reasons, optional comment, the voice and device type are "
 "stored in this site's database with a salted visitor hash (no IP address). "
 "Nothing is sent to Moknah."
-msgstr ""
-"リスナーフィードバックを有効にすると、訪問者はプレーヤーで音声を評価できます。評価、選択された理由、任意のコメント、ボイスとデバイスの種類は、ソルト付きの訪問者ハッシュ（IP"
-" アドレスは含みません）とともにこのサイトのデータベースに保存されます。Moknah には何も送信されません。"
+msgstr "リスナーフィードバックを有効化すると、訪問者はプレーヤーで音声を評価できます。評価、選択された理由、任意のコメント、音声と端末の種類は、ソルト付きの訪問者ハッシュ (IP アドレスは含みません) とともにこのサイトのデータベースに保存されます。Moknah には何も送信されません。"
 
 #: ats-moknah.php:69 includes/class-ats-moknah-admin.php:46
 #: includes/class-ats-moknah-admin.php:47
@@ -147,7 +143,7 @@ msgstr "国"
 #: includes/class-ats-moknah-feedback.php:851
 #: views/views-ats-moknah-admin-analytics.php:100
 msgid "Device"
-msgstr "デバイス"
+msgstr "端末"
 
 #: includes/analytics/class-ats-moknah-analytics-admin.php:94
 msgid "Post Title"
@@ -163,7 +159,7 @@ msgstr "音声ビューでは音声ごとのユニーク訪問者数を集計し
 msgid ""
 "Country and device views use website-wide unique visitors: each visitor is "
 "counted once in totals for the selected filters."
-msgstr "国とデバイスのビューではサイト全体のユニーク訪問者数を使用します。各訪問者は、選択したフィルターの合計で1回だけカウントされます。"
+msgstr "国と端末のビューではサイト全体のユニーク訪問者数を使用します。各訪問者は、選択したフィルターの合計で1回だけカウントされます。"
 
 #: includes/analytics/class-ats-moknah-analytics-admin.php:106
 msgid ""
@@ -253,7 +249,7 @@ msgstr "選択した音声は利用できません。別の音声を選択して
 
 #: includes/class-ats-moknah-admin.php:362
 msgid "Please enable Text-to-Speech before generating audio."
-msgstr "音声を生成する前にテキスト読み上げを有効にしてください。"
+msgstr "音声を生成する前にテキスト読み上げを有効化してください。"
 
 #: includes/class-ats-moknah-admin.php:367
 msgid "API key not configured. Please add your Moknah API key in settings."
@@ -456,7 +452,7 @@ msgstr "音声メッセージ"
 
 #: includes/class-ats-moknah-admin.php:1130
 msgid "Default Theme"
-msgstr "デフォルトのテーマ"
+msgstr "デフォルトテーマ"
 
 #: includes/class-ats-moknah-admin.php:1132
 msgid "Dark"
@@ -472,7 +468,7 @@ msgstr "デフォルトの再生速度"
 
 #: includes/class-ats-moknah-admin.php:1145
 msgid "Default Pin"
-msgstr "デフォルトの固定"
+msgstr "デフォルトの固定表示"
 
 #: includes/class-ats-moknah-admin.php:1147
 msgid "Unpinned"
@@ -709,7 +705,7 @@ msgstr "ライトテーマ"
 
 #: includes/class-ats-moknah-admin.php:1317
 msgid "Pinned (sticky)"
-msgstr "固定 (スティッキー)"
+msgstr "固定 (スクロールしても表示)"
 
 #: includes/class-ats-moknah-admin.php:1318
 msgid "Play button"
@@ -792,7 +788,7 @@ msgstr "ライブプレビュー"
 
 #: includes/class-ats-moknah-admin.php:1364
 msgid "Preview Device"
-msgstr "プレビューデバイス"
+msgstr "プレビュー端末"
 
 #: includes/class-ats-moknah-admin.php:1366
 #: includes/class-ats-moknah-feedback.php:853
@@ -811,7 +807,7 @@ msgstr "幅"
 #: includes/class-ats-moknah-admin.php:1377
 #: includes/class-ats-moknah-admin.php:1586
 msgid "Fullscreen"
-msgstr "全画面表示"
+msgstr "フルスクリーン"
 
 #: includes/class-ats-moknah-admin.php:1383
 msgid "Audio Player Preview Frame"
@@ -932,27 +928,27 @@ msgstr "プリセットを公開しました。"
 
 #: includes/class-ats-moknah-admin.php:1456
 msgid "Aurora Mint"
-msgstr "オーロラミント"
+msgstr "オーロラのミント色"
 
 #: includes/class-ats-moknah-admin.php:1457
 msgid "Royal Amethyst"
-msgstr "ロイヤルアメジスト"
+msgstr "高貴な紫水晶"
 
 #: includes/class-ats-moknah-admin.php:1458
 msgid "Ocean Teal"
-msgstr "オーシャンティール"
+msgstr "大海の青緑"
 
 #: includes/class-ats-moknah-admin.php:1459
 msgid "Sunset Ember"
-msgstr "サンセットエンバー"
+msgstr "夕焼けの残り火"
 
 #: includes/class-ats-moknah-admin.php:1460
 msgid "Charcoal Lime"
-msgstr "チャコールライム"
+msgstr "炭色とライム色"
 
 #: includes/class-ats-moknah-admin.php:1585
 msgid "Exit Fullscreen"
-msgstr "全画面表示を終了"
+msgstr "フルスクリーンを終了"
 
 #: includes/class-ats-moknah-admin.php:2660
 msgid "ATS Options"
@@ -1149,7 +1145,7 @@ msgstr "AI 前処理"
 
 #: includes/class-ats-moknah-admin.php:2876
 msgid "Clean and add tashkeel before speech (Arabic)."
-msgstr "読み上げ前にテキストを整え、タシュキール (母音記号) を付加します (アラビア語)。"
+msgstr "読み上げ前にテキストを整え、母音記号を付加します (アラビア語)。"
 
 #: includes/class-ats-moknah-admin.php:2890
 #: includes/class-ats-moknah-admin.php:3137
@@ -1229,7 +1225,7 @@ msgstr "Moknah API キー"
 
 #: includes/class-ats-moknah-admin.php:3044
 msgid "Enter your Moknah API key to enable text-to-speech conversion."
-msgstr "テキスト読み上げ変換を有効にするには Moknah API キーを入力してください。"
+msgstr "テキスト読み上げ変換を有効化するには Moknah API キーを入力してください。"
 
 #: includes/class-ats-moknah-admin.php:3052
 msgid "Enter a new API key to replace current key"
@@ -1309,7 +1305,7 @@ msgstr "投稿タイプとプレーヤーの位置"
 
 #: includes/class-ats-moknah-admin.php:3175
 msgid "Enable ATS per content type and choose where its player appears."
-msgstr "コンテンツタイプごとに ATS を有効にし、プレーヤーの表示位置を選択します。"
+msgstr "コンテンツタイプごとに ATS を有効化し、プレーヤーの表示位置を選択します。"
 
 #: includes/class-ats-moknah-admin.php:3182
 msgid "Post type"
@@ -1342,9 +1338,7 @@ msgstr "リスナーフィードバック"
 msgid ""
 "Ask listeners \"How was this audio?\" in the player after they listen to "
 "half of an article. Results appear under ATS Moknah → Listener Feedback."
-msgstr ""
-"記事の半分を聴いたリスナーに、プレーヤーで「この音声はいかがでしたか？」と尋ねます。結果は ATS Moknah → リスナーフィードバック "
-"に表示されます。"
+msgstr "記事の半分を聴いたリスナーに、プレーヤーで「この音声はいかがでしたか ?」と尋ねます。結果は ATS Moknah → リスナーフィードバック に表示されます。"
 
 #: includes/class-ats-moknah-admin.php:3257
 msgid "Show the feedback question in the player"
@@ -1461,7 +1455,7 @@ msgstr "無期限"
 
 #: includes/class-ats-moknah-feedback.php:428
 msgid "How was this audio?"
-msgstr "この音声はいかがでしたか？"
+msgstr "この音声はいかがでしたか ?"
 
 #: includes/class-ats-moknah-feedback.php:429
 #: includes/class-ats-moknah-feedback.php:711
@@ -1481,11 +1475,11 @@ msgstr "閉じる"
 
 #: includes/class-ats-moknah-feedback.php:432
 msgid "What could be better?"
-msgstr "改善できる点は何ですか？"
+msgstr "改善できる点は何ですか ?"
 
 #: includes/class-ats-moknah-feedback.php:433
 msgid "Optional: tell us more…"
-msgstr "任意：詳しく教えてください…"
+msgstr "任意: 詳しく教えてください…"
 
 #: includes/class-ats-moknah-feedback.php:434
 msgid "Send"
@@ -1493,7 +1487,7 @@ msgstr "送信"
 
 #: includes/class-ats-moknah-feedback.php:435
 msgid "Thanks for your feedback!"
-msgstr "フィードバックありがとうございます！"
+msgstr "フィードバックありがとうございます !"
 
 #: includes/class-ats-moknah-feedback.php:629
 #: includes/class-ats-moknah-frontend.php:512
@@ -1525,7 +1519,7 @@ msgstr "全期間"
 msgid ""
 "What your readers say about the audio, from the \"How was this audio?\" "
 "question in the player."
-msgstr "プレーヤーの「この音声はいかがでしたか？」という質問から集めた、音声に対する読者の声です。"
+msgstr "プレーヤーの「この音声はいかがでしたか ?」という質問から集めた、音声に対する読者の声です。"
 
 #: includes/class-ats-moknah-feedback.php:664
 msgid ""
@@ -1671,7 +1665,7 @@ msgstr "すべての理由"
 
 #: includes/class-ats-moknah-feedback.php:852
 msgid "All devices"
-msgstr "すべてのデバイス"
+msgstr "すべての端末"
 
 #: includes/class-ats-moknah-feedback.php:855
 msgid "Tablet"
@@ -1691,7 +1685,7 @@ msgstr "このフィルターに一致するフィードバックはありませ
 
 #: includes/class-ats-moknah-feedback.php:867
 msgid "Nothing to review — readers only left positive votes."
-msgstr "確認が必要な項目はありません — 読者からは肯定的な評価のみが寄せられています。"
+msgstr "確認が必要な項目はありません。読者からは肯定的な評価のみが寄せられています。"
 
 #: includes/class-ats-moknah-feedback.php:875
 msgid "Select all"
@@ -1707,7 +1701,7 @@ msgstr "選択"
 
 #: includes/class-ats-moknah-feedback.php:914
 msgid "Delete the selected feedback? This cannot be undone."
-msgstr "選択したフィードバックを削除しますか？この操作は元に戻せません。"
+msgstr "選択したフィードバックを削除しますか ? この操作は元に戻せません。"
 
 #: includes/class-ats-moknah-feedback.php:1001
 #: includes/class-ats-moknah-feedback.php:1032
@@ -1737,7 +1731,7 @@ msgstr "音声を一時停止"
 #: includes/class-ats-moknah-frontend.php:510
 #: includes/class-ats-moknah-player-design-admin.php:557
 msgid "Go to previous post"
-msgstr "前の投稿へ"
+msgstr "過去の投稿へ"
 
 #: includes/class-ats-moknah-frontend.php:511
 #: includes/class-ats-moknah-player-design-admin.php:558
@@ -1819,7 +1813,7 @@ msgstr "ATS が固定ページとカスタム投稿タイプで動作し、投�
 msgid ""
 "Player Design: Custom CSS, editable player stylesheet and five new Pro "
 "presets."
-msgstr "プレーヤーデザイン: カスタム CSS、編集可能なプレーヤースタイルシート、5つの新しい Pro プリセット。"
+msgstr "プレーヤーデザイン: カスタム CSS、編集可能なプレーヤースタイルシート、5つの新しいプロ向けプリセット。"
 
 #: includes/class-ats-moknah-notices.php:145
 msgid "Admin translated into more languages."
@@ -1880,23 +1874,23 @@ msgstr "承認後、Moknah アカウントから API キーをコピーしてこ
 
 #: includes/class-ats-moknah-player-design-admin.php:63
 msgid "Pro: Aurora Card"
-msgstr "Pro: オーロラカード"
+msgstr "プロ: オーロラ風カード"
 
 #: includes/class-ats-moknah-player-design-admin.php:120
 msgid "Pro: Waveform"
-msgstr "Pro: ウェーブフォーム"
+msgstr "プロ: 波形"
 
 #: includes/class-ats-moknah-player-design-admin.php:175
 msgid "Pro: Editorial"
-msgstr "Pro: エディトリアル"
+msgstr "プロ: 雑誌風"
 
 #: includes/class-ats-moknah-player-design-admin.php:233
 msgid "Pro: Vinyl"
-msgstr "Pro: ヴァイナル"
+msgstr "プロ: レコード盤"
 
 #: includes/class-ats-moknah-player-design-admin.php:302
 msgid "Pro: Island"
-msgstr "Pro: アイランド"
+msgstr "プロ: 浮島"
 
 #: includes/class-ats-moknah-player-design-admin.php:462
 msgid "Security check failed."
@@ -1944,15 +1938,13 @@ msgstr ""
 msgid ""
 "Try different device widths from the toolbar to confirm controls remain "
 "reachable and do not overlap article text on mobile breakpoints."
-msgstr ""
-"ツールバーからさまざまなデバイス幅を試し、モバイルのブレークポイントでもコントロールが操作でき、記事テキストと重ならないことを確認してください。"
+msgstr "ツールバーからさまざまな端末の幅を試し、モバイルのブレークポイントでもコントロールが操作でき、記事テキストと重ならないことを確認してください。"
 
 #: includes/class-ats-moknah-player-design-admin.php:618
 msgid ""
 "If your site uses aggressive sticky headers or custom animations, this "
 "longer content makes those interactions easier to catch before publishing."
-msgstr ""
-"サイトで強力なスティッキーヘッダーやカスタムアニメーションを使用している場合、この長いコンテンツで公開前にそれらの干渉を見つけやすくなります。"
+msgstr "サイトで固定表示のヘッダーや独自のアニメーションを多用している場合、この長いコンテンツで公開前にそれらの干渉を見つけやすくなります。"
 
 #: includes/class-ats-moknah-player-design-admin.php:619
 msgid ""
@@ -2006,7 +1998,7 @@ msgstr "プレーヤーを固定してスクロールし、プレーヤーが画
 
 #: includes/class-ats-moknah-rating.php:65
 msgid "How does this audio sound?"
-msgstr "この音声はいかがですか？"
+msgstr "この音声はいかがですか ?"
 
 #: includes/class-ats-moknah-rating.php:66
 msgid "How would you rate ATS Moknah?"
@@ -2014,7 +2006,7 @@ msgstr "ATS Moknah を評価してください"
 
 #: includes/class-ats-moknah-rating.php:74
 msgid "Tap a star — it takes one second and helps us a lot."
-msgstr "星をタップしてください。1 秒で終わり、私たちにとって大きな助けになります。"
+msgstr "星をタップしてください。1秒で終わり、私たちにとって大きな助けになります。"
 
 #: includes/class-ats-moknah-rating.php:77
 msgid "Rating"
@@ -2025,7 +2017,7 @@ msgstr "評価"
 #, php-format
 msgid "%d star"
 msgid_plural "%d stars"
-msgstr[0] "%d つ星"
+msgstr[0] "%dつ星"
 
 #: includes/class-ats-moknah-rating.php:83
 msgid "Not now"
@@ -2033,13 +2025,13 @@ msgstr "今はしない"
 
 #: includes/class-ats-moknah-rating.php:88
 msgid "Thank you! Would you share that on WordPress.org?"
-msgstr "ありがとうございます！WordPress.org で共有していただけますか？"
+msgstr "ありがとうございます ! WordPress.org で共有していただけますか ?"
 
 #: includes/class-ats-moknah-rating.php:89
 msgid ""
 "It takes about 30 seconds. Sign in to WordPress.org and you land right on "
 "the review form."
-msgstr "約 30 秒で完了します。WordPress.org にログインすると、レビューフォームに直接移動します。"
+msgstr "約30秒で完了します。WordPress.org にログインすると、レビューフォームに直接移動します。"
 
 #: includes/class-ats-moknah-rating.php:93
 msgid "Share on WordPress.org"
@@ -2051,7 +2043,7 @@ msgstr "後で"
 
 #: includes/class-ats-moknah-rating.php:101
 msgid "Sorry to hear that. What should we improve?"
-msgstr "申し訳ありません。どこを改善すべきでしょうか？"
+msgstr "申し訳ありません。どこを改善すべきでしょうか ?"
 
 #: includes/class-ats-moknah-rating.php:102
 msgid "Your message goes privately to the Moknah team — no account needed."
@@ -2089,7 +2081,7 @@ msgstr "音声分析"
 
 #: views/views-ats-moknah-admin-analytics.php:17
 msgid "Analyze listening by post, voice, country, and device."
-msgstr "投稿、音声、国、デバイスごとの再生状況を分析します。"
+msgstr "投稿、音声、国、端末ごとの再生状況を分析します。"
 
 #: views/views-ats-moknah-admin-analytics.php:32
 msgid "Export scope"
@@ -2101,7 +2093,7 @@ msgstr "現在のページをエクスポート"
 
 #: views/views-ats-moknah-admin-analytics.php:34
 msgid "Export All Pages"
-msgstr "全ページをエクスポート"
+msgstr "すべてのページをエクスポート"
 
 #: views/views-ats-moknah-admin-analytics.php:47
 #: views/views-ats-moknah-admin-heatmap.php:36
@@ -2279,7 +2271,7 @@ msgstr "合計"
 #: views/views-ats-moknah-admin-analytics.php:270
 #, php-format
 msgid "%s items"
-msgstr "%s 件"
+msgstr "%s件"
 
 #: views/views-ats-moknah-admin-analytics.php:276
 #, php-format
@@ -2313,7 +2305,7 @@ msgstr "カスタム期間"
 
 #: views/views-ats-moknah-admin-heatmap.php:105
 msgid "From — To"
-msgstr "開始 — 終了"
+msgstr "開始日〜終了日"
 
 #: views/views-ats-moknah-admin-heatmap.php:122
 msgid "Load Heatmap"
@@ -2421,23 +2413,23 @@ msgstr "続きを聴く"
 msgid ""
 "Accurate analytics: every play is counted however it starts, and listen time"
 " and completions only include audio that was actually heard."
-msgstr "正確な分析：どのように開始しても再生はすべてカウントされ、再生時間と完了は実際に聴かれた音声のみが対象です。"
+msgstr "正確な分析: どのように開始しても再生はすべてカウントされ、再生時間と完了数は実際に聴かれた音声のみが対象です。"
 
 #: includes/class-ats-moknah-notices.php
 msgid ""
 "Only real visitors are counted: signed-in users are excluded, and "
 "impressions now count readers who actually saw the player."
-msgstr "実際の訪問者のみをカウント：ログイン中のユーザーは除外され、インプレッションは実際にプレーヤーを見た読者の数になりました。"
+msgstr "実際の訪問者のみをカウント: ログイン中のユーザーは除外され、インプレッションは実際にプレーヤーを見た読者の数になりました。"
 
 #: includes/class-ats-moknah-notices.php
 msgid ""
 "More listeners: readers can continue where they stopped, and the play button"
 " gently invites new readers."
-msgstr "リスナーを増やす：読者は途中から続きを聴くことができ、再生ボタンが新しい読者にさりげなく再生を促します。"
+msgstr "リスナーを増やす: 読者は途中から続きを聴くことができ、再生ボタンが新しい読者にさりげなく再生を促します。"
 
 #: includes/class-ats-moknah-notices.php
 msgid "Saving Settings now always refreshes the voice list."
-msgstr "設定を保存すると、常にボイス一覧が更新されるようになりました。"
+msgstr "設定を保存すると、常に音声の一覧が更新されるようになりました。"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Highlighter"
@@ -2447,7 +2439,7 @@ msgstr "ハイライト"
 msgid ""
 "How the word being read is highlighted in your article. Each built-in preset"
 " comes with matching highlighter colors."
-msgstr "記事内で読み上げ中の単語をどのようにハイライトするか。各組み込みプリセットには調和したハイライト色が付属しています。"
+msgstr "記事内で読み上げ中の単語をどのようにハイライトするかを設定します。各組み込みプリセットには調和したハイライト色が付属しています。"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Style"
@@ -2459,19 +2451,19 @@ msgstr "下線"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Marker pen"
-msgstr "マーカー"
+msgstr "蛍光ペン"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Pill"
-msgstr "ピル"
+msgstr "角丸背景"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Outline box"
-msgstr "枠線"
+msgstr "枠囲み"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Glow"
-msgstr "グロー"
+msgstr "光彩"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Text color only"
@@ -2483,7 +2475,7 @@ msgstr "アニメーション"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Slide in"
-msgstr "スライド"
+msgstr "スライドイン"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Fade"
@@ -2491,11 +2483,11 @@ msgstr "フェード"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Pop"
-msgstr "ポップ"
+msgstr "弾む"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Slide in + pulse"
-msgstr "スライド + パルス"
+msgstr "スライドイン + 脈動"
 
 #: includes/class-ats-moknah-admin.php
 msgid "None"
@@ -2539,7 +2531,7 @@ msgstr "ハイライトされた文字の色"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Bold highlighted word"
-msgstr "ハイライトした単語を太字にする"
+msgstr "ハイライトされた単語を太字にする"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Line thickness"
@@ -2549,30 +2541,30 @@ msgstr "線の太さ"
 msgid ""
 "Preview on a light and a dark page. Words are also highlighted in the "
 "article preview while audio plays."
-msgstr "明るいページと暗いページでのプレビュー。音声の再生中は記事のプレビューでも単語がハイライトされます。"
+msgstr "明るいページと暗いページでプレビューします。音声の再生中は記事のプレビューでも単語がハイライトされます。"
 
 #: views/views-ats-moknah-admin-analytics.php
 msgid "Car Mode Uses"
-msgstr "カーモードの使用回数"
+msgstr "ドライブモードの使用回数"
 
 #: includes/class-ats-moknah-notices.php
 msgid ""
 "Player Design → Highlighter: choose how the word being read is highlighted, "
 "with matching colors for every preset."
-msgstr "プレーヤーデザイン → ハイライト：読み上げ中の単語のハイライト方法を選べます。各プリセットに合う色付きです。"
+msgstr "プレーヤーデザイン → ハイライト: 読み上げ中の単語のハイライト方法を選べます。各プリセットに合う色付きです。"
 
 #: includes/class-ats-moknah-notices.php
 msgid "Analytics now shows how often readers use car mode."
-msgstr "分析で、読者がカーモードを使った回数が表示されるようになりました。"
+msgstr "分析で、読者がドライブモードを使った回数が表示されるようになりました。"
 
 #: views/views-ats-moknah-admin-analytics.php
 #, php-format
 msgid "Since first use on %s (all time)"
-msgstr "%s の初回利用から（累計）"
+msgstr "%s の初回利用から (全期間)"
 
 #: views/views-ats-moknah-admin-analytics.php
 msgid "No car mode use yet"
-msgstr "カーモードはまだ使われていません"
+msgstr "ドライブモードはまだ使われていません"
 
 #: includes/class-ats-moknah-cache.php
 msgid "Save settings"
@@ -2580,7 +2572,7 @@ msgstr "設定を保存"
 
 #: includes/class-ats-moknah-cache.php
 msgid "Clear the site cache too, so visitors see the changes right away?"
-msgstr "訪問者がすぐに変更を確認できるよう、サイトのキャッシュもクリアしますか？"
+msgstr "訪問者がすぐに変更を確認できるよう、サイトのキャッシュもクリアしますか ?"
 
 #: includes/class-ats-moknah-cache.php
 #, php-format
@@ -2631,7 +2623,7 @@ msgstr "言語"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Arabic Tashkeel"
-msgstr "アラビア語タシュキール"
+msgstr "アラビア語の母音記号"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Default voice"
@@ -2671,7 +2663,7 @@ msgstr "AI で母音記号を付加し、より正確な発音にします。ク
 
 #: includes/class-ats-moknah-admin.php
 msgid "Tashkeel"
-msgstr "タシュキール"
+msgstr "母音記号"
 
 #: includes/class-ats-moknah-errors.php
 msgid "Your editing session has expired. Reload the page and try again."
@@ -2699,7 +2691,7 @@ msgstr "このコンテンツタイプでは有効になっていません"
 
 #: includes/class-ats-moknah-errors.php
 msgid "Article to Speech is turned off for this post type. Enable it in the plugin settings."
-msgstr "この投稿タイプでは記事読み上げがオフになっています。プラグインの設定で有効にしてください。"
+msgstr "この投稿タイプでは記事読み上げがオフになっています。プラグインの設定で有効化してください。"
 
 #: includes/class-ats-moknah-errors.php
 msgid "Text-to-Speech is turned off"
@@ -2775,7 +2767,7 @@ msgstr "このキーでは記事読み上げが有効になっていません"
 
 #: includes/class-ats-moknah-errors.php
 msgid "This API key does not include the Article to Speech service. Contact Moknah to activate it."
-msgstr "この API キーには記事読み上げサービスが含まれていません。有効にするには Moknah にお問い合わせください。"
+msgstr "この API キーには記事読み上げサービスが含まれていません。有効化するには Moknah にお問い合わせください。"
 
 #: includes/class-ats-moknah-errors.php
 msgid "Voice not available"
@@ -2920,3 +2912,41 @@ msgstr "クレジットを追加"
 #: includes/class-ats-moknah-errors.php
 msgid "Contact support"
 msgstr "サポートに問い合わせる"
+
+#. translators: %s: number of minutes of audio, e.g. 4
+#: includes/class-ats-moknah-frontend.php
+#, php-format
+msgid "%s min"
+msgstr "%s分"
+
+#: includes/class-ats-moknah-frontend.php
+msgid "Listen"
+msgstr "聴く"
+
+#: includes/class-ats-moknah-frontend.php
+msgid "Couldn’t load the audio. Tap play to try again."
+msgstr "音声を読み込めませんでした。再生をタップしてもう一度お試しください。"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "In the selected period"
+msgstr "選択した期間"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Readers see how long the audio is before pressing play, also on iPhone."
+msgstr "再生する前に音声の長さが表示されます（iPhone でも）。"
+
+#: includes/class-ats-moknah-notices.php
+msgid "A loading spinner shows until the sound starts, with a one-tap retry if the audio cannot load."
+msgstr "音声が始まるまで読み込み中の表示が出ます。読み込めない場合はワンタップで再試行できます。"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Bigger play button on phones, and the floating button of a pinned player now says “Listen” with the audio length."
+msgstr "スマートフォンでは再生ボタンが大きくなり、固定したプレーヤーのフローティングボタンに「聴く」と音声の長さが表示されます。"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Analytics: Car Mode Uses now follows the selected date range."
+msgstr "分析：「ドライブモードの使用回数」が選択した期間に合わせて表示されるようになりました。"
+
+#: includes/class-ats-moknah-notices.php
+msgid "New texts appear translated even when WordPress uses a language pack for your language."
+msgstr "WordPress がお使いの言語の言語パックを使っている場合でも、新しいテキストが翻訳されて表示されます。"

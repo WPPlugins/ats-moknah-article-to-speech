@@ -139,11 +139,11 @@ class Notices
     private static function highlights(): array
     {
         return [
-            __('Accurate analytics: every play is counted however it starts, and listen time and completions only include audio that was actually heard.', 'ats-moknah-article-to-speech'),
-            __('Only real visitors are counted: signed-in users are excluded, and impressions now count readers who actually saw the player.', 'ats-moknah-article-to-speech'),
-            __('More listeners: readers can continue where they stopped, and the play button gently invites new readers.', 'ats-moknah-article-to-speech'),
-            __('Player Design → Highlighter: choose how the word being read is highlighted, with matching colors for every preset.', 'ats-moknah-article-to-speech'),
-            __('Analytics now shows how often readers use car mode.', 'ats-moknah-article-to-speech'),
+            __('Readers see how long the audio is before pressing play, also on iPhone.', 'ats-moknah-article-to-speech'),
+            __('A loading spinner shows until the sound starts, with a one-tap retry if the audio cannot load.', 'ats-moknah-article-to-speech'),
+            __('Bigger play button on phones, and the floating button of a pinned player now says “Listen” with the audio length.', 'ats-moknah-article-to-speech'),
+            __('Analytics: Car Mode Uses now follows the selected date range.', 'ats-moknah-article-to-speech'),
+            __('New texts appear translated even when WordPress uses a language pack for your language.', 'ats-moknah-article-to-speech'),
         ];
     }
 

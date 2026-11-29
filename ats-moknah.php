@@ -2,7 +2,7 @@
 /*
 Plugin Name: ATS Moknah – Text to Speech, AI Voice & Audio Player
 Description: Turn posts into natural AI voice audio. Text to speech in Arabic, English and more, with an audio player, word highlighting and listener analytics.
-Version: 1.4.2
+Version: 1.4.3
 Requires PHP: 8.2
 Requires at least: 5.8
 Author: Moknah.io
@@ -32,7 +32,7 @@ register_activation_hook(__FILE__, function () {
 
 define('ATS_MOKNAH_PATH', plugin_dir_path(__FILE__));
 define('ATS_MOKNAH_URL', plugin_dir_url(__FILE__));
-define('ATS_MOKNAH_VERSION', '1.4.2');
+define('ATS_MOKNAH_VERSION', '1.4.3');
 
 add_filter('plugin_action_links_' . plugin_basename(__FILE__), function ($links) {
 
@@ -50,6 +50,27 @@ add_action('plugins_loaded', function () {
         dirname(plugin_basename(__FILE__)) . '/languages'
     );
 });
+
+// A WordPress.org language pack (wp-content/languages/plugins) is used instead of the
+// translations shipped in /languages. Packs follow the released version, so strings added
+// since then would show in English: load the shipped file too, behind the pack, to fill them.
+add_action('load_textdomain', function ($domain, $mofile) {
+    static $loading = false;
+    if ($loading || $domain !== 'ats-moknah-article-to-speech' || !is_string($mofile)) {
+        return;
+    }
+    $own_dir = wp_normalize_path(ATS_MOKNAH_PATH . 'languages/');
+    if (strpos(wp_normalize_path($mofile), $own_dir) === 0) {
+        return;
+    }
+    $shipped = $own_dir . basename($mofile);
+    if (!is_readable($shipped)) {
+        return;
+    }
+    $loading = true;
+    load_textdomain($domain, $shipped);
+    $loading = false;
+}, 10, 2);
 
 // Register privacy policy guidance shown in Settings -> Privacy.
 add_action('admin_init', function () {
@@ -81,6 +102,7 @@ if (file_exists($ats_moknah_autoload)) {
 
 require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-languages.php';
 require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-errors.php';
+require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-duration.php';
 require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-client.php';
 require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-admin.php';
 require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-player-design-admin.php';
@@ -100,6 +122,7 @@ require_once ATS_MOKNAH_PATH . 'includes/class-ats-moknah-frontend.php';
 \AtsMoknahPlugin\Rating::register();
 \AtsMoknahPlugin\Feedback::register();
 \AtsMoknahPlugin\Cache::register();
+\AtsMoknahPlugin\Duration::register();
 register_deactivation_hook(__FILE__, ['\\AtsMoknahPlugin\\Feedback', 'deactivate']);
 
 // Register REST callback

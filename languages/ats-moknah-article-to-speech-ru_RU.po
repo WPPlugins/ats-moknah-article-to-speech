@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ATS Moknah 1.4.1\n"
+"Project-Id-Version: ATS Moknah 1.4.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ats-moknah-article-to-speech\n"
 "POT-Creation-Date: 2026-10-04T17:19:10+00:00\n"
 "PO-Revision-Date: 2026-10-04 16:10+0000\n"
@@ -19,7 +19,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: ats-moknah.php
 msgid "ATS Moknah – Text to Speech, AI Voice & Audio Player"
-msgstr "ATS Moknah – озвучивание текста, AI-голос и аудиоплеер"
+msgstr "ATS Moknah – озвучивание текста, ИИ-голос и аудиоплеер"
 
 #. Plugin URI of the plugin
 #: ats-moknah.php
@@ -28,13 +28,8 @@ msgstr "https://github.com/Moknahio/Moknah-ATS"
 
 #. Description of the plugin
 #: ats-moknah.php
-msgid ""
-"Turn posts into natural AI voice audio. Text to speech in Arabic, English "
-"and more, with an audio player, word highlighting and listener analytics."
-msgstr ""
-"Превращайте записи в естественную озвучку AI-голосом. Синтез речи на "
-"арабском, английском и других языках с аудиоплеером, подсветкой слов и "
-"аналитикой прослушиваний."
+msgid "Turn posts into natural AI voice audio. Text to speech in Arabic, English and more, with an audio player, word highlighting and listener analytics."
+msgstr "Превращайте записи в естественное аудио с ИИ-голосом. Озвучивание текста на арабском, английском и других языках с аудиоплеером, подсветкой слов и аналитикой прослушиваний."
 
 #. Author of the plugin
 #: ats-moknah.php includes/class-ats-moknah-frontend.php:522
@@ -48,71 +43,32 @@ msgid "https://moknah.io/"
 msgstr "https://moknah.io/"
 
 #: ats-moknah.php:60
-msgid ""
-"ATS Moknah sends post content to the Moknah TTS API to generate audio files."
-msgstr ""
-"ATS Moknah отправляет содержимое записей в Moknah TTS API для создания "
-"аудиофайлов."
+msgid "ATS Moknah sends post content to the Moknah TTS API to generate audio files."
+msgstr "ATS Moknah отправляет содержимое записей в Moknah TTS API для создания аудиофайлов."
 
 #: ats-moknah.php:61
-msgid ""
-"The analytics module stores playback events and aggregated totals in your "
-"WordPress database."
-msgstr ""
-"Модуль аналитики хранит события воспроизведения и сводные итоги в базе "
-"данных WordPress."
+msgid "The analytics module stores playback events and aggregated totals in your WordPress database."
+msgstr "Модуль аналитики хранит события воспроизведения и сводные итоги в базе данных WordPress."
 
 #: ats-moknah.php:62
-msgid ""
-"For abuse prevention and deduplication, ATS Moknah stores a salted visitor "
-"hash, a salted IP hash, an anonymized IP value, and a truncated user-agent "
-"string. An anonymous first-party cookie (ats_vid) may be set for visitor "
-"deduplication."
-msgstr ""
-"Для предотвращения злоупотреблений и исключения дублей ATS Moknah хранит хеш"
-" посетителя с солью, хеш IP с солью, анонимизированный IP-адрес и "
-"сокращённую строку user-agent. Для исключения повторного учёта посетителей "
-"может устанавливаться анонимный собственный cookie (ats_vid)."
+msgid "For abuse prevention and deduplication, ATS Moknah stores a salted visitor hash, a salted IP hash, an anonymized IP value, and a truncated user-agent string. An anonymous first-party cookie (ats_vid) may be set for visitor deduplication."
+msgstr "Для предотвращения злоупотреблений и исключения дублей ATS Moknah хранит хеш посетителя с солью, хеш IP с солью, анонимизированный IP-адрес и сокращённую строку User-Agent. Для исключения повторного учёта посетителей может устанавливаться анонимный собственный файл куки (ats_vid)."
 
 #: ats-moknah.php:63
-msgid ""
-"Analytics data retention is controlled by your site policy; a common "
-"retention window is 30 to 90 days for raw event data."
-msgstr ""
-"Срок хранения данных аналитики определяется политикой вашего сайта; обычно "
-"необработанные данные событий хранятся от 30 до 90 дней."
+msgid "Analytics data retention is controlled by your site policy; a common retention window is 30 to 90 days for raw event data."
+msgstr "Срок хранения данных аналитики определяется политикой вашего сайта; обычно необработанные данные событий хранятся от 30 до 90 дней."
 
 #: ats-moknah.php:64
-msgid ""
-"When GeoIP headers are unavailable, ATS Moknah may send the visitor IP to "
-"ipapi.co (third-party geolocation service) to resolve a 2-letter country "
-"code and cache it locally."
-msgstr ""
-"Если заголовки GeoIP недоступны, ATS Moknah может отправить IP посетителя в "
-"ipapi.co (сторонний сервис геолокации), чтобы определить двухбуквенный код "
-"страны и сохранить его в локальном кеше."
+msgid "When GeoIP headers are unavailable, ATS Moknah may send the visitor IP to ipapi.co (third-party geolocation service) to resolve a 2-letter country code and cache it locally."
+msgstr "Если заголовки GeoIP недоступны, ATS Moknah может отправить IP посетителя в ipapi.co (сторонний сервис геолокации), чтобы определить двухбуквенный код страны и сохранить его в локальном кеше."
 
 #: ats-moknah.php:65
-msgid ""
-"If an administrator chooses to send feedback from the plugin, the message, "
-"star rating, site URL, plugin/WordPress/PHP versions and (only if allowed) "
-"the administrator's email are emailed to Moknah."
-msgstr ""
-"Если администратор решит отправить отзыв из плагина, сообщение, оценка, URL "
-"сайта, версии плагина/WordPress/PHP и (только с его согласия) его email "
-"будут отправлены в Moknah по электронной почте."
+msgid "If an administrator chooses to send feedback from the plugin, the message, star rating, site URL, plugin/WordPress/PHP versions and (only if allowed) the administrator's email are emailed to Moknah."
+msgstr "Если администратор решит отправить отзыв из плагина, сообщение, оценка, URL сайта, версии плагина/WordPress/PHP и (только с его согласия) его email будут отправлены в Moknah по электронной почте."
 
 #: ats-moknah.php:66
-msgid ""
-"If listener feedback is enabled, visitors can rate the audio in the player. "
-"Their vote, chosen reasons, optional comment, the voice and device type are "
-"stored in this site's database with a salted visitor hash (no IP address). "
-"Nothing is sent to Moknah."
-msgstr ""
-"Если отзывы слушателей включены, посетители могут оценить аудио в плеере. Их"
-" оценка, выбранные причины, необязательный комментарий, голос и тип "
-"устройства сохраняются в базе данных этого сайта вместе с хешем посетителя с"
-" солью (без IP-адреса). В Moknah ничего не отправляется."
+msgid "If listener feedback is enabled, visitors can rate the audio in the player. Their vote, chosen reasons, optional comment, the voice and device type are stored in this site's database with a salted visitor hash (no IP address). Nothing is sent to Moknah."
+msgstr "Если отзывы слушателей включены, посетители могут оценить аудио в плеере. Их оценка, выбранные причины, необязательный комментарий, голос и тип устройства сохраняются в базе данных этого сайта вместе с хешем посетителя с солью (без IP-адреса). В Moknah ничего не отправляется."
 
 #: ats-moknah.php:69 includes/class-ats-moknah-admin.php:46
 #: includes/class-ats-moknah-admin.php:47
@@ -166,29 +122,16 @@ msgid "Post Title"
 msgstr "Заголовок записи"
 
 #: includes/analytics/class-ats-moknah-analytics-admin.php:100
-msgid ""
-"Voice view counts unique visitors per voice preference: one visitor can be "
-"counted once in each voice they used."
-msgstr ""
-"В разрезе голосов учитываются уникальные посетители по каждому голосу: один "
-"посетитель может быть учтён по одному разу в каждом использованном голосе."
+msgid "Voice view counts unique visitors per voice preference: one visitor can be counted once in each voice they used."
+msgstr "В разрезе голосов учитываются уникальные посетители по каждому голосу: один посетитель может быть учтён по одному разу в каждом использованном голосе."
 
 #: includes/analytics/class-ats-moknah-analytics-admin.php:103
-msgid ""
-"Country and device views use website-wide unique visitors: each visitor is "
-"counted once in totals for the selected filters."
-msgstr ""
-"В разрезе стран и устройств используются уникальные посетители по всему "
-"сайту: каждый посетитель учитывается в итогах один раз для выбранных "
-"фильтров."
+msgid "Country and device views use website-wide unique visitors: each visitor is counted once in totals for the selected filters."
+msgstr "В разрезе стран и устройств используются уникальные посетители по всему сайту: каждый посетитель учитывается в итогах один раз для выбранных фильтров."
 
 #: includes/analytics/class-ats-moknah-analytics-admin.php:106
-msgid ""
-"Post view counts unique visitors per post: one visitor is counted once per "
-"post they visited."
-msgstr ""
-"В разрезе записей учитываются уникальные посетители по каждой записи: один "
-"посетитель учитывается один раз в каждой посещённой записи."
+msgid "Post view counts unique visitors per post: one visitor is counted once per post they visited."
+msgstr "В разрезе записей учитываются уникальные посетители по каждой записи: один посетитель учитывается один раз в каждой посещённой записи."
 
 #: includes/analytics/class-ats-moknah-analytics-admin.php:129
 #: includes/analytics/class-ats-moknah-analytics-admin.php:132
@@ -230,11 +173,11 @@ msgstr "Внизу содержимого"
 
 #: includes/class-ats-moknah-admin.php:169
 msgid "Before a custom element"
-msgstr "Перед указанным элементом"
+msgstr "Перед пользовательским элементом"
 
 #: includes/class-ats-moknah-admin.php:170
 msgid "After a custom element"
-msgstr "После указанного элемента"
+msgstr "После пользовательского элемента"
 
 #: includes/class-ats-moknah-admin.php:278
 #: includes/class-ats-moknah-admin.php:282
@@ -259,14 +202,11 @@ msgstr "У вас нет прав на создание аудио для это
 
 #: includes/class-ats-moknah-admin.php:327
 msgid "Audio generation is currently in progress or queued. Please wait."
-msgstr ""
-"Создание аудио уже выполняется или стоит в очереди. Пожалуйста, подождите."
+msgstr "Создание аудио уже выполняется или стоит в очереди. Пожалуйста, подождите."
 
 #: includes/class-ats-moknah-admin.php:351
-msgid ""
-"Unable to load available voices. Please check your API key in settings."
-msgstr ""
-"Не удалось загрузить доступные голоса. Проверьте API-ключ в настройках."
+msgid "Unable to load available voices. Please check your API key in settings."
+msgstr "Не удалось загрузить доступные голоса. Проверьте API-ключ в настройках."
 
 #: includes/class-ats-moknah-admin.php:355
 msgid "Selected voice is not available. Please choose a different voice."
@@ -285,8 +225,7 @@ msgid "Post content is empty. Please add content before generating audio."
 msgstr "Содержимое записи пусто. Добавьте содержимое перед созданием аудио."
 
 #: includes/class-ats-moknah-admin.php:376
-msgid ""
-"Post content is too short. Please add at least 50 characters of content."
+msgid "Post content is too short. Please add at least 50 characters of content."
 msgstr "Содержимое записи слишком короткое. Добавьте не менее 50 символов."
 
 #: includes/class-ats-moknah-admin.php:380
@@ -294,9 +233,7 @@ msgid "Audio generation started. Notifications to post author are disabled."
 msgstr "Создание аудио начато. Уведомления автору записи отключены."
 
 #: includes/class-ats-moknah-admin.php:382
-msgid ""
-"Audio generation started successfully. Notifications to post author are "
-"disabled."
+msgid "Audio generation started successfully. Notifications to post author are disabled."
 msgstr "Создание аудио успешно начато. Уведомления автору записи отключены."
 
 #: includes/class-ats-moknah-admin.php:470
@@ -315,9 +252,7 @@ msgstr "Дизайн плеера"
 
 #: includes/class-ats-moknah-admin.php:486
 msgid "Customize player text, colors, states, and icons with a live preview."
-msgstr ""
-"Настройте тексты, цвета, состояния и значки плеера с предпросмотром в "
-"реальном времени."
+msgstr "Настройте тексты, цвета, состояния и значки плеера с предпросмотром в реальном времени."
 
 #: includes/class-ats-moknah-admin.php:490
 msgid "Overwrite preset?"
@@ -575,7 +510,7 @@ msgstr "Визуализатор"
 
 #: includes/class-ats-moknah-admin.php:1186
 msgid "Car Mode Button"
-msgstr "Кнопка режима вождения"
+msgstr "Кнопка автомобильного режима"
 
 #: includes/class-ats-moknah-admin.php:1191
 msgid "Floating Button"
@@ -605,7 +540,7 @@ msgstr "Вверху справа"
 #: includes/class-ats-moknah-frontend.php:506
 #: includes/class-ats-moknah-player-design-admin.php:553
 msgid "Car Mode"
-msgstr "Режим вождения"
+msgstr "Автомобильный режим"
 
 #: includes/class-ats-moknah-admin.php:1217
 msgid "Behavior"
@@ -661,9 +596,7 @@ msgstr "Значки"
 
 #: includes/class-ats-moknah-admin.php:1274
 msgid "Font Awesome class names for each player icon (e.g. fas fa-play)."
-msgstr ""
-"Имена классов Font Awesome для каждого значка плеера (например, fas fa-"
-"play)."
+msgstr "Имена классов Font Awesome для каждого значка плеера (например, fas fa-play)."
 
 #: includes/class-ats-moknah-admin.php:1276
 msgid "Play"
@@ -691,7 +624,7 @@ msgstr "Тема"
 
 #: includes/class-ats-moknah-admin.php:1299
 msgid "Custom CSS"
-msgstr "Свой CSS"
+msgstr "Произвольный CSS"
 
 #: includes/class-ats-moknah-admin.php:1303
 msgid "Additional CSS"
@@ -706,13 +639,8 @@ msgid "Edited"
 msgstr "Изменено"
 
 #: includes/class-ats-moknah-admin.php:1311
-msgid ""
-"Add your own CSS on top of the player styles. It previews live and is saved "
-"with the preset; Publish to apply it on your site."
-msgstr ""
-"Добавьте собственный CSS поверх стилей плеера. Он отображается в "
-"предпросмотре сразу и сохраняется вместе с пресетом; нажмите «Опубликовать»,"
-" чтобы применить его на сайте."
+msgid "Add your own CSS on top of the player styles. It previews live and is saved with the preset; Publish to apply it on your site."
+msgstr "Добавьте собственный CSS поверх стилей плеера. Он отображается в предпросмотре сразу и сохраняется вместе с пресетом; нажмите «Опубликовать», чтобы применить его на сайте."
 
 #: includes/class-ats-moknah-admin.php:1312
 msgid "Insert a selector"
@@ -736,7 +664,7 @@ msgstr "Светлая тема"
 
 #: includes/class-ats-moknah-admin.php:1317
 msgid "Pinned (sticky)"
-msgstr "Закреплённый (липкий)"
+msgstr "Закреплённый (прилепленный)"
 
 #: includes/class-ats-moknah-admin.php:1318
 msgid "Play button"
@@ -764,7 +692,7 @@ msgstr "Плавающая кнопка"
 
 #: includes/class-ats-moknah-admin.php:1325
 msgid "Car mode"
-msgstr "Режим вождения"
+msgstr "Автомобильный режим"
 
 #: includes/class-ats-moknah-admin.php:1326
 msgid "Highlighted word"
@@ -775,22 +703,12 @@ msgid "Mobile only"
 msgstr "Только на мобильных"
 
 #: includes/class-ats-moknah-admin.php:1332
-msgid ""
-"Tip: start rules with #mk-mp-d1 so they only affect the player. Use "
-"!important if a built-in style wins."
-msgstr ""
-"Совет: начинайте правила с #mk-mp-d1, чтобы они действовали только на плеер."
-" Используйте !important, если встроенный стиль имеет приоритет."
+msgid "Tip: start rules with #mk-mp-d1 so they only affect the player. Use !important if a built-in style wins."
+msgstr "Совет: начинайте правила с #mk-mp-d1, чтобы они действовали только на плеер. Используйте !important, если встроенный стиль имеет приоритет."
 
 #: includes/class-ats-moknah-admin.php:1338
-msgid ""
-"The player's full built-in stylesheet. Customize it to change or remove any "
-"existing rule; your copy replaces the plugin's file on the site after you "
-"Publish."
-msgstr ""
-"Полная встроенная таблица стилей плеера. Измените её, чтобы поменять или "
-"удалить любое существующее правило; после публикации ваша копия заменит файл"
-" плагина на сайте."
+msgid "The player's full built-in stylesheet. Customize it to change or remove any existing rule; your copy replaces the plugin's file on the site after you Publish."
+msgstr "Полная встроенная таблица стилей плеера. Измените её, чтобы поменять или удалить любое существующее правило; после публикации ваша копия заменит файл плагина на сайте."
 
 #: includes/class-ats-moknah-admin.php:1342
 msgid "Customize stylesheet"
@@ -801,26 +719,16 @@ msgid "Reset to default"
 msgstr "Сбросить по умолчанию"
 
 #: includes/class-ats-moknah-admin.php:1347
-msgid ""
-"The plugin's default stylesheet has changed (plugin update) since this copy "
-"was edited. New fixes won't apply until you reset or merge them in."
-msgstr ""
-"Таблица стилей плагина по умолчанию изменилась (обновление плагина) с "
-"момента редактирования этой копии. Новые исправления не будут применены, "
-"пока вы не выполните сброс или не перенесёте их."
+msgid "The plugin's default stylesheet has changed (plugin update) since this copy was edited. New fixes won't apply until you reset or merge them in."
+msgstr "Таблица стилей плагина по умолчанию изменилась (обновление плагина) с момента редактирования этой копии. Новые исправления не будут применены, пока вы не выполните сброс или не перенесёте их."
 
 #: includes/class-ats-moknah-admin.php:1351
-msgid ""
-"While you use an edited copy, plugin updates to the player styles won't "
-"reach your site. Prefer \"Additional CSS\" for small changes."
-msgstr ""
-"Пока используется изменённая копия, обновления стилей плеера из плагина не "
-"будут попадать на ваш сайт. Для небольших изменений лучше используйте "
-"«Дополнительный CSS»."
+msgid "While you use an edited copy, plugin updates to the player styles won't reach your site. Prefer \"Additional CSS\" for small changes."
+msgstr "Пока используется изменённая копия, обновления стилей плеера из плагина не будут попадать на ваш сайт. Для небольших изменений лучше используйте «Дополнительный CSS»."
 
 #: includes/class-ats-moknah-admin.php:1361
 msgid "Live Preview"
-msgstr "Предпросмотр"
+msgstr "Предпросмотр в реальном времени"
 
 #: includes/class-ats-moknah-admin.php:1364
 msgid "Preview Device"
@@ -863,9 +771,7 @@ msgstr "Используется ваша изменённая таблица с
 
 #: includes/class-ats-moknah-admin.php:1432
 msgid "Discard your edited stylesheet and go back to the plugin default?"
-msgstr ""
-"Отменить изменения таблицы стилей и вернуться к варианту плагина по "
-"умолчанию?"
+msgstr "Отменить изменения таблицы стилей и вернуться к варианту плагина по умолчанию?"
 
 #: includes/class-ats-moknah-admin.php:1433
 msgid "Select preset"
@@ -935,8 +841,7 @@ msgstr "Встроенные пресеты нельзя удалить."
 
 #: includes/class-ats-moknah-admin.php:1449
 msgid "Published preset cannot be deleted. Publish another preset first."
-msgstr ""
-"Опубликованный пресет нельзя удалить. Сначала опубликуйте другой пресет."
+msgstr "Опубликованный пресет нельзя удалить. Сначала опубликуйте другой пресет."
 
 #: includes/class-ats-moknah-admin.php:1450
 msgid "Preset exported."
@@ -951,12 +856,8 @@ msgid "Invalid preset file."
 msgstr "Недопустимый файл пресета."
 
 #: includes/class-ats-moknah-admin.php:1453
-msgid ""
-"The published preset cannot be overwritten. Publish a different preset "
-"first."
-msgstr ""
-"Опубликованный пресет нельзя перезаписать. Сначала опубликуйте другой "
-"пресет."
+msgid "The published preset cannot be overwritten. Publish a different preset first."
+msgstr "Опубликованный пресет нельзя перезаписать. Сначала опубликуйте другой пресет."
 
 #: includes/class-ats-moknah-admin.php:1454
 msgid "Failed to publish preset."
@@ -969,7 +870,7 @@ msgstr "Пресет успешно опубликован."
 
 #: includes/class-ats-moknah-admin.php:1456
 msgid "Aurora Mint"
-msgstr "Мятная аврора"
+msgstr "Мятное сияние"
 
 #: includes/class-ats-moknah-admin.php:1457
 msgid "Royal Amethyst"
@@ -993,18 +894,15 @@ msgstr "Выйти из полноэкранного режима"
 
 #: includes/class-ats-moknah-admin.php:2660
 msgid "ATS Options"
-msgstr "Параметры ATS"
+msgstr "Настройки ATS"
 
 #: includes/class-ats-moknah-admin.php:2680 assets/js/admin.js:186
 msgid "Not enough credits"
 msgstr "Недостаточно кредитов"
 
 #: includes/class-ats-moknah-admin.php:2681 assets/js/admin.js:186
-msgid ""
-"Your Moknah balance is too low for this article. Top up, then try again."
-msgstr ""
-"На балансе Moknah недостаточно средств для этой статьи. Пополните баланс и "
-"повторите попытку."
+msgid "Your Moknah balance is too low for this article. Top up, then try again."
+msgstr "На балансе Moknah недостаточно средств для этой статьи. Пополните баланс и повторите попытку."
 
 #: includes/class-ats-moknah-admin.php:2682
 msgid "Top up credits"
@@ -1031,24 +929,16 @@ msgid "Generation timed out"
 msgstr "Время создания истекло"
 
 #: includes/class-ats-moknah-admin.php:2689 assets/js/admin.js:189
-msgid ""
-"Moknah did not finish within 5 minutes. This is usually temporary — try "
-"again."
-msgstr ""
-"Moknah не завершил обработку за 5 минут. Обычно это временная проблема — "
-"повторите попытку."
+msgid "Moknah did not finish within 5 minutes. This is usually temporary — try again."
+msgstr "Moknah не завершил обработку за 5 минут. Обычно это временная проблема — повторите попытку."
 
 #: includes/class-ats-moknah-admin.php:2692 assets/js/admin.js:190
 msgid "Could not reach Moknah"
 msgstr "Не удалось подключиться к Moknah"
 
 #: includes/class-ats-moknah-admin.php:2693
-msgid ""
-"Your server could not connect to the Moknah API. Check the site's internet "
-"access and try again."
-msgstr ""
-"Ваш сервер не смог подключиться к Moknah API. Проверьте доступ сайта к "
-"интернету и повторите попытку."
+msgid "Your server could not connect to the Moknah API. Check the site's internet access and try again."
+msgstr "Ваш сервер не смог подключиться к Moknah API. Проверьте доступ сайта к интернету и повторите попытку."
 
 #: includes/class-ats-moknah-admin.php:2696
 msgid "Nothing to convert"
@@ -1056,44 +946,31 @@ msgstr "Нечего преобразовывать"
 
 #: includes/class-ats-moknah-admin.php:2697
 msgid "The post has no readable text. Add content, save, then try again."
-msgstr ""
-"В записи нет читаемого текста. Добавьте содержимое, сохраните запись и "
-"повторите попытку."
+msgstr "В записи нет читаемого текста. Добавьте содержимое, сохраните запись и повторите попытку."
 
 #: includes/class-ats-moknah-admin.php:2700
 msgid "Article too long"
 msgstr "Статья слишком длинная"
 
 #: includes/class-ats-moknah-admin.php:2701
-msgid ""
-"This post is longer than the API allows in one request. Shorten it or "
-"contact Moknah."
-msgstr ""
-"Эта запись длиннее, чем допускает API в одном запросе. Сократите её или "
-"свяжитесь с Moknah."
+msgid "This post is longer than the API allows in one request. Shorten it or contact Moknah."
+msgstr "Эта запись длиннее, чем допускает API в одном запросе. Сократите её или свяжитесь с Moknah."
 
 #: includes/class-ats-moknah-admin.php:2704
 msgid "Callback failed"
 msgstr "Ошибка обратного вызова"
 
 #: includes/class-ats-moknah-admin.php:2705
-msgid ""
-"The audio was made but your site could not receive it. Check the Callback "
-"URL in settings."
-msgstr ""
-"Аудио создано, но ваш сайт не смог его получить. Проверьте URL обратного "
-"вызова в настройках."
+msgid "The audio was made but your site could not receive it. Check the Callback URL in settings."
+msgstr "Аудио создано, но ваш сайт не смог его получить. Проверьте URL обратного вызова в настройках."
 
 #: includes/class-ats-moknah-admin.php:2716 assets/js/admin.js:198
 msgid "Audio generation failed"
 msgstr "Не удалось создать аудио"
 
 #: includes/class-ats-moknah-admin.php:2717 assets/js/admin.js:199
-msgid ""
-"Try again. If it keeps failing, send the details below to sales@moknah.io."
-msgstr ""
-"Повторите попытку. Если ошибка повторяется, отправьте приведённые ниже "
-"сведения на sales@moknah.io."
+msgid "Try again. If it keeps failing, send the details below to sales@moknah.io."
+msgstr "Повторите попытку. Если ошибка повторяется, отправьте приведённые ниже сведения на sales@moknah.io."
 
 #: includes/class-ats-moknah-admin.php:2739
 msgid "Regenerate Audio"
@@ -1153,12 +1030,8 @@ msgid "Get an API key"
 msgstr "Получить API-ключ"
 
 #: includes/class-ats-moknah-admin.php:2804
-msgid ""
-"Register with an email on your website's domain — company access requires a "
-"matching email domain."
-msgstr ""
-"Зарегистрируйтесь с адресом email на домене вашего сайта — для "
-"корпоративного доступа домен email должен совпадать."
+msgid "Register with an email on your website's domain — company access requires a matching email domain."
+msgstr "Зарегистрируйтесь с адресом email на домене вашего сайта — для корпоративного доступа домен email должен совпадать."
 
 #: includes/class-ats-moknah-admin.php:2808
 #: includes/class-ats-moknah-admin.php:2900
@@ -1198,7 +1071,7 @@ msgstr "Создать аудио и показывать плеер в этой
 
 #: includes/class-ats-moknah-admin.php:2875
 msgid "AI preprocessing"
-msgstr "AI-предобработка"
+msgstr "ИИ-предобработка"
 
 #: includes/class-ats-moknah-admin.php:2876
 msgid "Clean and add tashkeel before speech (Arabic)."
@@ -1219,7 +1092,7 @@ msgstr "Созданное аудио"
 
 #: includes/class-ats-moknah-admin.php:2919
 msgid "AI preprocessed"
-msgstr "С AI-предобработкой"
+msgstr "С ИИ-предобработкой"
 
 #: includes/class-ats-moknah-admin.php:2920
 msgid "No preprocessing"
@@ -1240,15 +1113,11 @@ msgstr "Изменить"
 
 #: includes/class-ats-moknah-admin.php:2954
 msgid "Regenerate after editing the post so the audio matches."
-msgstr ""
-"После редактирования записи создайте аудио заново, чтобы оно соответствовало"
-" тексту."
+msgstr "После редактирования записи создайте аудио заново, чтобы оно соответствовало тексту."
 
 #: includes/class-ats-moknah-admin.php:2955
 msgid "Save your latest edits first — the saved content is converted."
-msgstr ""
-"Сначала сохраните последние изменения — преобразуется сохранённое "
-"содержимое."
+msgstr "Сначала сохраните последние изменения — преобразуется сохранённое содержимое."
 
 #: includes/class-ats-moknah-admin.php:3004
 msgid "Settings saved successfully."
@@ -1264,19 +1133,15 @@ msgstr "Настройки ATS Moknah"
 
 #: includes/class-ats-moknah-admin.php:3018
 msgid "Configure your Article to Speech settings and default preferences."
-msgstr "Настройте параметры озвучивания статей и значения по умолчанию."
+msgstr "Задайте настройки озвучивания статей и значения по умолчанию."
 
 #: includes/class-ats-moknah-admin.php:3024
 msgid "Warning:"
 msgstr "Внимание:"
 
 #: includes/class-ats-moknah-admin.php:3025
-msgid ""
-"Unable to load voices from Moknah API. Please verify your API key is correct"
-" and has the necessary permissions."
-msgstr ""
-"Не удалось загрузить голоса из Moknah API. Убедитесь, что API-ключ указан "
-"верно и имеет необходимые права."
+msgid "Unable to load voices from Moknah API. Please verify your API key is correct and has the necessary permissions."
+msgstr "Не удалось загрузить голоса из Moknah API. Убедитесь, что API-ключ указан верно и имеет необходимые права."
 
 #: includes/class-ats-moknah-admin.php:3038
 msgid "API Configuration"
@@ -1288,7 +1153,7 @@ msgstr "API-ключ Moknah"
 
 #: includes/class-ats-moknah-admin.php:3044
 msgid "Enter your Moknah API key to enable text-to-speech conversion."
-msgstr "Введите API-ключ Moknah, чтобы включить преобразование текста в речь."
+msgstr "Введите API-ключ Moknah, чтобы включить озвучивание текста."
 
 #: includes/class-ats-moknah-admin.php:3052
 msgid "Enter a new API key to replace current key"
@@ -1305,24 +1170,16 @@ msgid "Article Selector"
 msgstr "Селектор статьи"
 
 #: includes/class-ats-moknah-admin.php:3072
-msgid ""
-"Enter the innermost CSS selector that directly contains the post title and "
-"body."
-msgstr ""
-"Укажите самый внутренний CSS-селектор, который непосредственно содержит "
-"заголовок и текст записи."
+msgid "Enter the innermost CSS selector that directly contains the post title and body."
+msgstr "Укажите самый внутренний CSS-селектор, который непосредственно содержит заголовок и текст записи."
 
 #: includes/class-ats-moknah-admin.php:3084
 msgid "Skipped Selectors"
 msgstr "Исключаемые селекторы"
 
 #: includes/class-ats-moknah-admin.php:3085
-msgid ""
-"A list of CSS selectors inside \"Article Selector\" which you plan to ignore"
-" them from being highlighted"
-msgstr ""
-"Список CSS-селекторов внутри «Селектора статьи», которые нужно исключить из "
-"подсветки"
+msgid "A list of CSS selectors inside \"Article Selector\" which you plan to ignore them from being highlighted"
+msgstr "Список CSS-селекторов внутри «Селектора статьи», которые нужно исключить из подсветки"
 
 #: includes/class-ats-moknah-admin.php:3086
 msgid "'.highlighter-skip' Selector is included by default"
@@ -1338,8 +1195,7 @@ msgstr "( необязательно )"
 
 #: includes/class-ats-moknah-admin.php:3100
 msgid "Enter the callback URL to receive audio file notifications."
-msgstr ""
-"Укажите URL обратного вызова для получения уведомлений об аудиофайлах."
+msgstr "Укажите URL обратного вызова для получения уведомлений об аудиофайлах."
 
 #. translators: %s: Default callback URL
 #: includes/class-ats-moknah-admin.php:3106
@@ -1373,9 +1229,7 @@ msgstr "Типы записей и положение плеера"
 
 #: includes/class-ats-moknah-admin.php:3175
 msgid "Enable ATS per content type and choose where its player appears."
-msgstr ""
-"Включите ATS для нужных типов содержимого и выберите, где будет отображаться"
-" плеер."
+msgstr "Включите ATS для нужных типов содержимого и выберите, где будет отображаться плеер."
 
 #: includes/class-ats-moknah-admin.php:3182
 msgid "Post type"
@@ -1387,16 +1241,11 @@ msgstr "Включено"
 
 #: includes/class-ats-moknah-admin.php:3234
 msgid "e.g. .entry-meta  or  #post-title  or  .wp-block-post-featured-image"
-msgstr ""
-"например, .entry-meta  или  #post-title  или  .wp-block-post-featured-image"
+msgstr "например, .entry-meta  или  #post-title  или  .wp-block-post-featured-image"
 
 #: includes/class-ats-moknah-admin.php:3236
-msgid ""
-"CSS selector of the element (class, ID…). The first match on the page is "
-"used; if nothing matches, the player shows at the top of the content."
-msgstr ""
-"CSS-селектор элемента (класс, ID…). Используется первое совпадение на "
-"странице; если совпадений нет, плеер отображается вверху содержимого."
+msgid "CSS selector of the element (class, ID…). The first match on the page is used; if nothing matches, the player shows at the top of the content."
+msgstr "CSS-селектор элемента (класс, ID…). Используется первое совпадение на странице; если совпадений нет, плеер отображается вверху содержимого."
 
 #: includes/class-ats-moknah-admin.php:3249
 #: includes/class-ats-moknah-feedback.php:446
@@ -1406,13 +1255,8 @@ msgid "Listener Feedback"
 msgstr "Отзывы слушателей"
 
 #: includes/class-ats-moknah-admin.php:3250
-msgid ""
-"Ask listeners \"How was this audio?\" in the player after they listen to "
-"half of an article. Results appear under ATS Moknah → Listener Feedback."
-msgstr ""
-"Спрашивать слушателей «Как вам это аудио?» в плеере после того, как они "
-"прослушают половину статьи. Результаты отображаются в разделе ATS Moknah → "
-"Отзывы слушателей."
+msgid "Ask listeners \"How was this audio?\" in the player after they listen to half of an article. Results appear under ATS Moknah → Listener Feedback."
+msgstr "Спрашивать слушателей «Как вам это аудио?» в плеере после того, как они прослушают половину статьи. Результаты отображаются в разделе ATS Moknah → Отзывы слушателей."
 
 #: includes/class-ats-moknah-admin.php:3257
 msgid "Show the feedback question in the player"
@@ -1423,12 +1267,8 @@ msgid "Keep plain \"Good\" votes for"
 msgstr "Хранить обычные оценки «Хорошо»"
 
 #: includes/class-ats-moknah-admin.php:3266
-msgid ""
-"Totals and charts are kept forever. \"Not good\" votes, reasons and comments"
-" are never removed automatically."
-msgstr ""
-"Итоги и графики хранятся всегда. Оценки «Не очень», причины и комментарии "
-"никогда не удаляются автоматически."
+msgid "Totals and charts are kept forever. \"Not good\" votes, reasons and comments are never removed automatically."
+msgstr "Итоги и графики хранятся всегда. Оценки «Не очень», причины и комментарии никогда не удаляются автоматически."
 
 #: includes/class-ats-moknah-admin.php:3268
 msgid "View listener feedback"
@@ -1444,15 +1284,11 @@ msgstr "Ошибка аутентификации API. Проверьте API-к
 
 #: includes/class-ats-moknah-admin.php:3426
 msgid "Invalid request data. Please check your input and try again."
-msgstr ""
-"Недопустимые данные запроса. Проверьте введённые данные и повторите попытку."
+msgstr "Недопустимые данные запроса. Проверьте введённые данные и повторите попытку."
 
 #: includes/class-ats-moknah-admin.php:3430
-msgid ""
-"The selected voice ID is invalid. Please choose a valid voice and try again."
-msgstr ""
-"Выбранный ID голоса недопустим. Выберите корректный голос и повторите "
-"попытку."
+msgid "The selected voice ID is invalid. Please choose a valid voice and try again."
+msgstr "Выбранный ID голоса недопустим. Выберите корректный голос и повторите попытку."
 
 #: includes/class-ats-moknah-admin.php:3434
 msgid "Trial limit exceeded. Please contact api@moknah.io."
@@ -1460,26 +1296,19 @@ msgstr "Превышен лимит пробного периода. Свяжи�
 
 #: includes/class-ats-moknah-admin.php:3438
 msgid "Your account is suspended or inactive. Please contact api@moknah.io."
-msgstr ""
-"Ваша учётная запись заблокирована или неактивна. Свяжитесь с api@moknah.io."
+msgstr "Ваша учётная запись заблокирована или неактивна. Свяжитесь с api@moknah.io."
 
 #: includes/class-ats-moknah-admin.php:3442
-msgid ""
-"This article is already being processed. Please wait until it finishes."
+msgid "This article is already being processed. Please wait until it finishes."
 msgstr "Эта статья уже обрабатывается. Дождитесь завершения."
 
 #: includes/class-ats-moknah-admin.php:3446
-msgid ""
-"An error occurred while processing your request. Please try again later."
+msgid "An error occurred while processing your request. Please try again later."
 msgstr "При обработке запроса произошла ошибка. Повторите попытку позже."
 
 #: includes/class-ats-moknah-admin.php:3450
-msgid ""
-"Unable to connect to Moknah API. Please check your internet connection and "
-"try again."
-msgstr ""
-"Не удалось подключиться к Moknah API. Проверьте подключение к интернету и "
-"повторите попытку."
+msgid "Unable to connect to Moknah API. Please check your internet connection and try again."
+msgstr "Не удалось подключиться к Moknah API. Проверьте подключение к интернету и повторите попытку."
 
 #: includes/class-ats-moknah-admin.php:3454
 msgid "Request timed out. Please try again later."
@@ -1598,19 +1427,12 @@ msgid "All time"
 msgstr "За всё время"
 
 #: includes/class-ats-moknah-feedback.php:660
-msgid ""
-"What your readers say about the audio, from the \"How was this audio?\" "
-"question in the player."
-msgstr ""
-"Что ваши читатели говорят об аудио — по ответам на вопрос «Как вам это "
-"аудио?» в плеере."
+msgid "What your readers say about the audio, from the \"How was this audio?\" question in the player."
+msgstr "Что ваши читатели говорят об аудио — по ответам на вопрос «Как вам это аудио?» в плеере."
 
 #: includes/class-ats-moknah-feedback.php:664
-msgid ""
-"Listener feedback is turned off. Turn it on in Settings → Display Settings."
-msgstr ""
-"Отзывы слушателей отключены. Включите их в разделе Настройки → Настройки "
-"отображения."
+msgid "Listener feedback is turned off. Turn it on in Settings → Display Settings."
+msgstr "Отзывы слушателей отключены. Включите их в разделе Настройки → Настройки отображения."
 
 #: includes/class-ats-moknah-feedback.php:679
 msgid "From"
@@ -1715,12 +1537,8 @@ msgid "Clear filters"
 msgstr "Сбросить фильтры"
 
 #: includes/class-ats-moknah-feedback.php:789
-msgid ""
-"No articles match these filters. Readers see the question after listening to"
-" half of an article."
-msgstr ""
-"Нет статей, соответствующих этим фильтрам. Читатели видят вопрос после "
-"прослушивания половины статьи."
+msgid "No articles match these filters. Readers see the question after listening to half of an article."
+msgstr "Нет статей, соответствующих этим фильтрам. Читатели видят вопрос после прослушивания половины статьи."
 
 #: includes/class-ats-moknah-feedback.php:795
 #: views/views-ats-moknah-admin-heatmap.php:51
@@ -1799,7 +1617,7 @@ msgstr "Доступ запрещён."
 #: includes/class-ats-moknah-frontend.php:505
 #: includes/class-ats-moknah-player-design-admin.php:552
 msgid "Enable car mode"
-msgstr "Включить режим вождения"
+msgstr "Включить автомобильный режим"
 
 #: includes/class-ats-moknah-frontend.php:507
 #: includes/class-ats-moknah-player-design-admin.php:554
@@ -1849,7 +1667,7 @@ msgstr "Автовоспроизведение выкл."
 #: includes/class-ats-moknah-frontend.php:519
 #: includes/class-ats-moknah-player-design-admin.php:565
 msgid "Exit car mode"
-msgstr "Выйти из режима вождения"
+msgstr "Выйти из автомобильного режима"
 
 #: includes/class-ats-moknah-frontend.php:520
 #: includes/class-ats-moknah-player-design-admin.php:566
@@ -1859,7 +1677,7 @@ msgstr "Выйти"
 #: includes/class-ats-moknah-frontend.php:521
 #: includes/class-ats-moknah-player-design-admin.php:567
 msgid "AI Voice Generated by"
-msgstr "AI-голос создан с помощью"
+msgstr "ИИ-голос создан с помощью"
 
 #. translators: %s: new version number
 #: includes/class-ats-moknah-notices.php:110
@@ -1875,9 +1693,7 @@ msgstr "Автообновления включены — плагин скор�
 #: includes/class-ats-moknah-notices.php:119
 #, php-format
 msgid "You are using version %s. Update to get the latest features and fixes."
-msgstr ""
-"Вы используете версию %s. Обновитесь, чтобы получить новые функции и "
-"исправления."
+msgstr "Вы используете версию %s. Обновитесь, чтобы получить новые функции и исправления."
 
 #: includes/class-ats-moknah-notices.php:126
 msgid "Update now"
@@ -1888,32 +1704,20 @@ msgid "What's new"
 msgstr "Что нового"
 
 #: includes/class-ats-moknah-notices.php:142
-msgid ""
-"Get an API key in a few clicks: register on Moknah.io, request company "
-"access, and paste the key in Settings."
-msgstr ""
-"Получите API-ключ за несколько кликов: зарегистрируйтесь на Moknah.io, "
-"запросите корпоративный доступ и вставьте ключ в настройках."
+msgid "Get an API key in a few clicks: register on Moknah.io, request company access, and paste the key in Settings."
+msgstr "Получите API-ключ в несколько щелчков: зарегистрируйтесь на Moknah.io, запросите корпоративный доступ и вставьте ключ в настройках."
 
 #: includes/class-ats-moknah-notices.php:143
-msgid ""
-"ATS works on pages and custom post types, with a player position per post "
-"type."
-msgstr ""
-"ATS работает со страницами и произвольными типами записей, с отдельным "
-"положением плеера для каждого типа."
+msgid "ATS works on pages and custom post types, with a player position per post type."
+msgstr "ATS работает со страницами и произвольными типами записей, с отдельным положением плеера для каждого типа."
 
 #: includes/class-ats-moknah-notices.php:144
-msgid ""
-"Player Design: Custom CSS, editable player stylesheet and five new Pro "
-"presets."
-msgstr ""
-"Дизайн плеера: свой CSS, редактируемая таблица стилей плеера и пять новых "
-"пресетов Pro."
+msgid "Player Design: Custom CSS, editable player stylesheet and five new Pro presets."
+msgstr "Дизайн плеера: произвольный CSS, редактируемая таблица стилей плеера и пять новых пресетов «Профи»."
 
 #: includes/class-ats-moknah-notices.php:145
 msgid "Admin translated into more languages."
-msgstr "Админ-панель переведена на большее число языков."
+msgstr "Интерфейс администратора переведён на большее число языков."
 
 #. translators: %s: version number
 #: includes/class-ats-moknah-notices.php:159
@@ -1942,14 +1746,8 @@ msgid "Rate"
 msgstr "Оценить"
 
 #: includes/class-ats-moknah-notices.php:232
-msgid ""
-"Register with an email on your website's domain (e.g. you@yourcompany.com "
-"for yourcompany.com). Company access can only be requested when the email "
-"domain matches the website."
-msgstr ""
-"Зарегистрируйтесь с адресом email на домене вашего сайта (например, "
-"you@yourcompany.com для yourcompany.com). Корпоративный доступ можно "
-"запросить, только если домен email совпадает с сайтом."
+msgid "Register with an email on your website's domain (e.g. you@yourcompany.com for yourcompany.com). Company access can only be requested when the email domain matches the website."
+msgstr "Зарегистрируйтесь с адресом email на домене вашего сайта (например, you@yourcompany.com для yourcompany.com). Корпоративный доступ можно запросить, только если домен email совпадает с сайтом."
 
 #: includes/class-ats-moknah-notices.php:234
 msgid "Important:"
@@ -1964,32 +1762,28 @@ msgid "Request company access"
 msgstr "Запросить корпоративный доступ"
 
 #: includes/class-ats-moknah-notices.php:239
-msgid ""
-"After approval, copy your API key from your Moknah account and paste it "
-"here."
-msgstr ""
-"После одобрения скопируйте API-ключ из своей учётной записи Moknah и "
-"вставьте его сюда."
+msgid "After approval, copy your API key from your Moknah account and paste it here."
+msgstr "После одобрения скопируйте API-ключ из своей учётной записи Moknah и вставьте его сюда."
 
 #: includes/class-ats-moknah-player-design-admin.php:63
 msgid "Pro: Aurora Card"
-msgstr "Pro: Карточка «Аврора»"
+msgstr "Профи: Карточка «Сияние»"
 
 #: includes/class-ats-moknah-player-design-admin.php:120
 msgid "Pro: Waveform"
-msgstr "Pro: Волна"
+msgstr "Профи: Звуковая волна"
 
 #: includes/class-ats-moknah-player-design-admin.php:175
 msgid "Pro: Editorial"
-msgstr "Pro: Журнальный"
+msgstr "Профи: Журнальный"
 
 #: includes/class-ats-moknah-player-design-admin.php:233
 msgid "Pro: Vinyl"
-msgstr "Pro: Винил"
+msgstr "Профи: Винил"
 
 #: includes/class-ats-moknah-player-design-admin.php:302
 msgid "Pro: Island"
-msgstr "Pro: Остров"
+msgstr "Профи: Остров"
 
 #: includes/class-ats-moknah-player-design-admin.php:462
 msgid "Security check failed."
@@ -2008,83 +1802,44 @@ msgid "You are not allowed to access this preview."
 msgstr "У вас нет доступа к этому предпросмотру."
 
 #: includes/class-ats-moknah-player-design-admin.php:613
-msgid ""
-"This extended preview article helps you test how the pinned player behaves "
-"during long reading sessions."
-msgstr ""
-"Эта расширенная статья для предпросмотра помогает проверить поведение "
-"закреплённого плеера при длительном чтении."
+msgid "This extended preview article helps you test how the pinned player behaves during long reading sessions."
+msgstr "Эта расширенная статья для предпросмотра помогает проверить поведение закреплённого плеера при длительном чтении."
 
 #: includes/class-ats-moknah-player-design-admin.php:614
-msgid ""
-"Scroll down until the player leaves the viewport, then verify the floating "
-"play/pause rescue button appears in the configured screen position."
-msgstr ""
-"Прокрутите страницу вниз, пока плеер не выйдет из области просмотра, и "
-"убедитесь, что плавающая кнопка воспроизведения/паузы появилась в заданном "
-"месте экрана."
+msgid "Scroll down until the player leaves the viewport, then verify the floating play/pause rescue button appears in the configured screen position."
+msgstr "Прокрутите страницу вниз, пока плеер не выйдет из области просмотра, и убедитесь, что плавающая кнопка воспроизведения/паузы появилась в заданном месте экрана."
 
 #: includes/class-ats-moknah-player-design-admin.php:615
-msgid ""
-"Use this area to validate spacing, contrast, and readability across dark and"
-" light theme modes with your current design preset."
-msgstr ""
-"Используйте эту область, чтобы проверить отступы, контрастность и читаемость"
-" в тёмной и светлой темах с текущим пресетом дизайна."
+msgid "Use this area to validate spacing, contrast, and readability across dark and light theme modes with your current design preset."
+msgstr "Используйте эту область, чтобы проверить отступы, контрастность и читаемость в тёмной и светлой темах с текущим пресетом дизайна."
 
 #: includes/class-ats-moknah-player-design-admin.php:616
-msgid ""
-"The preview runs inside your active WordPress setup so theme styles, "
-"typography, and global CSS can affect the player as they do on real pages."
-msgstr ""
-"Предпросмотр работает в вашей текущей среде WordPress, поэтому стили темы, "
-"типографика и глобальный CSS могут влиять на плеер так же, как на реальных "
-"страницах."
+msgid "The preview runs inside your active WordPress setup so theme styles, typography, and global CSS can affect the player as they do on real pages."
+msgstr "Предпросмотр работает в вашей текущей среде WordPress, поэтому стили темы, типографика и глобальный CSS могут влиять на плеер так же, как на реальных страницах."
 
 #: includes/class-ats-moknah-player-design-admin.php:617
-msgid ""
-"Try different device widths from the toolbar to confirm controls remain "
-"reachable and do not overlap article text on mobile breakpoints."
-msgstr ""
-"Попробуйте разную ширину устройства на панели инструментов, чтобы убедиться,"
-" что элементы управления остаются доступными и не перекрывают текст статьи "
-"на мобильных разрешениях."
+msgid "Try different device widths from the toolbar to confirm controls remain reachable and do not overlap article text on mobile breakpoints."
+msgstr "Попробуйте разную ширину устройства на панели инструментов, чтобы убедиться, что элементы управления остаются доступными и не перекрывают текст статьи на мобильных разрешениях."
 
 #: includes/class-ats-moknah-player-design-admin.php:618
-msgid ""
-"If your site uses aggressive sticky headers or custom animations, this "
-"longer content makes those interactions easier to catch before publishing."
-msgstr ""
-"Если на сайте используются агрессивные липкие заголовки или собственные "
-"анимации, этот длинный текст поможет выявить конфликты до публикации."
+msgid "If your site uses aggressive sticky headers or custom animations, this longer content makes those interactions easier to catch before publishing."
+msgstr "Если на сайте используются агрессивные прилепленные заголовки или пользовательские анимации, этот длинный пример содержимого поможет выявить конфликты до публикации."
 
 #: includes/class-ats-moknah-player-design-admin.php:619
-msgid ""
-"Keep scrolling to reach the footer section and validate that the floating "
-"rescue button remains visible while the main player is out of view."
-msgstr ""
-"Продолжайте прокручивать до подвала и убедитесь, что плавающая кнопка "
-"остаётся видимой, пока основной плеер вне поля зрения."
+msgid "Keep scrolling to reach the footer section and validate that the floating rescue button remains visible while the main player is out of view."
+msgstr "Продолжайте прокручивать до подвала и убедитесь, что плавающая кнопка остаётся видимой, пока основной плеер вне поля зрения."
 
 #: includes/class-ats-moknah-player-design-admin.php:620
-msgid ""
-"After testing, return to Design Controls to adjust visibility options and "
-"preferred corner position for the floating button."
-msgstr ""
-"После проверки вернитесь в «Параметры дизайна», чтобы настроить видимость и "
-"предпочтительный угол для плавающей кнопки."
+msgid "After testing, return to Design Controls to adjust visibility options and preferred corner position for the floating button."
+msgstr "После проверки вернитесь в «Параметры дизайна», чтобы изменить настройки видимости и предпочтительный угол для плавающей кнопки."
 
 #: includes/class-ats-moknah-player-design-admin.php:662
 msgid "Theme Preview Header"
 msgstr "Заголовок предпросмотра темы"
 
 #: includes/class-ats-moknah-player-design-admin.php:663
-msgid ""
-"This generic header helps simulate common theme structure while still using "
-"your active site styles."
-msgstr ""
-"Этот типовой заголовок имитирует распространённую структуру темы, используя "
-"активные стили вашего сайта."
+msgid "This generic header helps simulate common theme structure while still using your active site styles."
+msgstr "Этот типовой заголовок имитирует распространённую структуру темы, используя активные стили вашего сайта."
 
 #: includes/class-ats-moknah-player-design-admin.php:669
 msgid "Dummy Preview Article"
@@ -2099,24 +1854,16 @@ msgid "Footer Area"
 msgstr "Область подвала"
 
 #: includes/class-ats-moknah-player-design-admin.php:690
-msgid ""
-"Use this section to test long-scroll behavior and confirm floating controls "
-"remain easy to reach."
-msgstr ""
-"Используйте этот раздел, чтобы проверить поведение при длинной прокрутке и "
-"убедиться, что плавающие элементы управления легко доступны."
+msgid "Use this section to test long-scroll behavior and confirm floating controls remain easy to reach."
+msgstr "Используйте этот раздел, чтобы проверить поведение при длинной прокрутке и убедиться, что плавающие элементы управления легко доступны."
 
 #: includes/class-ats-moknah-player-design-admin.php:693
 msgid "Preview Tips"
 msgstr "Советы по предпросмотру"
 
 #: includes/class-ats-moknah-player-design-admin.php:694
-msgid ""
-"Pin the player, scroll down, and verify the floating play/pause button "
-"appears only when the player is out of view."
-msgstr ""
-"Закрепите плеер, прокрутите вниз и убедитесь, что плавающая кнопка "
-"воспроизведения/паузы появляется, только когда плеер вне поля зрения."
+msgid "Pin the player, scroll down, and verify the floating play/pause button appears only when the player is out of view."
+msgstr "Закрепите плеер, прокрутите вниз и убедитесь, что плавающая кнопка воспроизведения/паузы появляется, только когда плеер вне поля зрения."
 
 #: includes/class-ats-moknah-rating.php:65
 msgid "How does this audio sound?"
@@ -2152,12 +1899,8 @@ msgid "Thank you! Would you share that on WordPress.org?"
 msgstr "Спасибо! Поделитесь отзывом на WordPress.org?"
 
 #: includes/class-ats-moknah-rating.php:89
-msgid ""
-"It takes about 30 seconds. Sign in to WordPress.org and you land right on "
-"the review form."
-msgstr ""
-"Это займёт около 30 секунд. Войдите на WordPress.org, и вы сразу попадёте на"
-" форму отзыва."
+msgid "It takes about 30 seconds. Sign in to WordPress.org and you land right on the review form."
+msgstr "Это займёт около 30 секунд. Войдите на WordPress.org, и вы сразу попадёте на форму отзыва."
 
 #: includes/class-ats-moknah-rating.php:93
 msgid "Share on WordPress.org"
@@ -2173,9 +1916,7 @@ msgstr "Жаль это слышать. Что нам улучшить?"
 
 #: includes/class-ats-moknah-rating.php:102
 msgid "Your message goes privately to the Moknah team — no account needed."
-msgstr ""
-"Ваше сообщение конфиденциально отправляется команде Moknah — аккаунт не "
-"нужен."
+msgstr "Ваше сообщение конфиденциально отправляется команде Moknah — учётная запись не нужна."
 
 #: includes/class-ats-moknah-rating.php:104
 msgid "Tell us what went wrong or what is missing…"
@@ -2209,8 +1950,7 @@ msgstr "Аналитика аудио"
 
 #: views/views-ats-moknah-admin-analytics.php:17
 msgid "Analyze listening by post, voice, country, and device."
-msgstr ""
-"Анализируйте прослушивания по записям, голосам, странам и устройствам."
+msgstr "Анализируйте прослушивания по записям, голосам, странам и устройствам."
 
 #: views/views-ats-moknah-admin-analytics.php:32
 msgid "Export scope"
@@ -2413,9 +2153,7 @@ msgstr "Тепловая карта прослушивания аудио"
 
 #: views/views-ats-moknah-admin-heatmap.php:31
 msgid "See exactly where listeners drop off across your audio articles."
-msgstr ""
-"Узнайте, в какой именно момент слушатели прекращают прослушивание ваших "
-"аудиостатей."
+msgstr "Узнайте, в какой именно момент слушатели прекращают прослушивание ваших аудиостатей."
 
 #: views/views-ats-moknah-admin-heatmap.php:58
 msgid "Search by title…"
@@ -2489,24 +2227,16 @@ msgid "Duration"
 msgstr "Длительность"
 
 #: views/views-ats-moknah-admin-heatmap.php:222
-msgid ""
-"No listen data found for this post in the selected period. Data is recorded "
-"as visitors listen to the audio."
-msgstr ""
-"Нет данных о прослушивании этой записи за выбранный период. Данные "
-"записываются, когда посетители слушают аудио."
+msgid "No listen data found for this post in the selected period. Data is recorded as visitors listen to the audio."
+msgstr "Нет данных о прослушивании этой записи за выбранный период. Данные записываются, когда посетители слушают аудио."
 
 #: views/views-ats-moknah-admin-heatmap.php:229
 msgid "Select an article to view its heatmap"
 msgstr "Выберите статью, чтобы посмотреть её тепловую карту"
 
 #: views/views-ats-moknah-admin-heatmap.php:230
-msgid ""
-"The heatmap shows where listeners stop listening, helping you identify "
-"engagement patterns and optimise your audio content."
-msgstr ""
-"Тепловая карта показывает, где слушатели прекращают прослушивание, помогая "
-"выявить закономерности вовлечённости и оптимизировать аудиоконтент."
+msgid "The heatmap shows where listeners stop listening, helping you identify engagement patterns and optimise your audio content."
+msgstr "Тепловая карта показывает, где слушатели прекращают прослушивание, помогая выявить закономерности взаимодействия и оптимизировать аудиосодержимое."
 
 #: assets/js/admin.js:188
 msgid "Session expired"
@@ -2545,29 +2275,16 @@ msgid "Continue listening"
 msgstr "Продолжить прослушивание"
 
 #: includes/class-ats-moknah-notices.php
-msgid ""
-"Accurate analytics: every play is counted however it starts, and listen time"
-" and completions only include audio that was actually heard."
-msgstr ""
-"Точная аналитика: учитывается каждое воспроизведение, как бы оно ни "
-"началось, а время прослушивания и завершения включают только реально "
-"прослушанное аудио."
+msgid "Accurate analytics: every play is counted however it starts, and listen time and completions only include audio that was actually heard."
+msgstr "Точная аналитика: учитывается каждое воспроизведение, как бы оно ни началось, а время прослушивания и дослушивания включают только реально прослушанное аудио."
 
 #: includes/class-ats-moknah-notices.php
-msgid ""
-"Only real visitors are counted: signed-in users are excluded, and "
-"impressions now count readers who actually saw the player."
-msgstr ""
-"Учитываются только реальные посетители: вошедшие пользователи исключены, а "
-"показы теперь считают читателей, которые действительно увидели плеер."
+msgid "Only real visitors are counted: signed-in users are excluded, and impressions now count readers who actually saw the player."
+msgstr "Учитываются только реальные посетители: вошедшие пользователи исключены, а показы теперь считают читателей, которые действительно увидели плеер."
 
 #: includes/class-ats-moknah-notices.php
-msgid ""
-"More listeners: readers can continue where they stopped, and the play button"
-" gently invites new readers."
-msgstr ""
-"Больше слушателей: читатели могут продолжить с того места, где остановились,"
-" а кнопка воспроизведения ненавязчиво приглашает новых читателей."
+msgid "More listeners: readers can continue where they stopped, and the play button gently invites new readers."
+msgstr "Больше слушателей: читатели могут продолжить с того места, где остановились, а кнопка воспроизведения ненавязчиво приглашает новых читателей."
 
 #: includes/class-ats-moknah-notices.php
 msgid "Saving Settings now always refreshes the voice list."
@@ -2578,12 +2295,8 @@ msgid "Highlighter"
 msgstr "Подсветка"
 
 #: includes/class-ats-moknah-admin.php
-msgid ""
-"How the word being read is highlighted in your article. Each built-in preset"
-" comes with matching highlighter colors."
-msgstr ""
-"Как подсвечивается читаемое слово в статье. Каждый встроенный пресет "
-"поставляется с подходящими цветами подсветки."
+msgid "How the word being read is highlighted in your article. Each built-in preset comes with matching highlighter colors."
+msgstr "Как подсвечивается читаемое слово в статье. Каждый встроенный пресет поставляется с подходящими цветами подсветки."
 
 #: includes/class-ats-moknah-admin.php
 msgid "Style"
@@ -2667,7 +2380,7 @@ msgstr "Сохранять цвет текста страницы"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Custom color"
-msgstr "Свой цвет"
+msgstr "Пользовательский цвет"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Highlighted text color"
@@ -2682,38 +2395,29 @@ msgid "Line thickness"
 msgstr "Толщина линии"
 
 #: includes/class-ats-moknah-admin.php
-msgid ""
-"Preview on a light and a dark page. Words are also highlighted in the "
-"article preview while audio plays."
-msgstr ""
-"Предпросмотр на светлой и тёмной странице. В предпросмотре статьи слова тоже"
-" подсвечиваются во время воспроизведения."
+msgid "Preview on a light and a dark page. Words are also highlighted in the article preview while audio plays."
+msgstr "Предпросмотр на светлой и тёмной странице. В предпросмотре статьи слова тоже подсвечиваются во время воспроизведения."
 
 #: views/views-ats-moknah-admin-analytics.php
 msgid "Car Mode Uses"
-msgstr "Использований режима «В машине»"
+msgstr "Использований автомобильного режима"
 
 #: includes/class-ats-moknah-notices.php
-msgid ""
-"Player Design → Highlighter: choose how the word being read is highlighted, "
-"with matching colors for every preset."
-msgstr ""
-"Дизайн плеера → Подсветка: выберите, как подсвечивать читаемое слово, с "
-"подходящими цветами для каждого пресета."
+msgid "Player Design → Highlighter: choose how the word being read is highlighted, with matching colors for every preset."
+msgstr "Дизайн плеера → Подсветка: выберите, как подсвечивать читаемое слово, с подходящими цветами для каждого пресета."
 
 #: includes/class-ats-moknah-notices.php
 msgid "Analytics now shows how often readers use car mode."
-msgstr ""
-"Аналитика теперь показывает, как часто читатели используют режим «В машине»."
+msgstr "Аналитика теперь показывает, как часто читатели используют автомобильный режим."
 
 #: views/views-ats-moknah-admin-analytics.php
 #, php-format
 msgid "Since first use on %s (all time)"
-msgstr "С первого использования %s (всего)"
+msgstr "С первого использования %s (за всё время)"
 
 #: views/views-ats-moknah-admin-analytics.php
 msgid "No car mode use yet"
-msgstr "Режим «В машине» ещё не использовался"
+msgstr "Автомобильный режим ещё не использовался"
 
 #: includes/class-ats-moknah-cache.php
 msgid "Save settings"
@@ -2721,7 +2425,7 @@ msgstr "Сохранить настройки"
 
 #: includes/class-ats-moknah-cache.php
 msgid "Clear the site cache too, so visitors see the changes right away?"
-msgstr "Очистить и кэш сайта, чтобы посетители сразу увидели изменения?"
+msgstr "Очистить и кеш сайта, чтобы посетители сразу увидели изменения?"
 
 #: includes/class-ats-moknah-cache.php
 #, php-format
@@ -2729,14 +2433,12 @@ msgid "Detected: %s"
 msgstr "Обнаружено: %s"
 
 #: includes/class-ats-moknah-cache.php
-msgid ""
-"No caching plugin detected. The WordPress object cache will be cleared."
-msgstr ""
-"Плагины кэширования не обнаружены. Будет очищен объектный кэш WordPress."
+msgid "No caching plugin detected. The WordPress object cache will be cleared."
+msgstr "Плагины кеширования не обнаружены. Будет очищен объектный кеш WordPress."
 
 #: includes/class-ats-moknah-cache.php
 msgid "Save and clear cache"
-msgstr "Сохранить и очистить кэш"
+msgstr "Сохранить и очистить кеш"
 
 #: includes/class-ats-moknah-cache.php
 msgid "Save only"
@@ -2745,11 +2447,11 @@ msgstr "Только сохранить"
 #: includes/class-ats-moknah-cache.php
 #, php-format
 msgid "Settings saved and the cache was cleared: %s."
-msgstr "Настройки сохранены, кэш очищен: %s."
+msgstr "Настройки сохранены, кеш очищен: %s."
 
 #: includes/class-ats-moknah-cache.php
 msgid "WordPress object cache"
-msgstr "Объектный кэш WordPress"
+msgstr "Объектный кеш WordPress"
 
 #: includes/class-ats-moknah-admin.php
 msgid "Audio generation started. This usually takes a few minutes."
@@ -2809,7 +2511,7 @@ msgstr "Язык, на котором написана статья. Без не
 
 #: includes/class-ats-moknah-admin.php
 msgid "Adds diacritics with AI for more accurate pronunciation. Uses twice the credits."
-msgstr "Расставляет огласовки с помощью AI для более точного произношения. Расходует вдвое больше кредитов."
+msgstr "Расставляет огласовки с помощью ИИ для более точного произношения. Расходует вдвое больше кредитов."
 
 #: includes/class-ats-moknah-admin.php
 msgid "Tashkeel"
@@ -3062,3 +2764,41 @@ msgstr "Добавить кредиты"
 #: includes/class-ats-moknah-errors.php
 msgid "Contact support"
 msgstr "Обратиться в поддержку"
+
+#. translators: %s: number of minutes of audio, e.g. 4
+#: includes/class-ats-moknah-frontend.php
+#, php-format
+msgid "%s min"
+msgstr "%s мин"
+
+#: includes/class-ats-moknah-frontend.php
+msgid "Listen"
+msgstr "Слушать"
+
+#: includes/class-ats-moknah-frontend.php
+msgid "Couldn’t load the audio. Tap play to try again."
+msgstr "Не удалось загрузить аудио. Нажмите «Воспроизвести», чтобы повторить попытку."
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "In the selected period"
+msgstr "За выбранный период"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Readers see how long the audio is before pressing play, also on iPhone."
+msgstr "Читатели видят длительность аудио ещё до запуска, в том числе на iPhone."
+
+#: includes/class-ats-moknah-notices.php
+msgid "A loading spinner shows until the sound starts, with a one-tap retry if the audio cannot load."
+msgstr "Пока звук не начался, показывается индикатор загрузки, а если аудио не загрузилось, повторить можно одним нажатием."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Bigger play button on phones, and the floating button of a pinned player now says “Listen” with the audio length."
+msgstr "Кнопка воспроизведения на телефонах стала больше, а плавающая кнопка закреплённого плеера теперь показывает «Слушать» и длительность аудио."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Analytics: Car Mode Uses now follows the selected date range."
+msgstr "Аналитика: «Использований автомобильного режима» теперь учитывает выбранный период."
+
+#: includes/class-ats-moknah-notices.php
+msgid "New texts appear translated even when WordPress uses a language pack for your language."
+msgstr "Новые тексты отображаются переведёнными, даже если WordPress использует языковой пакет для вашего языка."

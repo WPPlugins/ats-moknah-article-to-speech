@@ -234,17 +234,42 @@ class AtsMoknahAnalyticsDb
         update_option(self::SCHEMA_OPTION, self::SCHEMA_VERSION, false);
     }
 
-    /** All car mode uses ever, and the day of the first detected use ('' if none yet). Not tied to the date filter. */
-    public static function carmode_totals(): array
+    /**
+     * Car mode uses for the report's filters: the date range (stored per day) and the
+     * article title search, like the other report figures.
+     * 'since' is the first day with a use ever ('' if none yet), for the all-time note.
+     */
+    public static function carmode_totals(string $range = 'all', string $from = '', string $to = '', string $search = ''): array
     {
         global $wpdb;
         self::maybe_create_tables();
         $table = self::qt($wpdb, self::TABLE_CARMODE);
+
+        $where = "WHERE p.post_type <> %s AND p.post_status <> %s";
+        $params = ['revision', 'trash'];
+        if ($search !== '') {
+            $where .= ' AND p.post_title LIKE %s';
+            $params[] = '%' . $wpdb->esc_like($search) . '%';
+        }
+        [$start, $end] = self::date_range_bounds($range, $from, $to);
+        if ($range !== 'all' && $start && $end) {
+            $where .= ' AND c.day BETWEEN %s AND %s';
+            $params[] = $start;
+            $params[] = $end;
+        }
+
         // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
-        $row = $wpdb->get_row("SELECT COALESCE(SUM(uses),0) AS uses, MIN(day) AS first_day FROM {$table}");
+        $uses = (int) $wpdb->get_var($wpdb->prepare(
+            "SELECT COALESCE(SUM(c.uses),0) FROM {$table} c JOIN {$wpdb->posts} p ON p.ID = c.post_id {$where}",
+            $params
+        ));
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
+        $first_day = (string) $wpdb->get_var("SELECT MIN(day) FROM {$table}");
+
         return [
-            'uses' => $row ? (int) $row->uses : 0,
-            'since' => ($row && $row->first_day) ? (string) $row->first_day : '',
+            'uses' => $uses,
+            'since' => $first_day,
+            'all_time' => !($range !== 'all' && $start && $end),
         ];
     }
 

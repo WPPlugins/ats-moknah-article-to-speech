@@ -1,17 +1,21 @@
-<div class="mk-mp-d1 mk-mp-unpinned mk-mp-theme-dark mk-mp-floating-stop-bottom-left highlighter-skip" id="mk-mp-d1" data-article-title="{{article_title}}" data-prev-post-url="{{prev_post_url}}" data-next-post-url="{{next_post_url}}" data-play-label="{{play_audio_label}}" data-pause-label="{{pause_audio_label}}" data-post-id="{{post_id}}" data-voice-id="{{voice_id}}" data-track-token="{{track_token}}" data-resume-label="{{resume_label}}">
+<div class="mk-mp-d1 mk-mp-unpinned mk-mp-theme-dark mk-mp-floating-stop-bottom-left highlighter-skip" id="mk-mp-d1" data-article-title="{{article_title}}" data-prev-post-url="{{prev_post_url}}" data-next-post-url="{{next_post_url}}" data-play-label="{{play_audio_label}}" data-pause-label="{{pause_audio_label}}" data-post-id="{{post_id}}" data-voice-id="{{voice_id}}" data-track-token="{{track_token}}" data-resume-label="{{resume_label}}" data-minutes-label="{{minutes_label}}" data-listen-label="{{listen_label}}" data-error-label="{{error_label}}">
     <div class="mk-mp-d1-audio-player">
         <div class="mk-mp-d1-controls-wrapper">
-            <button class="mk-mp-d1-control-btn mk-mp-d1-play-pause" id="mk-mp-d1-play-pause">
+            <button class="mk-mp-d1-control-btn mk-mp-d1-play-pause" id="mk-mp-d1-play-pause" type="button" aria-label="{{play_audio_label}}">
                 <i class="fas fa-play"></i>
             </button>
 
             <div class="mk-mp-d1-progress-section">
                 <div class="mk-mp-d1-track-info">
-                    <div class="mk-mp-d1-title">{{listen_to_article}}</div>
+                    <div class="mk-mp-d1-heading">
+                        <div class="mk-mp-d1-title">{{listen_to_article}}</div>
+                        <span class="mk-mp-d1-listen-time" id="mk-mp-d1-listen-time">{{listen_time}}</span>
+                        <span class="mk-mp-d1-status" id="mk-mp-d1-status" role="status" aria-live="polite"></span>
+                    </div>
                     <div class="mk-mp-d1-time-info">
                         <span id="mk-mp-d1-current-time">0:00</span>
                         <span class="mk-mp-d1-separator">/</span>
-                        <span id="mk-mp-d1-duration">0:00</span>
+                        <span id="mk-mp-d1-duration">{{duration_text}}</span>
                     </div>
                 </div>
                 <div class="mk-mp-d1-progress-container">
@@ -110,7 +114,8 @@
 
     <audio id="mk-mp-d1-audio" src="{{audio_url}}" preload="metadata"></audio>
 
-    <button class="mk-mp-d1-floating-stop" id="mk-mp-d1-floating-stop" type="button">
-        <i class="fas fa-play"></i>
+    <button class="mk-mp-d1-floating-stop" id="mk-mp-d1-floating-stop" type="button" aria-label="{{listen_pill_text}}">
+        <span class="mk-mp-d1-floating-icon"><i class="fas fa-play"></i></span>
+        <span class="mk-mp-d1-floating-label" id="mk-mp-d1-floating-label">{{listen_pill_text}}</span>
     </button>
 </div>

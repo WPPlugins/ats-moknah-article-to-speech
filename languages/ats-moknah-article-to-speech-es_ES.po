@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ATS Moknah 1.4.1\n"
+"Project-Id-Version: ATS Moknah 1.4.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ats-moknah-article-to-speech\n"
 "POT-Creation-Date: 2026-10-04T17:19:10+00:00\n"
 "PO-Revision-Date: 2026-10-04 16:10+0000\n"
@@ -463,7 +463,7 @@ msgstr "Imagen del tema oscuro"
 #: includes/class-ats-moknah-admin.php:1090
 #: includes/class-ats-moknah-admin.php:1103
 msgid "No image set"
-msgstr "No hay ninguna imagen"
+msgstr "No se ha establecido ninguna imagen"
 
 #: includes/class-ats-moknah-admin.php:1093
 #: includes/class-ats-moknah-admin.php:1106
@@ -474,7 +474,7 @@ msgstr "Elegir"
 #: includes/class-ats-moknah-admin.php:1108
 #: views/views-ats-moknah-admin-analytics.php:164
 msgid "Clear"
-msgstr "Vaciar"
+msgstr "Quitar"
 
 #: includes/class-ats-moknah-admin.php:1100
 msgid "Light Theme Image"
@@ -576,7 +576,7 @@ msgstr "Botón de seguimiento"
 
 #: includes/class-ats-moknah-admin.php:1171
 msgid "Theme Toggle"
-msgstr "Cambio de tema"
+msgstr "Conmutador de tema"
 
 #: includes/class-ats-moknah-admin.php:1176
 #: includes/class-ats-moknah-admin.php:1229
@@ -636,7 +636,7 @@ msgstr "Anterior / Siguiente"
 
 #: includes/class-ats-moknah-admin.php:1234
 msgid "Autoplay Toggle"
-msgstr "Interruptor de reproducción automática"
+msgstr "Conmutador de reproducción automática"
 
 #: includes/class-ats-moknah-admin.php:1239
 msgid "Exit Button"
@@ -751,7 +751,7 @@ msgstr "Tema claro"
 
 #: includes/class-ats-moknah-admin.php:1317
 msgid "Pinned (sticky)"
-msgstr "Fijado (sticky)"
+msgstr "Fijado (siempre visible)"
 
 #: includes/class-ats-moknah-admin.php:1318
 msgid "Play button"
@@ -1030,7 +1030,7 @@ msgstr "Clave de API rechazada"
 
 #: includes/class-ats-moknah-admin.php:2685 assets/js/admin.js:187
 msgid "Moknah did not accept your API key. Check it in settings."
-msgstr "Moknah no ha aceptado tu clave de API. Revísala en los ajustes."
+msgstr "Moknah no ha aceptado tu clave de API. Compruébala en los ajustes."
 
 #: includes/class-ats-moknah-admin.php:2686
 #: includes/class-ats-moknah-admin.php:2706
@@ -1048,9 +1048,7 @@ msgstr "Tiempo de generación agotado"
 msgid ""
 "Moknah did not finish within 5 minutes. This is usually temporary — try "
 "again."
-msgstr ""
-"Moknah no ha terminado en 5 minutos. Normalmente es algo temporal — "
-"inténtalo de nuevo."
+msgstr "Moknah no ha terminado en 5 minutos. Normalmente es algo temporal; inténtalo de nuevo."
 
 #: includes/class-ats-moknah-admin.php:2692 assets/js/admin.js:190
 msgid "Could not reach Moknah"
@@ -1088,15 +1086,13 @@ msgstr ""
 
 #: includes/class-ats-moknah-admin.php:2704
 msgid "Callback failed"
-msgstr "Ha fallado la devolución de llamada (Callback)"
+msgstr "Ha fallado la devolución de llamada"
 
 #: includes/class-ats-moknah-admin.php:2705
 msgid ""
 "The audio was made but your site could not receive it. Check the Callback "
 "URL in settings."
-msgstr ""
-"El audio se ha generado, pero tu sitio no ha podido recibirlo. Revisa la URL"
-" de devolución de llamada (Callback) en los ajustes."
+msgstr "El audio se ha generado, pero tu sitio no ha podido recibirlo. Comprueba la URL de devolución de llamada en los ajustes."
 
 #: includes/class-ats-moknah-admin.php:2716 assets/js/admin.js:198
 msgid "Audio generation failed"
@@ -1155,7 +1151,7 @@ msgstr "Artículo a voz"
 
 #: includes/class-ats-moknah-admin.php:2797
 msgid "API key required"
-msgstr "Se necesita una clave de API"
+msgstr "Clave de API necesaria"
 
 #: includes/class-ats-moknah-admin.php:2799
 msgid "Add your Moknah API key to start generating audio."
@@ -1170,9 +1166,7 @@ msgstr "Obtener una clave de API"
 msgid ""
 "Register with an email on your website's domain — company access requires a "
 "matching email domain."
-msgstr ""
-"Regístrate con un correo electrónico del dominio de tu web — el acceso para "
-"empresas requiere que el dominio del correo coincida."
+msgstr "Regístrate con un correo electrónico del dominio de tu sitio web: el acceso para empresas requiere que el dominio del correo electrónico coincida."
 
 #: includes/class-ats-moknah-admin.php:2808
 #: includes/class-ats-moknah-admin.php:2900
@@ -1259,8 +1253,7 @@ msgstr ""
 
 #: includes/class-ats-moknah-admin.php:2955
 msgid "Save your latest edits first — the saved content is converted."
-msgstr ""
-"Guarda antes tus últimos cambios — se convierte el contenido guardado."
+msgstr "Guarda antes tus últimos cambios: se convierte el contenido guardado."
 
 #: includes/class-ats-moknah-admin.php:3004
 msgid "Settings saved successfully."
@@ -1281,7 +1274,7 @@ msgstr ""
 
 #: includes/class-ats-moknah-admin.php:3024
 msgid "Warning:"
-msgstr "Aviso:"
+msgstr "Advertencia:"
 
 #: includes/class-ats-moknah-admin.php:3025
 msgid ""
@@ -1345,7 +1338,7 @@ msgstr "El selector '.highlighter-skip' se incluye por defecto"
 
 #: includes/class-ats-moknah-admin.php:3098
 msgid "Callback url"
-msgstr "URL de devolución de llamada (Callback)"
+msgstr "URL de devolución de llamada"
 
 #: includes/class-ats-moknah-admin.php:3099
 msgid "( optional )"
@@ -1424,26 +1417,21 @@ msgstr "Opiniones de los oyentes"
 msgid ""
 "Ask listeners \"How was this audio?\" in the player after they listen to "
 "half of an article. Results appear under ATS Moknah → Listener Feedback."
-msgstr ""
-"Pregunta a los oyentes \"¿Qué te ha parecido este audio?\" en el reproductor"
-" cuando hayan escuchado la mitad de un artículo. Los resultados aparecen en "
-"ATS Moknah → Opiniones de los oyentes."
+msgstr "Pregunta a los oyentes «¿Qué te ha parecido este audio?» en el reproductor cuando hayan escuchado la mitad de un artículo. Los resultados aparecen en ATS Moknah → Opiniones de los oyentes."
 
 #: includes/class-ats-moknah-admin.php:3257
 msgid "Show the feedback question in the player"
-msgstr "Mostrar la pregunta de valoración en el reproductor"
+msgstr "Mostrar la pregunta de opinión en el reproductor"
 
 #: includes/class-ats-moknah-admin.php:3260
 msgid "Keep plain \"Good\" votes for"
-msgstr "Conservar los votos «Bueno» simples durante"
+msgstr "Conservar los votos «Bien» simples durante"
 
 #: includes/class-ats-moknah-admin.php:3266
 msgid ""
 "Totals and charts are kept forever. \"Not good\" votes, reasons and comments"
 " are never removed automatically."
-msgstr ""
-"Los totales y gráficos se conservan para siempre. Los votos «No es bueno», "
-"los motivos y los comentarios nunca se eliminan automáticamente."
+msgstr "Los totales y gráficos se conservan para siempre. Los votos «No está bien», los motivos y los comentarios nunca se eliminan automáticamente."
 
 #: includes/class-ats-moknah-admin.php:3268
 msgid "View listener feedback"
@@ -1455,15 +1443,11 @@ msgstr "Guardar ajustes"
 
 #: includes/class-ats-moknah-admin.php:3422
 msgid "API authentication failed. Please check your API key in settings."
-msgstr ""
-"Ha fallado la autenticación de la API. Comprueba tu clave de API en los "
-"ajustes."
+msgstr "Ha fallado la identificación en la API. Comprueba tu clave de API en los ajustes."
 
 #: includes/class-ats-moknah-admin.php:3426
 msgid "Invalid request data. Please check your input and try again."
-msgstr ""
-"Datos de solicitud no válidos. Revisa lo que has introducido e inténtalo de "
-"nuevo."
+msgstr "Datos de solicitud no válidos. Comprueba los datos introducidos e inténtalo de nuevo."
 
 #: includes/class-ats-moknah-admin.php:3430
 msgid ""
@@ -1474,7 +1458,7 @@ msgstr ""
 
 #: includes/class-ats-moknah-admin.php:3434
 msgid "Trial limit exceeded. Please contact api@moknah.io."
-msgstr "Se ha superado el límite de prueba. Contacta con api@moknah.io."
+msgstr "Se ha superado el límite del periodo de prueba. Contacta con api@moknah.io."
 
 #: includes/class-ats-moknah-admin.php:3438
 msgid "Your account is suspended or inactive. Please contact api@moknah.io."
@@ -1622,9 +1606,7 @@ msgstr "Todo el tiempo"
 msgid ""
 "What your readers say about the audio, from the \"How was this audio?\" "
 "question in the player."
-msgstr ""
-"Lo que tus lectores opinan del audio, a partir de la pregunta \"¿Qué te ha "
-"parecido este audio?\" del reproductor."
+msgstr "Lo que tus lectores opinan del audio, a partir de la pregunta «¿Qué te ha parecido este audio?» del reproductor."
 
 #: includes/class-ats-moknah-feedback.php:664
 msgid ""
@@ -1679,7 +1661,7 @@ msgstr "Respuestas a lo largo del tiempo"
 
 #: includes/class-ats-moknah-feedback.php:714
 msgid "Top reasons for \"Not good\""
-msgstr "Principales motivos de \"No está bien\""
+msgstr "Principales motivos de «No está bien»"
 
 #: includes/class-ats-moknah-feedback.php:716
 msgid "No reasons selected yet."
@@ -1695,7 +1677,7 @@ msgstr "Comentarios y problemas"
 
 #: includes/class-ats-moknah-feedback.php:759
 msgid "Most \"Not good\""
-msgstr "Más «No es bueno»"
+msgstr "Más «No está bien»"
 
 #: includes/class-ats-moknah-feedback.php:760
 msgid "Most responses"
@@ -1733,7 +1715,7 @@ msgstr "Filtrar"
 #: includes/class-ats-moknah-feedback.php:783
 #: includes/class-ats-moknah-feedback.php:861
 msgid "Clear filters"
-msgstr "Borrar filtros"
+msgstr "Quitar filtros"
 
 #: includes/class-ats-moknah-feedback.php:789
 msgid ""
@@ -1802,7 +1784,7 @@ msgstr "Seleccionar todo"
 
 #: includes/class-ats-moknah-feedback.php:876
 msgid "Delete selected"
-msgstr "Eliminar seleccionados"
+msgstr "Borrar seleccionadas"
 
 #: includes/class-ats-moknah-feedback.php:881
 msgid "Select"
@@ -1810,13 +1792,12 @@ msgstr "Seleccionar"
 
 #: includes/class-ats-moknah-feedback.php:914
 msgid "Delete the selected feedback? This cannot be undone."
-msgstr ""
-"¿Eliminar las opiniones seleccionadas? Esta acción no se puede deshacer."
+msgstr "¿Borrar las opiniones seleccionadas? Esta acción no se puede deshacer."
 
 #: includes/class-ats-moknah-feedback.php:1001
 #: includes/class-ats-moknah-feedback.php:1032
 msgid "Not allowed."
-msgstr "No permitido."
+msgstr "No tienes permisos."
 
 #: includes/class-ats-moknah-frontend.php:505
 #: includes/class-ats-moknah-player-design-admin.php:552
@@ -1891,17 +1872,13 @@ msgstr "ATS Moknah %s está disponible"
 
 #: includes/class-ats-moknah-notices.php:116
 msgid "Auto-updates are on — it will update automatically soon."
-msgstr ""
-"Las actualizaciones automáticas están activadas — se actualizará "
-"automáticamente en breve."
+msgstr "Las actualizaciones automáticas están activadas: se actualizará automáticamente en breve."
 
 #. translators: %s: installed version number
 #: includes/class-ats-moknah-notices.php:119
 #, php-format
 msgid "You are using version %s. Update to get the latest features and fixes."
-msgstr ""
-"Estás usando la versión %s. Actualiza para obtener las últimas funciones y "
-"correcciones."
+msgstr "Estás usando la versión %s. Actualiza para obtener las últimas características y correcciones."
 
 #: includes/class-ats-moknah-notices.php:126
 msgid "Update now"
@@ -1970,10 +1947,7 @@ msgid ""
 "Register with an email on your website's domain (e.g. you@yourcompany.com "
 "for yourcompany.com). Company access can only be requested when the email "
 "domain matches the website."
-msgstr ""
-"Regístrate con un correo electrónico del dominio de tu web (p. ej., "
-"tu@tuempresa.com para tuempresa.com). El acceso para empresas solo puede "
-"solicitarse cuando el dominio del correo coincide con el de la web."
+msgstr "Regístrate con un correo electrónico del dominio de tu sitio web (p. ej., tu@tuempresa.com para tuempresa.com). El acceso para empresas solo puede solicitarse cuando el dominio del correo electrónico coincide con el del sitio web."
 
 #: includes/class-ats-moknah-notices.php:234
 msgid "Important:"
@@ -1997,7 +1971,7 @@ msgstr ""
 
 #: includes/class-ats-moknah-player-design-admin.php:63
 msgid "Pro: Aurora Card"
-msgstr "Pro: Tarjeta Aurora"
+msgstr "Pro: Tarjeta aurora"
 
 #: includes/class-ats-moknah-player-design-admin.php:120
 msgid "Pro: Waveform"
@@ -2043,10 +2017,7 @@ msgstr ""
 msgid ""
 "Scroll down until the player leaves the viewport, then verify the floating "
 "play/pause rescue button appears in the configured screen position."
-msgstr ""
-"Desplázate hacia abajo hasta que el reproductor salga de la ventana y "
-"comprueba que aparece el botón flotante de reproducir/pausar en la posición "
-"de pantalla configurada."
+msgstr "Desplázate hacia abajo hasta que el reproductor salga del área visible y comprueba que el botón flotante de reproducir/pausar aparece en la posición de pantalla configurada."
 
 #: includes/class-ats-moknah-player-design-admin.php:615
 msgid ""
@@ -2179,9 +2150,7 @@ msgstr "¡Gracias! ¿Lo compartirías en WordPress.org?"
 msgid ""
 "It takes about 30 seconds. Sign in to WordPress.org and you land right on "
 "the review form."
-msgstr ""
-"Lleva unos 30 segundos. Accede a WordPress.org y llegarás directamente al "
-"formulario de valoración."
+msgstr "Lleva unos 30 segundos. Accede a WordPress.org y llegarás directamente al formulario de reseña."
 
 #: includes/class-ats-moknah-rating.php:93
 msgid "Share on WordPress.org"
@@ -2193,7 +2162,7 @@ msgstr "Quizá más tarde"
 
 #: includes/class-ats-moknah-rating.php:101
 msgid "Sorry to hear that. What should we improve?"
-msgstr "Lamentamos oír eso. ¿Qué deberíamos mejorar?"
+msgstr "Lo sentimos. ¿Qué deberíamos mejorar?"
 
 #: includes/class-ats-moknah-rating.php:102
 msgid "Your message goes privately to the Moknah team — no account needed."
@@ -2216,7 +2185,7 @@ msgstr "Enviar comentarios"
 
 #: includes/class-ats-moknah-rating.php:114
 msgid "Or post a public review on WordPress.org"
-msgstr "O publica una valoración pública en WordPress.org"
+msgstr "O publica una reseña pública en WordPress.org"
 
 #: includes/class-ats-moknah-rating.php:120
 msgid "Thank you — we read every message."
@@ -2303,7 +2272,7 @@ msgstr "Entrada"
 
 #: views/views-ats-moknah-admin-analytics.php:106
 msgid "Date Preset"
-msgstr "Periodo predefinido"
+msgstr "Preajuste de fechas"
 
 #: views/views-ats-moknah-admin-analytics.php:108
 msgid "Date range quick filters"
@@ -2526,10 +2495,7 @@ msgstr "Selecciona un artículo para ver su mapa de calor"
 msgid ""
 "The heatmap shows where listeners stop listening, helping you identify "
 "engagement patterns and optimise your audio content."
-msgstr ""
-"El mapa de calor muestra dónde dejan de escuchar los oyentes, lo que te "
-"ayuda a identificar patrones de interacción y optimizar tu contenido de "
-"audio."
+msgstr "El mapa de calor muestra dónde dejan de escuchar los oyentes, lo que te ayuda a identificar patrones de participación y optimizar tu contenido de audio."
 
 #: assets/js/admin.js:188
 msgid "Session expired"
@@ -2572,10 +2538,7 @@ msgstr "Seguir escuchando"
 msgid ""
 "Accurate analytics: every play is counted however it starts, and listen time"
 " and completions only include audio that was actually heard."
-msgstr ""
-"Analíticas precisas: se cuenta cada reproducción, sin importar cómo empiece,"
-" y el tiempo de escucha y las finalizaciones solo incluyen el audio "
-"realmente escuchado."
+msgstr "Estadísticas precisas: se cuenta cada reproducción, sin importar cómo empiece, y el tiempo de escucha y las finalizaciones solo incluyen el audio realmente escuchado."
 
 #: includes/class-ats-moknah-notices.php
 msgid ""
@@ -2606,9 +2569,7 @@ msgstr "Resaltado"
 msgid ""
 "How the word being read is highlighted in your article. Each built-in preset"
 " comes with matching highlighter colors."
-msgstr ""
-"Cómo se resalta la palabra que se está leyendo en tu artículo. Cada ajuste "
-"predefinido incluye colores de resaltado a juego."
+msgstr "Cómo se resalta la palabra que se está leyendo en tu artículo. Cada preajuste integrado incluye colores de resaltado a juego."
 
 #: includes/class-ats-moknah-admin.php
 msgid "Style"
@@ -2710,26 +2671,21 @@ msgstr "Grosor de línea"
 msgid ""
 "Preview on a light and a dark page. Words are also highlighted in the "
 "article preview while audio plays."
-msgstr ""
-"Vista previa en una página clara y otra oscura. Las palabras también se "
-"resaltan en la vista previa del artículo mientras suena el audio."
+msgstr "Vista previa en una página clara y en otra oscura. Las palabras también se resaltan en la vista previa del artículo mientras suena el audio."
 
 #: views/views-ats-moknah-admin-analytics.php
 msgid "Car Mode Uses"
-msgstr "Usos del modo coche"
+msgstr "Usos del modo conducción"
 
 #: includes/class-ats-moknah-notices.php
 msgid ""
 "Player Design → Highlighter: choose how the word being read is highlighted, "
 "with matching colors for every preset."
-msgstr ""
-"Diseño del reproductor → Resaltado: elige cómo se resalta la palabra que se "
-"está leyendo, con colores a juego para cada ajuste predefinido."
+msgstr "Diseño del reproductor → Resaltado: elige cómo se resalta la palabra que se está leyendo, con colores a juego para cada preajuste."
 
 #: includes/class-ats-moknah-notices.php
 msgid "Analytics now shows how often readers use car mode."
-msgstr ""
-"Las analíticas ahora muestran cuántas veces los lectores usan el modo coche."
+msgstr "Las estadísticas ahora muestran cuántas veces los lectores usan el modo conducción."
 
 #: views/views-ats-moknah-admin-analytics.php
 #, php-format
@@ -2738,7 +2694,7 @@ msgstr "Desde el primer uso el %s (total)"
 
 #: views/views-ats-moknah-admin-analytics.php
 msgid "No car mode use yet"
-msgstr "Aún no se ha usado el modo coche"
+msgstr "Aún no se ha usado el modo conducción"
 
 #: includes/class-ats-moknah-cache.php
 msgid "Save settings"
@@ -2758,9 +2714,7 @@ msgstr "Detectado: %s"
 #: includes/class-ats-moknah-cache.php
 msgid ""
 "No caching plugin detected. The WordPress object cache will be cleared."
-msgstr ""
-"No se detectó ningún plugin de caché. Se vaciará la caché de objetos de "
-"WordPress."
+msgstr "No se ha detectado ningún plugin de caché. Se vaciará la caché de objetos de WordPress."
 
 #: includes/class-ats-moknah-cache.php
 msgid "Save and clear cache"
@@ -2893,7 +2847,7 @@ msgstr "El idioma seleccionado no está en la lista de idiomas compatibles. Elig
 
 #: includes/class-ats-moknah-errors.php
 msgid "Choose a voice for this post, or set a default voice in the plugin settings."
-msgstr "Elige una voz para esta entrada o define una voz por defecto en los ajustes del plugin."
+msgstr "Elige una voz para esta entrada o establece una voz por defecto en los ajustes del plugin."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Voices could not be loaded"
@@ -2981,11 +2935,11 @@ msgstr "Tu saldo de Moknah no cubre este artículo. Añade créditos y vuelve a 
 
 #: includes/class-ats-moknah-errors.php
 msgid "Trial limit reached"
-msgstr "Límite de prueba alcanzado"
+msgstr "Límite del periodo de prueba alcanzado"
 
 #: includes/class-ats-moknah-errors.php
 msgid "Your trial allowance has been used. Contact Moknah to continue generating audio."
-msgstr "Has agotado tu cuota de prueba. Contacta con Moknah para seguir generando audio."
+msgstr "Has agotado la cuota de tu periodo de prueba. Contacta con Moknah para seguir generando audio."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Account inactive"
@@ -3029,7 +2983,7 @@ msgstr "La solicitud ha fallado y los créditos cobrados no se han podido devolv
 
 #: includes/class-ats-moknah-errors.php
 msgid "Unable to reach Moknah"
-msgstr "No se puede conectar con Moknah"
+msgstr "No se ha podido conectar con Moknah"
 
 #: includes/class-ats-moknah-errors.php
 msgid "Your site could not connect to the Moknah service. Check that the server allows outgoing HTTPS connections, then try again."
@@ -3061,7 +3015,7 @@ msgstr "No se ha podido entregar el audio"
 
 #: includes/class-ats-moknah-errors.php
 msgid "The audio was generated but your site could not receive it. Check the Callback URL in the plugin settings."
-msgstr "El audio se ha generado, pero tu sitio no ha podido recibirlo. Comprueba la URL de devolución de llamada (Callback) en los ajustes del plugin."
+msgstr "El audio se ha generado, pero tu sitio no ha podido recibirlo. Comprueba la URL de devolución de llamada en los ajustes del plugin."
 
 #: includes/class-ats-moknah-errors.php
 msgid "Your site could not complete the request"
@@ -3069,7 +3023,7 @@ msgstr "Tu sitio no ha podido completar la solicitud"
 
 #: includes/class-ats-moknah-errors.php
 msgid "WordPress returned an error while starting the generation. Try again; if the problem continues, check the site’s error log."
-msgstr "WordPress ha devuelto un error al iniciar la generación. Inténtalo de nuevo; si el problema continúa, revisa el registro de errores del sitio."
+msgstr "WordPress ha devuelto un error al iniciar la generación. Inténtalo de nuevo; si el problema continúa, comprueba el registro de errores del sitio."
 
 #: includes/class-ats-moknah-errors.php
 msgid "No connection"
@@ -3090,3 +3044,41 @@ msgstr "Añadir créditos"
 #: includes/class-ats-moknah-errors.php
 msgid "Contact support"
 msgstr "Contactar con soporte"
+
+#. translators: %s: number of minutes of audio, e.g. 4
+#: includes/class-ats-moknah-frontend.php
+#, php-format
+msgid "%s min"
+msgstr "%s min"
+
+#: includes/class-ats-moknah-frontend.php
+msgid "Listen"
+msgstr "Escuchar"
+
+#: includes/class-ats-moknah-frontend.php
+msgid "Couldn’t load the audio. Tap play to try again."
+msgstr "No se ha podido cargar el audio. Toca reproducir para volver a intentarlo."
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "In the selected period"
+msgstr "En el periodo seleccionado"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Readers see how long the audio is before pressing play, also on iPhone."
+msgstr "Los lectores ven la duración del audio antes de reproducirlo, también en iPhone."
+
+#: includes/class-ats-moknah-notices.php
+msgid "A loading spinner shows until the sound starts, with a one-tap retry if the audio cannot load."
+msgstr "Aparece un indicador de carga hasta que empieza el sonido y, si el audio no se puede cargar, basta un toque para reintentarlo."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Bigger play button on phones, and the floating button of a pinned player now says “Listen” with the audio length."
+msgstr "Botón de reproducir más grande en móviles, y el botón flotante de un reproductor fijado ahora muestra «Escuchar» con la duración del audio."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Analytics: Car Mode Uses now follows the selected date range."
+msgstr "Analíticas: «Usos del modo conducción» ahora sigue el periodo seleccionado."
+
+#: includes/class-ats-moknah-notices.php
+msgid "New texts appear translated even when WordPress uses a language pack for your language."
+msgstr "Los textos nuevos aparecen traducidos aunque WordPress use un paquete de idioma para tu idioma."

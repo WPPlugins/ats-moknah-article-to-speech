@@ -171,3 +171,11 @@
         animation-duration: 2s;
     }
 }
+
+/* Keep the player's icons on the icon font even when a theme sets a font on every element
+   (e.g. ":lang(ja) { font-family: … }" or "* { font-family: … !important }"). */
+#mk-mp-d1 :is(.fa, .fas, .far),
+.mk-mp-d1 :is(.fa, .fas, .far) {
+    font-family: 'Font Awesome 5 Free', serif !important;
+    font-style: normal !important;
+}

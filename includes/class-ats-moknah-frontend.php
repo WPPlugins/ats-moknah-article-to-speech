@@ -26,6 +26,11 @@ class AtsMoknahFrontend
         $message = !empty($published_preset['message'])
             ? (string)$published_preset['message']
             : self::get_default_player_message();
+        // The unchanged default is shown in the visitor's language (the plugin translates it);
+        // only a message the site owner wrote needs Polylang/WPML string translation.
+        if (trim($message) === 'Listen to the article') {
+            return self::get_default_player_message();
+        }
 
         if (function_exists('pll__')) {
             $message = pll__($message);
@@ -119,6 +124,11 @@ class AtsMoknahFrontend
             'carModeMainButtonMinHeight' => (string)$car_mode_main_button_min_height,
             'carModeColumnsDesktop' => $car_mode_columns_desktop,
             'carModeColumnsMobile' => $car_mode_columns_mobile,
+            // Player Design → Custom CSS (Additional CSS and the edited player stylesheet).
+            // Sanitized again where they are printed.
+            'customCss' => (string)($preset['customCss'] ?? ''),
+            'baseCss' => (string)($preset['baseCss'] ?? ''),
+            'baseCssVersion' => preg_replace('/[^a-f0-9]/', '', (string)($preset['baseCssVersion'] ?? '')),
         ] + \AtsMoknahPlugin\PlayerDesignAdmin::sanitizeHighlighter($preset);
     }
 
@@ -298,7 +308,8 @@ class AtsMoknahFrontend
             . '})();', 'before');
 
         if (!empty($published_preset)) {
-            $preset_json = wp_json_encode($published_preset, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+            // The CSS is already printed as a stylesheet; the script only needs the settings.
+            $preset_json = wp_json_encode(array_diff_key($published_preset, array_flip(['customCss', 'baseCss', 'baseCssVersion'])), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
             $before_js = 'window.atsMoknahPublishedPreset=' . $preset_json . ';' .
                 'window.mkMpD1IconOverrides=window.mkMpD1IconOverrides||{};' .
                 'window.mkMpD1IconOverrides.play=window.atsMoknahPublishedPreset.iconPlay;' .

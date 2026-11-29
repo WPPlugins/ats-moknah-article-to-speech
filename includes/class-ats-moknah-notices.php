@@ -139,6 +139,7 @@ class Notices
     private static function highlights(): array
     {
         return [
+            __('Custom CSS from Player Design now reaches the player on your site, and the word highlighter has a security fix.', 'ats-moknah-article-to-speech'),
             __('Readers see how long the audio is before pressing play, also on iPhone.', 'ats-moknah-article-to-speech'),
             __('A loading spinner shows until the sound starts, with a one-tap retry if the audio cannot load.', 'ats-moknah-article-to-speech'),
             __('Bigger play button on phones, and the floating button of a pinned player now says “Listen” with the audio length.', 'ats-moknah-article-to-speech'),

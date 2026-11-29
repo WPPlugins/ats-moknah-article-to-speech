@@ -48,7 +48,7 @@ class Admin
                     'manage_options',
                     'ats-moknah-article-to-speech',
                     null,
-                    'dashicons-format-audio',
+                    self::menuIcon(),
                     100
             );
             add_submenu_page(
@@ -105,6 +105,16 @@ class Admin
         add_action('admin_notices', [self::class, 'displayAdminNotices']);
         // Runs on every Save of the settings form (even when nothing changed), unlike 'update_option'.
         add_filter('pre_update_option_ats_moknah_api_key', [self::class, 'resetVoicesOnSave'], 10, 1);
+    }
+
+    /**
+     * The Moknah mark for the admin menu. WordPress recolours a single-colour SVG to
+     * match the admin colour scheme (normal, hover and current states).
+     */
+    public static function menuIcon(): string
+    {
+        $svg = @file_get_contents(ATS_MOKNAH_PATH . 'assets/images/menu-icon.svg');
+        return $svg ? 'data:image/svg+xml;base64,' . base64_encode($svg) : 'dashicons-format-audio';
     }
 
     /** Settings saved: forget the cached voice list so the page loads a fresh one from Moknah. */

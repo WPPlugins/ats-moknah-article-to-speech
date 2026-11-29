@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ATS Moknah 1.4.3\n"
+"Project-Id-Version: ATS Moknah 1.4.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ats-moknah-article-to-speech\n"
 "POT-Creation-Date: 2026-10-04T17:19:10+00:00\n"
 "PO-Revision-Date: 2026-10-04 16:10+0000\n"
@@ -2924,6 +2924,10 @@ msgstr "오디오를 불러올 수 없습니다. 재생을 눌러 다시 시도�
 #: views/views-ats-moknah-admin-analytics.php
 msgid "In the selected period"
 msgstr "선택한 기간"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Custom CSS from Player Design now reaches the player on your site, and the word highlighter has a security fix."
+msgstr "플레이어 디자인의 사용자 정의 CSS가 이제 사이트의 플레이어에 적용되며, 단어 하이라이트의 보안 문제가 수정되었습니다."
 
 #: includes/class-ats-moknah-notices.php
 msgid "Readers see how long the audio is before pressing play, also on iPhone."

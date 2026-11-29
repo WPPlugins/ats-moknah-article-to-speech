@@ -2,7 +2,7 @@
 /*
 Plugin Name: ATS Moknah – Text to Speech, AI Voice & Audio Player
 Description: Turn posts into natural AI voice audio. Text to speech in Arabic, English and more, with an audio player, word highlighting and listener analytics.
-Version: 1.4.3
+Version: 1.4.4
 Requires PHP: 8.2
 Requires at least: 5.8
 Author: Moknah.io
@@ -32,7 +32,7 @@ register_activation_hook(__FILE__, function () {
 
 define('ATS_MOKNAH_PATH', plugin_dir_path(__FILE__));
 define('ATS_MOKNAH_URL', plugin_dir_url(__FILE__));
-define('ATS_MOKNAH_VERSION', '1.4.3');
+define('ATS_MOKNAH_VERSION', '1.4.4');
 
 add_filter('plugin_action_links_' . plugin_basename(__FILE__), function ($links) {
 

@@ -4,7 +4,7 @@ Tags: text to speech, tts, audio player, ai voice, accessibility
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.4.3
+Stable tag: 1.4.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,12 +230,20 @@ Audio generation time depends on article length and API load. You'll receive an 
 == Screenshots ==
 
 1. Settings - API key, article selector, callback URL and default voice with preview
-2. Post editor box - Enable audio per post, pick language and voice, see listener feedback and regenerate
-3. Audio player on an article - Word-by-word highlighting and the "How was this audio?" question
+2. Post editor box - Choose the article language (Arabic adds the Tashkeel option) and voice, play the generated audio and see listener feedback
+3. Audio player on an article - Word-by-word highlighting that keeps the site's text color, and the "How was this audio?" question
 4. Audio Analytics - Visitors, impressions, plays, play rate, completion rate, car mode uses and listen time per post
 5. Player Design → Highlighter - Choose style, animation, speed and colors with a live light and dark demo
 
 == Changelog ==
+
+= 1.4.4 =
+* Security: the word highlighter no longer turns article text that shows HTML code (for example "&lt;img …&gt;") into real HTML.
+* Fixed: Player Design → Custom CSS (Additional CSS, an edited player stylesheet, and the styling of the Pro presets) did not reach the player on the site. It now does.
+* Fixed: the default player title "Listen to the article" now shows in the visitor's language even when the published design saved it in English (no Polylang or WPML needed).
+* Fixed: the player icons showed as empty boxes on themes that set a font on every element (common for Japanese, Chinese, Korean, Hindi, Urdu and Persian).
+* Fixed: with word highlighting on, a line could break between a word and the punctuation right after it.
+* Improved: the ATS Moknah admin menu shows the Moknah mark instead of a generic audio icon.
 
 = 1.4.3 =
 * New: the player shows how long the audio is before it plays ("Listen to the article · 4 min" and the total time), also on iPhone, where it used to show 0:00. The length is read once in the background from the subtitle file.
@@ -348,6 +356,9 @@ Audio generation time depends on article length and API load. You'll receive an 
 * Frontend audio player integration
 
 == Upgrade Notice ==
+
+= 1.4.4 =
+Recommended: security fix in the word highlighter, Player Design Custom CSS now reaches the player, player icons on every theme and a translated player title.
 
 = 1.4.3 =
 Helps more readers press play: the audio length shows before playing (also on iPhone), loading and retry feedback, a labelled floating button and a bigger play button on phones. Car Mode Uses now follows the selected dates.

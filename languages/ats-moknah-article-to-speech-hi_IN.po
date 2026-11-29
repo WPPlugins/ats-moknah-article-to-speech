@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ATS Moknah 1.4.3\n"
+"Project-Id-Version: ATS Moknah 1.4.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ats-moknah-article-to-speech\n"
 "POT-Creation-Date: 2026-10-04T17:19:10+00:00\n"
 "PO-Revision-Date: 2026-10-04 16:10+0000\n"
@@ -2781,6 +2781,10 @@ msgstr "ऑडियो लोड नहीं हो सका। फिर स
 #: views/views-ats-moknah-admin-analytics.php
 msgid "In the selected period"
 msgstr "चुनी गई अवधि में"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Custom CSS from Player Design now reaches the player on your site, and the word highlighter has a security fix."
+msgstr "प्लेयर डिज़ाइन की कस्टम CSS अब आपकी साइट के प्लेयर पर लागू होती है, और शब्द हाइलाइटर में एक सुरक्षा सुधार किया गया है।"
 
 #: includes/class-ats-moknah-notices.php
 msgid "Readers see how long the audio is before pressing play, also on iPhone."

@@ -108,6 +108,7 @@ ${W}.highlight{background:transparent;box-shadow:none;padding:0;border:0}
 [data-mk-hl-bold="1"] ${W}.highlight{font-weight:700}
 ${W}.highlight::before,${W}.highlight::after{opacity:1}
 .moknah-dir-wrapper{unicode-bidi:isolate;display:inline}
+.moknah-glue{white-space:nowrap}
 
 ${st('underline')}::before{left:0;right:0;bottom:-2px;height:var(--mk-hl-thickness,3px);background:var(--mk-hl-color,#f6a21f);border-radius:99px}
 ${st('underline')}::after{inset:0;background:color-mix(in srgb,var(--mk-hl-color,#f6a21f) 14%,transparent);border-radius:4px;z-index:-1}
@@ -220,6 +221,9 @@ ${an('none')},${an('none')}::before,${an('none')}::after{transition:none!importa
 			const containerDir = this._getContainerDir(content);
 			let currentIndex = 0;
 			const textNodes = this._getTextNodes(content);
+			// Text taken from the page goes back in through innerHTML, so it must stay text:
+			// "&lt;img onerror=…&gt;" shown in an article must not become a live element.
+			const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 			// إضافة المزيد من علامات الترقيم والرياضيات (+، -، /) لضمان فصلها عن الأرقام
 			const punctRegex = /^([.,!?;:'"()[\]{}\-،؟٪«»“”‘’+=/\\]*)(.*?)([.,!?;:'"()[\]{}\-،؟٪«»“”‘’+=/\\]*)$/;
@@ -254,15 +258,26 @@ ${an('none')},${an('none')}::before,${an('none')}::after{transition:none!importa
 					}
 
 					const match = token.match(punctRegex);
-					const prefix = match[1] || '';
-					const core = match[2] || '';
-					const suffix = match[3] || '';
+					const prefix = esc(match[1] || '');
+					const rawCore = match[2] || '';
+					const core = esc(rawCore);
+					const suffix = esc(match[3] || '');
+					// A matched word is an inline-block, and browsers may wrap a line right after one,
+					// leaving "word" at a line end and ":" or "," at the start of the next. Punctuation
+					// that touches the word is kept on its line with it (outside right-to-left/left-to-right
+					// wrappers, where the punctuation must stay outside for correct ordering).
+					let glueOpen = '';
 
 					// إذا كان هناك علامة ترقيم في البداية، نفرغ المسافات والعلامة خارج المجموعة
 					if (prefix) {
 						flushGroup();
-						html += pendingSpace + prefix;
+						html += pendingSpace;
 						pendingSpace = '';
+						if (core) {
+							glueOpen = prefix;
+						} else {
+							html += prefix;
+						}
 					}
 
 					if (core) {
@@ -296,7 +311,7 @@ ${an('none')},${an('none')}::before,${an('none')}::after{transition:none!importa
 						let wordHtml = core;
 						for (let j = currentIndex; j < currentIndex + 10 && j < srtData.length; j++) {
 							const s = srtData[j];
-							if (this._normalizeText(core) === this._normalizeText(s.text)) {
+							if (this._normalizeText(rawCore) === this._normalizeText(s.text)) {
 								currentIndex = j + 1;
 								wordHtml = `<span class="moknah-word" data-start="${s.startTime}" data-end="${s.endTime}">${core}</span>`;
 								break;
@@ -304,7 +319,10 @@ ${an('none')},${an('none')}::before,${an('none')}::after{transition:none!importa
 						}
 
 						if (currentGroupDir !== null) {
-							currentGroupHtml += wordHtml;
+							currentGroupHtml += glueOpen + wordHtml;
+						} else if (glueOpen || suffix) {
+							html += `<span class="moknah-glue">${glueOpen}${wordHtml}${suffix}</span>`;
+							return;
 						} else {
 							html += wordHtml;
 						}

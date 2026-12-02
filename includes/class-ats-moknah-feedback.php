@@ -65,6 +65,11 @@ class Feedback
         add_action('rest_api_init', [self::class, 'registerRoutes']);
         add_action('wp_enqueue_scripts', [self::class, 'enqueueFrontend'], 20);
         add_action('admin_menu', [self::class, 'registerMenu'], 20);
+        // Shared Moknah header and colours (same as Settings, Analytics and Player Design).
+        add_action('admin_enqueue_scripts', static function ($hook) {
+            if (substr((string)$hook, -strlen(self::PAGE_SLUG)) !== self::PAGE_SLUG) return;
+            wp_enqueue_style('ats-moknah-admin', ATS_MOKNAH_URL . 'assets/css/admin.css', [], (string)filemtime(ATS_MOKNAH_PATH . 'assets/css/admin.css'));
+        });
         add_action('admin_post_atsmoknah_feedback_delete', [self::class, 'handleDelete']);
         add_action('admin_post_atsmoknah_feedback_export', [self::class, 'handleExport']);
         add_action(self::CRON_PRUNE, [self::class, 'prune']);
@@ -638,12 +643,12 @@ class Feedback
         if ($f['paged'] === 1 && !$more) return;
         echo '<div class="ats-fb__pager">';
         if ($f['paged'] > 1) {
-            echo '<a class="button" href="' . esc_url(self::url($f, ['paged' => $f['paged'] - 1])) . '">&larr; ' . esc_html__('Previous', 'ats-moknah-article-to-speech') . '</a>';
+            echo '<a class="button" href="' . esc_url(self::url($f, ['paged' => $f['paged'] - 1])) . '">' . (is_rtl() ? '&rarr;' : '&larr;') . ' ' . esc_html__('Previous', 'ats-moknah-article-to-speech') . '</a>';
         }
         /* translators: %d: page number */
         echo '<span>' . esc_html(sprintf(__('Page %d', 'ats-moknah-article-to-speech'), $f['paged'])) . '</span>';
         if ($more) {
-            echo '<a class="button" href="' . esc_url(self::url($f, ['paged' => $f['paged'] + 1])) . '">' . esc_html__('Next', 'ats-moknah-article-to-speech') . ' &rarr;</a>';
+            echo '<a class="button" href="' . esc_url(self::url($f, ['paged' => $f['paged'] + 1])) . '">' . esc_html__('Next', 'ats-moknah-article-to-speech') . ' ' . (is_rtl() ? '&larr;' : '&rarr;') . '</a>';
         }
         echo '</div>';
     }
@@ -658,6 +663,7 @@ class Feedback
             'down' => '<path d="M17 13V4h3v9h-3Zm0 0-4 8a2 2 0 0 1-2-2v-4H5.5a2 2 0 0 1-2-2.3l1.2-6.5a2 2 0 0 1 2-1.7H17"/>',
             'edit' => '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>',
             'chat' => '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>',
+            'people' => '<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.6-3 3-5 6-5s5.4 2 6 5"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8M17.5 14.8c1.8.6 3.1 2.3 3.5 4.7"/>',
         ];
         return '<svg class="ats-fb__ic" width="' . $size . '" height="' . $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . ($paths[$name] ?? '') . '</svg>';
     }
@@ -717,9 +723,25 @@ class Feedback
         $ranges = ['7' => __('7 days', 'ats-moknah-article-to-speech'), '30' => __('30 days', 'ats-moknah-article-to-speech'), '90' => __('90 days', 'ats-moknah-article-to-speech'), 'all' => __('All time', 'ats-moknah-article-to-speech')];
         $base_keep = ['range' => $f['range'], 'from' => $f['from'], 'to' => $f['to']];
         ?>
-        <div class="wrap ats-fb">
-            <h1><?php esc_html_e('Listener Feedback', 'ats-moknah-article-to-speech'); ?></h1>
-            <p class="description"><?php esc_html_e('What your readers say about the audio, from the "How was this audio?" question in the player.', 'ats-moknah-article-to-speech'); ?></p>
+        <div class="wrap ats-s ats-fb">
+            <header class="ats-s-hero">
+                <div class="ats-s-hero__brand">
+                    <img src="<?php echo esc_url(ATS_MOKNAH_URL . 'assets/images/logo-mark.svg'); ?>" alt="<?php esc_attr_e('Moknah Logo', 'ats-moknah-article-to-speech'); ?>" class="ats-settings-logo">
+                    <div>
+                        <h1><?php esc_html_e('Listener Feedback', 'ats-moknah-article-to-speech'); ?></h1>
+                        <p class="ats-fb-hero__sub"><?php esc_html_e('What your readers say about the audio, from the "How was this audio?" question in the player.', 'ats-moknah-article-to-speech'); ?></p>
+                        <div class="ats-s-status">
+                            <span class="ats-s-chip"><?php echo esc_html($f['range'] === 'custom' && $f['from'] && $f['to'] ? date_i18n(get_option('date_format'), strtotime($f['from'])) . ' – ' . date_i18n(get_option('date_format'), strtotime($f['to'])) : ($ranges[$f['range']] ?? $ranges['all'])); ?></span>
+                        </div>
+                    </div>
+                </div>
+                <nav class="ats-s-links" aria-label="<?php esc_attr_e('ATS Moknah', 'ats-moknah-article-to-speech'); ?>">
+                    <a href="<?php echo esc_url(admin_url('admin.php?page=ats-moknah-article-to-speech')); ?>"><span class="dashicons dashicons-admin-settings" aria-hidden="true"></span><?php esc_html_e('Settings', 'ats-moknah-article-to-speech'); ?></a>
+                    <a href="<?php echo esc_url(admin_url('admin.php?page=ats-moknah-analytics')); ?>"><span class="dashicons dashicons-chart-bar" aria-hidden="true"></span><?php esc_html_e('Analytics', 'ats-moknah-article-to-speech'); ?></a>
+                    <a href="<?php echo esc_url(admin_url('admin.php?page=ats-moknah-player-design')); ?>"><span class="dashicons dashicons-art" aria-hidden="true"></span><?php esc_html_e('Player Design', 'ats-moknah-article-to-speech'); ?></a>
+                </nav>
+            </header>
+            <hr class="wp-header-end">
 
             <?php if (!self::isEnabled()): ?>
                 <div class="notice notice-warning inline"><p>
@@ -749,13 +771,15 @@ class Feedback
             </form>
 
             <div class="ats-fb__tiles">
-                <div class="ats-fb__tile"><span><?php esc_html_e('Responses', 'ats-moknah-article-to-speech'); ?></span><strong><?php echo esc_html(number_format_i18n($n)); ?></strong></div>
+                <div class="ats-fb__tile"><i class="ats-fb__tile-ic" aria-hidden="true"><?php echo self::icon('people', 18); // phpcs:ignore WordPress.Security.EscapeOutput ?></i><span><?php esc_html_e('Responses', 'ats-moknah-article-to-speech'); ?></span><strong><?php echo esc_html(number_format_i18n($n)); ?></strong></div>
                 <div class="ats-fb__tile ats-fb__tile--sat <?php echo esc_attr($n ? $sat_cls : ''); ?>">
+                    <i class="ats-fb__tile-ic" aria-hidden="true"><?php echo self::icon('up', 18); // phpcs:ignore WordPress.Security.EscapeOutput ?></i>
                     <span><?php esc_html_e('Satisfaction', 'ats-moknah-article-to-speech'); ?></span>
                     <strong><?php echo esc_html($n ? $pct . '%' : '—'); ?></strong>
+                    <?php if ($n): ?><span class="ats-fb__split" aria-hidden="true"><i class="is-up" style="width:<?php echo esc_attr((string)$pct); ?>%"></i><i class="is-down"></i></span><?php endif; ?>
                     <em><span class="is-up"><?php echo self::icon('up', 14); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html(number_format_i18n($up)); ?></span><span class="is-down"><?php echo self::icon('down', 14); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html(number_format_i18n($down)); ?></span></em>
                 </div>
-                <div class="ats-fb__tile"><span><?php esc_html_e('Comments', 'ats-moknah-article-to-speech'); ?></span><strong><?php echo esc_html(number_format_i18n((int)$tot['comments'])); ?></strong></div>
+                <div class="ats-fb__tile"><i class="ats-fb__tile-ic" aria-hidden="true"><?php echo self::icon('chat', 18); // phpcs:ignore WordPress.Security.EscapeOutput ?></i><span><?php esc_html_e('Comments', 'ats-moknah-article-to-speech'); ?></span><strong><?php echo esc_html(number_format_i18n((int)$tot['comments'])); ?></strong></div>
             </div>
 
             <?php if ($n): ?>
@@ -802,10 +826,10 @@ class Feedback
                 </div>
             <?php endif; ?>
 
-            <h2 class="nav-tab-wrapper ats-fb__tabs">
-                <a class="nav-tab <?php echo $f['tab'] === 'articles' ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url(self::url($base_keep, ['tab' => 'articles'])); ?>"><?php esc_html_e('Articles', 'ats-moknah-article-to-speech'); ?></a>
-                <a class="nav-tab <?php echo $f['tab'] === 'comments' ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url(self::url($base_keep, ['tab' => 'comments'])); ?>"><?php esc_html_e('Comments & issues', 'ats-moknah-article-to-speech'); ?></a>
-            </h2>
+            <nav class="ats-fb__tabs" aria-label="<?php esc_attr_e('Listener Feedback', 'ats-moknah-article-to-speech'); ?>">
+                <a class="<?php echo $f['tab'] === 'articles' ? 'is-active' : ''; ?>"<?php echo $f['tab'] === 'articles' ? ' aria-current="page"' : ''; ?> href="<?php echo esc_url(self::url($base_keep, ['tab' => 'articles'])); ?>"><span class="dashicons dashicons-media-text" aria-hidden="true"></span><?php esc_html_e('Articles', 'ats-moknah-article-to-speech'); ?></a>
+                <a class="<?php echo $f['tab'] === 'comments' ? 'is-active' : ''; ?>"<?php echo $f['tab'] === 'comments' ? ' aria-current="page"' : ''; ?> href="<?php echo esc_url(self::url($base_keep, ['tab' => 'comments'])); ?>"><span class="dashicons dashicons-format-chat" aria-hidden="true"></span><?php esc_html_e('Comments & issues', 'ats-moknah-article-to-speech'); ?></a>
+            </nav>
 
             <?php
             if ($f['tab'] === 'articles') {
@@ -959,7 +983,7 @@ class Feedback
                         <span class="ats-fb__vote <?php echo $is_up ? 'is-up' : 'is-down'; ?>"><?php echo self::icon($is_up ? 'up' : 'down', 15); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
                         <div class="ats-fb__item">
                             <div class="ats-fb__meta">
-                                <a href="<?php echo esc_url(self::url($f, ['post' => $pid, 'q' => '', 'paged' => 1])); ?>"><?php echo esc_html($titles[$pid] ?? '#' . $pid); ?></a>
+                                <a href="<?php echo esc_url(self::url($f, ['post' => $pid, 'q' => '', 'paged' => 1])); ?>"><bdi><?php echo esc_html($titles[$pid] ?? '#' . $pid); ?></bdi></a>
                                 &middot; <?php
                                 /* translators: %s: human time difference, e.g. "5 mins" */
                                 printf(esc_html__('%s ago', 'ats-moknah-article-to-speech'), esc_html(human_time_diff((int)strtotime($r->updated_at . ' UTC'), time())));
@@ -1080,6 +1104,64 @@ class Feedback
             .ats-fb__empty{background:#fff;border:1px dashed #c3c4c7;border-radius:10px;padding:36px;text-align:center;color:#646970}
             .ats-fb__empty .ats-fb__ic{margin:0 auto 6px;color:#a7aaad}
             @media (max-width:960px){.ats-fb__grid,.ats-fb__tiles{grid-template-columns:1fr}.ats-fb__export{margin-inline-start:0 !important}}
+
+            /* 1.5.0 look: Moknah header, cards, pill tabs (colours from .ats-s in admin.css). */
+            .ats-fb.ats-s{max-width:none}
+            .ats-fb .ats-s-hero{margin-bottom:14px}
+            .ats-fb .ats-s-hero h1{margin-bottom:2px}
+            .ats-fb-hero__sub{margin:0 0 8px;color:rgba(255,255,255,.72);font-size:13px}
+            .rtl .ats-fb h1,.rtl .ats-fb h2,.rtl .ats-fb h3{font-family:inherit}
+            .ats-fb .notice.inline{margin:0 0 14px;border-radius:12px}
+            .ats-fb .ats-fb__bar{margin:0 0 16px;padding:10px 12px;background:#fff;border:1px solid var(--ats-s-line);border-radius:14px}
+            .ats-fb .ats-fb__range{border:0;background:#ececf4;border-radius:11px;padding:3px;gap:2px}
+            .ats-fb .ats-fb__range a{padding:7px 14px;border-radius:8px;font-weight:600}
+            .ats-fb .ats-fb__range a:hover{color:var(--ats-s-accent)}
+            .ats-fb .ats-fb__range a.is-active{background:#fff;color:var(--ats-s-accent);box-shadow:0 1px 3px rgba(16,15,38,.14)}
+            .ats-fb .ats-fb__custom.is-active{border-color:#d9d8f5;background:var(--ats-s-soft)}
+            .ats-fb .ats-fb__meta a,.ats-fb .ats-fb__table a{color:var(--ats-s-accent);text-decoration:none}
+            .ats-fb .ats-fb__meta a:hover,.ats-fb .ats-fb__table a:hover{text-decoration:underline}
+            .ats-fb .ats-fb__edit{color:#a7aaad !important}.ats-fb .ats-fb__edit:hover{color:var(--ats-s-accent) !important}
+            .ats-fb .ats-fb__custom input[type=date],.ats-fb .ats-fb__filters input:not([type=checkbox]),.ats-fb .ats-fb__filters select{min-height:36px;height:36px;border-color:#d6d5e3;border-radius:10px;box-shadow:none}
+            .ats-fb .ats-fb__custom input:focus,.ats-fb .ats-fb__filters input:focus,.ats-fb .ats-fb__filters select:focus{border-color:var(--ats-s-accent);box-shadow:0 0 0 2px rgba(71,70,180,.18)}
+            .ats-fb .button{border-radius:9px;min-height:36px;height:36px;line-height:34px;padding:0 14px}
+            .ats-fb .button:not(.button-primary){border-color:#d6d5e3;color:#2c2b6b;background:#fff}
+            .ats-fb .button:not(.button-primary):hover{border-color:var(--ats-s-accent);color:var(--ats-s-accent);background:var(--ats-s-soft)}
+            .ats-fb .button-primary{background:var(--ats-s-accent);border-color:var(--ats-s-accent);font-weight:600}
+            .ats-fb .button-primary:hover,.ats-fb .button-primary:focus{background:#3a39a0;border-color:#3a39a0}
+            .ats-fb .ats-fb__export{height:36px;min-height:36px;border-color:var(--ats-s-accent) !important;background:var(--ats-s-accent) !important;color:#fff !important;font-weight:600}
+            .ats-fb .ats-fb__export:hover{background:#3a39a0 !important}
+            .ats-fb .ats-fb__tile{position:relative;border-color:var(--ats-s-line);border-radius:14px;padding:16px 18px 16px;box-shadow:0 1px 2px rgba(16,15,38,.04)}
+            .ats-fb .ats-fb__tile-ic{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-bottom:6px;border-radius:10px;background:var(--ats-s-soft);color:var(--ats-s-accent)}
+            .ats-fb .ats-fb__tile--sat .ats-fb__tile-ic{background:#e6f6ec;color:#00813d}
+            .ats-fb .ats-fb__tile>span{font-size:12px;text-transform:none;letter-spacing:0}
+            .ats-fb .ats-fb__tile strong{font-size:26px}
+            .ats-fb__split{display:flex;height:6px;margin:4px 0 2px;border-radius:99px;overflow:hidden;background:#e2615f}
+            .ats-fb__split .is-up{display:block;height:100%;background:#3fb06b}
+            .ats-fb .ats-fb__card{border-color:var(--ats-s-line);border-radius:14px;padding:18px 20px;box-shadow:0 1px 2px rgba(16,15,38,.04)}
+            .ats-fb .ats-fb__card h2{font-size:14px;font-weight:700}
+            .ats-fb .ats-fb__trend{border-bottom-color:var(--ats-s-line)}
+            .ats-fb .ats-fb__col .is-up{border-radius:4px 4px 0 0}
+            .ats-fb .ats-fb__reason:hover{background:#fafaff}
+            .ats-fb .ats-fb__tabs{display:inline-flex;gap:2px;margin:4px 0 12px;padding:4px;border:0;border-radius:12px;background:#e9e9f3}
+            .ats-fb .ats-fb__tabs a{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:9px;font-weight:600;color:#50575e;text-decoration:none}
+            .ats-fb .ats-fb__tabs a .dashicons{font-size:16px;width:16px;height:16px}
+            .ats-fb .ats-fb__tabs a:hover{color:var(--ats-s-accent)}
+            .ats-fb .ats-fb__tabs a.is-active{background:#fff;color:var(--ats-s-accent);box-shadow:0 1px 3px rgba(16,15,38,.14)}
+            .ats-fb .ats-fb__filters{border:1px solid var(--ats-s-line);border-radius:14px;padding:12px 14px;background:#fafafd}
+            .ats-fb .ats-fb__table{border:1px solid var(--ats-s-line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,15,38,.04)}
+            .ats-fb .ats-fb__table thead th{background:#fff;font-size:12px;font-weight:700;color:#50575e;border-bottom:1px solid var(--ats-s-line)}
+            .ats-fb .ats-fb__table.striped>tbody>:nth-child(odd){background:#fff}
+            .ats-fb .ats-fb__table tbody tr+tr td{border-top:1px solid #f0f0f5}
+            .ats-fb .ats-fb__table tbody tr:hover{background:#fafaff}
+            .ats-fb .ats-fb__title a{color:#2c2b6b}
+            .ats-fb .ats-fb__title a:hover{color:var(--ats-s-accent)}
+            .ats-fb .ats-fb__listform{border-color:var(--ats-s-line);border-radius:14px;padding:4px 18px 8px}
+            .ats-fb .ats-fb__chips a{background:var(--ats-s-soft);color:#2c2b6b}
+            .ats-fb .ats-fb__chips a:hover{background:#e6e5fb}
+            .ats-fb .ats-fb__chip-filter{background:var(--ats-s-soft);color:var(--ats-s-accent)}
+            .ats-fb .ats-fb__comment{padding:8px 12px;border-radius:10px;background:#f6f6fb;color:#2c3338}
+            .ats-fb .ats-fb__empty{border-color:#d6d5e3;border-radius:14px}
+            .ats-fb .ats-fb__empty .ats-fb__ic{color:var(--ats-s-accent)}
         </style>
         <?php
     }

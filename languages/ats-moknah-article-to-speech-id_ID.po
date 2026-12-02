@@ -2994,3 +2994,453 @@ msgstr "Analitik: “Penggunaan mode berkendara” kini mengikuti rentang tangga
 #: includes/class-ats-moknah-notices.php
 msgid "New texts appear translated even when WordPress uses a language pack for your language."
 msgstr "Teks baru tampil dalam terjemahan meskipun WordPress memakai paket bahasa untuk bahasa Anda."
+
+#: includes/class-ats-moknah-listen.php
+msgid "Untitled article"
+msgstr "Artikel tanpa judul"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Playing"
+msgstr "Sedang diputar"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Paused"
+msgstr "Dijeda"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Audio position"
+msgstr "Posisi audio"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Open the article"
+msgstr "Buka artikel"
+
+#. translators: %s: article title
+#: includes/class-ats-moknah-listen.php
+msgid "Listen to “%s”"
+msgstr "Dengarkan “%s”"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Audio player"
+msgstr "Pemutar audio"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Listen from Article Lists"
+msgstr "Dengarkan dari Daftar Artikel"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add a \"Listen · 4 min\" button next to each article with audio on the home page, categories, search results and other lists. It plays the article in a small player at the bottom of the page, without opening it. Plays count in Analytics like plays on the article page."
+msgstr "Menambahkan tombol “Dengarkan · 4 mnt” di samping setiap artikel yang memiliki audio di beranda, kategori, hasil pencarian, dan daftar lainnya. Tombol ini memutar artikel di pemutar kecil di bagian bawah halaman tanpa membukanya. Pemutaran dihitung di Analitik seperti pemutaran di halaman artikel."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Show \"Listen\" buttons in article lists"
+msgstr "Tampilkan tombol “Dengarkan” di daftar artikel"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Continue Listening"
+msgstr "Lanjutkan Mendengarkan"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Remember where each reader stopped. The article player starts from there next time, and other pages of the site offer the unfinished article in a small player at the bottom (for 7 days). Saved only in the reader's browser."
+msgstr "Mengingat di mana setiap pembaca berhenti. Pemutar artikel mulai dari sana pada kesempatan berikutnya, dan halaman lain di situs menawarkan artikel yang belum selesai di pemutar kecil di bagian bawah (selama 7 hari). Hanya disimpan di peramban pembaca."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Let readers continue where they stopped"
+msgstr "Izinkan pembaca melanjutkan dari tempat mereka berhenti"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Suggested listening"
+msgstr "Saran untuk didengar"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Today’s pick"
+msgstr "Pilihan hari ini"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Most listened today"
+msgstr "Paling banyak didengar hari ini"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Popular this week"
+msgstr "Populer minggu ini"
+
+#: includes/class-ats-moknah-listen.php
+msgid "New to listen"
+msgstr "Baru untuk didengar"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Listen now"
+msgstr "Dengarkan sekarang"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Suggested Listening"
+msgstr "Saran untuk Didengar"
+
+#: includes/class-ats-moknah-admin.php
+msgid "When a reader comes back to your site, a small popup suggests one article to listen to, at most once a day. It never covers the player and is not shown on the suggested article itself."
+msgstr "Saat pembaca kembali ke situs Anda, popup kecil menyarankan satu artikel untuk didengarkan, paling banyak sekali sehari. Popup ini tidak pernah menutupi pemutar dan tidak ditampilkan di artikel yang disarankan itu sendiri."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Suggest an article to returning visitors"
+msgstr "Sarankan artikel kepada pengunjung yang kembali"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Choose an article…"
+msgstr "Pilih artikel…"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your picks"
+msgstr "Pilihan Anda"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Remove"
+msgstr "Hapus"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add a pick"
+msgstr "Tambah pilihan"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Generate audio for an article to pick it here."
+msgstr "Buat audio untuk sebuah artikel agar dapat memilihnya di sini."
+
+#: includes/class-ats-moknah-admin.php
+msgid "On days without a pick, the popup suggests the article most listened to that day in the visitor's language, then the most listened this week, then the newest article with audio. On a multilingual site, add one pick per language for the same day. Past days are removed when you save."
+msgstr "Pada hari tanpa pilihan, popup menyarankan artikel yang paling banyak didengarkan hari itu dalam bahasa pengunjung, lalu yang paling banyak didengarkan minggu ini, lalu artikel terbaru yang memiliki audio. Di situs multibahasa, tambahkan satu pilihan per bahasa untuk hari yang sama. Hari yang sudah lewat dihapus saat Anda menyimpan."
+
+#: includes/class-ats-moknah-admin.php
+msgid "API key needed"
+msgstr "Kunci API diperlukan"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Connected to Moknah"
+msgstr "Terhubung ke Moknah"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Finish setting up"
+msgstr "Selesaikan penyiapan"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add your Moknah API key under Connection below, then choose a default voice."
+msgstr "Tambahkan kunci API Moknah Anda di bagian “Koneksi” di bawah, lalu pilih suara bawaan."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Used often"
+msgstr "Sering digunakan"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Everyday settings"
+msgstr "Pengaturan sehari-hari"
+
+#: includes/class-ats-moknah-admin.php
+msgid "The settings you are likely to change from time to time: today's suggestion, the default voice and the listening features."
+msgstr "Pengaturan yang mungkin Anda ubah dari waktu ke waktu: saran hari ini, suara bawaan, dan fitur mendengarkan."
+
+#: includes/class-ats-moknah-admin.php
+msgid "automatic — the most listened article in each visitor's language"
+msgstr "otomatis — artikel yang paling banyak didengarkan dalam bahasa setiap pengunjung"
+
+#: includes/class-ats-moknah-admin.php
+msgid "You can still choose another voice for a single article in its ATS Options box."
+msgstr "Anda tetap bisa memilih suara lain untuk satu artikel di kotak “Opsi ATS”-nya."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Listening Features"
+msgstr "Fitur Mendengarkan"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Turn each feature on or off for your whole site."
+msgstr "Aktifkan atau nonaktifkan setiap fitur untuk seluruh situs Anda."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Set up once"
+msgstr "Atur sekali"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Site setup"
+msgstr "Penyiapan situs"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Usually set when you install the plugin. Open a section to change it."
+msgstr "Biasanya diatur saat memasang plugin. Buka bagian untuk mengubahnya."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Connection"
+msgstr "Koneksi"
+
+#. translators: %s: last 4 characters of the API key
+#: includes/class-ats-moknah-admin.php
+msgid "API key ending in %s"
+msgstr "Kunci API berakhiran %s"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No API key yet"
+msgstr "Belum ada kunci API"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Custom callback URL"
+msgstr "URL callback khusus"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Default callback URL"
+msgstr "URL callback bawaan"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Where the Player Appears"
+msgstr "Lokasi Pemutar"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No content type enabled yet"
+msgstr "Belum ada jenis konten yang diaktifkan"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Text Highlighting"
+msgstr "Penyorotan Teks"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Article selector not set yet"
+msgstr "Pemilih artikel belum diatur"
+
+#: includes/class-ats-moknah-admin.php
+msgid "You have unsaved changes."
+msgstr "Ada perubahan yang belum disimpan."
+
+#: includes/class-ats-moknah-admin.php
+msgid "%s voice"
+msgid_plural "%s voices"
+msgstr[0] "%s suara"
+
+#: includes/class-ats-moknah-admin.php
+msgid "%s part skipped"
+msgid_plural "%s parts skipped"
+msgstr[0] "%s bagian dilewati"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Listen from article lists: a “Listen” button next to each article on your home page and archives plays it in a small bar at the bottom, without opening the article."
+msgstr "Dengarkan dari daftar artikel: tombol “Dengarkan” di samping setiap artikel di beranda dan arsip memutarnya di bilah kecil di bagian bawah, tanpa membuka artikel."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Continue listening: readers pick up where they stopped, even after a refresh or on another page of your site."
+msgstr "Lanjutkan mendengarkan: pembaca melanjutkan dari titik terakhir, bahkan setelah memuat ulang halaman atau di halaman lain situs Anda."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Suggested listening: returning visitors see a small popup with today’s most listened article, or the article you pick for the day."
+msgstr "Saran dengarkan: pengunjung yang kembali melihat popup kecil berisi artikel yang paling banyak didengarkan hari ini, atau artikel yang Anda pilih untuk hari itu."
+
+#: includes/class-ats-moknah-notices.php
+msgid "A redesigned Settings page: everyday settings first, one-time setup folded away, and a new audio player for voice previews."
+msgstr "Halaman Pengaturan yang didesain ulang: pengaturan harian di atas, pengaturan sekali pakai dilipat, dan pemutar audio baru untuk pratinjau suara."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Each new listening feature can be turned off under Settings → Listening Features."
+msgstr "Setiap fitur mendengarkan yang baru dapat dimatikan di Pengaturan → Fitur Mendengarkan."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Choose a voice"
+msgstr "Pilih suara"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Search by name, language or style"
+msgstr "Cari berdasarkan nama, bahasa, atau gaya"
+
+#: includes/class-ats-moknah-admin.php
+msgid "All languages"
+msgstr "Semua bahasa"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Custom voices"
+msgstr "Suara kustom"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Any"
+msgstr "Semua"
+
+#: includes/class-ats-moknah-admin.php
+msgid "All styles"
+msgstr "Semua gaya"
+
+#. translators: %s: number of voices
+#: includes/class-ats-moknah-admin.php
+msgid "Voices: %s"
+msgstr "Suara: %s"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No voice matches. Try another language or clear the search."
+msgstr "Tidak ada suara yang cocok. Coba bahasa lain atau hapus pencarian."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Selected"
+msgstr "Dipilih"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Gender"
+msgstr "Jenis kelamin"
+
+#: includes/class-ats-moknah-admin.php
+msgid "article language"
+msgstr "bahasa artikel"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Favorites"
+msgstr "Favorit"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add to favorites"
+msgstr "Tambahkan ke favorit"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Remove from favorites"
+msgstr "Hapus dari favorit"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No favorite voices yet. Tap the star next to a voice to add it."
+msgstr "Belum ada suara favorit. Ketuk bintang di samping suara untuk menambahkannya."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your favorites could not be saved. Please try again."
+msgstr "Favorit Anda tidak dapat disimpan. Silakan coba lagi."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Search languages"
+msgstr "Cari bahasa"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Suggested"
+msgstr "Disarankan"
+
+#: includes/class-ats-moknah-admin.php
+msgid "With Moknah voices"
+msgstr "Dengan suara Moknah"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Other languages"
+msgstr "Bahasa lain"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No language matches your search."
+msgstr "Tidak ada bahasa yang cocok dengan pencarian Anda."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Start from a ready-made look, then save your own."
+msgstr "Mulai dari tampilan siap pakai, lalu simpan milik Anda sendiri."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Colors for the dark and light player, and an optional background image."
+msgstr "Warna pemutar gelap dan terang, serta gambar latar opsional."
+
+#: includes/class-ats-moknah-admin.php
+msgid "What readers see first, and which buttons the player shows."
+msgstr "Apa yang pertama dilihat pembaca, dan tombol yang ditampilkan pemutar."
+
+#: includes/class-ats-moknah-admin.php
+msgid "How the word being read is marked in the article."
+msgstr "Cara kata yang sedang dibaca ditandai di artikel."
+
+#: includes/class-ats-moknah-admin.php
+msgid "The large full-screen player for listening on the go."
+msgstr "Pemutar layar penuh berukuran besar untuk mendengarkan saat bepergian."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Font Awesome icons on the player buttons."
+msgstr "Ikon Font Awesome pada tombol pemutar."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your own CSS on top of the player styles."
+msgstr "CSS Anda sendiri di atas gaya pemutar."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Publish puts the selected preset on your site. Save your changes as a preset first."
+msgstr "Terbitkan menerapkan preset yang dipilih ke situs Anda. Simpan dulu perubahan Anda sebagai preset."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Save current design as"
+msgstr "Simpan desain saat ini sebagai"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Built-in presets"
+msgstr "Preset bawaan"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your presets"
+msgstr "Preset Anda"
+
+#: includes/class-ats-moknah-admin.php
+msgid "This preset is live on your site"
+msgstr "Preset ini aktif di situs Anda"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Save as a copy"
+msgstr "Simpan sebagai salinan"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Save and publish"
+msgstr "Simpan dan terbitkan"
+
+#: includes/class-ats-moknah-admin.php
+#, php-format
+msgid "“%s” is the preset your site uses now. Save your changes as a copy, or save and publish them so readers see them right away."
+msgstr "“%s” adalah preset yang digunakan situs Anda saat ini. Simpan perubahan Anda sebagai salinan, atau simpan dan terbitkan agar pembaca langsung melihatnya."
+
+#: includes/class-ats-moknah-admin.php
+#, php-format
+msgid "%s (copy)"
+msgstr "%s (salinan)"
+
+#: views/views-ats-moknah-admin-analytics.php
+#, php-format
+msgid "%1$s h %2$s min"
+msgstr "%1$s j %2$s mnt"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Listening funnel"
+msgstr "Corong mendengarkan"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Saw the player"
+msgstr "Melihat pemutar"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Pressed play"
+msgstr "Menekan putar"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Listened to the end"
+msgstr "Mendengarkan sampai selesai"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Percentages show how many readers moved on from the step before."
+msgstr "Persentase menunjukkan berapa banyak pembaca yang lanjut dari langkah sebelumnya."
+
+#: views/views-ats-moknah-admin-analytics.php
+#, php-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "%s item"
+
+#: includes/class-ats-moknah-notices.php
+msgid "A redesigned admin: a searchable voice picker with favorites, an easier language picker, and new Settings, ATS Options, Player Design, Analytics and Listener Feedback screens."
+msgstr "Admin yang didesain ulang: pemilih suara dengan pencarian dan favorit, pemilih bahasa yang lebih mudah, serta layar Pengaturan, Opsi ATS, Desain Pemutar, Analitik, dan Masukan Pendengar yang baru."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Plugin Data"
+msgstr "Data Plugin"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Deleted when you delete the plugin"
+msgstr "Dihapus saat plugin dihapus"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Kept when you delete the plugin"
+msgstr "Disimpan saat plugin dihapus"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Delete all data when the plugin is deleted"
+msgstr "Hapus semua data saat plugin dihapus"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Off: your settings, the audio of every article, analytics and listener feedback stay in the database, so reinstalling the plugin picks up where you left off."
+msgstr "Mati: pengaturan, audio setiap artikel, analitik, dan masukan pendengar tetap ada di database, jadi memasang ulang plugin akan melanjutkan dari posisi terakhir Anda."
+
+#: includes/class-ats-moknah-admin.php
+msgid "On: deleting the plugin from the Plugins page removes all of it for good, and audio must be generated again (using credits). Deactivating the plugin never deletes anything."
+msgstr "Nyala: menghapus plugin dari halaman Plugin akan menghapus semuanya secara permanen, dan audio harus dibuat ulang (memakai kredit). Menonaktifkan plugin tidak pernah menghapus apa pun."

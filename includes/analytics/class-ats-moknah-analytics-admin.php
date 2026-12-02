@@ -36,7 +36,9 @@ class AtsMoknahAnalyticsAdmin
         $css_ver = file_exists($css_path) ? (string) filemtime($css_path) : '1.0.0';
         $js_ver = file_exists($js_path) ? (string) filemtime($js_path) : '1.0.0';
 
-        wp_enqueue_style('ats-moknah-admin-analytics', ATS_MOKNAH_URL . 'assets/css/admin-analytics.css', [], $css_ver);
+        // Shared Moknah header and colours (same as Settings and Player Design).
+        wp_enqueue_style('ats-moknah-admin', ATS_MOKNAH_URL . 'assets/css/admin.css', [], (string)filemtime(ATS_MOKNAH_PATH . 'assets/css/admin.css'));
+        wp_enqueue_style('ats-moknah-admin-analytics', ATS_MOKNAH_URL . 'assets/css/admin-analytics.css', ['ats-moknah-admin'], $css_ver);
 
         wp_enqueue_style(
             'ats-moknah-flatpickr',
@@ -540,6 +542,87 @@ class AtsMoknahAnalyticsAdmin
         set_transient($cache_key, $result, 300);
 
         return $result;
+    }
+
+    /** "Last Month", "All Time" or "2026-11-01 – 2026-11-30" for the header chip. */
+    public static function period_label(string $range, string $from = '', string $to = ''): string
+    {
+        $labels = [
+            'all' => __('All Time', 'ats-moknah-article-to-speech'),
+            'today' => __('Today', 'ats-moknah-article-to-speech'),
+            'yesterday' => __('Yesterday', 'ats-moknah-article-to-speech'),
+            'this_week' => __('This Week', 'ats-moknah-article-to-speech'),
+            'last_week' => __('Last Week', 'ats-moknah-article-to-speech'),
+            'this_month' => __('This Month', 'ats-moknah-article-to-speech'),
+            'last_month' => __('Last Month', 'ats-moknah-article-to-speech'),
+            'this_year' => __('This Year', 'ats-moknah-article-to-speech'),
+            'last_year' => __('Last Year', 'ats-moknah-article-to-speech'),
+        ];
+        if ($range === 'custom') {
+            if ($from !== '' && $to !== '') {
+                $fmt = get_option('date_format');
+                $a = strtotime($from);
+                $b = strtotime($to);
+                if ($a && $b) {
+                    return date_i18n($fmt, $a) . ' – ' . date_i18n($fmt, $b);
+                }
+            }
+            return __('Custom Range', 'ats-moknah-article-to-speech');
+        }
+        return $labels[$range] ?? $labels['all'];
+    }
+
+    /** Listening time as "45 min" or "240 h 20 min". */
+    public static function format_listen_time(float $seconds): string
+    {
+        $minutes = (int)round(max(0, $seconds) / 60);
+        if ($minutes < 60) {
+            /* translators: %s: number of minutes */
+            return sprintf(__('%s min', 'ats-moknah-article-to-speech'), number_format_i18n($minutes));
+        }
+        /* translators: 1: hours, 2: minutes */
+        return sprintf(__('%1$s h %2$s min', 'ats-moknah-article-to-speech'), number_format_i18n(intdiv($minutes, 60)), number_format_i18n($minutes % 60));
+    }
+
+    /** Moknah header + Overview / Heatmap tabs, shared by both analytics views (1.5.0). */
+    public static function render_header(string $tab, string $title, string $subtitle, array $chips = []): void
+    {
+        $logo = ATS_MOKNAH_URL . 'assets/images/logo-mark.svg';
+        $tabs = [
+            'overview' => [__('Overview', 'ats-moknah-article-to-speech'), admin_url('admin.php?page=ats-moknah-analytics'), 'dashicons-chart-bar'],
+            'heatmap' => [__('Listen Heatmap', 'ats-moknah-article-to-speech'), admin_url('admin.php?page=ats-moknah-analytics&tab=heatmap'), 'dashicons-chart-area'],
+        ];
+        ?>
+        <header class="ats-s-hero">
+            <div class="ats-s-hero__brand">
+                <img src="<?php echo esc_url($logo); ?>" alt="<?php esc_attr_e('Moknah Logo', 'ats-moknah-article-to-speech'); ?>" class="ats-settings-logo">
+                <div>
+                    <h1><?php echo esc_html($title); ?></h1>
+                    <p class="ats-an-hero__sub"><?php echo esc_html($subtitle); ?></p>
+                    <?php if ($chips): ?>
+                        <div class="ats-s-status">
+                            <?php foreach ($chips as $chip): ?>
+                                <span class="ats-s-chip"><?php echo esc_html($chip); ?></span>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            </div>
+            <nav class="ats-s-links" aria-label="<?php esc_attr_e('ATS Moknah', 'ats-moknah-article-to-speech'); ?>">
+                <a href="<?php echo esc_url(admin_url('admin.php?page=ats-moknah-article-to-speech')); ?>"><span class="dashicons dashicons-admin-settings" aria-hidden="true"></span><?php esc_html_e('Settings', 'ats-moknah-article-to-speech'); ?></a>
+                <a href="<?php echo esc_url(admin_url('admin.php?page=ats-moknah-player-design')); ?>"><span class="dashicons dashicons-art" aria-hidden="true"></span><?php esc_html_e('Player Design', 'ats-moknah-article-to-speech'); ?></a>
+                <a href="<?php echo esc_url(admin_url('admin.php?page=' . \AtsMoknahPlugin\Feedback::PAGE_SLUG)); ?>"><span class="dashicons dashicons-format-chat" aria-hidden="true"></span><?php esc_html_e('Listener Feedback', 'ats-moknah-article-to-speech'); ?></a>
+            </nav>
+        </header>
+        <hr class="wp-header-end">
+        <nav class="ats-an-tabs" aria-label="<?php esc_attr_e('Analytics', 'ats-moknah-article-to-speech'); ?>">
+            <?php foreach ($tabs as $key => [$label, $url, $icon]): ?>
+                <a href="<?php echo esc_url($url); ?>" class="ats-an-tab<?php echo $key === $tab ? ' is-active' : ''; ?>"<?php echo $key === $tab ? ' aria-current="page"' : ''; ?>>
+                    <span class="dashicons <?php echo esc_attr($icon); ?>" aria-hidden="true"></span><?php echo esc_html($label); ?>
+                </a>
+            <?php endforeach; ?>
+        </nav>
+        <?php
     }
 
     public static function render_page(): void

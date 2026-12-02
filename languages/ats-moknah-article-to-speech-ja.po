@@ -2954,3 +2954,453 @@ msgstr "分析：「ドライブモードの使用回数」が選択した期間
 #: includes/class-ats-moknah-notices.php
 msgid "New texts appear translated even when WordPress uses a language pack for your language."
 msgstr "WordPress がお使いの言語の言語パックを使っている場合でも、新しいテキストが翻訳されて表示されます。"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Untitled article"
+msgstr "無題の記事"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Playing"
+msgstr "再生中"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Paused"
+msgstr "一時停止中"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Audio position"
+msgstr "再生位置"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Open the article"
+msgstr "記事を開く"
+
+#. translators: %s: article title
+#: includes/class-ats-moknah-listen.php
+msgid "Listen to “%s”"
+msgstr "「%s」を聴く"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Audio player"
+msgstr "オーディオプレーヤー"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Listen from Article Lists"
+msgstr "記事一覧から聴く"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add a \"Listen · 4 min\" button next to each article with audio on the home page, categories, search results and other lists. It plays the article in a small player at the bottom of the page, without opening it. Plays count in Analytics like plays on the article page."
+msgstr "ホームページ、カテゴリー、検索結果などの一覧で、音声付きの各記事の横に「聴く · 4分」ボタンを追加します。記事を開かずに、ページ下部の小さなプレーヤーで再生します。再生回数は記事ページでの再生と同様に分析に記録されます。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Show \"Listen\" buttons in article lists"
+msgstr "記事一覧に「聴く」ボタンを表示する"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Continue Listening"
+msgstr "続きを聴く"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Remember where each reader stopped. The article player starts from there next time, and other pages of the site offer the unfinished article in a small player at the bottom (for 7 days). Saved only in the reader's browser."
+msgstr "各読者が止めた位置を記憶します。次回は記事のプレーヤーがその位置から再生し、サイトの他のページでは聴き終えていない記事をページ下部の小さなプレーヤーで提案します（7日間）。保存先は読者のブラウザーのみです。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Let readers continue where they stopped"
+msgstr "読者が止めたところから続きを聴けるようにする"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Suggested listening"
+msgstr "おすすめの記事"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Today’s pick"
+msgstr "今日のおすすめ"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Most listened today"
+msgstr "今日いちばん聴かれた記事"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Popular this week"
+msgstr "今週の人気"
+
+#: includes/class-ats-moknah-listen.php
+msgid "New to listen"
+msgstr "新着の音声"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Listen now"
+msgstr "今すぐ聴く"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Suggested Listening"
+msgstr "おすすめの記事"
+
+#: includes/class-ats-moknah-admin.php
+msgid "When a reader comes back to your site, a small popup suggests one article to listen to, at most once a day. It never covers the player and is not shown on the suggested article itself."
+msgstr "読者がサイトを再訪したとき、聴く記事を 1 件、小さなポップアップでおすすめします（1 日 1 回まで）。プレーヤーを覆うことはなく、おすすめの記事自体には表示されません。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Suggest an article to returning visitors"
+msgstr "再訪した読者に記事をおすすめする"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Choose an article…"
+msgstr "記事を選択…"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your picks"
+msgstr "おすすめ記事の指定"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Remove"
+msgstr "削除"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add a pick"
+msgstr "指定を追加"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Generate audio for an article to pick it here."
+msgstr "ここで選ぶには、まず記事の音声を生成してください。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "On days without a pick, the popup suggests the article most listened to that day in the visitor's language, then the most listened this week, then the newest article with audio. On a multilingual site, add one pick per language for the same day. Past days are removed when you save."
+msgstr "指定のない日は、その日に訪問者の言語で最も聴かれた記事、次に今週最も聴かれた記事、次に音声付きの最新記事をおすすめします。多言語サイトでは、同じ日に言語ごとに 1 件ずつ指定してください。過去の日付は保存時に削除されます。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "API key needed"
+msgstr "API キーが必要です"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Connected to Moknah"
+msgstr "Moknah に接続済み"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Finish setting up"
+msgstr "セットアップを完了してください"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add your Moknah API key under Connection below, then choose a default voice."
+msgstr "下の「接続」で Moknah の API キーを追加し、既定の音声を選んでください。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Used often"
+msgstr "よく使う設定"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Everyday settings"
+msgstr "日常の設定"
+
+#: includes/class-ats-moknah-admin.php
+msgid "The settings you are likely to change from time to time: today's suggestion, the default voice and the listening features."
+msgstr "ときどき変更する設定です：今日のおすすめ、既定の音声、リスニング機能。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "automatic — the most listened article in each visitor's language"
+msgstr "自動 — 各訪問者の言語で最も聴かれた記事"
+
+#: includes/class-ats-moknah-admin.php
+msgid "You can still choose another voice for a single article in its ATS Options box."
+msgstr "1 件の記事だけ別の音声にしたい場合は、その記事の「ATS オプション」ボックスで選べます。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Listening Features"
+msgstr "リスニング機能"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Turn each feature on or off for your whole site."
+msgstr "各機能をサイト全体でオン／オフにします。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Set up once"
+msgstr "初回のみの設定"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Site setup"
+msgstr "サイトの設定"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Usually set when you install the plugin. Open a section to change it."
+msgstr "通常はプラグインのインストール時に設定します。変更するにはセクションを開いてください。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Connection"
+msgstr "接続"
+
+#. translators: %s: last 4 characters of the API key
+#: includes/class-ats-moknah-admin.php
+msgid "API key ending in %s"
+msgstr "末尾が %s の API キー"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No API key yet"
+msgstr "API キーはまだありません"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Custom callback URL"
+msgstr "カスタムのコールバック URL"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Default callback URL"
+msgstr "既定のコールバック URL"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Where the Player Appears"
+msgstr "プレーヤーの表示位置"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No content type enabled yet"
+msgstr "有効なコンテンツタイプはまだありません"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Text Highlighting"
+msgstr "テキストのハイライト"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Article selector not set yet"
+msgstr "記事セレクターが未設定です"
+
+#: includes/class-ats-moknah-admin.php
+msgid "You have unsaved changes."
+msgstr "保存されていない変更があります。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "%s voice"
+msgid_plural "%s voices"
+msgstr[0] "%s 件の音声"
+
+#: includes/class-ats-moknah-admin.php
+msgid "%s part skipped"
+msgid_plural "%s parts skipped"
+msgstr[0] "%s 個の要素を除外"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Listen from article lists: a “Listen” button next to each article on your home page and archives plays it in a small bar at the bottom, without opening the article."
+msgstr "記事一覧から聴く：ホームページやアーカイブの各記事の横にある「聴く」ボタンで、記事を開かずに画面下の小さなバーで再生できます。"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Continue listening: readers pick up where they stopped, even after a refresh or on another page of your site."
+msgstr "続きから聴く：ページを再読み込みしても、サイト内の別のページに移動しても、読者は止めたところから再開できます。"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Suggested listening: returning visitors see a small popup with today’s most listened article, or the article you pick for the day."
+msgstr "おすすめの記事：再訪問したユーザーに、今日いちばん聴かれている記事、またはその日に選んだ記事を小さなポップアップで提案します。"
+
+#: includes/class-ats-moknah-notices.php
+msgid "A redesigned Settings page: everyday settings first, one-time setup folded away, and a new audio player for voice previews."
+msgstr "設定ページを一新：よく使う設定を先頭に、初回だけの設定は折りたたみ、音声サンプル用の新しいプレーヤーを追加しました。"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Each new listening feature can be turned off under Settings → Listening Features."
+msgstr "新しいリスニング機能は、設定 → リスニング機能 からそれぞれオフにできます。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Choose a voice"
+msgstr "音声を選択"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Search by name, language or style"
+msgstr "名前・言語・スタイルで検索"
+
+#: includes/class-ats-moknah-admin.php
+msgid "All languages"
+msgstr "すべての言語"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Custom voices"
+msgstr "カスタム音声"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Any"
+msgstr "すべて"
+
+#: includes/class-ats-moknah-admin.php
+msgid "All styles"
+msgstr "すべてのスタイル"
+
+#. translators: %s: number of voices
+#: includes/class-ats-moknah-admin.php
+msgid "Voices: %s"
+msgstr "音声: %s"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No voice matches. Try another language or clear the search."
+msgstr "一致する音声がありません。別の言語を選ぶか、検索をクリアしてください。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Selected"
+msgstr "選択中"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Gender"
+msgstr "性別"
+
+#: includes/class-ats-moknah-admin.php
+msgid "article language"
+msgstr "記事の言語"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Favorites"
+msgstr "お気に入り"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add to favorites"
+msgstr "お気に入りに追加"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Remove from favorites"
+msgstr "お気に入りから削除"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No favorite voices yet. Tap the star next to a voice to add it."
+msgstr "お気に入りの音声はまだありません。音声の横の星をタップして追加してください。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your favorites could not be saved. Please try again."
+msgstr "お気に入りを保存できませんでした。もう一度お試しください。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Search languages"
+msgstr "言語を検索"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Suggested"
+msgstr "おすすめ"
+
+#: includes/class-ats-moknah-admin.php
+msgid "With Moknah voices"
+msgstr "Moknah の音声あり"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Other languages"
+msgstr "その他の言語"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No language matches your search."
+msgstr "検索に一致する言語はありません。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Start from a ready-made look, then save your own."
+msgstr "用意されたデザインから始めて、独自のものを保存できます。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Colors for the dark and light player, and an optional background image."
+msgstr "ダーク／ライトのプレーヤーの色と、任意の背景画像。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "What readers see first, and which buttons the player shows."
+msgstr "読者が最初に見るものと、プレーヤーに表示するボタン。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "How the word being read is marked in the article."
+msgstr "読み上げ中の単語を記事内でどう示すか。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "The large full-screen player for listening on the go."
+msgstr "移動中に聴くための大きな全画面プレーヤー。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Font Awesome icons on the player buttons."
+msgstr "プレーヤーボタンの Font Awesome アイコン。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your own CSS on top of the player styles."
+msgstr "プレーヤーのスタイルに追加する独自の CSS。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Publish puts the selected preset on your site. Save your changes as a preset first."
+msgstr "公開すると、選択したプリセットがサイトに適用されます。先に変更をプリセットとして保存してください。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Save current design as"
+msgstr "現在のデザインを保存する名前"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Built-in presets"
+msgstr "組み込みプリセット"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your presets"
+msgstr "あなたのプリセット"
+
+#: includes/class-ats-moknah-admin.php
+msgid "This preset is live on your site"
+msgstr "このプリセットはサイトで公開中です"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Save as a copy"
+msgstr "コピーとして保存"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Save and publish"
+msgstr "保存して公開"
+
+#: includes/class-ats-moknah-admin.php
+#, php-format
+msgid "“%s” is the preset your site uses now. Save your changes as a copy, or save and publish them so readers see them right away."
+msgstr "「%s」は現在サイトで使われているプリセットです。変更をコピーとして保存するか、保存して公開すると読者にすぐ反映されます。"
+
+#: includes/class-ats-moknah-admin.php
+#, php-format
+msgid "%s (copy)"
+msgstr "%s（コピー）"
+
+#: views/views-ats-moknah-admin-analytics.php
+#, php-format
+msgid "%1$s h %2$s min"
+msgstr "%1$s時間%2$s分"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Listening funnel"
+msgstr "再生ファネル"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Saw the player"
+msgstr "プレーヤーを表示"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Pressed play"
+msgstr "再生を押した"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Listened to the end"
+msgstr "最後まで聴いた"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Percentages show how many readers moved on from the step before."
+msgstr "割合は、前の段階から進んだ読者の割合を示します。"
+
+#: views/views-ats-moknah-admin-analytics.php
+#, php-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "%s 件"
+
+#: includes/class-ats-moknah-notices.php
+msgid "A redesigned admin: a searchable voice picker with favorites, an easier language picker, and new Settings, ATS Options, Player Design, Analytics and Listener Feedback screens."
+msgstr "管理画面を一新：お気に入り付きの検索できる音声選択、より簡単な言語選択、そして新しい設定、ATS オプション、プレーヤーデザイン、分析、リスナーフィードバックの画面。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Plugin Data"
+msgstr "プラグインのデータ"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Deleted when you delete the plugin"
+msgstr "プラグインを削除すると消去されます"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Kept when you delete the plugin"
+msgstr "プラグインを削除しても残ります"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Delete all data when the plugin is deleted"
+msgstr "プラグインを削除するときにすべてのデータを削除"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Off: your settings, the audio of every article, analytics and listener feedback stay in the database, so reinstalling the plugin picks up where you left off."
+msgstr "オフ：設定、各記事の音声、分析、リスナーフィードバックはデータベースに残るため、プラグインを再インストールすると以前の状態から続けられます。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "On: deleting the plugin from the Plugins page removes all of it for good, and audio must be generated again (using credits). Deactivating the plugin never deletes anything."
+msgstr "オン：プラグインページからプラグインを削除すると、これらはすべて完全に削除され、音声は再生成が必要になります（クレジットを使用）。プラグインを無効化しても何も削除されません。"

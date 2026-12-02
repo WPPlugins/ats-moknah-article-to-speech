@@ -776,18 +776,55 @@ document.addEventListener("DOMContentLoaded", function () {
 		const read = (key) => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } };
 		const write = (key, val) => { try { if (val === null) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* private mode */ } };
 		const postId = () => mkMpD1.dataset.postId || '';
+		// Settings → "Continue listening" off: no saved positions at all.
+		const resumeOn = mkMpD1.dataset.resume !== '0';
+		const LAST_KEY = 'mk_mp_last';
+		// "Was playing when the page closed" (shared with ats-listen.js): resume by itself if the
+		// same article comes back within AUTO_MS (a refresh, or the next page the reader opened).
+		const AUTO_KEY = 'mk_mp_autoplay';
+		const AUTO_MS = 30000;
+
+		// Count visits (a gap of 30+ minutes starts a new one), so the "suggested listening"
+		// popup of other pages (ats-listen.js) knows a returning visitor who lands on articles.
+		(() => {
+			const v = read('ats_visits') || { n: 0, last: 0 };
+			const now = Date.now();
+			if (now - (v.last || 0) > 30 * 60 * 1000) v.n = (v.n || 0) + 1;
+			v.last = now;
+			write('ats_visits', v);
+		})();
+
+		// The article a reader left unfinished, offered on other pages of the site (see ats-listen.js).
+		const saveLast = (id, t, d) => {
+			const a = window.atsmoknahAnalytics || {};
+			// Car mode may have moved on to another article: its title is in mkMpD1CarModeTitle.
+			const title = (mkMpD1CarModeTitle || mkMpD1.dataset.articleTitle || '').trim();
+			if (!title || !mkMpD1Audio.currentSrc) return;
+			write(LAST_KEY, {
+				id: parseInt(id, 10), t: Math.floor(t), d: Math.round(d), at: Date.now(),
+				title: title, url: mkMpD1CurrentAudioPostUrl || window.location.href.split('#')[0],
+				audio: mkMpD1Audio.currentSrc, token: a.trackToken || '', voice: a.voiceId || ''
+			});
+		};
+		const clearLast = (id) => {
+			const last = read(LAST_KEY);
+			if (last && String(last.id) === String(id)) write(LAST_KEY, null);
+		};
 
 		const savePosition = () => {
+			if (!resumeOn) return;
 			const id = postId();
 			const d = mkMpD1Audio.duration;
 			const t = mkMpD1Audio.currentTime || 0;
 			if (!id || !d || !isFinite(d)) return;
 			// Nothing worth resuming at the very start or in the last 15 seconds.
-			if (t < 10 || t > d - 15) { write(POS_KEY(id), null); return; }
+			if (t < 10 || t > d - 15) { write(POS_KEY(id), null); if (t > d - 15) clearLast(id); return; }
 			write(POS_KEY(id), { t: Math.floor(t), at: Date.now() });
+			saveLast(id, t, d);
 		};
 
 		const restorePosition = () => {
+			if (!resumeOn) return;
 			const id = postId();
 			if (!id || resumedFor === id || !mkMpD1Audio.paused) return;
 			resumedFor = id;
@@ -800,6 +837,14 @@ document.addEventListener("DOMContentLoaded", function () {
 				titleEl.textContent = resumeLabel + ' · ' + mkMpD1FormatTime(saved.t);
 				mkMpD1.classList.add('mk-mp-has-resume');
 			}
+			// It was playing a moment ago (page refreshed, or opened from the bottom player of
+			// another page): carry on by itself. Browsers that block sound without a tap leave
+			// the player ready at the right second, labelled "Continue listening · 2:14".
+			const auto = read(AUTO_KEY);
+			write(AUTO_KEY, null);
+			if (auto && String(auto.id) === String(id) && Date.now() - (auto.at || 0) < AUTO_MS) {
+				mkMpD1Play();
+			}
 		};
 
 		if (mkMpD1Audio.readyState >= 1) restorePosition();
@@ -809,9 +854,13 @@ document.addEventListener("DOMContentLoaded", function () {
 			if (now - lastSaved > 5000) { lastSaved = now; savePosition(); }
 		});
 		mkMpD1Audio.addEventListener('pause', savePosition);
-		mkMpD1Audio.addEventListener('ended', () => write(POS_KEY(postId()), null));
+		mkMpD1Audio.addEventListener('ended', () => { write(POS_KEY(postId()), null); clearLast(postId()); });
 		mkMpD1Audio.addEventListener('emptied', () => { resumedFor = null; });
-		window.addEventListener('pagehide', () => { if (!mkMpD1Audio.paused) savePosition(); });
+		window.addEventListener('pagehide', () => {
+			if (mkMpD1Audio.paused) return;
+			savePosition();
+			if (resumeOn && postId()) write(AUTO_KEY, { id: parseInt(postId(), 10), at: Date.now() });
+		});
 
 		mkMpD1Audio.addEventListener('play', () => {
 			mkMpD1.classList.remove('mk-mp-attract');

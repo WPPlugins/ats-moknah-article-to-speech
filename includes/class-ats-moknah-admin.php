@@ -18,6 +18,10 @@ class Admin
     public static function getVoices(): array
     {
         $voices = get_transient('ats_moknah_voices');
+        // Lists cached before 1.5.0 have no badges: load a fresh one for the voice picker.
+        if (is_array($voices) && $voices && !array_key_exists('badges', (array)reset($voices))) {
+            $voices = false;
+        }
 
         if ($voices === false || !is_array($voices) || empty($voices)) {
             $result = voice_list();
@@ -37,6 +41,239 @@ class Admin
         }
 
         return $voices ?: [];
+    }
+
+    /** Locales the voice names and badges may be cached in (see voicesLocalized()). */
+    private const VOICE_LOCALES = ['ar', 'de_DE', 'es_ES', 'fa_IR', 'fr_FR', 'hi_IN', 'id_ID', 'it_IT', 'ja', 'ko_KR', 'pt_BR', 'ru_RU', 'tr_TR', 'ur', 'zh_CN'];
+
+    /**
+     * Voice names and badges in the admin user's language, for display only.
+     * English (from getVoices()) when the language is English, not offered, or the request fails.
+     *
+     * @return array<string, array{label:string, badges:array}>
+     */
+    public static function voicesLocalized(): array
+    {
+        $voices = self::getVoices();
+        $locale = function_exists('get_user_locale') ? (string)get_user_locale() : 'en_US';
+        if (!in_array($locale, self::VOICE_LOCALES, true) || !$voices) {
+            return $voices;
+        }
+        $key = 'ats_moknah_voices_' . strtolower($locale);
+        $local = get_transient($key);
+        if (!is_array($local)) {
+            $result = voice_list($locale);
+            $local = (is_array($result) && !isset($result['error'])) ? $result : [];
+            // A failed request is retried after an hour rather than on every page.
+            set_transient($key, $local, $local ? 360000 : HOUR_IN_SECONDS);
+        }
+        foreach ($voices as $id => $voice) {
+            if (isset($local[$id])) {
+                $voices[$id]['label'] = $local[$id]['label'] ?: $voice['label'];
+                $voices[$id]['badges'] = ($local[$id]['badges'] ?? []) + ($voice['badges'] ?? []);
+            }
+        }
+        return $voices;
+    }
+
+    /**
+     * Article language code for a voice, from its English language badge
+     * ("Arabic - Egyptian" -> "ar", "Chinese - Mandarin (Taiwan)" -> "zh"). '' when unknown.
+     */
+    private static function voiceLanguageCode(string $badge): string
+    {
+        static $byName = null;
+        if ($badge === '') return '';
+        if ($byName === null) {
+            $byName = ['filipino' => 'tl'];
+            $file = ATS_MOKNAH_PATH . 'includes/data/languages.php';
+            $data = file_exists($file) ? include $file : [];
+            foreach ((array)$data as $code => $names) {
+                $byName[strtolower((string)$names[0])] = (string)$code;
+            }
+        }
+        $base = strtolower(trim(preg_replace('/\s*\(.*$/', '', explode(' - ', $badge)[0])));
+        return $byName[$base] ?? '';
+    }
+
+    /** The voice list for the voice picker (assets/js/voice-picker.js). */
+    public static function voicePickerData(): array
+    {
+        static $cache = null;   // used by both pickers on the same screen
+        if ($cache !== null) return $cache;
+        $english = self::getVoices();
+        $list = [];
+        foreach (self::voicesLocalized() as $id => $voice) {
+            $b = (array)($voice['badges'] ?? []);
+            $code = self::voiceLanguageCode((string)($english[$id]['badges']['language'] ?? ''));
+            $parts = explode(' - ', (string)($b['language'] ?? ''), 2);
+            $list[] = [
+                'id' => (string)$id,
+                'name' => (string)$voice['label'],
+                'sample' => (string)($voice['sample'] ?? ''),
+                'lang' => $code,
+                // Language name in the admin's language: ours for known codes, else Moknah's.
+                'langLabel' => $code !== '' ? Languages::label($code) : trim($parts[0]),
+                'accent' => isset($parts[1]) ? trim($parts[1]) : '',
+                'gender' => (string)($b['gender'] ?? ''),
+                'age' => (string)($b['age'] ?? ''),
+                // "Narration, Audiobook" or with an Arabic / CJK comma ("سرد، كتاب صوتي").
+                'tags' => array_values(array_filter(array_map('trim', (array)preg_split('/[,،、，]/u', (string)($b['use_case'] ?? ''))))),
+            ];
+        }
+        return $cache = $list;
+    }
+
+    /** '1' = delete all ATS Moknah data when the plugin is deleted (uninstall.php). Off by default. */
+    public const OPTION_DELETE_DATA = 'ats_moknah_delete_data_on_uninstall';
+
+    /** Each user's favorite voices (voice ids), shown first and as a filter in the voice picker. */
+    private const FAVORITES_META = 'ats_moknah_favorite_voices';
+    private const FAVORITES_MAX = 100;
+
+    /** @return string[] */
+    public static function favoriteVoices(): array
+    {
+        $ids = get_user_meta(get_current_user_id(), self::FAVORITES_META, true);
+        return is_array($ids) ? array_values(array_map('strval', $ids)) : [];
+    }
+
+    /** admin-ajax: save the whole favorites list of the current user. */
+    public static function ajaxFavoriteVoices(): void
+    {
+        check_ajax_referer('atsmoknah_favorite_voices', 'nonce');
+        if (!current_user_can('edit_posts')) {
+            wp_send_json_error([], 403);
+        }
+        $raw = isset($_POST['ids']) ? sanitize_text_field(wp_unslash($_POST['ids'])) : '';
+        $known = self::getVoices();
+        $ids = [];
+        foreach (explode(',', $raw) as $id) {
+            $id = trim($id);
+            // Only real voices; a voice that disappeared from the list is dropped.
+            if ($id !== '' && isset($known[$id]) && !in_array($id, $ids, true)) {
+                $ids[] = $id;
+            }
+        }
+        $ids = array_slice($ids, 0, self::FAVORITES_MAX);
+        update_user_meta(get_current_user_id(), self::FAVORITES_META, $ids);
+        wp_send_json_success(['ids' => $ids]);
+    }
+
+    /**
+     * Article languages for the language picker (assets/js/language-picker.js):
+     * every offered language with its name in the admin's language and in itself,
+     * how many Moknah voices speak it, and the languages to suggest first.
+     */
+    public static function languagePickerData(): array
+    {
+        $voiceCounts = [];
+        foreach (self::voicePickerData() as $voice) {
+            if ($voice['lang'] !== '') {
+                $voiceCounts[$voice['lang']] = ($voiceCounts[$voice['lang']] ?? 0) + 1;
+            }
+        }
+        $list = [];
+        foreach (Languages::choices() as $code => $label) {
+            $native = '';
+            if (class_exists('\Locale')) {
+                $name = (string)\Locale::getDisplayLanguage($code, $code);
+                if ($name !== '' && $name !== $code) {
+                    $native = function_exists('mb_convert_case')
+                            ? mb_convert_case(mb_substr($name, 0, 1), MB_CASE_UPPER) . mb_substr($name, 1)
+                            : ucfirst($name);
+                }
+            }
+            $list[] = [
+                    'code' => (string)$code,
+                    'label' => (string)$label,
+                    'native' => $native !== $label ? $native : '',
+                    'voices' => $voiceCounts[$code] ?? 0,
+                    /* translators: %s: number of voices */
+                    'voicesText' => isset($voiceCounts[$code]) ? sprintf(_n('%s voice', '%s voices', $voiceCounts[$code], 'ats-moknah-article-to-speech'), number_format_i18n($voiceCounts[$code])) : '',
+                    'tashkeel' => Languages::supportsTashkeel($code),
+            ];
+        }
+        return ['languages' => $list, 'suggested' => self::suggestedLanguages()];
+    }
+
+    /** The languages this site's articles use most, then the site's own language (at most 4). */
+    private static function suggestedLanguages(): array
+    {
+        $used = get_transient('ats_moknah_language_usage');
+        if (!is_array($used)) {
+            global $wpdb;
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+            $rows = $wpdb->get_col($wpdb->prepare(
+                    "SELECT meta_value FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value <> '' GROUP BY meta_value ORDER BY COUNT(*) DESC LIMIT 4",
+                    Languages::META_KEY
+            ));
+            $used = array_values(array_filter(array_map([Languages::class, 'normalize'], (array)$rows)));
+            set_transient('ats_moknah_language_usage', $used, 12 * HOUR_IN_SECONDS);
+        }
+        $site = Languages::normalize((string)get_locale());
+        $codes = array_values(array_unique(array_merge($used, $site !== '' ? [$site] : [])));
+        return array_slice($codes, 0, 4);
+    }
+
+    private static function enqueueLanguagePicker(): void
+    {
+        wp_enqueue_script('ats-moknah-language-picker', ATS_MOKNAH_URL . 'assets/js/language-picker.js', ['jquery'], (string)filemtime(ATS_MOKNAH_PATH . 'assets/js/language-picker.js'), true);
+        wp_localize_script('ats-moknah-language-picker', 'atsMoknahLanguagePicker', self::languagePickerData() + [
+                'i18n' => [
+                        'title' => __('Article language', 'ats-moknah-article-to-speech'),
+                        'select' => __('Select a language', 'ats-moknah-article-to-speech'),
+                        'change' => __('Change', 'ats-moknah-article-to-speech'),
+                        'close' => __('Close', 'ats-moknah-article-to-speech'),
+                        'search' => __('Search languages', 'ats-moknah-article-to-speech'),
+                        'suggested' => __('Suggested', 'ats-moknah-article-to-speech'),
+                        'withVoices' => __('With Moknah voices', 'ats-moknah-article-to-speech'),
+                        'other' => __('Other languages', 'ats-moknah-article-to-speech'),
+                        /* translators: %s: number of voices */
+                        'voices' => __('Voices: %s', 'ats-moknah-article-to-speech'),
+                        'tashkeel' => __('Tashkeel', 'ats-moknah-article-to-speech'),
+                        'none' => __('No language matches your search.', 'ats-moknah-article-to-speech'),
+                        'selected' => __('Selected', 'ats-moknah-article-to-speech'),
+                ],
+        ]);
+    }
+
+    /** Styled, searchable voice picker over <select data-ats-voice-picker>. */
+    private static function enqueueVoicePicker(): void
+    {
+        wp_enqueue_script('ats-moknah-voice-picker', ATS_MOKNAH_URL . 'assets/js/voice-picker.js', [], (string)filemtime(ATS_MOKNAH_PATH . 'assets/js/voice-picker.js'), true);
+        wp_localize_script('ats-moknah-voice-picker', 'atsMoknahVoicePicker', [
+                'voices' => self::voicePickerData(),
+                'favorites' => self::favoriteVoices(),
+                'ajaxUrl' => admin_url('admin-ajax.php'),
+                'nonce' => wp_create_nonce('atsmoknah_favorite_voices'),
+                'i18n' => [
+                        'choose' => __('Choose a voice', 'ats-moknah-article-to-speech'),
+                        'change' => __('Change', 'ats-moknah-article-to-speech'),
+                        'close' => __('Close', 'ats-moknah-article-to-speech'),
+                        'search' => __('Search by name, language or style', 'ats-moknah-article-to-speech'),
+                        'allLanguages' => __('All languages', 'ats-moknah-article-to-speech'),
+                        'customVoices' => __('Custom voices', 'ats-moknah-article-to-speech'),
+                        'anyGender' => __('Any', 'ats-moknah-article-to-speech'),
+                        'allStyles' => __('All styles', 'ats-moknah-article-to-speech'),
+                        /* translators: %s: number of voices */
+                        'count' => __('Voices: %s', 'ats-moknah-article-to-speech'),
+                        'none' => __('No voice matches. Try another language or clear the search.', 'ats-moknah-article-to-speech'),
+                        'clear' => __('Clear filters', 'ats-moknah-article-to-speech'),
+                        'selected' => __('Selected', 'ats-moknah-article-to-speech'),
+                        'play' => __('Play', 'ats-moknah-article-to-speech'),
+                        'pause' => __('Pause', 'ats-moknah-article-to-speech'),
+                        'language' => __('Language', 'ats-moknah-article-to-speech'),
+                        'gender' => __('Gender', 'ats-moknah-article-to-speech'),
+                        'style' => __('Style', 'ats-moknah-article-to-speech'),
+                        'articleLanguage' => __('article language', 'ats-moknah-article-to-speech'),
+                        'favorites' => __('Favorites', 'ats-moknah-article-to-speech'),
+                        'addFavorite' => __('Add to favorites', 'ats-moknah-article-to-speech'),
+                        'removeFavorite' => __('Remove from favorites', 'ats-moknah-article-to-speech'),
+                        'noFavorites' => __('No favorite voices yet. Tap the star next to a voice to add it.', 'ats-moknah-article-to-speech'),
+                        'favoriteFailed' => __('Your favorites could not be saved. Please try again.', 'ats-moknah-article-to-speech'),
+                ],
+        ]);
     }
 
     public static function register()
@@ -61,6 +298,7 @@ class Admin
             );
         });
         add_action('wp_ajax_atsmoknah_get_audio', [Callback::class, 'ajaxGetAudioUrl']);
+        add_action('wp_ajax_atsmoknah_favorite_voices', [self::class, 'ajaxFavoriteVoices']);
 
         add_action('admin_init', function () {
 
@@ -95,6 +333,14 @@ class Admin
                     'default' => [],
                     'sanitize_callback' => [self::class, 'sanitizePlayerPositionsSetting']
             ]);
+            // Off by default: deleting the plugin keeps everything, so a reinstall picks up where it left off (see uninstall.php).
+            register_setting('ats_moknah_settings', self::OPTION_DELETE_DATA, [
+                    'type' => 'string',
+                    'default' => '0',
+                    'sanitize_callback' => static function ($v) {
+                        return $v === '1' ? '1' : '0';
+                    },
+            ]);
 
         });
 
@@ -121,6 +367,9 @@ class Admin
     public static function resetVoicesOnSave($value)
     {
         delete_transient('ats_moknah_voices');
+        foreach (self::VOICE_LOCALES as $locale) {
+            delete_transient('ats_moknah_voices_' . strtolower($locale));
+        }
         return $value;
     }
 
@@ -400,6 +649,19 @@ class Admin
         return function_exists('mb_strlen') ? mb_strlen($text, 'UTF-8') : strlen($text);
     }
 
+    /** Styled play / seek / time player for admin <audio data-ats-player> elements. */
+    private static function enqueueAudioPlayer(): void
+    {
+        wp_enqueue_script('ats-moknah-audio-player', ATS_MOKNAH_URL . 'assets/js/audio-player.js', [], (string)filemtime(ATS_MOKNAH_PATH . 'assets/js/audio-player.js'), true);
+        wp_localize_script('ats-moknah-audio-player', 'atsMoknahAudioPlayer', [
+                'i18n' => [
+                        'play' => __('Play', 'ats-moknah-article-to-speech'),
+                        'pause' => __('Pause', 'ats-moknah-article-to-speech'),
+                        'position' => __('Audio position', 'ats-moknah-article-to-speech'),
+                ],
+        ]);
+    }
+
     public static function enqueueAdminAssets($hook)
     {
         if (strpos((string)$hook, 'ats-moknah-player-design') !== false) {
@@ -416,32 +678,31 @@ class Admin
                     'window.atsMoknahCssEditorSettings=' . wp_json_encode($code_editor ?: null) . ';'
                     . 'window.atsMoknahDefaultPlayerCss=' . wp_json_encode(file_exists($default_css_file) ? (string)file_get_contents($default_css_file) : '', JSON_HEX_TAG) . ';'
                     . 'window.atsMoknahDefaultPlayerCssVersion=' . wp_json_encode(PlayerDesignAdmin::defaultPlayerCssVersion()) . ';');
+            // 1.5.0 look: Moknah header, preset cards, switches and colour fields.
+            wp_enqueue_style('ats-moknah-admin', ATS_MOKNAH_URL . 'assets/css/admin.css', [], (string)filemtime(ATS_MOKNAH_PATH . 'assets/css/admin.css'));
+            wp_enqueue_style('ats-moknah-player-design', ATS_MOKNAH_URL . 'assets/css/player-design.css', ['ats-moknah-admin'], (string)filemtime(ATS_MOKNAH_PATH . 'assets/css/player-design.css'));
+            wp_enqueue_script('ats-moknah-player-design', ATS_MOKNAH_URL . 'assets/js/player-design.js', [], (string)filemtime(ATS_MOKNAH_PATH . 'assets/js/player-design.js'), true);
+            wp_localize_script('ats-moknah-player-design', 'atsMoknahPlayerDesign', [
+                    'i18n' => [
+                            'builtIn' => __('Built-in presets', 'ats-moknah-article-to-speech'),
+                            'mine' => __('Your presets', 'ats-moknah-article-to-speech'),
+                            'published' => __('Published', 'ats-moknah-article-to-speech'),
+                            'selected' => __('Selected', 'ats-moknah-article-to-speech'),
+                    ],
+            ]);
             return;
         }
 
         if ($hook === 'toplevel_page_ats-moknah-article-to-speech') {
-            wp_enqueue_style('ats-moknah-admin', ATS_MOKNAH_URL . 'assets/css/admin.css', [], '1.0');
-            wp_enqueue_script('ats-moknah-settings', ATS_MOKNAH_URL . 'assets/js/settings.js', ['jquery'], '1.0', true);
+            wp_enqueue_style('ats-moknah-admin', ATS_MOKNAH_URL . 'assets/css/admin.css', [], (string)filemtime(ATS_MOKNAH_PATH . 'assets/css/admin.css'));
+            wp_enqueue_script('ats-moknah-settings', ATS_MOKNAH_URL . 'assets/js/settings.js', ['jquery'], (string)filemtime(ATS_MOKNAH_PATH . 'assets/js/settings.js'), true);
+            self::enqueueVoicePicker();
             wp_localize_script('ats-moknah-settings', 'atsmoknahSettings', [
                     'ajaxUrl' => esc_url(admin_url('admin-ajax.php')),
                     'nonce' => wp_create_nonce('atsmoknah_settings_nonce')
             ]);
-            $settings_inline_js = <<<'JS'
-jQuery(document).ready(function($){
-    $('#ats-settings-voice-select').on('change', function(){
-        const sample = $(this).find(':selected').data('sample');
-        const audioEl = $('#ats-settings-sample-audio');
-        if (sample) {
-            if (audioEl.length) {
-                audioEl.attr('src', sample);
-            } else {
-                $(this).parent().append('<div class="ats-audio-wrapper" style="margin-top: 12px;"><audio id="ats-settings-sample-audio" controls src="' + sample + '"></audio></div>');
-            }
-        }
-    });
-});
-JS;
-            $settings_inline_js .= "\njQuery(function($){ $(document).on('change', '.ats-pt-toggle', function(){ $(this).closest('tr').toggleClass('is-enabled', this.checked).toggleClass('is-disabled', !this.checked); });"
+            // Voice samples are played inside the voice picker, so there is no separate preview player.
+            $settings_inline_js = "jQuery(function($){ $(document).on('change', '.ats-pt-toggle', function(){ $(this).closest('tr').toggleClass('is-enabled', this.checked).toggleClass('is-disabled', !this.checked); });"
                     . " $(document).on('change', '.ats-pt-position', function(){ var needs = this.value === 'before_element' || this.value === 'after_element'; var box = $(this).siblings('.ats-pt-selector'); box.toggleClass('is-hidden', !needs); if (needs) { box.find('input').trigger('focus'); } }); });";
             wp_add_inline_script('ats-moknah-settings', $settings_inline_js);
             return;
@@ -449,6 +710,9 @@ JS;
 
         if ($hook === 'post.php' || $hook === 'post-new.php') {
             wp_enqueue_style('ats-moknah-admin', ATS_MOKNAH_URL . 'assets/css/admin.css', [], (string)filemtime(ATS_MOKNAH_PATH . 'assets/css/admin.css'));
+            self::enqueueAudioPlayer();
+            self::enqueueVoicePicker();
+            self::enqueueLanguagePicker();
             wp_enqueue_script(
                     'ats-moknah-admin',
                     ATS_MOKNAH_URL . 'assets/js/admin.js',
@@ -514,9 +778,27 @@ JS;
             $published_preset_payload = [];
         }
         ?>
-        <div class="wrap">
-            <h1><?php esc_html_e('Player Design', 'ats-moknah-article-to-speech'); ?></h1>
-            <p class="description"><?php esc_html_e('Customize player text, colors, states, and icons with a live preview.', 'ats-moknah-article-to-speech'); ?></p>
+        <div class="wrap ats-s ats-pd">
+            <header class="ats-s-hero">
+                <div class="ats-s-hero__brand">
+                    <img src="<?php echo esc_url(ATS_MOKNAH_URL . 'assets/images/logo-mark.svg'); ?>"
+                         alt="<?php esc_attr_e('Moknah Logo', 'ats-moknah-article-to-speech'); ?>"
+                         class="ats-settings-logo">
+                    <div>
+                        <h1><?php esc_html_e('Player Design', 'ats-moknah-article-to-speech'); ?></h1>
+                        <p class="ats-pd-hero__sub"><?php esc_html_e('Customize player text, colors, states, and icons with a live preview.', 'ats-moknah-article-to-speech'); ?></p>
+                        <div class="ats-s-status">
+                            <span class="ats-s-chip is-ok" id="ats-pd-published-chip"<?php echo $published_preset_name === '' ? ' hidden' : ''; ?>><span class="ats-s-dot" aria-hidden="true"></span><?php esc_html_e('Published', 'ats-moknah-article-to-speech'); ?>: <bdi id="ats-pd-published-name"><?php echo esc_html($published_preset_name); ?></bdi></span>
+                        </div>
+                    </div>
+                </div>
+                <nav class="ats-s-links" aria-label="<?php esc_attr_e('ATS Moknah', 'ats-moknah-article-to-speech'); ?>">
+                    <a href="<?php echo esc_url(admin_url('admin.php?page=ats-moknah-article-to-speech')); ?>"><span class="dashicons dashicons-admin-settings" aria-hidden="true"></span><?php esc_html_e('Settings', 'ats-moknah-article-to-speech'); ?></a>
+                    <a href="<?php echo esc_url(admin_url('admin.php?page=ats-moknah-analytics')); ?>"><span class="dashicons dashicons-chart-bar" aria-hidden="true"></span><?php esc_html_e('Analytics', 'ats-moknah-article-to-speech'); ?></a>
+                    <a href="<?php echo esc_url(admin_url('admin.php?page=' . Feedback::PAGE_SLUG)); ?>"><span class="dashicons dashicons-format-chat" aria-hidden="true"></span><?php esc_html_e('Listener Feedback', 'ats-moknah-article-to-speech'); ?></a>
+                </nav>
+            </header>
+            <hr class="wp-header-end">
             <div id="ats-design-toast" class="ats-design-toast" role="status" aria-live="polite"></div>
             <div id="ats-overwrite-modal" class="ats-overwrite-modal" hidden>
                 <div class="ats-overwrite-dialog" role="dialog" aria-modal="true" aria-labelledby="ats-overwrite-title">
@@ -527,6 +809,21 @@ JS;
                                 id="ats-overwrite-cancel"><?php esc_html_e('Cancel', 'ats-moknah-article-to-speech'); ?></button>
                         <button type="button" class="button button-primary"
                                 id="ats-overwrite-confirm"><?php esc_html_e('Overwrite', 'ats-moknah-article-to-speech'); ?></button>
+                    </div>
+                </div>
+            </div>
+            <div id="ats-live-modal" class="ats-overwrite-modal" hidden>
+                <div class="ats-overwrite-dialog ats-pd-live-dialog" role="dialog" aria-modal="true" aria-labelledby="ats-live-title" aria-describedby="ats-live-message">
+                    <span class="ats-pd-live-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 2 20h20L12 3zm-1 6h2v6h-2V9zm0 8h2v2h-2v-2z"/></svg></span>
+                    <h3 id="ats-live-title"><?php esc_html_e('This preset is live on your site', 'ats-moknah-article-to-speech'); ?></h3>
+                    <p id="ats-live-message"></p>
+                    <div class="ats-overwrite-actions">
+                        <button type="button" class="button"
+                                id="ats-live-cancel"><?php esc_html_e('Cancel', 'ats-moknah-article-to-speech'); ?></button>
+                        <button type="button" class="button"
+                                id="ats-live-copy"><?php esc_html_e('Save as a copy', 'ats-moknah-article-to-speech'); ?></button>
+                        <button type="button" class="button button-primary"
+                                id="ats-live-publish"><?php esc_html_e('Save and publish', 'ats-moknah-article-to-speech'); ?></button>
                     </div>
                 </div>
             </div>
@@ -1037,48 +1334,52 @@ JS;
 
                     <!-- 1. PRESETS -->
                     <details class="ats-accordion" open>
-                        <summary><span
-                                    class="ats-summary-icon">💾</span><?php esc_html_e('Presets', 'ats-moknah-article-to-speech'); ?>
-                            <span class="ats-summary-chevron">▼</span></summary>
+                        <summary><span class="ats-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="ats-summary-text"><span class="ats-summary-title"><?php esc_html_e('Presets', 'ats-moknah-article-to-speech'); ?></span><span class="ats-summary-desc"><?php esc_html_e('Start from a ready-made look, then save your own.', 'ats-moknah-article-to-speech'); ?></span></span><span class="ats-summary-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
                         <div class="ats-accordion-content">
-                            <div class="ats-presets-row">
-                                <input type="text" id="ats-preset-name"
-                                       placeholder="<?php esc_attr_e('Preset name…', 'ats-moknah-article-to-speech'); ?>">
-                                <button type="button" class="button"
-                                        id="ats-preset-save"><?php esc_html_e('Save', 'ats-moknah-article-to-speech'); ?></button>
-                            </div>
+                            <?php /* Filled by player-design.js from the preset list below: one card per preset. */ ?>
+                            <div class="ats-pd-gallery" id="ats-pd-gallery" hidden></div>
                             <div class="ats-presets-actions">
-                                <select id="ats-preset-list">
+                                <select id="ats-preset-list" aria-label="<?php esc_attr_e('Presets', 'ats-moknah-article-to-speech'); ?>">
                                     <option value=""><?php esc_html_e('Select a preset…', 'ats-moknah-article-to-speech'); ?></option>
                                 </select>
                                 <span id="ats-published-badge" class="ats-published-badge"
                                       hidden><?php esc_html_e('Published', 'ats-moknah-article-to-speech'); ?></span>
                                 <button type="button" class="button button-primary"
                                         id="ats-preset-publish"><?php esc_html_e('Publish', 'ats-moknah-article-to-speech'); ?></button>
-                                <button type="button" class="button"
-                                        id="ats-preset-delete"><?php esc_html_e('Delete', 'ats-moknah-article-to-speech'); ?></button>
+                                <span class="ats-pd-actions-end">
                                 <button type="button" class="button"
                                         id="ats-preset-export"><?php esc_html_e('Export', 'ats-moknah-article-to-speech'); ?></button>
                                 <label class="button"
                                        for="ats-preset-import"><?php esc_html_e('Import', 'ats-moknah-article-to-speech'); ?></label>
                                 <input type="file" id="ats-preset-import" accept="application/json"
                                        style="display:none;">
+                                <button type="button" class="button"
+                                        id="ats-preset-delete"><?php esc_html_e('Delete', 'ats-moknah-article-to-speech'); ?></button>
+                                </span>
+                            </div>
+                            <p class="ats-help ats-pd-publish-help"><?php esc_html_e('Publish puts the selected preset on your site. Save your changes as a preset first.', 'ats-moknah-article-to-speech'); ?></p>
+                            <div class="ats-presets-row">
+                                <label for="ats-preset-name" class="ats-pd-label"><?php esc_html_e('Save current design as', 'ats-moknah-article-to-speech'); ?></label>
+                                <span class="ats-pd-saveas">
+                                <input type="text" id="ats-preset-name"
+                                       placeholder="<?php esc_attr_e('Preset name…', 'ats-moknah-article-to-speech'); ?>">
+                                <button type="button" class="button"
+                                        id="ats-preset-save"><?php esc_html_e('Save', 'ats-moknah-article-to-speech'); ?></button>
+                                </span>
                             </div>
                         </div>
                     </details>
 
                     <!-- 2. APPEARANCE: Colors + Background Image -->
                     <details class="ats-accordion" open>
-                        <summary><span
-                                    class="ats-summary-icon">🎨</span><?php esc_html_e('Appearance', 'ats-moknah-article-to-speech'); ?>
-                            <span class="ats-summary-chevron">▼</span></summary>
+                        <summary><span class="ats-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0c0-4.1 6-10.5 6-10.5z"/></svg></span><span class="ats-summary-text"><span class="ats-summary-title"><?php esc_html_e('Appearance', 'ats-moknah-article-to-speech'); ?></span><span class="ats-summary-desc"><?php esc_html_e('Colors for the dark and light player, and an optional background image.', 'ats-moknah-article-to-speech'); ?></span></span><span class="ats-summary-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
                         <div class="ats-accordion-content">
 
                             <div class="ats-subgroup">
                                 <h4><?php esc_html_e('Player Colors', 'ats-moknah-article-to-speech'); ?></h4>
                                 <div class="ats-palette-grid">
                                     <div class="ats-palette-col is-dark">
-                                        <h4>🌑 <?php esc_html_e('Dark Theme', 'ats-moknah-article-to-speech'); ?></h4>
+                                        <h4><span class="ats-pd-dot is-dark" aria-hidden="true"></span><?php esc_html_e('Dark Theme', 'ats-moknah-article-to-speech'); ?></h4>
                                         <div class="ats-field-grid">
                                             <label><?php esc_html_e('Background', 'ats-moknah-article-to-speech'); ?>
                                                 <input type="color" id="ats-design-bg-dark" value="#000000"></label>
@@ -1090,7 +1391,7 @@ JS;
                                         </div>
                                     </div>
                                     <div class="ats-palette-col is-light">
-                                        <h4>☀️ <?php esc_html_e('Light Theme', 'ats-moknah-article-to-speech'); ?></h4>
+                                        <h4><span class="ats-pd-dot is-light" aria-hidden="true"></span><?php esc_html_e('Light Theme', 'ats-moknah-article-to-speech'); ?></h4>
                                         <div class="ats-field-grid">
                                             <label><?php esc_html_e('Background', 'ats-moknah-article-to-speech'); ?>
                                                 <input type="color" id="ats-design-bg-light" value="#ffffff"></label>
@@ -1154,9 +1455,7 @@ JS;
 
                     <!-- 3. PLAYER SETTINGS: Defaults + Visible Controls -->
                     <details class="ats-accordion" open>
-                        <summary><span
-                                    class="ats-summary-icon">⚙️</span><?php esc_html_e('Player Settings', 'ats-moknah-article-to-speech'); ?>
-                            <span class="ats-summary-chevron">▼</span></summary>
+                        <summary><span class="ats-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 6h9m4 0h3M4 12h3m4 0h9M4 18h11m4 0h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><span class="ats-summary-text"><span class="ats-summary-title"><?php esc_html_e('Player Settings', 'ats-moknah-article-to-speech'); ?></span><span class="ats-summary-desc"><?php esc_html_e('What readers see first, and which buttons the player shows.', 'ats-moknah-article-to-speech'); ?></span></span><span class="ats-summary-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
                         <div class="ats-accordion-content">
 
                             <div class="ats-subgroup">
@@ -1246,9 +1545,7 @@ JS;
 
                     <!-- 3b. HIGHLIGHTER -->
                     <details class="ats-accordion" id="ats-hl-accordion">
-                        <summary><span
-                                    class="ats-summary-icon">🖍️</span><?php esc_html_e('Highlighter', 'ats-moknah-article-to-speech'); ?>
-                            <span class="ats-summary-chevron">▼</span></summary>
+                        <summary><span class="ats-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m14.5 4.5 5 5-9 9h-5v-5z"/><path d="M4 21h16"/></svg></span><span class="ats-summary-text"><span class="ats-summary-title"><?php esc_html_e('Highlighter', 'ats-moknah-article-to-speech'); ?></span><span class="ats-summary-desc"><?php esc_html_e('How the word being read is marked in the article.', 'ats-moknah-article-to-speech'); ?></span></span><span class="ats-summary-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
                         <div class="ats-accordion-content">
                             <p class="ats-help"><?php esc_html_e('How the word being read is highlighted in your article. Each built-in preset comes with matching highlighter colors.', 'ats-moknah-article-to-speech'); ?></p>
                             <div class="ats-hl-layout">
@@ -1304,9 +1601,7 @@ JS;
 
                     <!-- 4. CAR MODE -->
                     <details class="ats-accordion">
-                        <summary><span
-                                    class="ats-summary-icon">🚗</span><?php esc_html_e('Car Mode', 'ats-moknah-article-to-speech'); ?>
-                            <span class="ats-summary-chevron">▼</span></summary>
+                        <summary><span class="ats-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3.5 17v-4l2-6h13l2 6v4z"/><path d="M3.5 13h17"/><circle cx="7.5" cy="15.2" r=".6"/><circle cx="16.5" cy="15.2" r=".6"/><path d="M6 17v2m12-2v2"/></svg></span><span class="ats-summary-text"><span class="ats-summary-title"><?php esc_html_e('Car Mode', 'ats-moknah-article-to-speech'); ?></span><span class="ats-summary-desc"><?php esc_html_e('The large full-screen player for listening on the go.', 'ats-moknah-article-to-speech'); ?></span></span><span class="ats-summary-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
                         <div class="ats-accordion-content">
 
                             <div class="ats-subgroup">
@@ -1363,9 +1658,7 @@ JS;
 
                     <!-- 5. ICONS (Advanced) -->
                     <details class="ats-accordion">
-                        <summary><span
-                                    class="ats-summary-icon">✏️</span><?php esc_html_e('Icons', 'ats-moknah-article-to-speech'); ?>
-                            <span class="ats-summary-chevron">▼</span></summary>
+                        <summary><span class="ats-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m12 3.5 2.5 5.3 5.8.8-4.2 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.2-4 5.8-.8z"/></svg></span><span class="ats-summary-text"><span class="ats-summary-title"><?php esc_html_e('Icons', 'ats-moknah-article-to-speech'); ?></span><span class="ats-summary-desc"><?php esc_html_e('Font Awesome icons on the player buttons.', 'ats-moknah-article-to-speech'); ?></span></span><span class="ats-summary-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
                         <div class="ats-accordion-content">
                             <p class="ats-help"><?php esc_html_e('Font Awesome class names for each player icon (e.g. fas fa-play).', 'ats-moknah-article-to-speech'); ?></p>
                             <div class="ats-field-grid">
@@ -1391,9 +1684,7 @@ JS;
                         </div>
                     </details>
                     <details class="ats-accordion" id="ats-custom-css-accordion">
-                        <summary><span
-                                    class="ats-summary-icon">&lt;/&gt;</span><?php esc_html_e('Custom CSS', 'ats-moknah-article-to-speech'); ?>
-                            <span class="ats-summary-chevron">▼</span></summary>
+                        <summary><span class="ats-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m8.5 7-5 5 5 5m7-10 5 5-5 5"/></svg></span><span class="ats-summary-text"><span class="ats-summary-title"><?php esc_html_e('Custom CSS', 'ats-moknah-article-to-speech'); ?></span><span class="ats-summary-desc"><?php esc_html_e('Your own CSS on top of the player styles.', 'ats-moknah-article-to-speech'); ?></span></span><span class="ats-summary-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
                         <div class="ats-accordion-content">
                             <div class="ats-css-tabs" role="tablist">
                                 <button type="button" class="ats-css-tab is-active" role="tab" aria-selected="true" data-css-tab="extra"><?php esc_html_e('Additional CSS', 'ats-moknah-article-to-speech'); ?></button>
@@ -1546,7 +1837,10 @@ JS;
                             'presetExported' => __('Preset exported.', 'ats-moknah-article-to-speech'),
                             'presetImported' => __('Preset imported.', 'ats-moknah-article-to-speech'),
                             'invalidPresetFile' => __('Invalid preset file.', 'ats-moknah-article-to-speech'),
-                            'publishedPresetOverwriteDenied' => __('The published preset cannot be overwritten. Publish a different preset first.', 'ats-moknah-article-to-speech'),
+                            /* translators: %s: preset name */
+                            'livePresetMessage' => __('“%s” is the preset your site uses now. Save your changes as a copy, or save and publish them so readers see them right away.', 'ats-moknah-article-to-speech'),
+                            /* translators: %s: preset name */
+                            'presetCopyName' => __('%s (copy)', 'ats-moknah-article-to-speech'),
                             'failedToPublishPreset' => __('Failed to publish preset.', 'ats-moknah-article-to-speech'),
                             'presetPublishedSuccessfully' => __('Preset published successfully.', 'ats-moknah-article-to-speech'),
                             'presetLabelAuroraMint' => __('Aurora Mint', 'ats-moknah-article-to-speech'),
@@ -1597,6 +1891,34 @@ JS;
 						pendingOverwriteName = name;
 						overwriteMessage.textContent = formatI18n(atsDesignI18n.overwritePresetMessage, name);
 						overwriteModal.removeAttribute('hidden');
+					}
+
+					// Saving over the published preset: warn, then save as a copy or save and publish.
+					var liveModal = document.getElementById('ats-live-modal');
+					var pendingLiveName = '';
+
+					function hideLiveModal() {
+						if (!liveModal) return;
+						liveModal.setAttribute('hidden', 'hidden');
+						pendingLiveName = '';
+					}
+
+					function showLiveModal(name) {
+						if (!liveModal) return;
+						pendingLiveName = name;
+						document.getElementById('ats-live-message').textContent = formatI18n(atsDesignI18n.livePresetMessage, name);
+						liveModal.removeAttribute('hidden');
+						document.getElementById('ats-live-publish').focus();
+					}
+
+					function copyPresetName(name) {
+						var presets = getPresets();
+						var base = formatI18n(atsDesignI18n.presetCopyName, name);
+						var candidate = base;
+						for (var i = 2; presets[candidate] || isBuiltInPresetName(candidate); i++) {
+							candidate = base + ' ' + i;
+						}
+						return candidate;
 					}
 
 					var pendingDeleteName = '';
@@ -2301,6 +2623,14 @@ JS;
 						return (BUILTIN_PRESET_LABELS[name] || name) + ' ' + atsDesignI18n.builtInSuffix;
 					}
 
+					// Read-only hooks for player-design.js (preset cards, header chip).
+					window.atsMoknahDesign = {
+						getPresets: function () { return getPresets(); },
+						isBuiltIn: isBuiltInPresetName,
+						label: function (name) { return BUILTIN_PRESET_LABELS[name] || name; },
+						published: function () { return currentPublishedPresetName; }
+					};
+
 					function collectCurrentPreset() {
 						return {
 							message: document.getElementById('ats-design-message').value,
@@ -2519,6 +2849,7 @@ JS;
 								publishedBadge.setAttribute('hidden', 'hidden');
 							}
 						}
+						document.dispatchEvent(new CustomEvent('ats-design-presets-changed'));
 					}
 
 					function loadPresetByName(name, options) {
@@ -2651,7 +2982,7 @@ JS;
 							return;
 						}
 						if (currentPublishedPresetName && name === currentPublishedPresetName) {
-							showToast(atsDesignI18n.publishedPresetOverwriteDenied, 'error');
+							showLiveModal(name);
 							return;
 						}
 						var presets = getPresets();
@@ -2661,6 +2992,29 @@ JS;
 						}
 						savePresetByName(name, false);
 					});
+
+					if (liveModal) {
+						document.getElementById('ats-live-cancel').addEventListener('click', hideLiveModal);
+						liveModal.addEventListener('click', function (event) {
+							if (event.target === liveModal) hideLiveModal();
+						});
+						document.getElementById('ats-live-copy').addEventListener('click', function () {
+							var name = pendingLiveName;
+							hideLiveModal();
+							if (!name) return;
+							var copy = copyPresetName(name);
+							document.getElementById('ats-preset-name').value = copy;
+							savePresetByName(copy, false);
+						});
+						document.getElementById('ats-live-publish').addEventListener('click', function () {
+							var name = pendingLiveName;
+							hideLiveModal();
+							if (!name) return;
+							savePresetByName(name, true);
+							// savePresetByName selected it in the list; Publish sends the saved copy.
+							document.getElementById('ats-preset-publish').click();
+						});
+					}
 
 					if (overwriteCancel) {
 						overwriteCancel.addEventListener('click', hideOverwriteModal);
@@ -2712,6 +3066,7 @@ JS;
 						if (event.key === 'Escape') {
 							hideOverwriteModal();
 							hideDeleteModal();
+							hideLiveModal();
 						}
 					});
 
@@ -2937,12 +3292,12 @@ JS;
         }
         ?>
 
-        <div class="ats-moknah-meta-box ats-mb">
+        <div class="ats-moknah-meta-box ats-mb ats-mb--v3">
 
             <div class="ats-mb-header">
                 <span class="ats-mb-brand">
-                    <span class="dashicons dashicons-controls-volumeon" aria-hidden="true"></span>
-                    <?php esc_html_e('Article to Speech', 'ats-moknah-article-to-speech'); ?>
+                    <img class="ats-mb-logo" src="<?php echo esc_url(ATS_MOKNAH_URL . 'assets/images/logo-mark.svg'); ?>" alt="" width="26" height="26">
+                    <span><?php esc_html_e('Article to Speech', 'ats-moknah-article-to-speech'); ?></span>
                 </span>
                 <span id="ats-mb-pill" class="ats-mb-pill ats-mb-pill--<?php echo esc_attr($state[0]); ?>">
                     <span class="dashicons dashicons-<?php echo esc_attr($state[2]); ?>" aria-hidden="true"></span>
@@ -3019,8 +3374,12 @@ JS;
                 <?php endif; ?>
             </div>
 
+            <div class="ats-mb-body">
             <div class="ats-mb-section ats-mb-switches">
-                <label class="ats-toggle ats-mb-switch">
+                <label class="ats-toggle ats-mb-switch ats-mb-power">
+                    <span class="ats-mb-power__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false"><path d="M4 9.5v5a1 1 0 0 0 1 1h3l4.3 3.6A1 1 0 0 0 14 18.3V5.7a1 1 0 0 0-1.7-.8L8 8.5H5a1 1 0 0 0-1 1zm12.5-2.2a1 1 0 0 1 1.4.1 7 7 0 0 1 0 9.2 1 1 0 1 1-1.5-1.3 5 5 0 0 0 0-6.6 1 1 0 0 1 .1-1.4z"/></svg>
+                    </span>
                     <span class="ats-mb-switch-text">
                         <span class="ats-toggle-label"><?php esc_html_e('Enable Text-to-Speech', 'ats-moknah-article-to-speech'); ?></span>
                         <span class="ats-mb-desc"><?php esc_html_e('Generate audio and show the player on this post.', 'ats-moknah-article-to-speech'); ?></span>
@@ -3031,12 +3390,13 @@ JS;
                 </label>
             </div>
 
-            <div class="ats-mb-section ats-mb-language">
-                <label class="ats-mb-field-label" for="ats-language-select">
-                    <?php esc_html_e('Article language', 'ats-moknah-article-to-speech'); ?>
+            <div class="ats-mb-section ats-mb-field ats-mb-language">
+                <div class="ats-mb-field-head">
+                    <span class="ats-mb-step" aria-hidden="true">1</span>
+                    <label class="ats-mb-field-label" for="ats-language-select"><?php esc_html_e('Article language', 'ats-moknah-article-to-speech'); ?></label>
                     <span class="ats-mb-required"><?php esc_html_e('Required', 'ats-moknah-article-to-speech'); ?></span>
-                </label>
-                <select name="ats_moknah_language" id="ats-language-select"
+                </div>
+                <select name="ats_moknah_language" id="ats-language-select" data-ats-language-picker
                         class="ats-select ats-mb-select" aria-required="true"
                         aria-describedby="ats-language-help" <?php disabled($controlsDisabled); ?>>
                     <option value="" disabled <?php selected($language, ''); ?>>
@@ -3063,9 +3423,12 @@ JS;
                 </div>
             </div>
 
-            <div class="ats-mb-section">
-                <label class="ats-mb-field-label" for="ats-voice-select"><?php esc_html_e('Voice', 'ats-moknah-article-to-speech'); ?></label>
-                <select name="ats_moknah_voice_id" id="ats-voice-select"
+            <div class="ats-mb-section ats-mb-field ats-mb-voice">
+                <div class="ats-mb-field-head">
+                    <span class="ats-mb-step" aria-hidden="true">2</span>
+                    <label class="ats-mb-field-label" for="ats-voice-select"><?php esc_html_e('Voice', 'ats-moknah-article-to-speech'); ?></label>
+                </div>
+                <select name="ats_moknah_voice_id" id="ats-voice-select" data-ats-voice-picker
                         class="ats-select ats-mb-select" <?php disabled(!$hasVoices || $is_locked); ?>>
                     <?php if ($hasVoices): ?>
                         <option value="" disabled selected>
@@ -3083,19 +3446,16 @@ JS;
                     <?php endif; ?>
                 </select>
 
-                <?php if ($hasVoices && isset($voices[$current])): ?>
-                    <div class="ats-mb-sample" id="ats-voice-sample">
-                        <span class="ats-mb-mini-label"><?php esc_html_e('Preview', 'ats-moknah-article-to-speech'); ?></span>
-                        <audio id="ats-sample-audio" controls preload="none"
-                               src="<?php echo esc_url($voices[$current]['sample'] ?? ''); ?>"></audio>
-                    </div>
-                <?php endif; ?>
+            </div>
             </div>
 
             <?php if ($audioUrl): ?>
                 <div class="ats-mb-section ats-mb-result">
                     <div class="ats-mb-result-head">
-                        <span class="ats-mb-field-label"><?php esc_html_e('Generated audio', 'ats-moknah-article-to-speech'); ?></span>
+                        <span class="ats-mb-field-label">
+                            <svg class="ats-mb-result-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-1.3 13.1-3.4-3.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4z"/></svg>
+                            <?php esc_html_e('Generated audio', 'ats-moknah-article-to-speech'); ?>
+                        </span>
                         <span class="ats-mb-chips">
                             <?php if ($audioLanguage !== ''): ?>
                                 <span class="ats-mb-chip"><?php echo esc_html($audioLanguage); ?></span>
@@ -3105,7 +3465,7 @@ JS;
                             <?php endif; ?>
                         </span>
                     </div>
-                    <audio controls preload="metadata" src="<?php echo esc_url($audioUrl); ?>"></audio>
+                    <audio data-ats-player controls preload="metadata" src="<?php echo esc_url($audioUrl); ?>"></audio>
                     <?php $fb = Feedback::postSummary((int)$post->ID); if ($fb['up'] + $fb['down'] > 0): ?>
                         <a class="ats-mb-listeners" href="<?php echo esc_url(admin_url('admin.php?page=' . Feedback::PAGE_SLUG . '&range=all')); ?>">
                             <span><?php esc_html_e('Listeners', 'ats-moknah-article-to-speech'); ?></span>
@@ -3119,15 +3479,6 @@ JS;
                 } ?>
             <?php endif; ?>
 
-            <div class="ats-mb-section ats-mb-placement">
-                <div class="ats-mb-place-row">
-                    <span class="ats-mb-field-label"><?php esc_html_e('Player position', 'ats-moknah-article-to-speech'); ?></span>
-                    <a class="ats-mb-place-change" href="<?php echo esc_url($settingsUrl); ?>"><?php esc_html_e('Change', 'ats-moknah-article-to-speech'); ?></a>
-                </div>
-                <div class="ats-mb-place-value" dir="auto"><?php echo esc_html($positionLabel); ?></div>
-
-            </div>
-
             <div class="ats-mb-footer">
                 <button type="button"
                         class="button ats-generate-btn ats-mb-btn"
@@ -3139,6 +3490,12 @@ JS;
                             ? esc_html_e('Regenerate after editing the post so the audio matches.', 'ats-moknah-article-to-speech')
                             : esc_html_e('Save your latest edits first — the saved content is converted.', 'ats-moknah-article-to-speech'); ?>
                 </p>
+                <?php /* A one-time site setting: shown small, changed on the Settings page. */ ?>
+                <div class="ats-mb-place">
+                    <span class="ats-mb-place-label"><?php esc_html_e('Player position', 'ats-moknah-article-to-speech'); ?></span>
+                    <span class="ats-mb-place-value" dir="auto"><?php echo esc_html($positionLabel); ?></span>
+                    <a class="ats-mb-place-change" href="<?php echo esc_url($settingsUrl); ?>"><?php esc_html_e('Change', 'ats-moknah-article-to-speech'); ?></a>
+                </div>
             </div>
         </div>
 
@@ -3185,280 +3542,512 @@ JS;
 
         // The "saved" / "saved and cache cleared" message is shown by Cache::notice().
 
+        // ---- What the page needs to know to open the right sections and write the summaries ----
+        $defaultVoice = (string)get_option('ats_moknah_voice_id');
+        $voiceCount = $hasVoices && is_array($voices) ? count($voices) : 0;
+        $hasKey = $current_api_key !== '';
+        if (!$hasKey) {
+            $status = ['class' => 'is-warning', 'text' => __('API key needed', 'ats-moknah-article-to-speech')];
+        } elseif (!$hasVoices) {
+            $status = ['class' => 'is-error', 'text' => __('Voices could not be loaded', 'ats-moknah-article-to-speech')];
+        } else {
+            $status = ['class' => 'is-ok', 'text' => __('Connected to Moknah', 'ats-moknah-article-to-speech')];
+        }
 
+        $ats_enabled_types = self::getEnabledPostTypes();
+        $ats_positions = self::getPlayerPositions();
+        $ats_available_types = self::getAvailablePostTypes();
+        $whereSummary = [];
+        foreach ($ats_enabled_types as $ats_type) {
+            if (isset($ats_available_types[$ats_type])) {
+                $whereSummary[] = $ats_available_types[$ats_type] . ' · ' . ($ats_positions[self::getPlayerPosition($ats_type)] ?? '');
+            }
+        }
+
+        $articleSelector = (string)get_option('ats_moknah_article_selector');
+        $skipped = array_filter(array_map('trim', explode(',', (string)get_option('ats_moknah_skipped_selectors'))));
+        $callback = (string)get_option('ats_moknah_callback_url');
+
+        $today = wp_date('Y-m-d');
+        $todayPicks = [];
+        foreach (Listen::picks() as $ats_pick) {
+            if (($ats_pick['date'] ?? '') === $today) {
+                $todayPicks[] = trim(wp_strip_all_tags(html_entity_decode(get_the_title((int)$ats_pick['post']), ENT_QUOTES, 'UTF-8')));
+            }
+        }
+
+        $openConnection = !$hasKey || !$hasVoices;
+        $openWhere = !$whereSummary;
+        $openHighlight = $articleSelector === '';
         ?>
-        <div class="wrap ats-settings-wrap">
-            <div class="ats-settings-header">
-                <h1>
+        <div class="wrap ats-settings-wrap ats-s">
+            <header class="ats-s-hero">
+                <div class="ats-s-hero__brand">
                     <img src="<?php echo esc_url(ATS_MOKNAH_URL . 'assets/images/logo-mark.svg'); ?>"
                          alt="<?php esc_attr_e('Moknah Logo', 'ats-moknah-article-to-speech'); ?>"
                          class="ats-settings-logo">
-                    <?php esc_html_e('ATS Moknah Settings', 'ats-moknah-article-to-speech'); ?>
-
-                </h1>
-                <p class="description"><?php esc_html_e('Configure your Article to Speech settings and default preferences.', 'ats-moknah-article-to-speech'); ?></p>
-            </div>
-
-            <?php if (!$hasVoices && get_option('ats_moknah_api_key')): ?>
-                <div class="notice notice-warning">
-                    <p>
-                        <strong><?php esc_html_e('Warning:', 'ats-moknah-article-to-speech'); ?></strong>
-                        <?php esc_html_e('Unable to load voices from Moknah API. Please verify your API key is correct and has the necessary permissions.', 'ats-moknah-article-to-speech'); ?>
-                    </p>
+                    <div>
+                        <h1><?php esc_html_e('ATS Moknah Settings', 'ats-moknah-article-to-speech'); ?></h1>
+                        <div class="ats-s-status">
+                            <span class="ats-s-chip <?php echo esc_attr($status['class']); ?>"><span class="ats-s-dot" aria-hidden="true"></span><?php echo esc_html($status['text']); ?></span>
+                            <?php if ($voiceCount): ?>
+                                <span class="ats-s-chip">
+                                    <?php
+                                    /* translators: %s: number of voices */
+                                    echo esc_html(sprintf(_n('%s voice', '%s voices', $voiceCount, 'ats-moknah-article-to-speech'), number_format_i18n($voiceCount)));
+                                    ?>
+                                </span>
+                            <?php endif; ?>
+                        </div>
+                    </div>
                 </div>
-            <?php endif; ?>
+                <nav class="ats-s-links" aria-label="<?php esc_attr_e('ATS Moknah', 'ats-moknah-article-to-speech'); ?>">
+                    <a href="<?php echo esc_url(admin_url('admin.php?page=ats-moknah-analytics')); ?>"><span class="dashicons dashicons-chart-bar" aria-hidden="true"></span><?php esc_html_e('Analytics', 'ats-moknah-article-to-speech'); ?></a>
+                    <a href="<?php echo esc_url(admin_url('admin.php?page=ats-moknah-player-design')); ?>"><span class="dashicons dashicons-art" aria-hidden="true"></span><?php esc_html_e('Player Design', 'ats-moknah-article-to-speech'); ?></a>
+                    <a href="<?php echo esc_url(admin_url('admin.php?page=' . Feedback::PAGE_SLUG)); ?>"><span class="dashicons dashicons-format-chat" aria-hidden="true"></span><?php esc_html_e('Listener Feedback', 'ats-moknah-article-to-speech'); ?></a>
+                </nav>
+            </header>
+            <?php /* WordPress moves admin notices to just after this marker (otherwise into the header). */ ?>
+            <hr class="wp-header-end">
 
             <form method="post" action="options.php" class="ats-settings-form">
                 <?php settings_fields('ats_moknah_settings'); ?>
 
-                <div class="ats-settings-container">
-
-                    <div class="ats-settings-card">
-                        <h2 class="ats-card-title">
-                            <span class="dashicons dashicons-admin-network"></span>
-                            <?php esc_html_e('API Configuration', 'ats-moknah-article-to-speech'); ?>
-                        </h2>
-
-                        <div class="ats-settings-row">
-                            <label class="ats-settings-label">
-                                <span class="ats-settings-label-text"><?php esc_html_e('Moknah API Key', 'ats-moknah-article-to-speech'); ?></span>
-                                <span class="ats-settings-label-desc"><?php esc_html_e('Enter your Moknah API key to enable text-to-speech conversion.', 'ats-moknah-article-to-speech'); ?></span>
-                            </label>
-                            <div class="ats-settings-field">
-                                <input type="password"
-                                       name="ats_moknah_api_key"
-                                       value=""
-                                       autocomplete="new-password"
-                                       class="ats-input ats-input-large"
-                                       placeholder="<?php esc_attr_e('Enter a new API key to replace current key', 'ats-moknah-article-to-speech'); ?>">
-                                <?php if ($masked_api_key !== ''): ?>
-                                    <p class="description">
-                                        <?php
-                                        printf(
-                                        /* translators: %s: masked API key suffix */
-                                                esc_html__('Current key: %s', 'ats-moknah-article-to-speech'),
-                                                esc_html($masked_api_key)
-                                        );
-                                        ?>
-                                    </p>
-                                <?php else: ?>
-                                    <style><?php echo Notices::apiKeyHelpCss(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static CSS ?></style>
-                                    <?php echo Notices::apiKeyHelpHtml(false); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside ?>
-                                <?php endif; ?>
-                            </div>
-                        </div>
-                        <div class="ats-settings-row">
-                            <label class="ats-settings-label">
-                                <span class="ats-settings-label-text"><?php esc_html_e('Article Selector', 'ats-moknah-article-to-speech'); ?></span>
-                                <span class="ats-settings-label-desc"><?php esc_html_e('Enter the innermost CSS selector that directly contains the post title and body.', 'ats-moknah-article-to-speech'); ?></span>
-                            </label>
-                            <div class="ats-settings-field">
-                                <input type="text"
-                                       name="ats_moknah_article_selector"
-                                       value="<?php echo esc_attr(get_option('ats_moknah_article_selector')); ?>"
-                                       class="ats-input ats-input-large"
-                                       placeholder="exp: .wp-site-blocks" required>
-                            </div>
-                        </div>
-                        <div class="ats-settings-row">
-                            <label class="ats-settings-label">
-                                <span class="ats-settings-label-text"><?php esc_html_e('Skipped Selectors', 'ats-moknah-article-to-speech'); ?></span>
-                                <span class="ats-settings-label-desc"><?php esc_html_e('A list of CSS selectors inside "Article Selector" which you plan to ignore them from being highlighted', 'ats-moknah-article-to-speech'); ?></span>
-                                <span class="ats-settings-label-note"><?php esc_html_e('\'.highlighter-skip\' Selector is included by default', 'ats-moknah-article-to-speech'); ?></span>
-                            </label>
-                            <div class="ats-settings-field">
-                                <input type="text"
-                                       name="ats_moknah_skipped_selectors"
-                                       value="<?php echo esc_attr(get_option('ats_moknah_skipped_selectors')); ?>"
-                                       class="ats-input ats-input-large"
-                                       placeholder="exp: [.skip, .wp-caption-text]">
-                            </div>
-                        </div>
-                        <div class="ats-settings-row">
-                            <label class="ats-settings-label">
-                                <span class="ats-settings-label-text"><?php esc_html_e('Callback url', 'ats-moknah-article-to-speech'); ?> <span
-                                            class="ats-settings-label-tag"><?php esc_html_e('( optional )', 'ats-moknah-article-to-speech'); ?></span></span>
-                                <span class="ats-settings-label-desc"><?php esc_html_e('Enter the callback URL to receive audio file notifications.', 'ats-moknah-article-to-speech'); ?></span>
-                            </label>
-                            <div class="ats-settings-field">
-                                <?php
-                                $default_callback_placeholder = sprintf(
-                                /* translators: %s: Default callback URL */
-                                        __('Default: %s', 'ats-moknah-article-to-speech'),
-                                        rest_url('ats-moknah/v1/callback')
-                                );
-                                ?>
-
-                                <input type="url"
-                                       name="ats_moknah_callback_url"
-                                       value="<?php echo esc_attr(get_option('ats_moknah_callback_url')); ?>"
-                                       class="ats-input ats-input-large"
-                                       placeholder="<?php echo esc_attr($default_callback_placeholder); ?>"
-                                >
-                            </div>
+                <?php if (!$hasKey): ?>
+                    <div class="ats-s-callout">
+                        <span class="dashicons dashicons-flag" aria-hidden="true"></span>
+                        <div>
+                            <strong><?php esc_html_e('Finish setting up', 'ats-moknah-article-to-speech'); ?></strong>
+                            <p><?php esc_html_e('Add your Moknah API key under Connection below, then choose a default voice.', 'ats-moknah-article-to-speech'); ?></p>
                         </div>
                     </div>
+                <?php endif; ?>
 
-                    <div class="ats-settings-card">
-                        <h2 class="ats-card-title">
-                            <span class="dashicons dashicons-microphone"></span>
-                            <?php esc_html_e('Voice Settings', 'ats-moknah-article-to-speech'); ?>
-                        </h2>
-
-                        <div class="ats-settings-row">
-                            <label class="ats-settings-label">
-                                <span class="ats-settings-label-text"><?php esc_html_e('Default Voice', 'ats-moknah-article-to-speech'); ?></span>
-                                <span class="ats-settings-label-desc"><?php esc_html_e('Select the default voice for new articles.', 'ats-moknah-article-to-speech'); ?></span>
-                            </label>
-                            <div class="ats-settings-field">
-                                <?php if ($hasVoices): ?>
-                                    <select name="ats_moknah_voice_id" id="ats-settings-voice-select"
-                                            class="ats-select">
-                                        <option value="" disabled selected>
-                                            <?php esc_html_e('Select a voice', 'ats-moknah-article-to-speech'); ?>
-                                        </option>
-                                        <?php
-                                        $defaultVoice = get_option('ats_moknah_voice_id');
-                                        foreach ($voices as $id => $info):
-                                            ?>
-                                            <option value="<?php echo esc_attr($id); ?>"
-                                                    data-sample="<?php echo esc_attr($info['sample']); ?>"
-                                                    <?php selected($defaultVoice, $id); ?>>
-                                                <?php echo esc_html($info['label']); ?>
-                                            </option>
-                                        <?php endforeach; ?>
-                                    </select>
-
-                                    <?php if ($defaultVoice && isset($voices[$defaultVoice]['sample'])): ?>
-                                        <div class="ats-audio-wrapper" style="margin-top: 12px;">
-                                            <audio id="ats-settings-sample-audio" controls
-                                                   src="<?php echo esc_url($voices[$defaultVoice]['sample']); ?>"></audio>
-                                        </div>
-                                    <?php endif; ?>
-                                <?php else: ?>
-                                    <p class="description" style="color: #d63638;">
-                                        <?php esc_html_e('Please save your API key first to load available voices.', 'ats-moknah-article-to-speech'); ?>
-                                    </p>
-                                <?php endif; ?>
-                            </div>
-                        </div>
+                <!-- ============================================================ Used often -->
+                <section class="ats-s-section ats-s-section--daily" aria-labelledby="ats-s-daily-title">
+                    <div class="ats-s-section__head">
+                        <span class="ats-s-kicker"><?php esc_html_e('Used often', 'ats-moknah-article-to-speech'); ?></span>
+                        <h2 id="ats-s-daily-title"><?php esc_html_e('Everyday settings', 'ats-moknah-article-to-speech'); ?></h2>
+                        <p><?php esc_html_e('The settings you are likely to change from time to time: today\'s suggestion, the default voice and the listening features.', 'ats-moknah-article-to-speech'); ?></p>
                     </div>
 
-                    <div class="ats-settings-card">
-                        <h2 class="ats-card-title">
-                            <span class="dashicons dashicons-admin-appearance"></span>
-                            <?php esc_html_e('Display Settings', 'ats-moknah-article-to-speech'); ?>
-                        </h2>
-
-                        <div class="ats-settings-row ats-settings-row-stacked">
-                            <label class="ats-settings-label">
-                                <span class="ats-settings-label-text"><?php esc_html_e('Post Types & Player Position', 'ats-moknah-article-to-speech'); ?></span>
-                                <span class="ats-settings-label-desc"><?php esc_html_e('Enable ATS per content type and choose where its player appears.', 'ats-moknah-article-to-speech'); ?></span>
-                            </label>
-                            <div class="ats-settings-field">
-                                <input type="hidden" name="ats_moknah_post_types[]" value="">
-                                <table class="ats-pt-table">
-                                    <thead>
-                                    <tr>
-                                        <th><?php esc_html_e('Post type', 'ats-moknah-article-to-speech'); ?></th>
-                                        <th><?php esc_html_e('Enabled', 'ats-moknah-article-to-speech'); ?></th>
-                                        <th><?php esc_html_e('Player position', 'ats-moknah-article-to-speech'); ?></th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    <?php
-                                    $ats_enabled_types = self::getEnabledPostTypes();
-                                    $ats_positions = self::getPlayerPositions();
-                                    foreach (self::getAvailablePostTypes() as $ats_pt_slug => $ats_pt_label):
-                                        $ats_pt_on = in_array($ats_pt_slug, $ats_enabled_types, true);
-                                        $ats_saved_positions = get_option('ats_moknah_player_positions', []);
-                                        $ats_pt_pos = is_array($ats_saved_positions) && isset($ats_saved_positions[$ats_pt_slug], $ats_positions[$ats_saved_positions[$ats_pt_slug]])
-                                                ? (string)$ats_saved_positions[$ats_pt_slug]
-                                                : 'before_content';
-                                        $ats_pt_sel = self::getPlayerSelector($ats_pt_slug);
-                                        $ats_pt_id = 'ats-pt-' . $ats_pt_slug;
-                                        ?>
-                                        <tr class="<?php echo $ats_pt_on ? 'is-enabled' : 'is-disabled'; ?>">
-                                            <td>
-                                                <label for="<?php echo esc_attr($ats_pt_id); ?>" class="ats-pt-name">
-                                                    <?php echo esc_html($ats_pt_label); ?>
-                                                    <code><?php echo esc_html($ats_pt_slug); ?></code>
-                                                </label>
-                                            </td>
-                                            <td>
-                                                <label class="ats-toggle">
-                                                    <input type="checkbox"
-                                                           id="<?php echo esc_attr($ats_pt_id); ?>"
-                                                           class="ats-pt-toggle"
-                                                           name="ats_moknah_post_types[]"
-                                                           value="<?php echo esc_attr($ats_pt_slug); ?>"
-                                                            <?php checked($ats_pt_on); ?>>
-                                                    <span class="ats-toggle-slider"></span>
-                                                </label>
-                                            </td>
-                                            <td>
-                                                <select name="ats_moknah_player_positions[<?php echo esc_attr($ats_pt_slug); ?>]"
-                                                        class="ats-select ats-pt-position">
-                                                    <?php foreach ($ats_positions as $ats_pos_key => $ats_pos_label): ?>
-                                                        <option value="<?php echo esc_attr($ats_pos_key); ?>" <?php selected($ats_pt_pos, $ats_pos_key); ?>>
-                                                            <?php echo esc_html($ats_pos_label); ?>
-                                                        </option>
-                                                    <?php endforeach; ?>
-                                                </select>
-                                                <div class="ats-pt-selector<?php echo self::positionNeedsSelector($ats_pt_pos) ? '' : ' is-hidden'; ?>">
-                                                    <input type="text"
-                                                           class="ats-input ats-pt-selector-input"
-                                                           name="ats_moknah_player_selectors[<?php echo esc_attr($ats_pt_slug); ?>]"
-                                                           value="<?php echo esc_attr($ats_pt_sel); ?>"
-                                                           dir="ltr"
-                                                           spellcheck="false"
-                                                           placeholder="<?php esc_attr_e('e.g. .entry-meta  or  #post-title  or  .wp-block-post-featured-image', 'ats-moknah-article-to-speech'); ?>">
-                                                    <span class="ats-pt-selector-help">
-                                                        <?php esc_html_e('CSS selector of the element (class, ID…). The first match on the page is used; if nothing matches, the player shows at the top of the content.', 'ats-moknah-article-to-speech'); ?>
-                                                    </span>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    <?php endforeach; ?>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        <div class="ats-settings-row">
-                            <label class="ats-settings-label" for="ats-listener-feedback">
-                                <span class="ats-settings-label-text"><?php esc_html_e('Listener Feedback', 'ats-moknah-article-to-speech'); ?></span>
-                                <span class="ats-settings-label-desc"><?php esc_html_e('Ask listeners "How was this audio?" in the player after they listen to half of an article. Results appear under ATS Moknah → Listener Feedback.', 'ats-moknah-article-to-speech'); ?></span>
-                            </label>
-                            <div class="ats-settings-field">
-                                <input type="hidden" name="<?php echo esc_attr(Feedback::OPTION_ENABLED); ?>" value="0">
-                                <label class="ats-toggle">
-                                    <input type="checkbox" id="ats-listener-feedback" name="<?php echo esc_attr(Feedback::OPTION_ENABLED); ?>" value="1" <?php checked(Feedback::isEnabled()); ?>>
+                    <div class="ats-s-grid">
+                        <!-- Suggested listening -->
+                        <div class="ats-s-card">
+                            <div class="ats-s-card__head">
+                                <span class="ats-s-icon dashicons dashicons-megaphone" aria-hidden="true"></span>
+                                <div class="ats-s-card__title">
+                                    <h3><label for="ats-suggest"><?php esc_html_e('Suggested Listening', 'ats-moknah-article-to-speech'); ?></label></h3>
+                                    <p><?php esc_html_e('When a reader comes back to your site, a small popup suggests one article to listen to, at most once a day. It never covers the player and is not shown on the suggested article itself.', 'ats-moknah-article-to-speech'); ?></p>
+                                </div>
+                                <input type="hidden" name="<?php echo esc_attr(Listen::OPTION_SUGGEST); ?>" value="0">
+                                <label class="ats-toggle ats-s-switch">
+                                    <input type="checkbox" id="ats-suggest" name="<?php echo esc_attr(Listen::OPTION_SUGGEST); ?>" value="1" <?php checked(Listen::suggestEnabled()); ?>>
                                     <span class="ats-toggle-slider"></span>
-                                    <span class="ats-toggle-label"><?php esc_html_e('Show the feedback question in the player', 'ats-moknah-article-to-speech'); ?></span>
+                                    <span class="screen-reader-text"><?php esc_html_e('Suggest an article to returning visitors', 'ats-moknah-article-to-speech'); ?></span>
                                 </label>
-                                <p class="description" style="margin-top:10px">
-                                    <label for="ats-feedback-retention"><?php esc_html_e('Keep plain "Good" votes for', 'ats-moknah-article-to-speech'); ?></label>
-                                    <select id="ats-feedback-retention" name="<?php echo esc_attr(Feedback::OPTION_RETENTION); ?>">
-                                        <?php $ats_ret = (string)get_option(Feedback::OPTION_RETENTION, '90'); foreach (Feedback::retentionChoices() as $ats_k => $ats_l): ?>
-                                            <option value="<?php echo esc_attr((string)$ats_k); ?>" <?php selected($ats_ret, (string)$ats_k); ?>><?php echo esc_html($ats_l); ?></option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                    <br><?php esc_html_e('Totals and charts are kept forever. "Not good" votes, reasons and comments are never removed automatically.', 'ats-moknah-article-to-speech'); ?>
-                                </p>
-                                <p class="description"><a href="<?php echo esc_url(admin_url('admin.php?page=' . Feedback::PAGE_SLUG)); ?>"><?php esc_html_e('View listener feedback', 'ats-moknah-article-to-speech'); ?> &rarr;</a></p>
+                            </div>
+                            <div class="ats-s-today">
+                                <span class="dashicons dashicons-calendar-alt" aria-hidden="true"></span>
+                                <span>
+                                    <strong><?php esc_html_e('Today', 'ats-moknah-article-to-speech'); ?>:</strong>
+                                    <?php
+                                    if ($todayPicks) {
+                                        echo esc_html(implode(' · ', $todayPicks));
+                                    } else {
+                                        esc_html_e('automatic — the most listened article in each visitor\'s language', 'ats-moknah-article-to-speech');
+                                    }
+                                    ?>
+                                </span>
+                            </div>
+                            <?php
+                            $ats_pick_choices = Listen::pickChoices();
+                            $ats_picks = Listen::picks();
+                            $ats_pick_options = static function (int $selected) use ($ats_pick_choices): void {
+                                echo '<option value="">' . esc_html__('Choose an article…', 'ats-moknah-article-to-speech') . '</option>';
+                                foreach ($ats_pick_choices as $ats_group => $ats_posts) {
+                                    echo '<optgroup label="' . esc_attr((string)$ats_group) . '">';
+                                    foreach ($ats_posts as $ats_pid => $ats_ptitle) {
+                                        echo '<option value="' . esc_attr((string)$ats_pid) . '"' . selected($selected, $ats_pid, false) . '>' . esc_html($ats_ptitle) . '</option>';
+                                    }
+                                    echo '</optgroup>';
+                                }
+                            };
+                            ?>
+                            <div class="ats-picks">
+                                <p class="ats-picks-title"><strong><?php esc_html_e('Your picks', 'ats-moknah-article-to-speech'); ?></strong></p>
+                                <input type="hidden" name="<?php echo esc_attr(Listen::OPTION_PICKS); ?>" value="">
+                                <div class="ats-picks-rows" data-next="<?php echo esc_attr((string)count($ats_picks)); ?>">
+                                    <?php foreach ($ats_picks as $ats_i => $ats_pick): ?>
+                                        <div class="ats-pick-row">
+                                            <input type="date" class="ats-input" name="<?php echo esc_attr(Listen::OPTION_PICKS . '[' . (int)$ats_i . '][date]'); ?>" value="<?php echo esc_attr((string)$ats_pick['date']); ?>" min="<?php echo esc_attr($today); ?>" aria-label="<?php esc_attr_e('Day', 'ats-moknah-article-to-speech'); ?>">
+                                            <select class="ats-select" name="<?php echo esc_attr(Listen::OPTION_PICKS . '[' . (int)$ats_i . '][post]'); ?>" aria-label="<?php esc_attr_e('Article', 'ats-moknah-article-to-speech'); ?>"><?php $ats_pick_options((int)$ats_pick['post']); ?></select>
+                                            <button type="button" class="button-link ats-pick-remove"><?php esc_html_e('Remove', 'ats-moknah-article-to-speech'); ?></button>
+                                        </div>
+                                    <?php endforeach; ?>
+                                </div>
+                                <template id="ats-pick-template">
+                                    <div class="ats-pick-row">
+                                        <input type="date" class="ats-input" name="<?php echo esc_attr(Listen::OPTION_PICKS); ?>[__i__][date]" value="<?php echo esc_attr($today); ?>" min="<?php echo esc_attr($today); ?>" aria-label="<?php esc_attr_e('Day', 'ats-moknah-article-to-speech'); ?>">
+                                        <select class="ats-select" name="<?php echo esc_attr(Listen::OPTION_PICKS); ?>[__i__][post]" aria-label="<?php esc_attr_e('Article', 'ats-moknah-article-to-speech'); ?>"><?php $ats_pick_options(0); ?></select>
+                                        <button type="button" class="button-link ats-pick-remove"><?php esc_html_e('Remove', 'ats-moknah-article-to-speech'); ?></button>
+                                    </div>
+                                </template>
+                                <?php if ($ats_pick_choices): ?>
+                                    <button type="button" class="button ats-pick-add"><span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span><?php esc_html_e('Add a pick', 'ats-moknah-article-to-speech'); ?></button>
+                                <?php else: ?>
+                                    <p class="description"><?php esc_html_e('Generate audio for an article to pick it here.', 'ats-moknah-article-to-speech'); ?></p>
+                                <?php endif; ?>
+                                <p class="description"><?php esc_html_e('On days without a pick, the popup suggests the article most listened to that day in the visitor\'s language, then the most listened this week, then the newest article with audio. On a multilingual site, add one pick per language for the same day. Past days are removed when you save.', 'ats-moknah-article-to-speech'); ?></p>
                             </div>
                         </div>
+
+                        <!-- Default voice -->
+                        <div class="ats-s-card">
+                            <div class="ats-s-card__head">
+                                <span class="ats-s-icon dashicons dashicons-microphone" aria-hidden="true"></span>
+                                <div class="ats-s-card__title">
+                                    <h3><label for="ats-settings-voice-select"><?php esc_html_e('Default Voice', 'ats-moknah-article-to-speech'); ?></label></h3>
+                                    <p><?php esc_html_e('Select the default voice for new articles.', 'ats-moknah-article-to-speech'); ?></p>
+                                </div>
+                            </div>
+                            <?php if ($hasVoices): ?>
+                                <select name="ats_moknah_voice_id" id="ats-settings-voice-select" class="ats-select ats-s-full" data-ats-voice-picker>
+                                    <option value="" disabled <?php selected($defaultVoice, ''); ?>><?php esc_html_e('Select a voice', 'ats-moknah-article-to-speech'); ?></option>
+                                    <?php foreach ($voices as $id => $info): ?>
+                                        <option value="<?php echo esc_attr($id); ?>" data-sample="<?php echo esc_attr($info['sample']); ?>" <?php selected($defaultVoice, (string)$id); ?>><?php echo esc_html($info['label']); ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            <?php else: ?>
+                                <input type="hidden" name="ats_moknah_voice_id" value="<?php echo esc_attr($defaultVoice); ?>">
+                                <p class="ats-s-empty"><?php esc_html_e('Please save your API key first to load available voices.', 'ats-moknah-article-to-speech'); ?></p>
+                            <?php endif; ?>
+                            <p class="ats-s-hint"><span class="dashicons dashicons-info-outline" aria-hidden="true"></span><?php esc_html_e('You can still choose another voice for a single article in its ATS Options box.', 'ats-moknah-article-to-speech'); ?></p>
+                        </div>
+
+                        <!-- Listening features -->
+                        <div class="ats-s-card ats-s-card--wide">
+                            <div class="ats-s-card__head">
+                                <span class="ats-s-icon dashicons dashicons-controls-volumeon" aria-hidden="true"></span>
+                                <div class="ats-s-card__title">
+                                    <h3><?php esc_html_e('Listening Features', 'ats-moknah-article-to-speech'); ?></h3>
+                                    <p><?php esc_html_e('Turn each feature on or off for your whole site.', 'ats-moknah-article-to-speech'); ?></p>
+                                </div>
+                            </div>
+                            <ul class="ats-s-features">
+                                <li>
+                                    <div>
+                                        <label for="ats-list-listen" class="ats-s-feature__name"><?php esc_html_e('Listen from Article Lists', 'ats-moknah-article-to-speech'); ?></label>
+                                        <p><?php esc_html_e('Add a "Listen · 4 min" button next to each article with audio on the home page, categories, search results and other lists. It plays the article in a small player at the bottom of the page, without opening it. Plays count in Analytics like plays on the article page.', 'ats-moknah-article-to-speech'); ?></p>
+                                    </div>
+                                    <input type="hidden" name="<?php echo esc_attr(Listen::OPTION_LISTS); ?>" value="0">
+                                    <label class="ats-toggle ats-s-switch">
+                                        <input type="checkbox" id="ats-list-listen" name="<?php echo esc_attr(Listen::OPTION_LISTS); ?>" value="1" <?php checked(Listen::listsEnabled()); ?>>
+                                        <span class="ats-toggle-slider"></span>
+                                        <span class="screen-reader-text"><?php esc_html_e('Show "Listen" buttons in article lists', 'ats-moknah-article-to-speech'); ?></span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <div>
+                                        <label for="ats-continue-listening" class="ats-s-feature__name"><?php esc_html_e('Continue Listening', 'ats-moknah-article-to-speech'); ?></label>
+                                        <p><?php esc_html_e('Remember where each reader stopped. The article player starts from there next time, and other pages of the site offer the unfinished article in a small player at the bottom (for 7 days). Saved only in the reader\'s browser.', 'ats-moknah-article-to-speech'); ?></p>
+                                    </div>
+                                    <input type="hidden" name="<?php echo esc_attr(Listen::OPTION_CONTINUE); ?>" value="0">
+                                    <label class="ats-toggle ats-s-switch">
+                                        <input type="checkbox" id="ats-continue-listening" name="<?php echo esc_attr(Listen::OPTION_CONTINUE); ?>" value="1" <?php checked(Listen::continueEnabled()); ?>>
+                                        <span class="ats-toggle-slider"></span>
+                                        <span class="screen-reader-text"><?php esc_html_e('Let readers continue where they stopped', 'ats-moknah-article-to-speech'); ?></span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <div>
+                                        <label for="ats-listener-feedback" class="ats-s-feature__name"><?php esc_html_e('Listener Feedback', 'ats-moknah-article-to-speech'); ?></label>
+                                        <p><?php esc_html_e('Ask listeners "How was this audio?" in the player after they listen to half of an article. Results appear under ATS Moknah → Listener Feedback.', 'ats-moknah-article-to-speech'); ?></p>
+                                        <p class="ats-s-feature__more">
+                                            <label for="ats-feedback-retention"><?php esc_html_e('Keep plain "Good" votes for', 'ats-moknah-article-to-speech'); ?></label>
+                                            <select id="ats-feedback-retention" class="ats-select ats-select-sm" name="<?php echo esc_attr(Feedback::OPTION_RETENTION); ?>">
+                                                <?php $ats_ret = (string)get_option(Feedback::OPTION_RETENTION, '90'); foreach (Feedback::retentionChoices() as $ats_k => $ats_l): ?>
+                                                    <option value="<?php echo esc_attr((string)$ats_k); ?>" <?php selected($ats_ret, (string)$ats_k); ?>><?php echo esc_html($ats_l); ?></option>
+                                                <?php endforeach; ?>
+                                            </select>
+                                        </p>
+                                    </div>
+                                    <input type="hidden" name="<?php echo esc_attr(Feedback::OPTION_ENABLED); ?>" value="0">
+                                    <label class="ats-toggle ats-s-switch">
+                                        <input type="checkbox" id="ats-listener-feedback" name="<?php echo esc_attr(Feedback::OPTION_ENABLED); ?>" value="1" <?php checked(Feedback::isEnabled()); ?>>
+                                        <span class="ats-toggle-slider"></span>
+                                        <span class="screen-reader-text"><?php esc_html_e('Show the feedback question in the player', 'ats-moknah-article-to-speech'); ?></span>
+                                    </label>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================================ Set up once -->
+                <section class="ats-s-section ats-s-section--setup" aria-labelledby="ats-s-setup-title">
+                    <div class="ats-s-section__head">
+                        <span class="ats-s-kicker ats-s-kicker--muted"><?php esc_html_e('Set up once', 'ats-moknah-article-to-speech'); ?></span>
+                        <h2 id="ats-s-setup-title"><?php esc_html_e('Site setup', 'ats-moknah-article-to-speech'); ?></h2>
+                        <p><?php esc_html_e('Usually set when you install the plugin. Open a section to change it.', 'ats-moknah-article-to-speech'); ?></p>
                     </div>
 
-                </div>
+                    <!-- Connection -->
+                    <details class="ats-s-fold" <?php echo $openConnection ? 'open' : ''; ?>>
+                        <summary>
+                            <span class="ats-s-icon dashicons dashicons-admin-network" aria-hidden="true"></span>
+                            <span class="ats-s-fold__text">
+                                <span class="ats-s-fold__title"><?php esc_html_e('Connection', 'ats-moknah-article-to-speech'); ?></span>
+                                <span class="ats-s-fold__summary">
+                                    <?php
+                                    if ($hasKey) {
+                                        /* translators: %s: last 4 characters of the API key */
+                                        // <bdi dir="ltr"> keeps the key characters in order on right-to-left screens.
+                                        echo wp_kses(
+                                                sprintf(esc_html__('API key ending in %s', 'ats-moknah-article-to-speech'), '<bdi dir="ltr">' . esc_html(substr($current_api_key, -4)) . '</bdi>'),
+                                                ['bdi' => ['dir' => true]]
+                                        );
+                                    } else {
+                                        esc_html_e('No API key yet', 'ats-moknah-article-to-speech');
+                                    }
+                                    echo ' · ';
+                                    echo $callback !== '' ? esc_html__('Custom callback URL', 'ats-moknah-article-to-speech') : esc_html__('Default callback URL', 'ats-moknah-article-to-speech');
+                                    ?>
+                                </span>
+                            </span>
+                            <span class="ats-s-fold__chev dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span>
+                        </summary>
+                        <div class="ats-s-fold__body">
+                            <div class="ats-settings-row">
+                                <label class="ats-settings-label" for="ats-api-key">
+                                    <span class="ats-settings-label-text"><?php esc_html_e('Moknah API Key', 'ats-moknah-article-to-speech'); ?></span>
+                                    <span class="ats-settings-label-desc"><?php esc_html_e('Enter your Moknah API key to enable text-to-speech conversion.', 'ats-moknah-article-to-speech'); ?></span>
+                                </label>
+                                <div class="ats-settings-field">
+                                    <input type="password" id="ats-api-key" name="ats_moknah_api_key" value="" autocomplete="new-password" class="ats-input ats-input-large"
+                                           placeholder="<?php esc_attr_e('Enter a new API key to replace current key', 'ats-moknah-article-to-speech'); ?>">
+                                    <?php if ($masked_api_key !== ''): ?>
+                                        <p class="description">
+                                            <?php
+                                            /* translators: %s: masked API key suffix */
+                                            printf(esc_html__('Current key: %s', 'ats-moknah-article-to-speech'), esc_html($masked_api_key));
+                                            ?>
+                                        </p>
+                                    <?php else: ?>
+                                        <style><?php echo Notices::apiKeyHelpCss(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static CSS ?></style>
+                                        <?php echo Notices::apiKeyHelpHtml(false); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside ?>
+                                    <?php endif; ?>
+                                    <?php if ($hasKey && !$hasVoices): ?>
+                                        <p class="ats-s-empty"><?php esc_html_e('Unable to load voices from Moknah API. Please verify your API key is correct and has the necessary permissions.', 'ats-moknah-article-to-speech'); ?></p>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                            <div class="ats-settings-row">
+                                <label class="ats-settings-label" for="ats-callback-url">
+                                    <span class="ats-settings-label-text"><?php esc_html_e('Callback url', 'ats-moknah-article-to-speech'); ?> <span class="ats-settings-label-tag"><?php esc_html_e('( optional )', 'ats-moknah-article-to-speech'); ?></span></span>
+                                    <span class="ats-settings-label-desc"><?php esc_html_e('Enter the callback URL to receive audio file notifications.', 'ats-moknah-article-to-speech'); ?></span>
+                                </label>
+                                <div class="ats-settings-field">
+                                    <?php
+                                    $default_callback_placeholder = sprintf(
+                                    /* translators: %s: Default callback URL */
+                                            __('Default: %s', 'ats-moknah-article-to-speech'),
+                                            rest_url('ats-moknah/v1/callback')
+                                    );
+                                    ?>
+                                    <input type="url" id="ats-callback-url" name="ats_moknah_callback_url" value="<?php echo esc_attr($callback); ?>" class="ats-input ats-input-large" dir="ltr"
+                                           placeholder="<?php echo esc_attr($default_callback_placeholder); ?>">
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Where the player appears -->
+                    <details class="ats-s-fold" <?php echo $openWhere ? 'open' : ''; ?>>
+                        <summary>
+                            <span class="ats-s-icon dashicons dashicons-layout" aria-hidden="true"></span>
+                            <span class="ats-s-fold__text">
+                                <span class="ats-s-fold__title"><?php esc_html_e('Where the Player Appears', 'ats-moknah-article-to-speech'); ?></span>
+                                <span class="ats-s-fold__summary"><?php echo $whereSummary ? esc_html(implode(' — ', $whereSummary)) : esc_html__('No content type enabled yet', 'ats-moknah-article-to-speech'); ?></span>
+                            </span>
+                            <span class="ats-s-fold__chev dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span>
+                        </summary>
+                        <div class="ats-s-fold__body">
+                            <p class="ats-s-fold__intro"><?php esc_html_e('Enable ATS per content type and choose where its player appears.', 'ats-moknah-article-to-speech'); ?></p>
+                            <input type="hidden" name="ats_moknah_post_types[]" value="">
+                            <table class="ats-pt-table">
+                                <thead>
+                                <tr>
+                                    <th><?php esc_html_e('Post type', 'ats-moknah-article-to-speech'); ?></th>
+                                    <th><?php esc_html_e('Enabled', 'ats-moknah-article-to-speech'); ?></th>
+                                    <th><?php esc_html_e('Player position', 'ats-moknah-article-to-speech'); ?></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <?php
+                                $ats_saved_positions = get_option('ats_moknah_player_positions', []);
+                                foreach ($ats_available_types as $ats_pt_slug => $ats_pt_label):
+                                    $ats_pt_on = in_array($ats_pt_slug, $ats_enabled_types, true);
+                                    $ats_pt_pos = is_array($ats_saved_positions) && isset($ats_saved_positions[$ats_pt_slug], $ats_positions[$ats_saved_positions[$ats_pt_slug]])
+                                            ? (string)$ats_saved_positions[$ats_pt_slug]
+                                            : 'before_content';
+                                    $ats_pt_sel = self::getPlayerSelector($ats_pt_slug);
+                                    $ats_pt_id = 'ats-pt-' . $ats_pt_slug;
+                                    ?>
+                                    <tr class="<?php echo $ats_pt_on ? 'is-enabled' : 'is-disabled'; ?>">
+                                        <td>
+                                            <label for="<?php echo esc_attr($ats_pt_id); ?>" class="ats-pt-name">
+                                                <?php echo esc_html($ats_pt_label); ?>
+                                                <code><?php echo esc_html($ats_pt_slug); ?></code>
+                                            </label>
+                                        </td>
+                                        <td>
+                                            <label class="ats-toggle">
+                                                <input type="checkbox" id="<?php echo esc_attr($ats_pt_id); ?>" class="ats-pt-toggle" name="ats_moknah_post_types[]" value="<?php echo esc_attr($ats_pt_slug); ?>" <?php checked($ats_pt_on); ?>>
+                                                <span class="ats-toggle-slider"></span>
+                                            </label>
+                                        </td>
+                                        <td>
+                                            <select name="ats_moknah_player_positions[<?php echo esc_attr($ats_pt_slug); ?>]" class="ats-select ats-pt-position" aria-label="<?php esc_attr_e('Player position', 'ats-moknah-article-to-speech'); ?>">
+                                                <?php foreach ($ats_positions as $ats_pos_key => $ats_pos_label): ?>
+                                                    <option value="<?php echo esc_attr($ats_pos_key); ?>" <?php selected($ats_pt_pos, $ats_pos_key); ?>><?php echo esc_html($ats_pos_label); ?></option>
+                                                <?php endforeach; ?>
+                                            </select>
+                                            <div class="ats-pt-selector<?php echo self::positionNeedsSelector($ats_pt_pos) ? '' : ' is-hidden'; ?>">
+                                                <input type="text" class="ats-input ats-pt-selector-input" name="ats_moknah_player_selectors[<?php echo esc_attr($ats_pt_slug); ?>]" value="<?php echo esc_attr($ats_pt_sel); ?>" dir="ltr" spellcheck="false"
+                                                       placeholder="<?php esc_attr_e('e.g. .entry-meta  or  #post-title  or  .wp-block-post-featured-image', 'ats-moknah-article-to-speech'); ?>">
+                                                <span class="ats-pt-selector-help"><?php esc_html_e('CSS selector of the element (class, ID…). The first match on the page is used; if nothing matches, the player shows at the top of the content.', 'ats-moknah-article-to-speech'); ?></span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    </details>
+
+                    <!-- Text highlighting -->
+                    <details class="ats-s-fold" <?php echo $openHighlight ? 'open' : ''; ?>>
+                        <summary>
+                            <span class="ats-s-icon dashicons dashicons-editor-textcolor" aria-hidden="true"></span>
+                            <span class="ats-s-fold__text">
+                                <span class="ats-s-fold__title"><?php esc_html_e('Text Highlighting', 'ats-moknah-article-to-speech'); ?></span>
+                                <span class="ats-s-fold__summary">
+                                    <?php
+                                    if ($articleSelector === '') {
+                                        esc_html_e('Article selector not set yet', 'ats-moknah-article-to-speech');
+                                    } else {
+                                        echo '<code>' . esc_html($articleSelector) . '</code>';
+                                        if ($skipped) {
+                                            echo ' · ';
+                                            /* translators: %s: number of skipped selectors */
+                                            echo esc_html(sprintf(_n('%s part skipped', '%s parts skipped', count($skipped), 'ats-moknah-article-to-speech'), number_format_i18n(count($skipped))));
+                                        }
+                                    }
+                                    ?>
+                                </span>
+                            </span>
+                            <span class="ats-s-fold__chev dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span>
+                        </summary>
+                        <div class="ats-s-fold__body">
+                            <div class="ats-settings-row">
+                                <label class="ats-settings-label" for="ats-article-selector">
+                                    <span class="ats-settings-label-text"><?php esc_html_e('Article Selector', 'ats-moknah-article-to-speech'); ?></span>
+                                    <span class="ats-settings-label-desc"><?php esc_html_e('Enter the innermost CSS selector that directly contains the post title and body.', 'ats-moknah-article-to-speech'); ?></span>
+                                </label>
+                                <div class="ats-settings-field">
+                                    <input type="text" id="ats-article-selector" name="ats_moknah_article_selector" value="<?php echo esc_attr($articleSelector); ?>" class="ats-input ats-input-large" dir="ltr" spellcheck="false"
+                                           placeholder="exp: .wp-site-blocks" required>
+                                </div>
+                            </div>
+                            <div class="ats-settings-row">
+                                <label class="ats-settings-label" for="ats-skipped-selectors">
+                                    <span class="ats-settings-label-text"><?php esc_html_e('Skipped Selectors', 'ats-moknah-article-to-speech'); ?></span>
+                                    <span class="ats-settings-label-desc"><?php esc_html_e('A list of CSS selectors inside "Article Selector" which you plan to ignore them from being highlighted', 'ats-moknah-article-to-speech'); ?></span>
+                                    <span class="ats-settings-label-note"><?php esc_html_e('\'.highlighter-skip\' Selector is included by default', 'ats-moknah-article-to-speech'); ?></span>
+                                </label>
+                                <div class="ats-settings-field">
+                                    <input type="text" id="ats-skipped-selectors" name="ats_moknah_skipped_selectors" value="<?php echo esc_attr(get_option('ats_moknah_skipped_selectors')); ?>" class="ats-input ats-input-large" dir="ltr" spellcheck="false"
+                                           placeholder="exp: [.skip, .wp-caption-text]">
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Plugin data: what happens when the plugin is deleted -->
+                    <?php $deleteData = get_option(self::OPTION_DELETE_DATA, '0') === '1'; ?>
+                    <details class="ats-s-fold">
+                        <summary>
+                            <span class="ats-s-icon dashicons dashicons-database" aria-hidden="true"></span>
+                            <span class="ats-s-fold__text">
+                                <span class="ats-s-fold__title"><?php esc_html_e('Plugin Data', 'ats-moknah-article-to-speech'); ?></span>
+                                <span class="ats-s-fold__summary"><?php echo esc_html($deleteData
+                                        ? __('Deleted when you delete the plugin', 'ats-moknah-article-to-speech')
+                                        : __('Kept when you delete the plugin', 'ats-moknah-article-to-speech')); ?></span>
+                            </span>
+                            <span class="ats-s-fold__chev dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span>
+                        </summary>
+                        <div class="ats-s-fold__body">
+                            <div class="ats-settings-row ats-s-datarow">
+                                <label class="ats-settings-label" for="ats-delete-data">
+                                    <span class="ats-settings-label-text"><?php esc_html_e('Delete all data when the plugin is deleted', 'ats-moknah-article-to-speech'); ?></span>
+                                    <span class="ats-settings-label-desc"><?php esc_html_e('Off: your settings, the audio of every article, analytics and listener feedback stay in the database, so reinstalling the plugin picks up where you left off.', 'ats-moknah-article-to-speech'); ?></span>
+                                    <span class="ats-settings-label-desc"><?php esc_html_e('On: deleting the plugin from the Plugins page removes all of it for good, and audio must be generated again (using credits). Deactivating the plugin never deletes anything.', 'ats-moknah-article-to-speech'); ?></span>
+                                </label>
+                                <div class="ats-settings-field">
+                                    <input type="hidden" name="<?php echo esc_attr(self::OPTION_DELETE_DATA); ?>" value="0">
+                                    <label class="ats-toggle ats-s-switch">
+                                        <input type="checkbox" id="ats-delete-data" name="<?php echo esc_attr(self::OPTION_DELETE_DATA); ?>" value="1" <?php checked($deleteData); ?>>
+                                        <span class="ats-toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </section>
 
                 <?php Cache::renderSaveDialog(); ?>
-                <div class="ats-settings-footer">
+                <div class="ats-settings-footer ats-s-footer">
+                    <span class="ats-s-footer__hint" id="ats-s-dirty" hidden><?php esc_html_e('You have unsaved changes.', 'ats-moknah-article-to-speech'); ?></span>
                     <?php submit_button(__('Save Settings', 'ats-moknah-article-to-speech'), 'primary', 'submit', false); ?>
                 </div>
             </form>
         </div>
+        <script>
+            (function () {
+                var form = document.querySelector('.ats-s .ats-settings-form');
+                if (!form) return;
+                // A required field inside a closed section: open it, or the browser cannot show the error.
+                form.addEventListener('invalid', function (e) {
+                    var fold = e.target.closest('details');
+                    if (fold && !fold.open) fold.open = true;
+                }, true);
+                // "You have unsaved changes" next to the Save button.
+                var hint = document.getElementById('ats-s-dirty');
+                var mark = function () { if (hint) hint.hidden = false; };
+                form.addEventListener('input', mark);
+                form.addEventListener('change', mark);
+                // Daily picks: add / remove rows.
+                var box = form.querySelector('.ats-picks');
+                if (box) {
+                    var rows = box.querySelector('.ats-picks-rows');
+                    var tpl = document.getElementById('ats-pick-template');
+                    var add = box.querySelector('.ats-pick-add');
+                    if (add) add.addEventListener('click', function () {
+                        var i = parseInt(rows.getAttribute('data-next') || '0', 10);
+                        rows.setAttribute('data-next', String(i + 1));
+                        rows.insertAdjacentHTML('beforeend', tpl.innerHTML.split('__i__').join(String(i)));
+                        var sel = rows.lastElementChild && rows.lastElementChild.querySelector('select');
+                        if (sel) sel.focus();
+                        mark();
+                    });
+                    rows.addEventListener('click', function (e) {
+                        var btn = e.target.closest('.ats-pick-remove');
+                        if (btn) { btn.closest('.ats-pick-row').remove(); mark(); }
+                    });
+                }
+            })();
+        </script>
 
         <?php
     }
@@ -3617,10 +4206,15 @@ JS;
     }
 }
 
-function voice_list()
+/**
+ * Voices from the Moknah API: voice_id => [label, sample, badges].
+ * $language ('en', 'ar', 'pt_BR'…) asks for names and badges in that language;
+ * Moknah answers in English when it does not have it.
+ */
+function voice_list(string $language = 'en')
 {
     try {
-        $url = "https://moknah.io/api/v1/voices/";
+        $url = add_query_arg('language', rawurlencode($language), "https://moknah.io/api/v1/voices/");
         $apiKey = get_option('ats_moknah_api_key');
 
         if (empty($apiKey)) {
@@ -3632,7 +4226,7 @@ function voice_list()
                 'timeout' => 30,
                 'headers' => [
                         'Authorization' => 'Bearer ' . $apiKey,
-                        'Accept-Language' => 'en'
+                        'Accept-Language' => str_replace('_', '-', $language)
                 ],
                 'sslverify' => true
         ]);
@@ -3681,6 +4275,12 @@ function voice_list()
             $voicelist[$voice['voice_id']] = [
                     "label" => $voice['voice_name'],
                     "sample" => $voice['voice_sample_url'],
+                    // Filter details for the voice picker: language ("Arabic - Egyptian"),
+                    // gender, age and use_case ("Narration, Audiobook"). Strings only.
+                    "badges" => array_map('sanitize_text_field', array_filter(
+                            array_intersect_key((array)($voice['voice_badges'] ?? []), array_flip(['language', 'gender', 'age', 'use_case'])),
+                            'is_scalar'
+                    )),
             ];
         }
 

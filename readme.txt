@@ -4,7 +4,7 @@ Tags: text to speech, tts, audio player, ai voice, accessibility
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.4.4
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -229,13 +229,36 @@ Audio generation time depends on article length and API load. You'll receive an 
 
 == Screenshots ==
 
-1. Settings - API key, article selector, callback URL and default voice with preview
-2. Post editor box - Choose the article language (Arabic adds the Tashkeel option) and voice, play the generated audio and see listener feedback
-3. Audio player on an article - Word-by-word highlighting that keeps the site's text color, and the "How was this audio?" question
-4. Audio Analytics - Visitors, impressions, plays, play rate, completion rate, car mode uses and listen time per post
-5. Player Design → Highlighter - Choose style, animation, speed and colors with a live light and dark demo
+1. Settings - Everyday settings first (suggested listening, default voice, listening features); one-time setup folded away
+2. Voice picker - Search 600+ voices by name, language or style, filter by gender, play samples and keep favorites
+3. Post editor box - Choose the article language (Arabic adds the Tashkeel option) and voice, play the generated audio and see listener votes
+4. Audio player on an article - Word-by-word highlighting while it plays, and the "How was this audio?" question
+5. Listen from article lists - A "Listen" button next to each article plays it in a small bar at the bottom, without opening it
+6. Suggested listening - Returning visitors see one article to listen to each day: your pick, or today's most listened
+7. Player Design - Start from a ready-made preset, change colors and buttons, and see the result in a live preview
+8. Audio Analytics - Plays, listen time, play and completion rates, the listening funnel and results per post, voice, country or device
+9. Listener Feedback - Satisfaction, responses by day, top reasons for "Not good" and the articles that need attention
 
 == Changelog ==
+
+= 1.5.0 =
+* New: Listen from article lists. A "Listen · 4 min" button next to each article with audio (home page, categories, search results and other lists) plays it in a small bar at the bottom of the page, without opening the article. Plays count in Analytics.
+* New: Continue listening. The player remembers where each reader stopped, and other pages of the site offer the unfinished article in the bottom bar (for 7 days, saved only in the reader's browser). After a refresh it carries on playing.
+* New: Suggested listening. Returning visitors see a small popup once a day with an article to listen to: your pick for that day (Settings → Suggested Listening), or the most listened article in the visitor's language.
+* New: a voice picker for the 600+ Moknah voices: search by name, language or style, filter by gender, play samples in the list, and keep favorite voices. Voice names and details show in the admin's language.
+* New: an easier article language picker with search, your site's most used languages first, and how many voices each language has.
+* New: saving over the published Player Design preset now asks whether to save a copy or save and publish, instead of refusing.
+* New: Settings → Site setup → Plugin Data lets you choose whether deleting the plugin also deletes its data (settings, article audio, analytics and listener feedback). It is off by default, so reinstalling keeps everything. Deactivating never deletes anything.
+* Improved: redesigned Settings page, with everyday settings first and one-time setup folded away. All ATS Moknah pages now use the full screen width.
+* Improved: redesigned ATS Options box in the post editor, with numbered steps, the generated audio, and a clearer Generate button and confirmation.
+* Improved: redesigned Player Design page, with preset cards that show their colors, switches for each button, and hex codes next to each color.
+* Improved: redesigned Analytics, with a listening funnel (saw the player, pressed play, listened to the end), listen time as hours and minutes, and Group By buttons.
+* Improved: redesigned Listener Feedback, with the same header and cards as the other pages.
+* Improved: between 480 and 700 pixels wide, the player uses two rows so the title is no longer cut to a few letters.
+* Fixed: the Player Design preview showed raw placeholder text in the floating "Listen" button and an unstyled listening time.
+* Fixed: sorting the Analytics table gave the wrong order with localized numbers (for example Arabic), and "min" was not translated there.
+* Fixed: in Listener Feedback, right-to-left article titles mixed up the line next to them, and the page arrows pointed the wrong way in right-to-left languages.
+* Improved: all new texts are translated in all 15 languages.
 
 = 1.4.4 =
 * Security: the word highlighter no longer turns article text that shows HTML code (for example "&lt;img …&gt;") into real HTML.
@@ -356,6 +379,9 @@ Audio generation time depends on article length and API load. You'll receive an 
 * Frontend audio player integration
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+More listening: Listen buttons in article lists, continue listening and a daily suggested article. A redesigned admin with a voice picker (search, filters, favorites) and an easier language picker.
 
 = 1.4.4 =
 Recommended: security fix in the word highlighter, Player Design Custom CSS now reaches the player, player icons on every theme and a translated player title.

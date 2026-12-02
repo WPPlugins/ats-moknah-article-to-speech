@@ -3086,3 +3086,456 @@ msgstr "Analíticas: «Usos del modo conducción» ahora sigue el periodo selecc
 #: includes/class-ats-moknah-notices.php
 msgid "New texts appear translated even when WordPress uses a language pack for your language."
 msgstr "Los textos nuevos aparecen traducidos aunque WordPress use un paquete de idioma para tu idioma."
+
+#: includes/class-ats-moknah-listen.php
+msgid "Untitled article"
+msgstr "Artículo sin título"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Playing"
+msgstr "Reproduciendo"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Paused"
+msgstr "En pausa"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Audio position"
+msgstr "Posición del audio"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Open the article"
+msgstr "Abrir el artículo"
+
+#. translators: %s: article title
+#: includes/class-ats-moknah-listen.php
+msgid "Listen to “%s”"
+msgstr "Escuchar «%s»"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Audio player"
+msgstr "Reproductor de audio"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Listen from Article Lists"
+msgstr "Escuchar desde las listas de artículos"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add a \"Listen · 4 min\" button next to each article with audio on the home page, categories, search results and other lists. It plays the article in a small player at the bottom of the page, without opening it. Plays count in Analytics like plays on the article page."
+msgstr "Añade un botón «Escuchar · 4 min» junto a cada artículo con audio en la página de inicio, las categorías, los resultados de búsqueda y otras listas. Reproduce el artículo en un pequeño reproductor en la parte inferior de la página, sin abrirlo. Las reproducciones cuentan en las Estadísticas igual que las de la página del artículo."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Show \"Listen\" buttons in article lists"
+msgstr "Mostrar botones «Escuchar» en las listas de artículos"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Continue Listening"
+msgstr "Seguir escuchando"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Remember where each reader stopped. The article player starts from there next time, and other pages of the site offer the unfinished article in a small player at the bottom (for 7 days). Saved only in the reader's browser."
+msgstr "Recuerda dónde se detuvo cada lector. El reproductor del artículo empieza desde ahí la próxima vez, y las demás páginas del sitio ofrecen el artículo sin terminar en un pequeño reproductor en la parte inferior (durante 7 días). Se guarda solo en el navegador del lector."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Let readers continue where they stopped"
+msgstr "Permitir que los lectores sigan donde lo dejaron"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Suggested listening"
+msgstr "Sugerencia para escuchar"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Today’s pick"
+msgstr "Selección del día"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Most listened today"
+msgstr "Lo más escuchado hoy"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Popular this week"
+msgstr "Popular esta semana"
+
+#: includes/class-ats-moknah-listen.php
+msgid "New to listen"
+msgstr "Nuevo para escuchar"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Listen now"
+msgstr "Escuchar ahora"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Suggested Listening"
+msgstr "Sugerencia para escuchar"
+
+#: includes/class-ats-moknah-admin.php
+msgid "When a reader comes back to your site, a small popup suggests one article to listen to, at most once a day. It never covers the player and is not shown on the suggested article itself."
+msgstr "Cuando un lector vuelve a tu sitio, una pequeña ventana le sugiere un artículo para escuchar, como máximo una vez al día. Nunca tapa el reproductor y no se muestra en el propio artículo sugerido."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Suggest an article to returning visitors"
+msgstr "Sugerir un artículo a los visitantes que vuelven"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Choose an article…"
+msgstr "Elige un artículo…"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your picks"
+msgstr "Tus selecciones"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Remove"
+msgstr "Quitar"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add a pick"
+msgstr "Añadir una selección"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Generate audio for an article to pick it here."
+msgstr "Genera el audio de un artículo para poder elegirlo aquí."
+
+#: includes/class-ats-moknah-admin.php
+msgid "On days without a pick, the popup suggests the article most listened to that day in the visitor's language, then the most listened this week, then the newest article with audio. On a multilingual site, add one pick per language for the same day. Past days are removed when you save."
+msgstr "Los días sin selección, la ventana sugiere el artículo más escuchado ese día en el idioma del visitante, luego el más escuchado de la semana y después el artículo más reciente con audio. En un sitio multilingüe, añade una selección por idioma para el mismo día. Los días pasados se eliminan al guardar."
+
+#: includes/class-ats-moknah-admin.php
+msgid "API key needed"
+msgstr "Se necesita la clave API"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Connected to Moknah"
+msgstr "Conectado a Moknah"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Finish setting up"
+msgstr "Termina la configuración"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add your Moknah API key under Connection below, then choose a default voice."
+msgstr "Añade tu clave API de Moknah en «Conexión», más abajo, y luego elige una voz predeterminada."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Used often"
+msgstr "De uso frecuente"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Everyday settings"
+msgstr "Ajustes habituales"
+
+#: includes/class-ats-moknah-admin.php
+msgid "The settings you are likely to change from time to time: today's suggestion, the default voice and the listening features."
+msgstr "Los ajustes que probablemente cambiarás de vez en cuando: la sugerencia de hoy, la voz predeterminada y las funciones de escucha."
+
+#: includes/class-ats-moknah-admin.php
+msgid "automatic — the most listened article in each visitor's language"
+msgstr "automático: el artículo más escuchado en el idioma de cada visitante"
+
+#: includes/class-ats-moknah-admin.php
+msgid "You can still choose another voice for a single article in its ATS Options box."
+msgstr "Aún puedes elegir otra voz para un artículo concreto en su cuadro «Opciones de ATS»."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Listening Features"
+msgstr "Funciones de escucha"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Turn each feature on or off for your whole site."
+msgstr "Activa o desactiva cada función para todo tu sitio."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Set up once"
+msgstr "Se configura una vez"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Site setup"
+msgstr "Configuración del sitio"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Usually set when you install the plugin. Open a section to change it."
+msgstr "Normalmente se configura al instalar el plugin. Abre una sección para cambiarla."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Connection"
+msgstr "Conexión"
+
+#. translators: %s: last 4 characters of the API key
+#: includes/class-ats-moknah-admin.php
+msgid "API key ending in %s"
+msgstr "Clave API terminada en %s"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No API key yet"
+msgstr "Aún no hay clave API"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Custom callback URL"
+msgstr "URL de callback personalizada"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Default callback URL"
+msgstr "URL de callback predeterminada"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Where the Player Appears"
+msgstr "Dónde aparece el reproductor"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No content type enabled yet"
+msgstr "Aún no hay ningún tipo de contenido activado"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Text Highlighting"
+msgstr "Resaltado del texto"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Article selector not set yet"
+msgstr "El selector del artículo aún no está definido"
+
+#: includes/class-ats-moknah-admin.php
+msgid "You have unsaved changes."
+msgstr "Tienes cambios sin guardar."
+
+#: includes/class-ats-moknah-admin.php
+msgid "%s voice"
+msgid_plural "%s voices"
+msgstr[0] "%s voz"
+msgstr[1] "%s voces"
+
+#: includes/class-ats-moknah-admin.php
+msgid "%s part skipped"
+msgid_plural "%s parts skipped"
+msgstr[0] "%s parte omitida"
+msgstr[1] "%s partes omitidas"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Listen from article lists: a “Listen” button next to each article on your home page and archives plays it in a small bar at the bottom, without opening the article."
+msgstr "Escuchar desde las listas de artículos: un botón «Escuchar» junto a cada artículo de tu página de inicio y archivos lo reproduce en una pequeña barra inferior, sin abrir el artículo."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Continue listening: readers pick up where they stopped, even after a refresh or on another page of your site."
+msgstr "Seguir escuchando: los lectores continúan donde lo dejaron, incluso tras recargar la página o en otra página de tu sitio."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Suggested listening: returning visitors see a small popup with today’s most listened article, or the article you pick for the day."
+msgstr "Escucha sugerida: los visitantes que vuelven ven una pequeña ventana con el artículo más escuchado del día o con el que tú elijas para ese día."
+
+#: includes/class-ats-moknah-notices.php
+msgid "A redesigned Settings page: everyday settings first, one-time setup folded away, and a new audio player for voice previews."
+msgstr "Página de ajustes rediseñada: primero los ajustes habituales, la configuración inicial plegada y un nuevo reproductor para escuchar las voces."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Each new listening feature can be turned off under Settings → Listening Features."
+msgstr "Cada nueva función de escucha se puede desactivar en Ajustes → Funciones de escucha."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Choose a voice"
+msgstr "Elige una voz"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Search by name, language or style"
+msgstr "Busca por nombre, idioma o estilo"
+
+#: includes/class-ats-moknah-admin.php
+msgid "All languages"
+msgstr "Todos los idiomas"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Custom voices"
+msgstr "Voces personalizadas"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Any"
+msgstr "Todas"
+
+#: includes/class-ats-moknah-admin.php
+msgid "All styles"
+msgstr "Todos los estilos"
+
+#. translators: %s: number of voices
+#: includes/class-ats-moknah-admin.php
+msgid "Voices: %s"
+msgstr "Voces: %s"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No voice matches. Try another language or clear the search."
+msgstr "Ninguna voz coincide. Prueba otro idioma o borra la búsqueda."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Selected"
+msgstr "Seleccionada"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Gender"
+msgstr "Género"
+
+#: includes/class-ats-moknah-admin.php
+msgid "article language"
+msgstr "idioma del artículo"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Favorites"
+msgstr "Favoritas"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add to favorites"
+msgstr "Añadir a favoritas"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Remove from favorites"
+msgstr "Quitar de favoritas"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No favorite voices yet. Tap the star next to a voice to add it."
+msgstr "Aún no tienes voces favoritas. Toca la estrella junto a una voz para añadirla."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your favorites could not be saved. Please try again."
+msgstr "No se pudieron guardar tus favoritas. Inténtalo de nuevo."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Search languages"
+msgstr "Buscar idiomas"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Suggested"
+msgstr "Sugeridos"
+
+#: includes/class-ats-moknah-admin.php
+msgid "With Moknah voices"
+msgstr "Con voces de Moknah"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Other languages"
+msgstr "Otros idiomas"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No language matches your search."
+msgstr "Ningún idioma coincide con tu búsqueda."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Start from a ready-made look, then save your own."
+msgstr "Empieza con un diseño listo y luego guarda el tuyo."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Colors for the dark and light player, and an optional background image."
+msgstr "Colores del reproductor oscuro y claro, y una imagen de fondo opcional."
+
+#: includes/class-ats-moknah-admin.php
+msgid "What readers see first, and which buttons the player shows."
+msgstr "Lo que los lectores ven primero y qué botones muestra el reproductor."
+
+#: includes/class-ats-moknah-admin.php
+msgid "How the word being read is marked in the article."
+msgstr "Cómo se marca en el artículo la palabra que se está leyendo."
+
+#: includes/class-ats-moknah-admin.php
+msgid "The large full-screen player for listening on the go."
+msgstr "El reproductor grande a pantalla completa para escuchar en movimiento."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Font Awesome icons on the player buttons."
+msgstr "Iconos de Font Awesome en los botones del reproductor."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your own CSS on top of the player styles."
+msgstr "Tu propio CSS sobre los estilos del reproductor."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Publish puts the selected preset on your site. Save your changes as a preset first."
+msgstr "Publicar aplica el preajuste seleccionado en tu sitio. Guarda antes tus cambios como preajuste."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Save current design as"
+msgstr "Guardar el diseño actual como"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Built-in presets"
+msgstr "Preajustes integrados"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your presets"
+msgstr "Tus preajustes"
+
+#: includes/class-ats-moknah-admin.php
+msgid "This preset is live on your site"
+msgstr "Este preajuste está activo en tu sitio"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Save as a copy"
+msgstr "Guardar como copia"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Save and publish"
+msgstr "Guardar y publicar"
+
+#: includes/class-ats-moknah-admin.php
+#, php-format
+msgid "“%s” is the preset your site uses now. Save your changes as a copy, or save and publish them so readers see them right away."
+msgstr "«%s» es el preajuste que usa tu sitio ahora. Guarda tus cambios como copia, o guárdalos y publícalos para que los lectores los vean enseguida."
+
+#: includes/class-ats-moknah-admin.php
+#, php-format
+msgid "%s (copy)"
+msgstr "%s (copia)"
+
+#: views/views-ats-moknah-admin-analytics.php
+#, php-format
+msgid "%1$s h %2$s min"
+msgstr "%1$s h %2$s min"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Listening funnel"
+msgstr "Embudo de escucha"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Saw the player"
+msgstr "Vieron el reproductor"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Pressed play"
+msgstr "Pulsaron reproducir"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Listened to the end"
+msgstr "Escucharon hasta el final"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Percentages show how many readers moved on from the step before."
+msgstr "Los porcentajes muestran cuántos lectores pasaron desde el paso anterior."
+
+#: views/views-ats-moknah-admin-analytics.php
+#, php-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "%s elemento"
+msgstr[1] "%s elementos"
+
+#: includes/class-ats-moknah-notices.php
+msgid "A redesigned admin: a searchable voice picker with favorites, an easier language picker, and new Settings, ATS Options, Player Design, Analytics and Listener Feedback screens."
+msgstr "Un administrador renovado: un selector de voces con búsqueda y favoritas, un selector de idioma más sencillo y nuevas pantallas de Ajustes, Opciones de ATS, Diseño del reproductor, Estadísticas y Opiniones de los oyentes."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Plugin Data"
+msgstr "Datos del plugin"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Deleted when you delete the plugin"
+msgstr "Se eliminan al borrar el plugin"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Kept when you delete the plugin"
+msgstr "Se conservan al borrar el plugin"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Delete all data when the plugin is deleted"
+msgstr "Eliminar todos los datos al borrar el plugin"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Off: your settings, the audio of every article, analytics and listener feedback stay in the database, so reinstalling the plugin picks up where you left off."
+msgstr "Desactivado: tus ajustes, el audio de cada artículo, las estadísticas y las opiniones de los oyentes se quedan en la base de datos, así que al reinstalar el plugin todo sigue donde lo dejaste."
+
+#: includes/class-ats-moknah-admin.php
+msgid "On: deleting the plugin from the Plugins page removes all of it for good, and audio must be generated again (using credits). Deactivating the plugin never deletes anything."
+msgstr "Activado: borrar el plugin desde la página Plugins lo elimina todo para siempre, y habrá que generar el audio de nuevo (usando créditos). Desactivar el plugin nunca borra nada."

@@ -2948,3 +2948,453 @@ msgstr "분석: “운전 모드 사용 횟수”가 이제 선택한 기간을 
 #: includes/class-ats-moknah-notices.php
 msgid "New texts appear translated even when WordPress uses a language pack for your language."
 msgstr "WordPress가 사용 중인 언어의 언어 팩을 쓰는 경우에도 새 문구가 번역되어 표시됩니다."
+
+#: includes/class-ats-moknah-listen.php
+msgid "Untitled article"
+msgstr "제목 없는 글"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Playing"
+msgstr "재생 중"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Paused"
+msgstr "일시정지됨"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Audio position"
+msgstr "오디오 위치"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Open the article"
+msgstr "글 열기"
+
+#. translators: %s: article title
+#: includes/class-ats-moknah-listen.php
+msgid "Listen to “%s”"
+msgstr "“%s” 듣기"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Audio player"
+msgstr "오디오 플레이어"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Listen from Article Lists"
+msgstr "글 목록에서 듣기"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add a \"Listen · 4 min\" button next to each article with audio on the home page, categories, search results and other lists. It plays the article in a small player at the bottom of the page, without opening it. Plays count in Analytics like plays on the article page."
+msgstr "홈페이지, 카테고리, 검색 결과 및 기타 목록에서 오디오가 있는 각 글 옆에 “듣기 · 4분” 버튼을 추가합니다. 글을 열지 않고 페이지 하단의 작은 플레이어에서 재생합니다. 재생은 글 페이지에서의 재생과 똑같이 분석에 집계됩니다."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Show \"Listen\" buttons in article lists"
+msgstr "글 목록에 “듣기” 버튼 표시"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Continue Listening"
+msgstr "이어서 듣기"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Remember where each reader stopped. The article player starts from there next time, and other pages of the site offer the unfinished article in a small player at the bottom (for 7 days). Saved only in the reader's browser."
+msgstr "각 독자가 멈춘 위치를 기억합니다. 다음에 글 플레이어가 그 위치부터 재생하고, 사이트의 다른 페이지에서는 끝까지 듣지 않은 글을 하단의 작은 플레이어로 제안합니다(7일 동안). 독자의 브라우저에만 저장됩니다."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Let readers continue where they stopped"
+msgstr "독자가 멈춘 곳부터 이어서 들을 수 있게 하기"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Suggested listening"
+msgstr "추천 듣기"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Today’s pick"
+msgstr "오늘의 추천"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Most listened today"
+msgstr "오늘 가장 많이 들은 글"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Popular this week"
+msgstr "이번 주 인기"
+
+#: includes/class-ats-moknah-listen.php
+msgid "New to listen"
+msgstr "새로 들을 글"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Listen now"
+msgstr "지금 듣기"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Suggested Listening"
+msgstr "추천 듣기"
+
+#: includes/class-ats-moknah-admin.php
+msgid "When a reader comes back to your site, a small popup suggests one article to listen to, at most once a day. It never covers the player and is not shown on the suggested article itself."
+msgstr "독자가 사이트에 다시 방문하면 작은 팝업이 들을 글 하나를 하루에 최대 한 번 추천합니다. 플레이어를 가리지 않으며 추천된 글 자체에는 표시되지 않습니다."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Suggest an article to returning visitors"
+msgstr "다시 방문한 방문자에게 글 추천"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Choose an article…"
+msgstr "글 선택…"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your picks"
+msgstr "내 추천"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Remove"
+msgstr "삭제"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add a pick"
+msgstr "추천 추가"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Generate audio for an article to pick it here."
+msgstr "여기서 선택하려면 먼저 글의 오디오를 생성하세요."
+
+#: includes/class-ats-moknah-admin.php
+msgid "On days without a pick, the popup suggests the article most listened to that day in the visitor's language, then the most listened this week, then the newest article with audio. On a multilingual site, add one pick per language for the same day. Past days are removed when you save."
+msgstr "추천이 없는 날에는 그날 방문자의 언어로 가장 많이 들은 글, 그다음 이번 주에 가장 많이 들은 글, 그다음 오디오가 있는 최신 글을 추천합니다. 다국어 사이트에서는 같은 날짜에 언어별로 하나씩 추천을 추가하세요. 지난 날짜는 저장할 때 삭제됩니다."
+
+#: includes/class-ats-moknah-admin.php
+msgid "API key needed"
+msgstr "API 키가 필요합니다"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Connected to Moknah"
+msgstr "Moknah에 연결됨"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Finish setting up"
+msgstr "설정을 완료하세요"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add your Moknah API key under Connection below, then choose a default voice."
+msgstr "아래 “연결”에서 Moknah API 키를 추가한 다음 기본 음성을 선택하세요."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Used often"
+msgstr "자주 사용"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Everyday settings"
+msgstr "일상 설정"
+
+#: includes/class-ats-moknah-admin.php
+msgid "The settings you are likely to change from time to time: today's suggestion, the default voice and the listening features."
+msgstr "가끔 바꾸게 되는 설정입니다: 오늘의 추천, 기본 음성, 듣기 기능."
+
+#: includes/class-ats-moknah-admin.php
+msgid "automatic — the most listened article in each visitor's language"
+msgstr "자동 — 방문자별 언어로 가장 많이 들은 글"
+
+#: includes/class-ats-moknah-admin.php
+msgid "You can still choose another voice for a single article in its ATS Options box."
+msgstr "특정 글 하나만 다른 음성을 쓰려면 해당 글의 “ATS 옵션” 상자에서 선택할 수 있습니다."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Listening Features"
+msgstr "듣기 기능"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Turn each feature on or off for your whole site."
+msgstr "사이트 전체에서 각 기능을 켜거나 끕니다."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Set up once"
+msgstr "한 번만 설정"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Site setup"
+msgstr "사이트 설정"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Usually set when you install the plugin. Open a section to change it."
+msgstr "보통 플러그인을 설치할 때 설정합니다. 변경하려면 섹션을 여세요."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Connection"
+msgstr "연결"
+
+#. translators: %s: last 4 characters of the API key
+#: includes/class-ats-moknah-admin.php
+msgid "API key ending in %s"
+msgstr "%s(으)로 끝나는 API 키"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No API key yet"
+msgstr "아직 API 키가 없습니다"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Custom callback URL"
+msgstr "사용자 지정 콜백 URL"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Default callback URL"
+msgstr "기본 콜백 URL"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Where the Player Appears"
+msgstr "플레이어 표시 위치"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No content type enabled yet"
+msgstr "아직 활성화된 콘텐츠 유형이 없습니다"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Text Highlighting"
+msgstr "텍스트 하이라이트"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Article selector not set yet"
+msgstr "글 선택자가 아직 설정되지 않았습니다"
+
+#: includes/class-ats-moknah-admin.php
+msgid "You have unsaved changes."
+msgstr "저장하지 않은 변경 사항이 있습니다."
+
+#: includes/class-ats-moknah-admin.php
+msgid "%s voice"
+msgid_plural "%s voices"
+msgstr[0] "음성 %s개"
+
+#: includes/class-ats-moknah-admin.php
+msgid "%s part skipped"
+msgid_plural "%s parts skipped"
+msgstr[0] "%s개 부분 제외"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Listen from article lists: a “Listen” button next to each article on your home page and archives plays it in a small bar at the bottom, without opening the article."
+msgstr "글 목록에서 듣기: 홈페이지와 보관함의 각 글 옆에 있는 “듣기” 버튼을 누르면 글을 열지 않고 화면 아래 작은 바에서 재생됩니다."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Continue listening: readers pick up where they stopped, even after a refresh or on another page of your site."
+msgstr "이어 듣기: 페이지를 새로 고치거나 사이트의 다른 페이지로 이동해도 독자는 멈춘 곳부터 이어서 들을 수 있습니다."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Suggested listening: returning visitors see a small popup with today’s most listened article, or the article you pick for the day."
+msgstr "추천 듣기: 다시 방문한 사용자에게 오늘 가장 많이 들은 글이나 그날 직접 고른 글을 작은 팝업으로 추천합니다."
+
+#: includes/class-ats-moknah-notices.php
+msgid "A redesigned Settings page: everyday settings first, one-time setup folded away, and a new audio player for voice previews."
+msgstr "새로 디자인한 설정 페이지: 자주 쓰는 설정을 먼저 보여 주고, 한 번만 하는 설정은 접어 두었으며, 음성 미리 듣기용 새 플레이어를 넣었습니다."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Each new listening feature can be turned off under Settings → Listening Features."
+msgstr "새 듣기 기능은 각각 설정 → 듣기 기능에서 끌 수 있습니다."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Choose a voice"
+msgstr "음성 선택"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Search by name, language or style"
+msgstr "이름, 언어 또는 스타일로 검색"
+
+#: includes/class-ats-moknah-admin.php
+msgid "All languages"
+msgstr "모든 언어"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Custom voices"
+msgstr "맞춤 음성"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Any"
+msgstr "전체"
+
+#: includes/class-ats-moknah-admin.php
+msgid "All styles"
+msgstr "모든 스타일"
+
+#. translators: %s: number of voices
+#: includes/class-ats-moknah-admin.php
+msgid "Voices: %s"
+msgstr "음성: %s"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No voice matches. Try another language or clear the search."
+msgstr "일치하는 음성이 없습니다. 다른 언어를 선택하거나 검색어를 지우세요."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Selected"
+msgstr "선택됨"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Gender"
+msgstr "성별"
+
+#: includes/class-ats-moknah-admin.php
+msgid "article language"
+msgstr "글 언어"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Favorites"
+msgstr "즐겨찾기"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add to favorites"
+msgstr "즐겨찾기에 추가"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Remove from favorites"
+msgstr "즐겨찾기에서 제거"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No favorite voices yet. Tap the star next to a voice to add it."
+msgstr "아직 즐겨찾는 음성이 없습니다. 음성 옆의 별을 눌러 추가하세요."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your favorites could not be saved. Please try again."
+msgstr "즐겨찾기를 저장하지 못했습니다. 다시 시도하세요."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Search languages"
+msgstr "언어 검색"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Suggested"
+msgstr "추천"
+
+#: includes/class-ats-moknah-admin.php
+msgid "With Moknah voices"
+msgstr "Moknah 음성 있음"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Other languages"
+msgstr "기타 언어"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No language matches your search."
+msgstr "검색과 일치하는 언어가 없습니다."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Start from a ready-made look, then save your own."
+msgstr "준비된 디자인으로 시작한 다음 나만의 디자인을 저장하세요."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Colors for the dark and light player, and an optional background image."
+msgstr "어두운/밝은 플레이어 색상과 선택적 배경 이미지."
+
+#: includes/class-ats-moknah-admin.php
+msgid "What readers see first, and which buttons the player shows."
+msgstr "독자가 처음 보는 것과 플레이어에 표시할 버튼."
+
+#: includes/class-ats-moknah-admin.php
+msgid "How the word being read is marked in the article."
+msgstr "읽고 있는 단어를 기사에서 표시하는 방식."
+
+#: includes/class-ats-moknah-admin.php
+msgid "The large full-screen player for listening on the go."
+msgstr "이동 중에 듣기 위한 큰 전체 화면 플레이어."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Font Awesome icons on the player buttons."
+msgstr "플레이어 버튼의 Font Awesome 아이콘."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your own CSS on top of the player styles."
+msgstr "플레이어 스타일 위에 적용할 나만의 CSS."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Publish puts the selected preset on your site. Save your changes as a preset first."
+msgstr "게시하면 선택한 프리셋이 사이트에 적용됩니다. 먼저 변경 사항을 프리셋으로 저장하세요."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Save current design as"
+msgstr "현재 디자인을 다음 이름으로 저장"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Built-in presets"
+msgstr "기본 제공 프리셋"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your presets"
+msgstr "내 프리셋"
+
+#: includes/class-ats-moknah-admin.php
+msgid "This preset is live on your site"
+msgstr "이 프리셋은 사이트에 게시되어 있습니다"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Save as a copy"
+msgstr "사본으로 저장"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Save and publish"
+msgstr "저장 후 게시"
+
+#: includes/class-ats-moknah-admin.php
+#, php-format
+msgid "“%s” is the preset your site uses now. Save your changes as a copy, or save and publish them so readers see them right away."
+msgstr "“%s”은(는) 현재 사이트에서 사용 중인 프리셋입니다. 변경 사항을 사본으로 저장하거나, 저장 후 게시하여 독자가 바로 볼 수 있게 하세요."
+
+#: includes/class-ats-moknah-admin.php
+#, php-format
+msgid "%s (copy)"
+msgstr "%s (사본)"
+
+#: views/views-ats-moknah-admin-analytics.php
+#, php-format
+msgid "%1$s h %2$s min"
+msgstr "%1$s시간 %2$s분"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Listening funnel"
+msgstr "청취 퍼널"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Saw the player"
+msgstr "플레이어를 봄"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Pressed play"
+msgstr "재생을 누름"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Listened to the end"
+msgstr "끝까지 들음"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Percentages show how many readers moved on from the step before."
+msgstr "비율은 이전 단계에서 다음 단계로 넘어간 독자의 비율입니다."
+
+#: views/views-ats-moknah-admin-analytics.php
+#, php-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "%s개 항목"
+
+#: includes/class-ats-moknah-notices.php
+msgid "A redesigned admin: a searchable voice picker with favorites, an easier language picker, and new Settings, ATS Options, Player Design, Analytics and Listener Feedback screens."
+msgstr "새롭게 디자인된 관리 화면: 즐겨찾기를 지원하는 검색형 음성 선택기, 더 쉬운 언어 선택기, 그리고 새로운 설정, ATS 옵션, 플레이어 디자인, 분석, 청취자 피드백 화면."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Plugin Data"
+msgstr "플러그인 데이터"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Deleted when you delete the plugin"
+msgstr "플러그인을 삭제하면 함께 삭제됨"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Kept when you delete the plugin"
+msgstr "플러그인을 삭제해도 유지됨"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Delete all data when the plugin is deleted"
+msgstr "플러그인을 삭제할 때 모든 데이터 삭제"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Off: your settings, the audio of every article, analytics and listener feedback stay in the database, so reinstalling the plugin picks up where you left off."
+msgstr "끔: 설정, 각 기사의 오디오, 분석, 청취자 피드백이 데이터베이스에 남아 있어 플러그인을 다시 설치하면 이전 상태 그대로 이어집니다."
+
+#: includes/class-ats-moknah-admin.php
+msgid "On: deleting the plugin from the Plugins page removes all of it for good, and audio must be generated again (using credits). Deactivating the plugin never deletes anything."
+msgstr "켬: 플러그인 페이지에서 플러그인을 삭제하면 이 모든 것이 영구적으로 삭제되며, 오디오를 다시 생성해야 합니다(크레딧 사용). 플러그인을 비활성화하면 아무것도 삭제되지 않습니다."

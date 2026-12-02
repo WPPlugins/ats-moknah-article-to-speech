@@ -135,8 +135,26 @@ class Notices
 
     // ------------------------------------------------------------ What's new
 
-    /** Highlights for the current version. Keep short: 3–5 items. */
+    /**
+     * Highlights per version, shown for the running version. Keep short: 3–5 items.
+     * Written ahead of a release so they are ready when the version number changes.
+     */
     private static function highlights(): array
+    {
+        $notes = [
+            '1.5.0' => [
+                __('Listen from article lists: a “Listen” button next to each article on your home page and archives plays it in a small bar at the bottom, without opening the article.', 'ats-moknah-article-to-speech'),
+                __('Continue listening: readers pick up where they stopped, even after a refresh or on another page of your site.', 'ats-moknah-article-to-speech'),
+                __('Suggested listening: returning visitors see a small popup with today’s most listened article, or the article you pick for the day.', 'ats-moknah-article-to-speech'),
+                __('A redesigned admin: a searchable voice picker with favorites, an easier language picker, and new Settings, ATS Options, Player Design, Analytics and Listener Feedback screens.', 'ats-moknah-article-to-speech'),
+                __('Each new listening feature can be turned off under Settings → Listening Features.', 'ats-moknah-article-to-speech'),
+            ],
+            '1.4.4' => self::highlights144(),
+        ];
+        return $notes[ATS_MOKNAH_VERSION] ?? [];
+    }
+
+    private static function highlights144(): array
     {
         return [
             __('Custom CSS from Player Design now reaches the player on your site, and the word highlighter has a security fix.', 'ats-moknah-article-to-speech'),
@@ -151,6 +169,8 @@ class Notices
     private static function renderWhatsNew(): bool
     {
         if (get_option(self::OPT_WHATS_NEW) === ATS_MOKNAH_VERSION) return false;
+        // A version without written highlights (e.g. a small fix release) shows no box.
+        if (!self::highlights()) return false;
         ?>
         <div class="notice ats-notice ats-notice--new" data-ats-notice="whats_new">
             <span class="ats-notice__icon dashicons dashicons-megaphone" aria-hidden="true"></span>
@@ -166,7 +186,7 @@ class Notices
                         <li><?php echo esc_html($item); ?></li>
                     <?php endforeach; ?>
                 </ul>
-                <a href="<?php echo esc_url(self::CHANGELOG_URL); ?>" target="_blank" rel="noopener"><?php esc_html_e('Full changelog', 'ats-moknah-article-to-speech'); ?> &rarr;</a>
+                <a href="<?php echo esc_url(self::CHANGELOG_URL); ?>" target="_blank" rel="noopener"><?php esc_html_e('Full changelog', 'ats-moknah-article-to-speech'); ?> <?php echo is_rtl() ? '&larr;' : '&rarr;'; ?></a>
             </div>
             <div class="ats-notice__actions">
                 <button type="button" class="button" data-ats-dismiss="whats_new"><?php esc_html_e('Got it', 'ats-moknah-article-to-speech'); ?></button>
@@ -264,16 +284,16 @@ class Notices
         $nonce = wp_create_nonce('atsmoknah_dismiss_notice');
         ?>
         <style>
-            .ats-notice{display:flex;align-items:center;gap:14px;padding:12px 14px;border-left-width:4px}
-            .ats-notice--update{border-left-color:#2271b1}
-            .ats-notice--new{border-left-color:#7c3aed;align-items:flex-start}
-            .ats-notice--review{border-left-color:#ffb900}
+            .ats-notice{display:flex;align-items:center;gap:14px;padding:12px 14px;border-inline-start-width:4px}
+            .ats-notice--update{border-inline-start-color:#2271b1}
+            .ats-notice--new{border-inline-start-color:#7c3aed;align-items:flex-start}
+            .ats-notice--review{border-inline-start-color:#ffb900}
             .ats-notice__icon{flex-shrink:0;width:28px;height:28px;font-size:28px;color:#2271b1}
             .ats-notice--new .ats-notice__icon{color:#7c3aed}
             .ats-notice__stars{flex-shrink:0;color:#ffb900;font-size:18px;letter-spacing:2px}
             .ats-notice__body{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
             .ats-notice__body strong{font-size:14px}
-            .ats-notice__list{margin:6px 0 6px 18px;list-style:disc}
+            .ats-notice__list{margin:6px 0;margin-inline-start:18px;list-style:disc}
             .ats-notice__list li{margin:2px 0}
             .ats-notice__actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
             @media (max-width:782px){.ats-notice{flex-wrap:wrap}.ats-notice__actions{width:100%}}

@@ -2804,3 +2804,453 @@ msgstr "分析：“驾驶模式使用次数”现在会按所选时间段显示
 #: includes/class-ats-moknah-notices.php
 msgid "New texts appear translated even when WordPress uses a language pack for your language."
 msgstr "即使 WordPress 为你的语言使用语言包，新文字也会显示译文。"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Untitled article"
+msgstr "无标题文章"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Playing"
+msgstr "正在播放"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Paused"
+msgstr "已暂停"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Audio position"
+msgstr "音频位置"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Open the article"
+msgstr "打开文章"
+
+#. translators: %s: article title
+#: includes/class-ats-moknah-listen.php
+msgid "Listen to “%s”"
+msgstr "收听“%s”"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Audio player"
+msgstr "音频播放器"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Listen from Article Lists"
+msgstr "从文章列表收听"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add a \"Listen · 4 min\" button next to each article with audio on the home page, categories, search results and other lists. It plays the article in a small player at the bottom of the page, without opening it. Plays count in Analytics like plays on the article page."
+msgstr "在首页、分类、搜索结果和其他列表中，为每篇带音频的文章旁边添加“收听 · 4 分钟”按钮。无需打开文章，即可在页面底部的小播放器中播放。播放次数与文章页面上的播放一样计入分析。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Show \"Listen\" buttons in article lists"
+msgstr "在文章列表中显示“收听”按钮"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Continue Listening"
+msgstr "继续收听"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Remember where each reader stopped. The article player starts from there next time, and other pages of the site offer the unfinished article in a small player at the bottom (for 7 days). Saved only in the reader's browser."
+msgstr "记住每位读者停下的位置。下次文章播放器会从该处开始，网站的其他页面也会在底部的小播放器中提供未听完的文章（7 天内）。仅保存在读者的浏览器中。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Let readers continue where they stopped"
+msgstr "允许读者从上次停下的地方继续收听"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Suggested listening"
+msgstr "推荐收听"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Today’s pick"
+msgstr "今日精选"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Most listened today"
+msgstr "今日收听最多"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Popular this week"
+msgstr "本周热门"
+
+#: includes/class-ats-moknah-listen.php
+msgid "New to listen"
+msgstr "新上线音频"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Listen now"
+msgstr "立即收听"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Suggested Listening"
+msgstr "推荐收听"
+
+#: includes/class-ats-moknah-admin.php
+msgid "When a reader comes back to your site, a small popup suggests one article to listen to, at most once a day. It never covers the player and is not shown on the suggested article itself."
+msgstr "读者再次访问您的网站时，会弹出一个小窗口推荐一篇可收听的文章，每天最多一次。它不会遮挡播放器，也不会出现在被推荐的文章页面上。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Suggest an article to returning visitors"
+msgstr "向回访的访客推荐文章"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Choose an article…"
+msgstr "选择文章…"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your picks"
+msgstr "您的精选"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Remove"
+msgstr "移除"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add a pick"
+msgstr "添加精选"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Generate audio for an article to pick it here."
+msgstr "为文章生成音频后即可在此选择。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "On days without a pick, the popup suggests the article most listened to that day in the visitor's language, then the most listened this week, then the newest article with audio. On a multilingual site, add one pick per language for the same day. Past days are removed when you save."
+msgstr "没有精选的日子，弹窗会推荐当天以访客语言收听最多的文章，其次是本周收听最多的，再次是最新的带音频文章。多语言网站请在同一天为每种语言各添加一篇精选。保存时会移除已过去的日期。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "API key needed"
+msgstr "需要 API 密钥"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Connected to Moknah"
+msgstr "已连接 Moknah"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Finish setting up"
+msgstr "完成设置"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add your Moknah API key under Connection below, then choose a default voice."
+msgstr "请在下方“连接”中添加 Moknah API 密钥，然后选择默认声音。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Used often"
+msgstr "常用"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Everyday settings"
+msgstr "日常设置"
+
+#: includes/class-ats-moknah-admin.php
+msgid "The settings you are likely to change from time to time: today's suggestion, the default voice and the listening features."
+msgstr "您可能会不时调整的设置：今日推荐、默认声音和收听功能。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "automatic — the most listened article in each visitor's language"
+msgstr "自动 — 以每位访客的语言收听最多的文章"
+
+#: includes/class-ats-moknah-admin.php
+msgid "You can still choose another voice for a single article in its ATS Options box."
+msgstr "您仍可在单篇文章的“ATS 选项”框中为其选择其他声音。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Listening Features"
+msgstr "收听功能"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Turn each feature on or off for your whole site."
+msgstr "为整个网站开启或关闭每项功能。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Set up once"
+msgstr "一次性设置"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Site setup"
+msgstr "网站设置"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Usually set when you install the plugin. Open a section to change it."
+msgstr "通常在安装插件时设置。展开某个部分即可修改。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Connection"
+msgstr "连接"
+
+#. translators: %s: last 4 characters of the API key
+#: includes/class-ats-moknah-admin.php
+msgid "API key ending in %s"
+msgstr "结尾为 %s 的 API 密钥"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No API key yet"
+msgstr "尚未添加 API 密钥"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Custom callback URL"
+msgstr "自定义回调 URL"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Default callback URL"
+msgstr "默认回调 URL"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Where the Player Appears"
+msgstr "播放器显示位置"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No content type enabled yet"
+msgstr "尚未启用任何内容类型"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Text Highlighting"
+msgstr "文本高亮"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Article selector not set yet"
+msgstr "尚未设置文章选择器"
+
+#: includes/class-ats-moknah-admin.php
+msgid "You have unsaved changes."
+msgstr "您有未保存的更改。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "%s voice"
+msgid_plural "%s voices"
+msgstr[0] "%s 个声音"
+
+#: includes/class-ats-moknah-admin.php
+msgid "%s part skipped"
+msgid_plural "%s parts skipped"
+msgstr[0] "跳过 %s 个部分"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Listen from article lists: a “Listen” button next to each article on your home page and archives plays it in a small bar at the bottom, without opening the article."
+msgstr "从文章列表收听：首页和归档页中每篇文章旁的“收听”按钮可在页面底部的小播放条中播放，无需打开文章。"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Continue listening: readers pick up where they stopped, even after a refresh or on another page of your site."
+msgstr "继续收听：即使刷新页面或前往网站的其他页面，读者也能从上次停下的地方继续。"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Suggested listening: returning visitors see a small popup with today’s most listened article, or the article you pick for the day."
+msgstr "推荐收听：回访的访客会看到一个小弹窗，推荐今天收听最多的文章，或您为当天挑选的文章。"
+
+#: includes/class-ats-moknah-notices.php
+msgid "A redesigned Settings page: everyday settings first, one-time setup folded away, and a new audio player for voice previews."
+msgstr "全新设计的设置页面：常用设置在前，一次性设置折叠收起，并为声音试听加入了新的音频播放器。"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Each new listening feature can be turned off under Settings → Listening Features."
+msgstr "每项新的收听功能都可以在“设置 → 收听功能”中关闭。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Choose a voice"
+msgstr "选择声音"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Search by name, language or style"
+msgstr "按名称、语言或风格搜索"
+
+#: includes/class-ats-moknah-admin.php
+msgid "All languages"
+msgstr "所有语言"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Custom voices"
+msgstr "自定义声音"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Any"
+msgstr "全部"
+
+#: includes/class-ats-moknah-admin.php
+msgid "All styles"
+msgstr "所有风格"
+
+#. translators: %s: number of voices
+#: includes/class-ats-moknah-admin.php
+msgid "Voices: %s"
+msgstr "声音：%s"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No voice matches. Try another language or clear the search."
+msgstr "没有匹配的声音。请尝试其他语言或清除搜索。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Selected"
+msgstr "已选择"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Gender"
+msgstr "性别"
+
+#: includes/class-ats-moknah-admin.php
+msgid "article language"
+msgstr "文章语言"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Favorites"
+msgstr "收藏"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add to favorites"
+msgstr "加入收藏"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Remove from favorites"
+msgstr "取消收藏"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No favorite voices yet. Tap the star next to a voice to add it."
+msgstr "还没有收藏的声音。点按声音旁的星标即可收藏。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your favorites could not be saved. Please try again."
+msgstr "无法保存您的收藏，请重试。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Search languages"
+msgstr "搜索语言"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Suggested"
+msgstr "推荐"
+
+#: includes/class-ats-moknah-admin.php
+msgid "With Moknah voices"
+msgstr "有 Moknah 声音"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Other languages"
+msgstr "其他语言"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No language matches your search."
+msgstr "没有与搜索匹配的语言。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Start from a ready-made look, then save your own."
+msgstr "从现成的外观开始，然后保存你自己的。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Colors for the dark and light player, and an optional background image."
+msgstr "深色和浅色播放器的颜色，以及可选的背景图片。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "What readers see first, and which buttons the player shows."
+msgstr "读者首先看到的内容，以及播放器显示哪些按钮。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "How the word being read is marked in the article."
+msgstr "文章中正在朗读的词如何标记。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "The large full-screen player for listening on the go."
+msgstr "用于在路上收听的大型全屏播放器。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Font Awesome icons on the player buttons."
+msgstr "播放器按钮上的 Font Awesome 图标。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your own CSS on top of the player styles."
+msgstr "在播放器样式之上添加你自己的 CSS。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Publish puts the selected preset on your site. Save your changes as a preset first."
+msgstr "发布会将所选预设应用到你的网站。请先将更改保存为预设。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Save current design as"
+msgstr "将当前设计保存为"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Built-in presets"
+msgstr "内置预设"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your presets"
+msgstr "你的预设"
+
+#: includes/class-ats-moknah-admin.php
+msgid "This preset is live on your site"
+msgstr "此预设正在你的网站上使用"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Save as a copy"
+msgstr "另存为副本"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Save and publish"
+msgstr "保存并发布"
+
+#: includes/class-ats-moknah-admin.php
+#, php-format
+msgid "“%s” is the preset your site uses now. Save your changes as a copy, or save and publish them so readers see them right away."
+msgstr "“%s”是你的网站当前使用的预设。将更改另存为副本，或保存并发布，让读者立即看到。"
+
+#: includes/class-ats-moknah-admin.php
+#, php-format
+msgid "%s (copy)"
+msgstr "%s（副本）"
+
+#: views/views-ats-moknah-admin-analytics.php
+#, php-format
+msgid "%1$s h %2$s min"
+msgstr "%1$s 小时 %2$s 分钟"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Listening funnel"
+msgstr "收听漏斗"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Saw the player"
+msgstr "看到播放器"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Pressed play"
+msgstr "点击播放"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Listened to the end"
+msgstr "听完全程"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Percentages show how many readers moved on from the step before."
+msgstr "百分比表示从上一步继续下来的读者比例。"
+
+#: views/views-ats-moknah-admin-analytics.php
+#, php-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "%s 项"
+
+#: includes/class-ats-moknah-notices.php
+msgid "A redesigned admin: a searchable voice picker with favorites, an easier language picker, and new Settings, ATS Options, Player Design, Analytics and Listener Feedback screens."
+msgstr "全新的管理界面：可搜索并支持收藏的声音选择器、更简单的语言选择器，以及全新的设置、ATS 选项、播放器设计、分析和听众反馈页面。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Plugin Data"
+msgstr "插件数据"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Deleted when you delete the plugin"
+msgstr "删除插件时一并删除"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Kept when you delete the plugin"
+msgstr "删除插件时保留"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Delete all data when the plugin is deleted"
+msgstr "删除插件时删除所有数据"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Off: your settings, the audio of every article, analytics and listener feedback stay in the database, so reinstalling the plugin picks up where you left off."
+msgstr "关闭：您的设置、每篇文章的音频、分析和听众反馈都保留在数据库中，重新安装插件后可从上次的状态继续。"
+
+#: includes/class-ats-moknah-admin.php
+msgid "On: deleting the plugin from the Plugins page removes all of it for good, and audio must be generated again (using credits). Deactivating the plugin never deletes anything."
+msgstr "开启：在“插件”页面删除插件会永久移除以上所有内容，音频需要重新生成（消耗额度）。停用插件绝不会删除任何内容。"

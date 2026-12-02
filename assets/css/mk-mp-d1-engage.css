@@ -9,14 +9,23 @@
 /* ---------- Title row: "Listen to the article · 4 min" ---------- */
 #mk-mp-d1 .mk-mp-d1-heading {
     display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 6px;
+    column-gap: 6px;
+    row-gap: 0;
     min-width: 0;
+    /* One line only: when the title and the time don't both fit, the time wraps out of
+       sight instead of cutting the title down to "Listen to the ar…". */
+    line-height: 18px;
+    max-height: 18px;
     overflow: hidden;
 }
 
 #mk-mp-d1 .mk-mp-d1-heading .mk-mp-d1-title {
     min-width: 0;
+    max-width: 100%;
+    line-height: 18px;
 }
 
 #mk-mp-d1 .mk-mp-d1-listen-time {
@@ -80,6 +89,10 @@
 
 #mk-mp-d1.mk-mp-error.mk-mp-theme-light .mk-mp-d1-status {
     color: #b32d2e;
+}
+
+#mk-mp-d1.mk-mp-error .mk-mp-d1-heading {
+    max-height: none;
 }
 
 #mk-mp-d1.mk-mp-error .mk-mp-d1-title,
@@ -178,4 +191,32 @@
 .mk-mp-d1 :is(.fa, .fas, .far) {
     font-family: 'Font Awesome 5 Free', serif !important;
     font-style: normal !important;
+}
+
+/* ---------- Medium widths (481–700px): two rows, so the title isn't squeezed to "List…" ----------
+   Same layout the player already uses below 480px. Class-only selectors, so presets and custom CSS
+   (which start with #mk-mp-d1) still win. */
+@container (min-width: 481px) and (max-width: 700px) {
+    .mk-mp-d1-controls-wrapper {
+        flex-wrap: wrap;
+        row-gap: 12px;
+    }
+
+    .mk-mp-d1-progress-section {
+        width: calc(100% - 80px);
+    }
+
+    .mk-mp-d1-right-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .mk-mp-d1-volume-wrapper {
+        flex: 1;
+        max-width: 220px;
+    }
+
+    .mk-mp-d1-volume-slider {
+        width: 100%;
+    }
 }

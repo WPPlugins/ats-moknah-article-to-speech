@@ -14,8 +14,6 @@
 		const languageSelect = $('#ats-language-select');
 		const tashkeelRow = $('#ats-tashkeel-row');
 		const tashkeelInput = $('input[name="ats_moknah_preprocessing"]');
-		const audioEl = $('#ats-sample-audio');
-		const sampleBox = $('#ats-voice-sample');
 
 		let pollInterval = null;
 		let countdownInterval = null;
@@ -70,44 +68,23 @@
 		// -------------------------
 		// Toast system
 		// -------------------------
-		const toastContainer = $('<div id="ats-toast-container"></div>').css({
-			position: 'fixed', top: '20px', right: '20px', zIndex: 999999
-		}).appendTo('body');
+		// Styles: .ats-toast in admin.css.
+		const toastContainer = $('<div id="ats-toast-container" aria-live="polite"></div>').appendTo('body');
 
 		function showToast(message, type = 'info', duration = 3000) {
-			const colors = {
-				success: '#4CAF50',
-				error: '#F44336',
-				info: '#2196F3'
-			};
-
-			const toast = $('<div></div>').text(message).css({
-				minWidth: '250px',
-				marginBottom: '10px',
-				padding: '12px 20px',
-				borderRadius: '8px',
-				color: '#fff',
-				fontWeight: 500,
-				boxShadow: '0 4px 15px rgba(0,0,0,0.2)',
-				opacity: 0,
-				transform: 'translateX(100%)',
-				transition: 'all 0.4s ease',
-				cursor: 'pointer',
-				backgroundColor: colors[type] || colors.info
-			});
+			const kind = ['success', 'error', 'info'].indexOf(type) !== -1 ? type : 'info';
+			const toast = $('<div class="ats-toast"></div>').addClass('ats-toast--' + kind).text(message);
+			if (kind === 'error') toast.attr('role', 'alert');
 
 			toastContainer.append(toast);
-			setTimeout(() => toast.css({ opacity: 1, transform: 'translateX(0)' }), 50);
+			setTimeout(() => toast.addClass('is-shown'), 30);
 
-			setTimeout(() => {
-				toast.css({ opacity: 0, transform: 'translateX(100%)' });
-				setTimeout(() => toast.remove(), 400);
-			}, duration);
-
-			toast.on('click', () => {
-				toast.css({ opacity: 0, transform: 'translateX(100%)' });
-				setTimeout(() => toast.remove(), 400);
-			});
+			function hide() {
+				toast.removeClass('is-shown');
+				setTimeout(() => toast.remove(), 300);
+			}
+			setTimeout(hide, duration);
+			toast.on('click', hide);
 		}
 
 		// -------------------------
@@ -121,47 +98,31 @@
 		function showConfirmModal(title, $body, confirmText, onConfirm, onCancel) {
 			$('#ats-confirm-modal').remove();
 
-			const $modal = $('<div id="ats-confirm-modal" role="dialog" aria-modal="true"></div>').css({
-				position: 'fixed', top: 0, left: 0, width: '100%', height: '100%',
-				background: 'rgba(0,0,0,0.6)', zIndex: 999999, display: 'flex',
-				alignItems: 'center', justifyContent: 'center', opacity: 0, transition: 'opacity 0.3s ease'
-			});
-			const $modalBox = $('<div class="ats-modal-box"></div>').css({
-				background: '#fff', padding: '32px', borderRadius: '12px',
-				boxShadow: '0 20px 60px rgba(0,0,0,0.3)', maxWidth: '500px', width: '90%',
-				fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif',
-				transform: 'scale(0.9)', transition: 'transform 0.3s ease', boxSizing: 'border-box'
-			});
-			const $title = $('<h3></h3>').text(title).css({
-				margin: '0 0 16px', fontSize: '20px', color: '#1d2327', fontWeight: 600
-			});
-			const $content = $('<div></div>').css({
-				margin: '0 0 28px', fontSize: '15px', color: '#50575e', lineHeight: 1.6
-			}).append($body);
-			const $cancel = $('<button type="button" class="button button-secondary"></button>')
-				.text(t.cancel || 'Cancel').css({ padding: '8px 20px', borderRadius: '4px', cursor: 'pointer' });
-			const $confirm = $('<button type="button" class="button button-primary"></button>')
-				.text(confirmText).css({ padding: '8px 20px', borderRadius: '4px', cursor: 'pointer' });
-			const $actions = $('<div></div>').css({ display: 'flex', justifyContent: 'flex-end', gap: '12px' })
-				.append($cancel, $confirm);
+			// Styles: .ats-modal in admin.css.
+			const $modal = $('<div id="ats-confirm-modal" class="ats-modal" role="dialog" aria-modal="true" aria-labelledby="ats-modal-title"></div>');
+			const $modalBox = $('<div class="ats-modal-box ats-modal__box"></div>');
+			const $icon = $('<span class="ats-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 9.5v5a1 1 0 0 0 1 1h3l4.3 3.6A1 1 0 0 0 14 18.3V5.7a1 1 0 0 0-1.7-.8L8 8.5H5a1 1 0 0 0-1 1zm12.5-2.2a1 1 0 0 1 1.4.1 7 7 0 0 1 0 9.2 1 1 0 1 1-1.5-1.3 5 5 0 0 0 0-6.6 1 1 0 0 1 .1-1.4z"/></svg></span>');
+			const $title = $('<h3 class="ats-modal__title" id="ats-modal-title"></h3>').text(title);
+			const $content = $('<div class="ats-modal__content"></div>').append($body);
+			const $cancel = $('<button type="button" class="button button-secondary"></button>').text(t.cancel || 'Cancel');
+			const $confirm = $('<button type="button" class="button button-primary"></button>').text(confirmText);
+			const $actions = $('<div class="ats-modal__actions"></div>').append($cancel, $confirm);
 
-			$modalBox.append($title, $content, $actions);
+			$modalBox.append($icon, $title, $content, $actions);
 			$modal.append($modalBox);
 			$('body').append($modal);
 
 			setTimeout(function () {
-				$modal.css('opacity', '1');
-				$modalBox.css('transform', 'scale(1)');
+				$modal.addClass('is-open');
 				$confirm.trigger('focus');
 			}, 10);
 
 			function closeModal() {
 				$(document).off('keydown.atsModal');
-				$modal.css('opacity', '0');
-				$modalBox.css('transform', 'scale(0.9)');
+				$modal.removeClass('is-open');
 				setTimeout(function () {
 					$modal.remove();
-				}, 300);
+				}, 220);
 			}
 
 			function cancel() {
@@ -188,17 +149,11 @@
 		/** What will be generated: language, voice and (Arabic only) Tashkeel. */
 		function buildSummary(language, tashkeelOn) {
 			const $wrap = $('<div></div>');
-			$wrap.append($('<p></p>').css({ margin: '0 0 14px' }).text(t.confirmBody || ''));
+			$wrap.append($('<p></p>').text(t.confirmBody || ''));
 
-			const $list = $('<dl></dl>').css({
-				margin: 0, padding: '12px 14px', background: '#f6f7f7', borderRadius: '6px',
-				display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '6px 16px', fontSize: '14px'
-			});
+			const $list = $('<dl class="ats-modal__summary"></dl>');
 			function row(label, value) {
-				$list.append(
-					$('<dt></dt>').css({ color: '#646970' }).text(label),
-					$('<dd></dd>').css({ margin: 0, color: '#1d2327', fontWeight: 600 }).text(value)
-				);
+				$list.append($('<dt></dt>').text(label), $('<dd></dd>').text(value));
 			}
 
 			row(t.summaryLanguage || 'Language', $.trim(languageSelect.find(':selected').text()));
@@ -333,25 +288,7 @@
 
 		syncTashkeel();
 
-		// -------------------------
-		// Voice Sample Preview
-		// -------------------------
-		voiceSelect.on('change', function () {
-			const sampleUrl = $(this).find(':selected').data('sample');
-
-			if (sampleUrl) {
-				if (audioEl.length) {
-					audioEl.attr('src', sampleUrl);
-					audioEl[0].load();
-				}
-				sampleBox.show();
-			} else {
-				if (audioEl.length) {
-					audioEl.attr('src', '');
-				}
-				sampleBox.hide();
-			}
-		});
+		// Voice samples are played in the voice picker (voice-picker.js).
 
 		// -------------------------
 		// Polling Logic

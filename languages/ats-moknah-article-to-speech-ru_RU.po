@@ -2806,3 +2806,459 @@ msgstr "Аналитика: «Использований автомобильн�
 #: includes/class-ats-moknah-notices.php
 msgid "New texts appear translated even when WordPress uses a language pack for your language."
 msgstr "Новые тексты отображаются переведёнными, даже если WordPress использует языковой пакет для вашего языка."
+
+#: includes/class-ats-moknah-listen.php
+msgid "Untitled article"
+msgstr "Статья без названия"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Playing"
+msgstr "Воспроизводится"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Paused"
+msgstr "На паузе"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Audio position"
+msgstr "Позиция аудио"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Open the article"
+msgstr "Открыть статью"
+
+#. translators: %s: article title
+#: includes/class-ats-moknah-listen.php
+msgid "Listen to “%s”"
+msgstr "Слушать «%s»"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Audio player"
+msgstr "Аудиоплеер"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Listen from Article Lists"
+msgstr "Прослушивание из списков статей"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add a \"Listen · 4 min\" button next to each article with audio on the home page, categories, search results and other lists. It plays the article in a small player at the bottom of the page, without opening it. Plays count in Analytics like plays on the article page."
+msgstr "Добавляет кнопку «Слушать · 4 мин» рядом с каждой статьёй с аудио на главной странице, в рубриках, результатах поиска и других списках. Она воспроизводит статью в небольшом плеере внизу страницы, не открывая её. Воспроизведения учитываются в аналитике так же, как на странице статьи."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Show \"Listen\" buttons in article lists"
+msgstr "Показывать кнопки «Слушать» в списках статей"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Continue Listening"
+msgstr "Продолжить прослушивание"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Remember where each reader stopped. The article player starts from there next time, and other pages of the site offer the unfinished article in a small player at the bottom (for 7 days). Saved only in the reader's browser."
+msgstr "Запоминает, где остановился каждый читатель. В следующий раз плеер статьи начнёт с этого места, а другие страницы сайта предложат недослушанную статью в небольшом плеере внизу (в течение 7 дней). Сохраняется только в браузере читателя."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Let readers continue where they stopped"
+msgstr "Разрешить читателям продолжать с того места, где они остановились"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Suggested listening"
+msgstr "Рекомендуем послушать"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Today’s pick"
+msgstr "Выбор дня"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Most listened today"
+msgstr "Самое прослушиваемое сегодня"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Popular this week"
+msgstr "Популярное за неделю"
+
+#: includes/class-ats-moknah-listen.php
+msgid "New to listen"
+msgstr "Новое для прослушивания"
+
+#: includes/class-ats-moknah-listen.php
+msgid "Listen now"
+msgstr "Слушать сейчас"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Suggested Listening"
+msgstr "Рекомендуем послушать"
+
+#: includes/class-ats-moknah-admin.php
+msgid "When a reader comes back to your site, a small popup suggests one article to listen to, at most once a day. It never covers the player and is not shown on the suggested article itself."
+msgstr "Когда читатель возвращается на ваш сайт, небольшое всплывающее окно предлагает одну статью для прослушивания — не чаще раза в день. Оно никогда не закрывает плеер и не показывается на самой рекомендуемой статье."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Suggest an article to returning visitors"
+msgstr "Предлагать статью вернувшимся посетителям"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Choose an article…"
+msgstr "Выберите статью…"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your picks"
+msgstr "Ваш выбор"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Remove"
+msgstr "Удалить"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add a pick"
+msgstr "Добавить выбор"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Generate audio for an article to pick it here."
+msgstr "Создайте аудио для статьи, чтобы выбрать её здесь."
+
+#: includes/class-ats-moknah-admin.php
+msgid "On days without a pick, the popup suggests the article most listened to that day in the visitor's language, then the most listened this week, then the newest article with audio. On a multilingual site, add one pick per language for the same day. Past days are removed when you save."
+msgstr "В дни без выбора окно предлагает статью, которую в этот день больше всего слушали на языке посетителя, затем самую прослушиваемую за неделю, затем самую новую статью с аудио. На многоязычном сайте добавьте по одному выбору на каждый язык для одного и того же дня. Прошедшие дни удаляются при сохранении."
+
+#: includes/class-ats-moknah-admin.php
+msgid "API key needed"
+msgstr "Нужен ключ API"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Connected to Moknah"
+msgstr "Подключено к Moknah"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Finish setting up"
+msgstr "Завершите настройку"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add your Moknah API key under Connection below, then choose a default voice."
+msgstr "Добавьте ключ API Moknah в разделе «Подключение» ниже, затем выберите голос по умолчанию."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Used often"
+msgstr "Часто используемые"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Everyday settings"
+msgstr "Повседневные настройки"
+
+#: includes/class-ats-moknah-admin.php
+msgid "The settings you are likely to change from time to time: today's suggestion, the default voice and the listening features."
+msgstr "Настройки, которые вы, скорее всего, будете время от времени менять: сегодняшняя рекомендация, голос по умолчанию и функции прослушивания."
+
+#: includes/class-ats-moknah-admin.php
+msgid "automatic — the most listened article in each visitor's language"
+msgstr "автоматически — самая прослушиваемая статья на языке каждого посетителя"
+
+#: includes/class-ats-moknah-admin.php
+msgid "You can still choose another voice for a single article in its ATS Options box."
+msgstr "Для отдельной статьи можно выбрать другой голос в её блоке «Настройки ATS»."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Listening Features"
+msgstr "Функции прослушивания"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Turn each feature on or off for your whole site."
+msgstr "Включайте и отключайте каждую функцию для всего сайта."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Set up once"
+msgstr "Настраивается один раз"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Site setup"
+msgstr "Настройка сайта"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Usually set when you install the plugin. Open a section to change it."
+msgstr "Обычно задаётся при установке плагина. Откройте раздел, чтобы изменить его."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Connection"
+msgstr "Подключение"
+
+#. translators: %s: last 4 characters of the API key
+#: includes/class-ats-moknah-admin.php
+msgid "API key ending in %s"
+msgstr "Ключ API, оканчивающийся на %s"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No API key yet"
+msgstr "Ключа API пока нет"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Custom callback URL"
+msgstr "Свой адрес обратного вызова"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Default callback URL"
+msgstr "Адрес обратного вызова по умолчанию"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Where the Player Appears"
+msgstr "Где показывается плеер"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No content type enabled yet"
+msgstr "Ни один тип контента пока не включён"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Text Highlighting"
+msgstr "Подсветка текста"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Article selector not set yet"
+msgstr "Селектор статьи пока не задан"
+
+#: includes/class-ats-moknah-admin.php
+msgid "You have unsaved changes."
+msgstr "Есть несохранённые изменения."
+
+#: includes/class-ats-moknah-admin.php
+msgid "%s voice"
+msgid_plural "%s voices"
+msgstr[0] "%s голос"
+msgstr[1] "%s голоса"
+msgstr[2] "%s голосов"
+
+#: includes/class-ats-moknah-admin.php
+msgid "%s part skipped"
+msgid_plural "%s parts skipped"
+msgstr[0] "%s часть пропускается"
+msgstr[1] "%s части пропускаются"
+msgstr[2] "%s частей пропускаются"
+
+#: includes/class-ats-moknah-notices.php
+msgid "Listen from article lists: a “Listen” button next to each article on your home page and archives plays it in a small bar at the bottom, without opening the article."
+msgstr "Слушать из списков статей: кнопка «Слушать» рядом с каждой статьёй на главной и в архивах воспроизводит её в небольшой панели внизу, не открывая статью."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Continue listening: readers pick up where they stopped, even after a refresh or on another page of your site."
+msgstr "Продолжить прослушивание: читатели продолжают с того места, где остановились, даже после обновления страницы или на другой странице сайта."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Suggested listening: returning visitors see a small popup with today’s most listened article, or the article you pick for the day."
+msgstr "Рекомендация: вернувшиеся посетители видят небольшое окно с самой прослушиваемой статьёй дня или статьёй, которую вы выбрали на этот день."
+
+#: includes/class-ats-moknah-notices.php
+msgid "A redesigned Settings page: everyday settings first, one-time setup folded away, and a new audio player for voice previews."
+msgstr "Обновлённая страница настроек: сначала повседневные настройки, разовая настройка свёрнута, а для образцов голосов — новый аудиоплеер."
+
+#: includes/class-ats-moknah-notices.php
+msgid "Each new listening feature can be turned off under Settings → Listening Features."
+msgstr "Каждую новую функцию прослушивания можно отключить в разделе «Настройки → Функции прослушивания»."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Choose a voice"
+msgstr "Выберите голос"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Search by name, language or style"
+msgstr "Поиск по имени, языку или стилю"
+
+#: includes/class-ats-moknah-admin.php
+msgid "All languages"
+msgstr "Все языки"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Custom voices"
+msgstr "Свои голоса"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Any"
+msgstr "Все"
+
+#: includes/class-ats-moknah-admin.php
+msgid "All styles"
+msgstr "Все стили"
+
+#. translators: %s: number of voices
+#: includes/class-ats-moknah-admin.php
+msgid "Voices: %s"
+msgstr "Голосов: %s"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No voice matches. Try another language or clear the search."
+msgstr "Подходящих голосов нет. Выберите другой язык или очистите поиск."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Selected"
+msgstr "Выбран"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Gender"
+msgstr "Пол"
+
+#: includes/class-ats-moknah-admin.php
+msgid "article language"
+msgstr "язык статьи"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Favorites"
+msgstr "Избранное"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Add to favorites"
+msgstr "Добавить в избранное"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Remove from favorites"
+msgstr "Убрать из избранного"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No favorite voices yet. Tap the star next to a voice to add it."
+msgstr "В избранном пока нет голосов. Нажмите на звёздочку рядом с голосом, чтобы добавить его."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your favorites could not be saved. Please try again."
+msgstr "Не удалось сохранить избранное. Попробуйте ещё раз."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Search languages"
+msgstr "Поиск языка"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Suggested"
+msgstr "Рекомендуемые"
+
+#: includes/class-ats-moknah-admin.php
+msgid "With Moknah voices"
+msgstr "С голосами Moknah"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Other languages"
+msgstr "Другие языки"
+
+#: includes/class-ats-moknah-admin.php
+msgid "No language matches your search."
+msgstr "Нет языков, подходящих под запрос."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Start from a ready-made look, then save your own."
+msgstr "Начните с готового оформления, затем сохраните своё."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Colors for the dark and light player, and an optional background image."
+msgstr "Цвета тёмного и светлого плеера и необязательное фоновое изображение."
+
+#: includes/class-ats-moknah-admin.php
+msgid "What readers see first, and which buttons the player shows."
+msgstr "Что читатели видят сначала и какие кнопки показывает плеер."
+
+#: includes/class-ats-moknah-admin.php
+msgid "How the word being read is marked in the article."
+msgstr "Как в статье выделяется читаемое слово."
+
+#: includes/class-ats-moknah-admin.php
+msgid "The large full-screen player for listening on the go."
+msgstr "Большой полноэкранный плеер для прослушивания в дороге."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Font Awesome icons on the player buttons."
+msgstr "Значки Font Awesome на кнопках плеера."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your own CSS on top of the player styles."
+msgstr "Собственный CSS поверх стилей плеера."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Publish puts the selected preset on your site. Save your changes as a preset first."
+msgstr "Публикация применяет выбранный пресет на сайте. Сначала сохраните изменения как пресет."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Save current design as"
+msgstr "Сохранить текущий дизайн как"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Built-in presets"
+msgstr "Встроенные пресеты"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Your presets"
+msgstr "Ваши пресеты"
+
+#: includes/class-ats-moknah-admin.php
+msgid "This preset is live on your site"
+msgstr "Этот пресет опубликован на сайте"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Save as a copy"
+msgstr "Сохранить как копию"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Save and publish"
+msgstr "Сохранить и опубликовать"
+
+#: includes/class-ats-moknah-admin.php
+#, php-format
+msgid "“%s” is the preset your site uses now. Save your changes as a copy, or save and publish them so readers see them right away."
+msgstr "«%s» — пресет, который сейчас использует сайт. Сохраните изменения как копию или сохраните и опубликуйте их, чтобы читатели сразу их увидели."
+
+#: includes/class-ats-moknah-admin.php
+#, php-format
+msgid "%s (copy)"
+msgstr "%s (копия)"
+
+#: views/views-ats-moknah-admin-analytics.php
+#, php-format
+msgid "%1$s h %2$s min"
+msgstr "%1$s ч %2$s мин"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Listening funnel"
+msgstr "Воронка прослушивания"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Saw the player"
+msgstr "Увидели плеер"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Pressed play"
+msgstr "Нажали «Воспроизвести»"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Listened to the end"
+msgstr "Дослушали до конца"
+
+#: views/views-ats-moknah-admin-analytics.php
+msgid "Percentages show how many readers moved on from the step before."
+msgstr "Проценты показывают, сколько читателей перешло с предыдущего шага."
+
+#: views/views-ats-moknah-admin-analytics.php
+#, php-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "%s элемент"
+msgstr[1] "%s элемента"
+msgstr[2] "%s элементов"
+
+#: includes/class-ats-moknah-notices.php
+msgid "A redesigned admin: a searchable voice picker with favorites, an easier language picker, and new Settings, ATS Options, Player Design, Analytics and Listener Feedback screens."
+msgstr "Обновлённая админка: выбор голоса с поиском и избранным, более удобный выбор языка и новые экраны «Настройки», «Настройки ATS», «Дизайн плеера», «Аналитика» и «Отзывы слушателей»."
+
+#: includes/class-ats-moknah-admin.php
+msgid "Plugin Data"
+msgstr "Данные плагина"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Deleted when you delete the plugin"
+msgstr "Удаляются вместе с плагином"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Kept when you delete the plugin"
+msgstr "Сохраняются при удалении плагина"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Delete all data when the plugin is deleted"
+msgstr "Удалять все данные при удалении плагина"
+
+#: includes/class-ats-moknah-admin.php
+msgid "Off: your settings, the audio of every article, analytics and listener feedback stay in the database, so reinstalling the plugin picks up where you left off."
+msgstr "Выключено: настройки, аудио каждой статьи, аналитика и отзывы слушателей остаются в базе данных, поэтому после повторной установки плагина всё продолжится с того же места."
+
+#: includes/class-ats-moknah-admin.php
+msgid "On: deleting the plugin from the Plugins page removes all of it for good, and audio must be generated again (using credits). Deactivating the plugin never deletes anything."
+msgstr "Включено: удаление плагина на странице «Плагины» безвозвратно стирает всё это, и аудио придётся создать заново (с расходом кредитов). Деактивация плагина никогда ничего не удаляет."

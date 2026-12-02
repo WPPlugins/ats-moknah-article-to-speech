@@ -23,19 +23,14 @@ if ($has_data) {
     ];
 }
 ?>
-<div class="wrap ats-analytics-wrap">
+<div class="wrap ats-analytics-wrap ats-s ats-an">
 
-    <div class="ats-page-header">
-        <div class="ats-title-group">
-            <h1><?php esc_html_e('Audio Listen Heatmap', 'ats-moknah-article-to-speech'); ?></h1>
-            <p class="description"><?php esc_html_e('See exactly where listeners drop off across your audio articles.', 'ats-moknah-article-to-speech'); ?></p>
-        </div>
-    </div>
-
-    <div class="ats-moknah-tabs">
-        <a href="?page=ats-moknah-analytics" class="nav-tab"><?php esc_html_e('Overview', 'ats-moknah-article-to-speech'); ?></a>
-        <a href="?page=ats-moknah-analytics&tab=heatmap" class="nav-tab nav-tab-active"><?php esc_html_e('Listen Heatmap', 'ats-moknah-article-to-speech'); ?></a>
-    </div>
+    <?php AtsMoknahAnalyticsAdmin::render_header(
+        'heatmap',
+        __('Audio Listen Heatmap', 'ats-moknah-article-to-speech'),
+        __('See exactly where listeners drop off across your audio articles.', 'ats-moknah-article-to-speech'),
+        [AtsMoknahAnalyticsAdmin::period_label($range, $from, $to)]
+    ); ?>
 
     <div class="ats-data-container">
 

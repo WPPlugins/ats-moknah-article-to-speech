@@ -132,6 +132,24 @@ class AtsMoknahFrontend
         ] + \AtsMoknahPlugin\PlayerDesignAdmin::sanitizeHighlighter($preset);
     }
 
+    /** Analytics token for one article (also used by the list player, see Listen). */
+    public static function analyticsToken(int $post_id): string
+    {
+        return self::build_analytics_track_token($post_id);
+    }
+
+    /** The published Player Design (sanitized), or [] when none is published. */
+    public static function publishedPreset(): array
+    {
+        return self::get_published_player_preset();
+    }
+
+    /** Whether this page shows the full article player. */
+    public static function playerRendered(): bool
+    {
+        return self::$player_rendered;
+    }
+
     private static function build_analytics_track_token(int $post_id): string
     {
         return hash_hmac('sha256', $post_id . '|' . wp_date('Y-m-d', null, wp_timezone()), wp_salt('nonce'));
@@ -514,6 +532,7 @@ class AtsMoknahFrontend
                  '{{post_id}}',
                  '{{voice_id}}',
                  '{{track_token}}',
+                 '{{resume_enabled}}',
                  '{{resume_label}}',
                  '{{duration_text}}',
                  '{{listen_time}}',
@@ -548,6 +567,7 @@ class AtsMoknahFrontend
                  (int)$post->ID,
                  esc_attr($voice_id),
                  esc_attr($track_token),
+                 \AtsMoknahPlugin\Listen::continueEnabled() ? '1' : '0',
                  esc_attr__('Continue listening', 'ats-moknah-article-to-speech'),
                  esc_html($duration > 0 ? \AtsMoknahPlugin\Duration::clock($duration) : '0:00'),
                  esc_html($listen_time),
@@ -576,7 +596,7 @@ class AtsMoknahFrontend
      private static function allowed_player_html(): array
      {
          return [
-             'div' => ['class' => true, 'id' => true, 'style' => true, 'role' => true, 'aria-label' => true, 'aria-hidden' => true, 'data-article-title'=> true, 'data-prev-post-url' => true, 'data-next-post-url' => true, 'data-play-label' => true, 'data-pause-label' => true, 'data-post-id' => true, 'data-voice-id' => true, 'data-track-token' => true, 'data-resume-label' => true, 'data-minutes-label' => true, 'data-listen-label' => true, 'data-error-label' => true],
+             'div' => ['class' => true, 'id' => true, 'style' => true, 'role' => true, 'aria-label' => true, 'aria-hidden' => true, 'data-article-title'=> true, 'data-prev-post-url' => true, 'data-next-post-url' => true, 'data-play-label' => true, 'data-pause-label' => true, 'data-post-id' => true, 'data-voice-id' => true, 'data-track-token' => true, 'data-resume' => true, 'data-resume-label' => true, 'data-minutes-label' => true, 'data-listen-label' => true, 'data-error-label' => true],
              'button' => ['class' => true, 'id' => true, 'type' => true, 'aria-label' => true, 'aria-disabled' => true, 'disabled' => true, 'data-on-label' => true, 'data-off-label' => true],
              'i' => ['class' => true, 'id' => true],
              'input' => ['type' => true, 'class' => true, 'id' => true, 'value' => true, 'step' => true, 'min' => true, 'max' => true],

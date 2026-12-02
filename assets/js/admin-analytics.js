@@ -501,7 +501,11 @@ document.addEventListener('DOMContentLoaded', function () {
 	if (!table) return;
 
 	const getCellValue = (tr, idx, type) => {
-		const text = tr.children[idx].innerText.trim();
+		const cell = tr.children[idx];
+		if (!cell) return type === 'text' ? '' : 0;
+		// Numbers carry their raw value: the shown text is localized ("٢٢٬٢٦٠", "4 h 20 min").
+		if (type !== 'text' && cell.dataset.value !== undefined) return parseFloat(cell.dataset.value) || 0;
+		const text = cell.innerText.trim();
 		if (type === 'int') return parseInt(text.replace(/,/g, ''), 10) || 0;
 		if (type === 'float') return parseFloat(text.replace(/[,%]/g, '')) || 0;
 		return text.toLowerCase();
